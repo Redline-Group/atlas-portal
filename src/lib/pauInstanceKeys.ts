@@ -53,12 +53,18 @@ export const valueSide = (name: string) => (/^transfer/.test(paramSide(name)) ? 
 
 const limitsOf = (snaps: StoredPauSnapshot[]): LiveRateLimit[] => snaps.flatMap((s) => s.contracts.flatMap((c) => c.rateLimits ?? []));
 
-// A role holder (an ALMProxy as Taker) or an implementation is no contract the instance's keys are derived from.
-const notAKeyContract = (name: string) => /underlying|implementation/i.test(name) || namesRoleHolder(name);
+/** What an address param names, by its name: only a "contract" is one the instance's keys can be derived from. */
+export type AddressParamKind = "contract" | "underlying" | "role-holder" | "implementation";
 
-/** The addresses an instance lists, its underlying assets, role holders and implementations aside. */
+export function addressParamKind(name: string): AddressParamKind {
+  if (/underlying/i.test(name)) return "underlying";
+  if (namesRoleHolder(name)) return "role-holder";
+  return /implementation/i.test(name) ? "implementation" : "contract";
+}
+
+/** The contracts an instance lists. */
 export const listedAddresses = (src: ValueSource): string[] =>
-  Object.entries(src.params).flatMap(([name, [value]]) => (!notAKeyContract(name) && ADDRESS_RE.test(value.trim()) ? [value.trim().toLowerCase()] : []));
+  Object.entries(src.params).flatMap(([name, [value]]) => (addressParamKind(name) === "contract" && ADDRESS_RE.test(value.trim()) ? [value.trim().toLowerCase()] : []));
 
 /** The derivation argument that says which contract a key is for: the one it marks, else (a snapshot named before derivations marked it) a transfer's destination, else its first address. */
 const identifyingArg = ({ constant, args, via }: DerivedKey) => (via ?? (/^LIMIT_ASSET_TRANSFER$/.test(constant) ? args[1] : args.find((a) => a.startsWith("0x"))))?.toLowerCase();

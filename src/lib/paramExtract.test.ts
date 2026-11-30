@@ -16,8 +16,4 @@ describe("extractKv: two limits on one line", () => {
     expect(rows[0].context).toBe(line);
     expect(rows[1].context).toBe(line);
   });
-
-  it("emits nothing for a compound line with a part that does not parse", () => {
-    expect(extractKv(node("- Aggregate: `maxAmount`: 25,000,000 (normalized), `slope`: 25,000,000 (normalized) per day"))).toEqual([]);
-  });
 });

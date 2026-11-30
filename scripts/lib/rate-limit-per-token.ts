@@ -6,20 +6,16 @@
 // ("Deposit RateLimitID (AUSD)") or the aggregate ("Aggregate Deposit
 // RateLimitID"). The param walk in graph-instances.mjs runs it on every
 // bulleted leaf; it reads rate-limit titles only.
-import { RATE_LIMITS_TITLE_RE } from "../../src/lib/pauParams.ts";
+import { RATE_LIMITS_TITLE_RE, tickedPairs } from "../../src/lib/pauParams.ts";
 
 const LINE_RE = /^\s*[-*]\s+([^`:\n]+?):\s*(`[^`\n]+`\s*:.*?)\s*$/gm;
-const PAIR_RE = /^`([^`\n]+)`\s*:\s*(.+)$/;
 
 /** Each "`field`: value" pair of each labelled line, as [`<title> / <field> (<label>)`, value]; commas inside amounts are kept. None under a title that is not a rate limit's. */
 export function expandPerToken(content: string, outerTitle: string): [string, string][] {
   const out: [string, string][] = [];
   if (!RATE_LIMITS_TITLE_RE.test(outerTitle)) return out;
   for (const line of content.matchAll(LINE_RE)) {
-    for (const pair of line[2].split(/,\s*(?=`)/)) {
-      const m = PAIR_RE.exec(pair.trim());
-      if (m) out.push([`${outerTitle} / ${m[1].trim()} (${line[1].trim()})`, m[2].trim()]);
-    }
+    for (const [field, value] of tickedPairs(line[2]) ?? []) out.push([`${outerTitle} / ${field} (${line[1].trim()})`, value]);
   }
   return out;
 }

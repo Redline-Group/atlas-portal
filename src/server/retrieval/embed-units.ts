@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import type { AtlasNode } from "../../types.ts";
 import { buildEmbedText, contentHash as oneToOneHash } from "./embed-text.ts";
 import { isICD } from "../../../scripts/lib/graph-patterns.mjs";
-import { extractParamsFromRoot, buildChildrenIndex } from "../../../scripts/lib/graph-instances.mjs";
+import { extractParamsFromRoot, buildChildrenIndex, paramRoots } from "../../../scripts/lib/graph-instances.mjs";
 import { isGenericAncestor } from "../../lib/paramOwner.ts";
 import { stripMarkdownLinks } from "../../lib/stripMarkdownLinks.ts";
 
@@ -416,27 +416,9 @@ function skipCustom(n: AtlasNode): boolean {
   return CUSTOM_PARAMS_RE.test(n.title);
 }
 
-// An ICD's param containers. The canonical `Parameters` child is only one of them:
-// `Instance-specific Operational Parameters` (23 ICDs) holds the Contract Addresses
-// and Risk Parameters blocks — bare `0x…` and numeric leaves, the thinnest docs in
-// the corpus — and an exact-title match missed it entirely, leaving those leaves
-// embedded 1:1. Each container becomes its OWN unit rather than being merged into
-// the ICD's: measured, merging pushes the anchor text to max 2,225 chars (over the
-// compact-anchor budget the bakeoff winner sits in) while separate units stay at
-// p50 475 / max 828.
-const PARAM_ROOT_RE = /\bparameters$/i;
-
-function paramRoots(
-  icd: AtlasNode,
-  childrenByDocNo: Map<string, AtlasNode[]>,
-): { primary: AtlasNode | undefined; extra: AtlasNode[] } {
-  const kids = childrenByDocNo.get(icd.doc_no) ?? [];
-  const primary = kids.find((c) => c.title === "Parameters");
-  const extra = kids.filter(
-    (c) => c !== primary && PARAM_ROOT_RE.test(c.title) && !CUSTOM_PARAMS_RE.test(c.title),
-  );
-  return { primary, extra };
-}
+// An ICD's param containers (paramRoots, shared with the graph build). Each becomes its OWN
+// unit rather than being merged into the ICD's: merging pushes the anchor text to max 2,225
+// chars (over the compact-anchor budget) while separate units stay at p50 475 / max 828.
 
 // Split an over-cap member set by the anchor's first-level children. A
 // subgroup still over cap falls back to 1:1 for those members (never truncate).

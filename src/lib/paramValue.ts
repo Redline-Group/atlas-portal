@@ -1,6 +1,7 @@
 // Shared low-level parsing helpers for the constraint-parameter extraction
 // patterns in paramExtract.ts. Kept separate so paramExtract.ts stays under the
 // ~150-line file-size convention. Pure string parsing — no AtlasNode knowledge.
+import { tickedPairs } from "./pauParams.ts";
 
 // Multiplier words/suffixes seen in the real corpus ("500 million USDS", "50
 // millions sUSDS" — a plural typo in the atlas source, tolerated deliberately).
@@ -128,20 +129,29 @@ export function parseDecoratedValue(raw: string): ParsedValue | null {
 // Two limits on one line ("X maximum and Y per day", "`maxAmount`: X, `slope`: Y"),
 // one value per "<key> <field>"; every part must parse or the line yields nothing.
 const MAX_AND_RATE_RE = /^(.+?)\s+maximum\s+and\s+(.+?\s+per\s+day)$/i;
-const BACKTICK_PAIR_RE = /^`([A-Za-z]\w*)`\s*:\s*(.+)$/;
-
-function compoundParts(rhs: string): [string, string][] {
-  const both = MAX_AND_RATE_RE.exec(rhs);
-  if (both) return [["maxAmount", both[1]], ["slope", both[2]]];
-  const pairs = rhs.split(/,\s*(?=`)/).map((p) => BACKTICK_PAIR_RE.exec(p.trim()));
-  return pairs.length > 1 && pairs.every(Boolean) ? pairs.map((m) => [m![1], m![2]]) : [];
-}
+const COMPOUND_SPLITTERS: ((rhs: string) => [string, string][] | null)[] = [
+  (rhs) => {
+    const m = MAX_AND_RATE_RE.exec(rhs);
+    return m && [["maxAmount", m[1]], ["slope", m[2]]];
+  },
+  (rhs) => {
+    const pairs = tickedPairs(rhs);
+    return pairs && pairs.length > 1 ? pairs : null;
+  },
+];
 
 export function parseKvValues(key: string, raw: string): { key: string; parsed: ParsedValue }[] {
   const single = parseDecoratedValue(raw);
   if (single) return [{ key, parsed: single }];
-  const parts = compoundParts(raw.trim().replace(/[.;]$/, "")).map(([field, v]) => ({ key: `${key} ${field}`, parsed: parseDecoratedValue(v) }));
-  return parts.length > 1 && parts.every((p) => p.parsed) ? (parts as { key: string; parsed: ParsedValue }[]) : [];
+  const rhs = raw.trim().replace(/[.;]$/, "");
+  const parts = COMPOUND_SPLITTERS.map((split) => split(rhs)).find((p) => p !== null) ?? [];
+  const out: { key: string; parsed: ParsedValue }[] = [];
+  for (const [field, value] of parts) {
+    const parsed = parseDecoratedValue(value);
+    if (!parsed) return [];
+    out.push({ key: `${key} ${field}`, parsed });
+  }
+  return out;
 }
 
 // "Does this line state a value?" — ONE definition, shared by the extractor
