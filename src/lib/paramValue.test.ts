@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeName, parseValue, stripCodeFences, truncateContext } from "./paramValue";
+import { normalizeName, parseKvValues, parseValue, statesAValue, stripCodeFences, truncateContext } from "./paramValue";
 
 // The module's stated central precision risk: attached magnitude suffixes are
 // UPPERCASE-ONLY because a corpus scan found 266 lowercase `\d+b` matches that
@@ -64,5 +64,36 @@ describe("helpers", () => {
   it("truncateContext collapses whitespace and ellipsizes past the cap", () => {
     expect(truncateContext("  a   b  ")).toBe("a b");
     expect(truncateContext("abcdef", 4)).toBe("abc…");
+  });
+});
+
+describe("parseKvValues: two limits on one line", () => {
+  const values = (key: string, raw: string) => parseKvValues(key, raw).map(({ key: k, parsed }) => [k, parsed.value]);
+
+  it("splits 'X maximum and Y per day' into maxAmount and slope", () => {
+    expect(values("Take rate limit", "10,000,000 USDT0 maximum and 200,000,000 USDT0 per day")).toEqual([
+      ["Take rate limit maxAmount", "10,000,000 USDT0"],
+      ["Take rate limit slope", "200,000,000 USDT0 per day"],
+    ]);
+  });
+
+  it("splits backticked pairs, keeping the thousands commas inside each value", () => {
+    expect(values("AUSD", "`maxAmount`: 25,000,000 AUSD, `slope`: 25,000,000 AUSD per day")).toEqual([
+      ["AUSD maxAmount", "25,000,000 AUSD"],
+      ["AUSD slope", "25,000,000 AUSD per day"],
+    ]);
+  });
+
+  it("yields nothing when any part fails to parse", () => {
+    expect(parseKvValues("Aggregate", "`maxAmount`: 25,000,000 (normalized), `slope`: 25,000,000 (normalized) per day")).toEqual([]);
+    expect(parseKvValues("Cap", "10 USDS maximum and some amount per day")).toEqual([]);
+  });
+
+  it("keeps a single value as one row under the bare key", () => {
+    expect(values("Max yield", "6%")).toEqual([["Max yield", "6%"]]);
+  });
+
+  it("is what statesAValue recognises", () => {
+    expect(statesAValue("- Take rate limit: 10,000,000 USDT maximum and 200,000,000 USDT per day")).toBe(true);
   });
 });

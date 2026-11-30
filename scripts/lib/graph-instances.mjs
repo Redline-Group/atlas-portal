@@ -157,13 +157,31 @@ export function extractParamsFromRoot(rootDoc, childrenByDocNo) {
   return params;
 }
 
-// The canonical ICD case: params under the ICD's `Parameters` child. Unchanged
-// contract — the graph build (graph-entities.ts) and the eval query generator
-// both depend on exactly this behavior.
+// An ICD's param containers: its `Parameters` child, and every other child titled
+// "… Parameters" but Custom Instance Parameters. Graph instances and embedding units both read these.
+export function paramRoots(icd, childrenByDocNo) {
+  const kids = childrenByDocNo.get(icd.doc_no) ?? [];
+  const primary = kids.find((c) => c.title === "Parameters");
+  const extra = kids.filter((c) => c !== primary && /\bparameters$/i.test(c.title) && !/^custom instance parameters$/i.test(c.title));
+  return { primary, extra };
+}
+
+// The canonical ICD case: params under the ICD's `Parameters` child only. The eval
+// query generator depends on exactly this; the graph build uses extractIcdParams.
 export function extractInstanceParams(icd, childrenByDocNo) {
-  const direct = childrenByDocNo.get(icd.doc_no) ?? [];
-  return extractParamsFromRoot(
-    direct.find((c) => c.title === "Parameters"),
-    childrenByDocNo,
-  );
+  return extractParamsFromRoot(paramRoots(icd, childrenByDocNo).primary, childrenByDocNo);
+}
+
+// An instance's params from all its containers: Spark Savings v2 ICDs, among others, state their
+// real RateLimitIDs and limits in `Instance-specific Operational Parameters`, not `Parameters`.
+export function extractIcdParams(icd, childrenByDocNo) {
+  const { primary, extra } = paramRoots(icd, childrenByDocNo);
+  const params = extractParamsFromRoot(primary, childrenByDocNo);
+  for (const root of extra) {
+    for (const [k, v] of Object.entries(extractParamsFromRoot(root, childrenByDocNo))) {
+      if (!(k in params)) params[k] = v;
+      else if (params[k][0] !== v[0]) params[`${root.title.trim()} / ${k}`] ??= v; // both sections state it differently: keep both
+    }
+  }
+  return params;
 }

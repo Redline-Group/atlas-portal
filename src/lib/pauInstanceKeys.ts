@@ -13,6 +13,7 @@ import type { DerivedKey, LiveRateLimit, StoredPauSnapshot } from "./pau.ts";
 import { RATE_LIMIT_ID_RE } from "./atlasHashes.ts";
 import { paramQualifier, paramSide } from "./pauParams.ts";
 import { chainSnaps } from "./pauInstanceChain.ts";
+import { namesRoleHolder } from "./vaultRoles.ts";
 
 const HASH_RE = /^0x[0-9a-fA-F]{64}$/;
 const ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
@@ -52,9 +53,18 @@ export const valueSide = (name: string) => (/^transfer/.test(paramSide(name)) ? 
 
 const limitsOf = (snaps: StoredPauSnapshot[]): LiveRateLimit[] => snaps.flatMap((s) => s.contracts.flatMap((c) => c.rateLimits ?? []));
 
-/** The addresses an instance lists, its underlying assets aside. */
+/** What an address param names, by its name: only a "contract" is one the instance's keys can be derived from. */
+export type AddressParamKind = "contract" | "underlying" | "role-holder" | "implementation";
+
+export function addressParamKind(name: string): AddressParamKind {
+  if (/underlying/i.test(name)) return "underlying";
+  if (namesRoleHolder(name)) return "role-holder";
+  return /implementation/i.test(name) ? "implementation" : "contract";
+}
+
+/** The contracts an instance lists. */
 export const listedAddresses = (src: ValueSource): string[] =>
-  Object.entries(src.params).flatMap(([name, [value]]) => (!/underlying/i.test(name) && ADDRESS_RE.test(value.trim()) ? [value.trim().toLowerCase()] : []));
+  Object.entries(src.params).flatMap(([name, [value]]) => (addressParamKind(name) === "contract" && ADDRESS_RE.test(value.trim()) ? [value.trim().toLowerCase()] : []));
 
 /** The derivation argument that says which contract a key is for: the one it marks, else (a snapshot named before derivations marked it) a transfer's destination, else its first address. */
 const identifyingArg = ({ constant, args, via }: DerivedKey) => (via ?? (/^LIMIT_ASSET_TRANSFER$/.test(constant) ? args[1] : args.find((a) => a.startsWith("0x"))))?.toLowerCase();

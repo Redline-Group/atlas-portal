@@ -21,6 +21,12 @@ export function vaultRoleOf(name: string): VaultRole | null {
   return m ? (m[1].toLowerCase() as VaultRole) : null;
 }
 
+// A Spark Vault v2 ICD names its role holders by the role alone.
+const SPARK_VAULT_ROLE_RE = /^(default admin|setter|taker)$/i;
+
+/** Whether a param names a role holder rather than a contract the instance uses. */
+export const namesRoleHolder = (name: string): boolean => vaultRoleOf(name) !== null || SPARK_VAULT_ROLE_RE.test(name.trim());
+
 /** Every address the value states, lowercased, in order. */
 export const roleAccounts = (text: string): string[] => [...new Set((text.match(new RegExp(EVM_ADDRESS_SRC, "g")) ?? []).map((a) => a.toLowerCase()))];
 

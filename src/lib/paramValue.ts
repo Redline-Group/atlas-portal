@@ -1,6 +1,7 @@
 // Shared low-level parsing helpers for the constraint-parameter extraction
 // patterns in paramExtract.ts. Kept separate so paramExtract.ts stays under the
 // ~150-line file-size convention. Pure string parsing — no AtlasNode knowledge.
+import { tickedPairs } from "./pauParams.ts";
 
 // Multiplier words/suffixes seen in the real corpus ("500 million USDS", "50
 // millions sUSDS" — a plural typo in the atlas source, tolerated deliberately).
@@ -125,6 +126,34 @@ export function parseDecoratedValue(raw: string): ParsedValue | null {
   return parseValue(rhs) ?? parseValue(stripDecoration(rhs));
 }
 
+// Two limits on one line ("X maximum and Y per day", "`maxAmount`: X, `slope`: Y"),
+// one value per "<key> <field>"; every part must parse or the line yields nothing.
+const MAX_AND_RATE_RE = /^(.+?)\s+maximum\s+and\s+(.+?\s+per\s+day)$/i;
+const COMPOUND_SPLITTERS: ((rhs: string) => [string, string][] | null)[] = [
+  (rhs) => {
+    const m = MAX_AND_RATE_RE.exec(rhs);
+    return m && [["maxAmount", m[1]], ["slope", m[2]]];
+  },
+  (rhs) => {
+    const pairs = tickedPairs(rhs);
+    return pairs && pairs.length > 1 ? pairs : null;
+  },
+];
+
+export function parseKvValues(key: string, raw: string): { key: string; parsed: ParsedValue }[] {
+  const single = parseDecoratedValue(raw);
+  if (single) return [{ key, parsed: single }];
+  const rhs = raw.trim().replace(/[.;]$/, "");
+  const parts = COMPOUND_SPLITTERS.map((split) => split(rhs)).find((p) => p !== null) ?? [];
+  const out: { key: string; parsed: ParsedValue }[] = [];
+  for (const [field, value] of parts) {
+    const parsed = parseDecoratedValue(value);
+    if (!parsed) return [];
+    out.push({ key: `${key} ${field}`, parsed });
+  }
+  return out;
+}
+
 // "Does this line state a value?" — ONE definition, shared by the extractor
 // that turns such lines into param rows (paramExtract.ts) and by the liveness
 // gate that must not call a doc unspecified when it states something
@@ -134,6 +163,6 @@ export function parseDecoratedValue(raw: string): ParsedValue | null {
 // for a false "the atlas doesn't specify X".
 export function statesAValue(text: string): boolean {
   const kv = KV_LINE_RE.exec(text);
-  if (kv && parseDecoratedValue(kv[2])) return true;
+  if (kv && parseKvValues(kv[1], kv[2]).length > 0) return true;
   return BACKTICK_NUM_RE.test(text) || BARE_PERCENT_RE.test(text);
 }

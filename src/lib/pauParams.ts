@@ -14,6 +14,14 @@ export const VALUE_PARAM_RE = /^(.*?)\s*Rate\s*Limits?\s*\/\s*(maxAmount|slope)\
 /** A heading whose children each state one operation's rate limits ("Rate Limits", "Deposit Rate Limits"). */
 export const RATE_LIMITS_TITLE_RE = /Rate\s*Limits?$/i;
 
+const TICKED_PAIR_RE = /^`([^`\n]+)`\s*:\s*(.+)$/;
+
+/** "`maxAmount`: 25,000,000 AUSD, `slope`: 25,000,000 AUSD per day" as [field, value] pairs, commas inside amounts kept; null unless every part is one. */
+export function tickedPairs(text: string): [string, string][] | null {
+  const parts = text.split(/,\s*(?=`)/).map((p) => TICKED_PAIR_RE.exec(p.trim()));
+  return parts.every((m) => m !== null) ? parts.map((m) => [m[1].trim(), m[2].trim()]) : null;
+}
+
 const SIDE: Record<string, string> = { inflow: "in", deposit: "in", supply: "in", outflow: "out", withdraw: "out", withdrawal: "out", redeem: "out", take: "out" };
 
 /** The operation a param name is about ("Aggregate Deposit RateLimitID" and "Inflow Rate Limits" both "in"), or "" for none. */

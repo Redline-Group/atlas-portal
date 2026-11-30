@@ -11,9 +11,8 @@ import type { LiveRateLimit, PauParam, StoredPauSnapshot } from "./pau.ts";
 import { RATE_LIMIT_ID_RE } from "./atlasHashes.ts";
 import { VALUE_PARAM_RE } from "./pauParams.ts";
 import { chainInText, instanceChain } from "./pauInstanceChain.ts";
-import { instanceKeys, listedAddresses, sharedAddresses, type ValueSource } from "./pauInstanceKeys.ts";
+import { addressParamKind, instanceKeys, listedAddresses, sharedAddresses, type ValueSource } from "./pauInstanceKeys.ts";
 import { isUnstated, NOT_INDEXED } from "./plainCheck.ts";
-import { vaultRoleOf } from "./vaultRoles.ts";
 
 export { NOT_INDEXED };
 
@@ -116,14 +115,15 @@ function underlyingCheck(address: string, src: ValueSource, chain: string | null
   return { ...base, status: onchain.includes(address) ? "match" : "mismatch" };
 }
 
-/** One param's check, or null for a param that is neither an ID nor an address, or names a vault role. */
+/** One param's check, or null for a param that is neither an ID nor an address, or names a role holder or an implementation. */
 function paramCheck(src: ValueSource, name: string, value: string, all: StoredPauSnapshot[], shared: Set<string>): AddressCheck | null {
-  if (vaultRoleOf(name)) return null;
+  const kind = addressParamKind(name);
+  if (kind === "role-holder" || kind === "implementation") return null;
   const chain = chainInText(name) ?? instanceChain(src);
   const snaps = chain ? all.filter((s) => s.chain === chain) : [];
   const v = value.trim();
   const address = ADDRESS_RE.test(v) ? v.toLowerCase() : null;
-  if (address && /underlying/i.test(name)) return underlyingCheck(address, src, chain, snaps);
+  if (address && kind === "underlying") return underlyingCheck(address, src, chain, snaps);
   if (address) return addressCheck(address, chain, snaps);
   return RATE_LIMIT_ID_RE.test(name) ? idCheck(v, src, chain, snaps, shared) : null;
 }

@@ -4,7 +4,7 @@ import {
   deriveInstanceName,
   classifyIcd,
   primitiveStatusFor,
-  extractInstanceParams,
+  extractIcdParams,
 } from "../graph-instances.mjs";
 import { agentArtifactDoc, type Doc } from "../graph-records.ts";
 import type { EntityCtx } from "./context.ts";
@@ -23,7 +23,7 @@ const categoryDocId = (ctx: EntityCtx, primRoot: Doc): string | null =>
 function addInstance(ctx: EntityCtx, icd: Doc, primRoot: Doc): void {
   const agentDoc = agentArtifactDoc(icd, ctx.docByDocNo);
   const { kind, status } = classifyIcd(icd, primRoot, ctx.docByDocNo);
-  const params = extractInstanceParams(icd, ctx.childrenByDocNo);
+  const params = extractIcdParams(icd, ctx.childrenByDocNo);
   const primitiveSlug = primitiveSlugFromTitle(primRoot.title);
   const name = deriveInstanceName(icd, primRoot, agentDoc, params);
   const agentSlug = agentDoc ? slugify(agentDoc.title) : "unknown";
