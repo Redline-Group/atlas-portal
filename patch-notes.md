@@ -33,6 +33,10 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-11-30
+
+- Added the Spark Savings vaults' role addresses, risk parameters and take and transfer rate limits to their instances, and checked those rate limits against the contract.
+
 ## 2026-11-25
 
 - Narrowed cousin documents to the same document in instances at the same venue, including the Prime Agent's own, and moved them to the end of the notes.

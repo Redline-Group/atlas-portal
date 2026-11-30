@@ -14772,12 +14772,27 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Arbitrum - Spark Savings v2 USDT",
     "params": {
       "Asset Supplied By Users": "USDT",
+      "Bridge to Ethereum Rate Limit / maxAmount": "0",
+      "Bridge to Ethereum Rate Limit / slope": "0",
+      "Default admin": "0x65d946e533748A998B1f0E430803e39A6388f7a1",
       "Network": "Arbitrum",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x4eE67c8Db1BAa6ddE99d936C7D313B5d31e8fa38",
+      "Spark Savings USDT Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 250,000,000 USDT
+- Max yield: 6%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0x282dAfE8B97e2Db5053761a4601ab2E1CB976318",
+      "Take Rate Limit / maxAmount": "0",
+      "Take Rate Limit / slope": "0",
+      "Taker": "\`0x92afd6F2385a90e44da3a8B60fe36f6cBe1D8709\` (ALM_PROXY)",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDT",
       "Token Address": "0x45d91340B3B7B96985A72b5c678F7D9e8D664b62",
+      "Transfer Rate Limit / maxAmount": "0",
+      "Transfer Rate Limit / slope": "0",
       "Underlying Asset Address": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
     },
     "slug": "spark-allocation-system-arbitrum-spark-savings-v2-usdt",
@@ -14788,12 +14803,27 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Arbitrum - Spark Savings v2 USDT Diamond PAU",
     "params": {
       "Asset Supplied By Users": "USDT",
+      "Default admin": "0x65d946e533748A998B1f0E430803e39A6388f7a1",
       "Network": "Arbitrum",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x01F45C14E8A56560b84a8CcB422ca75379224951",
+      "Spark Savings USDT Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 250,000,000 USDT
+- Max yield: 6%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0x282dAfE8B97e2Db5053761a4601ab2E1CB976318",
+      "Take Rate Limit / maxAmount": "10,000,000 USDT0",
+      "Take Rate Limit / slope": "200,000,000 USDT0 per day",
+      "Take Rate Limit ID": "0x848f12eb0a19b9a33294615f6ba284a2f74a1d98d218fec1ce52f19e106c9ac2",
+      "Taker": "0x6172A812bd36a7C21733bFc99991250E81768aaf",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDT",
       "Token Address": "0x45d91340B3B7B96985A72b5c678F7D9e8D664b62",
+      "Transfer Rate Limit / maxAmount": "10,000,000 USDT0",
+      "Transfer Rate Limit / slope": "200,000,000 USDT0 per day",
+      "Transfer Rate Limit ID": "0xa55538975929472a1a221101825aabfc029a2d978dc641996bb2804531e2b200",
       "Underlying Asset Address": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
     },
     "slug": "spark-allocation-system-arbitrum-spark-savings-v2-usdt-diamond-pau",
@@ -14824,12 +14854,24 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Avalanche - Spark Savings v2 USDC",
     "params": {
       "Asset Supplied By Users": "USDC",
+      "Default admin": "0x7566DEbC906C17338524A414343fA61BcA26A843",
       "Network": "Avalanche",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x2E1b01adABB8D4981863394bEa23a1263CBaeDfC",
+      "Spark Savings USDC Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 0 USDC
+- Max yield: 0%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0xC2C0582D1cCe30449cF561C7b9C4D6d527547F12",
+      "Take Rate Limit / maxAmount": "0",
+      "Take Rate Limit / slope": "0",
+      "Taker": "0xecE6B0E8a54c2f44e066fBb9234e7157B15b7FeC",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDC",
       "Token Address": "0x28B3a8fb53B741A8Fd78c0fb9A6B2393d896a43d",
+      "Transfer Rate Limit / maxAmount": "Unlimited",
       "Underlying Asset Address": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
     },
     "slug": "spark-allocation-system-avalanche-spark-savings-v2-usdc",
@@ -14861,16 +14903,31 @@ exports[`instances > allocation-system instances 1`] = `
     "params": {
       "Allocator Role Address": "0x92d7B06e5844e67174AE9E86bdCb06428482DDF9",
       "Asset Supplied By Spark Liquidity Layer": "USDC",
+      "Curator Role Address": "The Curator role is held jointly by Soter Labs and Spark through the Curator Multisig at \`0x0f963A8A8c01042B69054e787E5763ABbB0646A3\`.
+
+The co-curator addresses are:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xAB5710211458FC8d7E0Be628202F47DdbD3F38Eb\` |
+| Spark | \`0x50c770E6dC6CfdEE33509273FA9a215bfAffF9B2\` |",
+      "ETH/USDC 86% LLTV Pool": "- Pool ID: 0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda
+- Supply cap: 1,000,000,000",
+      "Guardian Role Address": "The Guardian role is held by Operational GovOps Soter Labs through a multisig at \`0xf5748bBeFa17505b2F7222B23ae11584932C908B\`.",
       "Inflow Rate Limit / maxAmount": "100,000,000 USDC",
       "Inflow Rate Limit / slope": "50,000,000 USDC per day",
       "Inflow Rate Limit ID": "0x43340848e8bb9f026c7f75ceb6e87f0a22170ac8c149fec2f9104d06e80328d4",
       "Network": "Base",
       "Outflow Rate Limit / maxAmount": "Unlimited",
       "Outflow Rate Limit ID": "0x3fbddddb8e73ef028caab8e2f30237af64272e2de5a171b023c0996ebace7d88",
+      "Owner Role Address": "The Owner role is held by Spark through its Executor at \`0xF93B7122450A50AF3e5A76E1d546e95Ac1d0F579\`.",
       "Target Protocol": "Morpho Blue (ERC4626 Vault)",
+      "Timelock": "Timelock: 240 hours (10 days)",
       "Token": "sparkUSDC",
       "Token Address (ERC4626 Vault)": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
       "Underlying Asset Address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "cbETH/USDC 86% LLTV Pool": "- Pool ID: 0x1c21c59df9db44bf6f645d854ee710a8ca17b479451447e9f56758aee10a2fad
+- Supply cap: 50,000,000",
     },
     "slug": "spark-allocation-system-base-morpho-blue-usdc-erc4626-vault",
     "status": "Active",
@@ -15355,6 +15412,8 @@ exports[`instances > allocation-system instances 1`] = `
       "Outflow Rate Limit / slope": "0",
       "Pool": "0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D",
       "Redeem Outflow Rate Limit ID": "0x0562da8d8466582e6dc86134ab2ec5656cb4e3d5b57650f6bb1a0f3683bea329",
+      "Request Redemption Parameters / maxAmount": "0",
+      "Request Redemption Parameters / slope": "0",
       "Target Protocol": "Maple",
       "Token": "syrupUSDT",
       "Token Address": "0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D",
@@ -15390,13 +15449,24 @@ exports[`instances > allocation-system instances 1`] = `
     "params": {
       "Allocator Role Address": "0xe5c6318456a7Cb6f74f93B4eee4616dB5fcef699",
       "Asset Supplied By Spark Liquidity Layer": "USDC",
+      "Curator Role Address": "The Curator role is held jointly by Soter Labs and Spark through the Curator Multisig at \`0x0f963A8A8c01042B69054e787E5763ABbB0646A3\`.
+
+The co-curator addresses are:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xAB5710211458FC8d7E0Be628202F47DdbD3F38Eb\` |
+| Spark | \`0x50c770E6dC6CfdEE33509273FA9a215bfAffF9B2\` |",
+      "Guardian Role Address": "The Guardian role is held by Operational GovOps Soter Labs through a multisig at \`0xf5748bBeFa17505b2F7222B23ae11584932C908B\`.",
       "Inflow Rate Limit / maxAmount": "50,000,000 USDC",
       "Inflow Rate Limit / slope": "25,000,000 USDC per day",
       "Inflow Rate Limit ID": "0xa21b48d7065ca723c7d67e9179420f7e2724d6674f29e61f6bb37ea05542e639",
       "Network": "Ethereum Mainnet",
       "Outflow Rate Limit / maxAmount": "Unlimited",
       "Outflow Rate Limit ID": "0xc814ed99a53a7547314c67d5c15400cd2ec6ac9445f1d3bfc97da92b3ca1cdf2",
+      "Owner Role Address": "The Owner role is held by Spark through its SubProxy at \`0x3300f198988e4C9C63F75dF86De36421f06af8c4\`.",
       "Target Protocol": "Morpho",
+      "Timelock": "Timelock: 240 hours (10 days)",
       "Token": "sparkUSDCbc",
       "Token Address": "0x56A76b428244a50513ec81e225a293d128fd581D",
       "Underlying Asset Address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
@@ -15410,6 +15480,8 @@ exports[`instances > allocation-system instances 1`] = `
     "params": {
       "Allocator Role Address": "0x9Ad87668d49ab69EEa0AF091de970EF52b0D5178",
       "Asset Supplied By Spark Liquidity Layer": "USDS",
+      "Curator Role Address": "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
+      "Guardian Role Address": "0xf5748bBeFa17505b2F7222B23ae11584932C908B",
       "Inflow Rate Limit / maxAmount": "0",
       "Inflow Rate Limit / slope": "0",
       "Inflow Rate Limit ID": "0xf4b68c4151118eaa6d0b749724d2cf246843a816e17b78134abd3ac53f811995",
@@ -15418,6 +15490,7 @@ exports[`instances > allocation-system instances 1`] = `
       "Outflow Rate Limit / slope": "0",
       "Outflow Rate Limit ID": "0xbb7fdbf3f31ef1c6524f1400a46d2b34ca27ea5b53331cc6631a0b56e6619ce1",
       "Target Protocol": "Morpho",
+      "Timelock": "Timelock: 240 hours (10 days)",
       "Token": "sparkUSDS",
       "Token Address": "0xe41a0583334f0dc4E023Acd0bFef3667F6FE0597",
       "Underlying Asset Address": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
@@ -15431,6 +15504,8 @@ exports[`instances > allocation-system instances 1`] = `
     "params": {
       "Allocator Role Address": "0xe5c6318456a7Cb6f74f93B4eee4616dB5fcef699",
       "Asset Supplied By Spark Liquidity Layer": "USDT",
+      "Curator Role Address": "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
+      "Guardian Role Address": "0xf5748bBeFa17505b2F7222B23ae11584932C908B",
       "Inflow Rate Limit / maxAmount": "0",
       "Inflow Rate Limit / slope": "0",
       "Inflow Rate Limit ID": "0x854a144d87be6e4837fb79d8a8477475b5a6a15b4566b9c3cb1a5674ceb6ce0d",
@@ -15439,9 +15514,22 @@ exports[`instances > allocation-system instances 1`] = `
       "Outflow Rate Limit / slope": "0",
       "Outflow Rate Limit ID": "0xedf3830181ac6cb4bd660183d5f65efee7f5ed6ec9225df2f19a27ad4910329a",
       "Target Protocol": "Morpho",
+      "Timelock": "Timelock: 240 hours (10 days)",
       "Token": "sparkUSDT",
       "Token Address": "0xc7CDcFDEfC64631ED6799C95e3b110cd42F2bD22",
       "Underlying Asset Address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "WBTC/USDT 86% LLTV Pool": "- Pool ID: 0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99
+- Absolute cap: 100 million
+- Relative cap: 100%",
+      "cbBTC/USDT 86% LLTV Pool": "- Pool ID: 0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca
+- Absolute cap: 250 million
+- Relative cap: 100%",
+      "sUSDS/USDT 96.5% LLTV Pool": "- Pool ID: 0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b
+- Absolute cap: Unlimited
+- Relative cap: 100%",
+      "wstETH/USDT 86% LLTV Pool": "- Pool ID: 0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2
+- Absolute cap: 250 million
+- Relative cap: 100%",
     },
     "slug": "spark-allocation-system-ethereum-mainnet-morpho-usdt",
     "status": "Completed",
@@ -15513,16 +15601,44 @@ exports[`instances > allocation-system instances 1`] = `
 | Sentora | \`0x9e396dE3312D373b87F9BD8763fb48184b42aac0\` |
 | Sentora | \`0xC4Ba4e822C420452fe2BAB93211208D3CcBd79D3\` |",
       "Asset Supplied By Spark Liquidity Layer": "RLUSD",
+      "Curator Role Address": "The Curator role is held jointly by Soter Labs and Sentora through the Curator Multisig at \`0xff070333654aaE76A0A77465E4F0fd101C57c03F\`.
+
+The co-curator addresses are:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xAB5710211458FC8d7E0Be628202F47DdbD3F38Eb\` |
+| Sentora | \`0x9e396dE3312D373b87F9BD8763fb48184b42aac0\` |",
+      "Force-Deallocate Penalty": "Force-Deallocate Penalty: 0.01%",
       "Inflow Rate Limit / maxAmount": "10,000,000 RLUSD",
       "Inflow Rate Limit / slope": "100,000,000 RLUSD per day",
       "Inflow Rate Limit ID": "0x691ad49e27e69925e77760c0b0a78a8f01f21e1b1223c2e21ba82acb0fa17ea5",
+      "Max Exchange Rate": "Controllers now have protections that require a \`maxExchangeRate\` to be set for deposits. The following ensures 1 share can represent at most 3 RLUSD:
+
+- \`setMaxExchangeRate(SENTORA_RLUSD_VAULT, 1e18, 3e18)\`",
       "Network": "Ethereum Mainnet",
       "Outflow Rate Limit / maxAmount": "Unlimited",
       "Outflow Rate Limit ID": "0x35a1e343579b7d855c67c8a121444658ed92733d2929b4b0ffdf01f01ac9a062",
+      "Owner Role Address": "The Owner role is held by Spark through its SubProxy at \`0x3300f198988e4C9C63F75dF86De36421f06af8c4\`.",
+      "Sentinel Role Addresses": "The Sentinel role is held by the following entities at the corresponding addresses:
+
+| Entity | Address |
+| --- | --- |
+| Operational GovOps Soter Labs | \`0xf5748bBeFa17505b2F7222B23ae11584932C908B\` |
+| Soter Labs | \`0xb5bFd4883256089Dc58D962b80ab7068e71E7c80\` |
+| Sentora | \`0x9e396dE3312D373b87F9BD8763fb48184b42aac0\` |",
       "Target Protocol": "Morpho Vaults V2",
       "Token": "sxsRLUSD",
       "Token Address": "0xFC8C624B6080a0a780583799f2A862DE936F6E22",
       "Underlying Asset Address": "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD",
+      "WBTC/RLUSD 86% LLTV Pool": "- Pool ID: 0xa128dddc761075df9a9a60689f3a41a989b245aad506352c509c0c3a76a9ec6b
+- Absolute cap: 250 million
+- Relative cap: 10%",
+      "abdicate Timelock": "Timelock: 168 hours (7 days)",
+      "addAdapter Timelock": "Timelock: 168 hours (7 days)",
+      "increaseAbsoluteCap Timelock": "Timelock: 168 hours (7 days)",
+      "setForceDeallocatePenalty Timelock": "Timelock: 0 hours (no delay)",
+      "setIsAllocator Timelock": "Timelock: 0 hours (no delay)",
     },
     "slug": "spark-allocation-system-ethereum-mainnet-sentora-rlusd-morpho-vault-v2",
     "status": "Active",
@@ -15533,13 +15649,24 @@ exports[`instances > allocation-system instances 1`] = `
     "params": {
       "Allocator Role Address": "0xe5c6318456a7Cb6f74f93B4eee4616dB5fcef699",
       "Asset Supplied By Spark Liquidity Layer": "USDT",
+      "Curator Role Address": "The Curator role is held jointly by Soter Labs and Spark through the Curator Multisig at \`0x0f963A8A8c01042B69054e787E5763ABbB0646A3\`.
+
+The co-curator addresses are:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xAB5710211458FC8d7E0Be628202F47DdbD3F38Eb\` |
+| Spark | \`0x50c770E6dC6CfdEE33509273FA9a215bfAffF9B2\` |",
       "Inflow Rate Limit / maxAmount": "100,000,000 USDT",
       "Inflow Rate Limit / slope": "1,000,000,000 USDT per day",
       "Inflow Rate Limit ID": "0xaea4556c0424234b8879297d0650e546704500f4fbe07c1027dcda0529f22587",
       "Network": "Ethereum Mainnet",
       "Outflow Rate Limit / maxAmount": "Unlimited",
       "Outflow Rate Limit ID": "0x43d68dcf0b2fdb6a64bb4163b0ee9eac40c52b2f1eb6a94af37827ade050a347",
+      "Owner Role Address": "The Owner role is held by Spark through its SubProxy at \`0x3300f198988e4C9C63F75dF86De36421f06af8c4\`.",
+      "Sentinel Role Address": "The Sentinel role is held by Operational GovOps Soter Labs through a multisig at \`0xf5748bBeFa17505b2F7222B23ae11584932C908B\`.",
       "Target Protocol": "Morpho",
+      "Timelock": "Timelock: 240 hours (10 days), except for \`setIsAllocator\` and \`setForceDeallocatePenalty\`, which have a timelock of 0 hours (no delay).",
       "Token": "sparkUSDT",
       "Token Address": "0xb0c424116172B55CbB6dD3136F5989F7959e5B91",
       "Underlying Asset Address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
@@ -15552,12 +15679,23 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Ethereum Mainnet - Spark Savings v2 ETH",
     "params": {
       "Asset Supplied By Users": "wETH",
+      "Default admin": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
       "Network": "Ethereum Mainnet",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x2E1b01adABB8D4981863394bEa23a1263CBaeDfC",
+      "Spark Savings ETH Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 500,000 WETH
+- Max yield: 5%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0x1b992302652A92611DCd5090D1Cb388C6377f455",
+      "Take Rate Limit / maxAmount": "Unlimited",
+      "Taker": "0x1601843c5E9bC251A3272907010AFa41Fa18347E",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spETH",
       "Token Address": "0xfE6eb3b609a7C8352A241f7F3A21CEA4e9209B8f",
+      "Transfer Rate Limit / maxAmount": "Unlimited",
       "Underlying Asset Address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
     },
     "slug": "spark-allocation-system-ethereum-mainnet-spark-savings-v2-eth",
@@ -15568,12 +15706,23 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Ethereum Mainnet - Spark Savings v2 spPYUSD",
     "params": {
       "Asset Supplied By Users": "PYUSD",
+      "Default admin": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
       "Network": "Ethereum Mainnet",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x9Ad87668d49ab69EEa0AF091de970EF52b0D5178",
+      "Spark Savings spPYUSD Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 250,000,000 PYUSD
+- Max yield: 10%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0x1b992302652A92611DCd5090D1Cb388C6377f455",
+      "Take Rate Limit / maxAmount": "Unlimited",
+      "Taker": "0x1601843c5E9bC251A3272907010AFa41Fa18347E",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spPYUSD",
       "Token Address": "0x80128DbB9f07b93DDE62A6daeadb69ED14a7D354",
+      "Transfer Rate Limit / maxAmount": "Unlimited",
       "Underlying Asset Address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
     },
     "slug": "spark-allocation-system-ethereum-mainnet-spark-savings-v2-sppyusd",
@@ -15584,12 +15733,23 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Ethereum Mainnet - Spark Savings v2 USDC",
     "params": {
       "Asset Supplied By Users": "USDC",
+      "Default admin": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
       "Network": "Ethereum Mainnet",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x2E1b01adABB8D4981863394bEa23a1263CBaeDfC",
+      "Spark Savings USDC Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 2,000,000,000 USDC
+- Max yield: 10%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0x1b992302652A92611DCd5090D1Cb388C6377f455",
+      "Take Rate Limit / maxAmount": "Unlimited",
+      "Taker": "0x1601843c5E9bC251A3272907010AFa41Fa18347E",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDC",
       "Token Address": "0x28B3a8fb53B741A8Fd78c0fb9A6B2393d896a43d",
+      "Transfer Rate Limit / maxAmount": "Unlimited",
       "Underlying Asset Address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
     },
     "slug": "spark-allocation-system-ethereum-mainnet-spark-savings-v2-usdc",
@@ -15600,12 +15760,25 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Ethereum Mainnet - Spark Savings v2 USDT",
     "params": {
       "Asset Supplied By Users": "USDT",
+      "Default admin": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
       "Network": "Ethereum Mainnet",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x2E1b01adABB8D4981863394bEa23a1263CBaeDfC",
+      "Spark Savings USDT Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 4,000,000,000 USDT
+- Max yield: 10%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0x1b992302652A92611DCd5090D1Cb388C6377f455",
+      "Take Rate Limit / maxAmount": "0",
+      "Take Rate Limit / slope": "0",
+      "Taker": "0x1601843c5E9bC251A3272907010AFa41Fa18347E",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDT",
       "Token Address": "0xe2e7a17dFf93280dec073C995595155283e3C372",
+      "Transfer Rate Limit / maxAmount": "0",
+      "Transfer Rate Limit / slope": "0",
       "Underlying Asset Address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
     },
     "slug": "spark-allocation-system-ethereum-mainnet-spark-savings-v2-usdt",
@@ -15616,12 +15789,27 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Ethereum Mainnet - Spark Savings v2 USDT Diamond PAU",
     "params": {
       "Asset Supplied By Users": "USDT",
+      "Default admin": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
       "Network": "Ethereum Mainnet",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x7c9879C80B3B00D3965545e751784f44a3376098",
+      "Spark Savings USDT Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 4,000,000,000 USDT
+- Max yield: 10%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0x1b992302652A92611DCd5090D1Cb388C6377f455",
+      "Take Rate Limit / maxAmount": "10,000,000 USDT",
+      "Take Rate Limit / slope": "200,000,000 USDT per day",
+      "Take Rate Limit ID": "0x0335f36b87501deed8fd62dd9d0a4b0c149568bf2a7e3dc2ffb0920a60d5ba46",
+      "Taker": "0x982e90885e21cfDE0557A96bac1a65Fdafc0D29b",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDT",
       "Token Address": "0xe2e7a17dFf93280dec073C995595155283e3C372",
+      "Transfer Rate Limit / maxAmount": "10,000,000 USDT",
+      "Transfer Rate Limit / slope": "200,000,000 USDT per day",
+      "Transfer Rate Limit ID": "0xe3efee79202351ad64bb73712079e37726f09bcdd2010725adb10a4b569deb93",
       "Underlying Asset Address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
     },
     "slug": "spark-allocation-system-ethereum-mainnet-spark-savings-v2-usdt-diamond-pau",
@@ -16105,12 +16293,23 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "Robinhood Chain - Spark Savings v2 USDG",
     "params": {
       "Asset Supplied By Users": "USDG",
+      "Default admin": "0x826AEaeee9233fA8Ba199518dd8621A5962b1D02",
       "Network": "Robinhood Chain",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0xAEa9f5dE56e6C20383a1fcC2C3629Dca0A92cE41",
+      "Spark Savings USDG Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 500,000,000 USDG
+- Max yield: 6%
+- Current yield (at launch): 3.2%",
+      "Spark Vault v2 Implementation": "0x797c58C9779D46a437D8f57908D6d56371A55F02",
+      "Take Rate Limit / maxAmount": "Unlimited",
+      "Taker": "0xfD2fD4B046136B540A56C11c75ac679AE7d1dB24",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDG",
       "Token Address": "0xde770c84FE66E063336b31737cFE9790f18c4087",
+      "Transfer Rate Limit / maxAmount": "Unlimited",
       "Underlying Asset Address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
     },
     "slug": "spark-allocation-system-robinhood-chain-spark-savings-v2-usdg",
@@ -16121,12 +16320,27 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "X Layer - Spark Savings v2 USDC",
     "params": {
       "Asset Supplied By Users": "USDC",
+      "Default admin": "0xCF5af6F53ceC74B791cb4182aC778ca9CD323510",
       "Network": "X Layer",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Savings Vault Intents Configuration / Maximum assets per intent": "500,000,000 USDC",
+      "Savings Vault Intents Configuration / Minimum assets per intent": "1,000,000 USDC",
+      "Savings Vault Intents Configuration / Relayer (spUSDC PAU Administered Agent)": "\`0x79b4055Eda153f739B5EA63C9B647c1a095059f5\`",
+      "Savings Vault Intents Configuration / SavingsVaultIntents": "\`0x5bCD2f30FA1Bf675d5d6E793DAD7DdD487D21865\`",
+      "Setter": "0x79b4055Eda153f739B5EA63C9B647c1a095059f5",
+      "Spark Savings USDC Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 500,000,000 USDC
+- Max yield: 6%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0xdCe929A335C75a1676EF5957A4D7a3b928C48820",
+      "Take Rate Limit / maxAmount": "Unlimited",
+      "Taker": "0xe6D5d041Fc5e7fDD0A53C13e78a1cc7e4ffCb667",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDC",
       "Token Address": "0xf90E63079D97a0A1f479b2b168457F420CAFf6ba",
+      "Transfer Rate Limit / maxAmount": "Unlimited",
       "Underlying Asset Address": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
     },
     "slug": "spark-allocation-system-x-layer-spark-savings-v2-usdc",
@@ -16137,12 +16351,28 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "X Layer - Spark Savings v2 USDT",
     "params": {
       "Asset Supplied By Users": "USDT",
+      "Default admin": "0xCF5af6F53ceC74B791cb4182aC778ca9CD323510",
+      "LayerZero Recipient": "The LayerZero recipient for transfers from X Layer to Ethereum is:
+
+- Destination endpoint ID: \`30101\`.
+- Recipient: Ethereum Spark Savings USDT Diamond PAU ALM Proxy.
+- Recipient address: \`0x982e90885e21cfDE0557A96bac1a65Fdafc0D29b\`.",
       "Network": "X Layer",
       "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
       "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x9449ed367C60ea757544fd990B57e1C2D0Ec3A94",
+      "Spark Savings USDT Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 750,000,000 USDT
+- Max yield: 6%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0xdCe929A335C75a1676EF5957A4D7a3b928C48820",
+      "Take Rate Limit / maxAmount": "Unlimited",
+      "Taker": "0x83A914C361bB729EB6BEBC8C7bA993667A0E6Df8",
       "Target Protocol": "Spark Savings Protocol",
       "Token": "spUSDT",
       "Token Address": "0xc358c90D32375721Cb3924320Fdc2F8B694347Ca",
+      "Transfer Rate Limit / maxAmount": "Unlimited",
       "Underlying Asset Address": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
     },
     "slug": "spark-allocation-system-x-layer-spark-savings-v2-usdt",
@@ -16153,13 +16383,51 @@ exports[`instances > allocation-system instances 1`] = `
     "name": "X Layer - Spark-curated Morpho USDC Vault",
     "params": {
       "Asset Supplied By Spark Savings USDC PAU": "USDC",
+      "Curator Role Address": "The Curator role is held jointly by Soter Labs and Spark through the Curator Multisig at \`0x0f963A8A8c01042B69054e787E5763ABbB0646A3\`.
+
+The co-curator Safe addresses are:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xAB5710211458FC8d7E0Be628202F47DdbD3F38Eb\` |
+| Spark | \`0x50c770E6dC6CfdEE33509273FA9a215bfAffF9B2\` |",
+      "Functions Without A Timelock": "The following functions have a timelock delay of 0 hours (no delay):
+
+- \`setIsAllocator\`
+- \`setForceDeallocatePenalty\`
+- \`decreaseTimelock\`",
       "Inflow Rate Limit / maxAmount": "15,000,000 USDC",
       "Inflow Rate Limit / slope": "10,000,000 USDC per day",
       "Inflow Rate Limit ID": "0xec9ffae85e496cb8b63f0b185bdf59950217c687d55a1a11a27c81ec2eb933f5",
+      "Max Exchange Rate": "Controllers now have protections that require a \`maxExchangeRate\` to be set for deposits. The following ensures 1 share can represent at most 3 USDC:
+
+- \`setMaxExchangeRate(MORPHO_VAULT_USDC, 1e18, 3e6)\`",
       "Network": "X Layer",
       "Outflow Rate Limit / maxAmount": "Unlimited",
       "Outflow Rate Limit ID": "0x2c11311ef43793ee64f8eec120de75492c669640bb6ad573378b3bfe9d5a53d8",
+      "Owner Role Address": "The Owner role is held by the X Layer Spark Executor at \`0xCF5af6F53ceC74B791cb4182aC778ca9CD323510\`.",
+      "Sentinel Role Addresses": "The Sentinel roles are held at the following addresses:
+
+| Entity | Address |
+| --- | --- |
+| Operational GovOps Soter Labs | \`0xf5748bBeFa17505b2F7222B23ae11584932C908B\` |
+| Spark | \`0x50c770E6dC6CfdEE33509273FA9a215bfAffF9B2\` |",
+      "Seven-Day Timelocks": "The following functions have a timelock delay of 168 hours (7 days):
+
+- \`addAdapter\`
+- \`removeAdapter\`
+- \`increaseAbsoluteCap\`
+- \`increaseRelativeCap\`
+- \`setSendAssetsGate\`
+- \`increaseTimelock\`
+- \`abdicate\`",
       "Target Protocol": "Morpho Vaults V2",
+      "Three-Day Timelocks": "The following functions have a timelock delay of 72 hours (3 days):
+
+- \`setPerformanceFee\`
+- \`setManagementFee\`
+- \`setPerformanceFeeRecipient\`
+- \`setManagementFeeRecipient\`",
       "Token": "sparkUSDCbc",
       "Token Address": "0xDb6C283f8026a2D1D69b90464011baFB0A1090F4",
       "Underlying Asset Address": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
@@ -16815,6 +17083,10 @@ The co-curator addresses are:
       "Deposit RateLimitID (USDC)": "0x71efb11b03476e40dcc1ade629d360114fcbf838d70a3211270f69414ba9a187",
       "Maximum Exposure": "Total exposure through this Instance may not exceed 100,000,000 USDS.",
       "Network": "Ethereum Mainnet",
+      "Parameters For Stable Stable Pools / lowerTickBound": "-10",
+      "Parameters For Stable Stable Pools / maxTickDelta": "200",
+      "Parameters For Stable Stable Pools / twapSecondsAgo": "600",
+      "Parameters For Stable Stable Pools / upperTickBound": "+10",
       "Pool Address": "0xbAFeAd7c60Ea473758ED6c6021505E8BBd7e8E5d",
       "Swap Rate Limits / maxAmount (AUSD)": "5,000,000 AUSD",
       "Swap Rate Limits / maxAmount (USDC)": "5,000,000 USDC",
@@ -16865,6 +17137,9 @@ The co-curator addresses are:
       "Deposit Rate Limit / maxAmount": "20,000,000 AUSD",
       "Deposit Rate Limit / slope": "20,000,000 AUSD per day",
       "Inflow RateLimitID": "0x09b5f924263c1b33d619ff1c9c794ddf57bc2eb0f618e2cf5cfd838abecb541d",
+      "Max Exchange Rate": "Controllers now have protections that require a \`maxExchangeRate\` to be set for deposits. The following ensures 1 share can represent at most 2 AUSD:
+
+- \`setMaxExchangeRate(GROVE_X_STEAKHOUSE_AUSD_V2, 1e18, 2e6)\`",
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID": "0xdd975e5dc9904260242e80bbe7035784e9108c619e23f21b62342fae3226e0fe",
       "Owner Role Address": "The Owner role is held by Grove through its SubProxy at \`0x1369f7b2b38c76B6478c0f0E66D94923421891Ba\`.",
@@ -16906,6 +17181,9 @@ The co-curator addresses are:
       "Deposit Rate Limit / maxAmount": "20,000,000 PYUSD",
       "Deposit Rate Limit / slope": "20,000,000 PYUSD per day",
       "Inflow RateLimitID": "0x5055017d78017ff48f8ba3814b1f94ee8ffcd3a635469612902eeec0bc37e498",
+      "Max Exchange Rate": "Controllers now have protections that require a \`maxExchangeRate\` to be set for deposits. The following ensures 1 share can represent at most 4 PYUSD.
+
+- \`setMaxExchangeRate(GROVE_X_STEAKHOUSE_PYUSD_V2_MORPHO_VAULT, 1e18, 4e6)\`",
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID": "0xf5f57f4862971202d26fc6e1104f819c66667ef0329d7d0418390f8831aa51a1",
       "Owner Role Address": "The Owner role is held by Grove through its SubProxy at \`0x1369f7b2b38c76B6478c0f0E66D94923421891Ba\`.",
@@ -16948,6 +17226,9 @@ The co-curator addresses are:
       "Deposit Rate Limit / maxAmount": "100,000,000 RLUSD",
       "Deposit Rate Limit / slope": "100,000,000 RLUSD per day",
       "Inflow RateLimitID": "0xf655bc101a615fbcb591acce756dacae96cb119ff1beec548d9cc5d4558ea53a",
+      "Max Exchange Rate": "Controllers now have protections that require a \`maxExchangeRate\` to be set for deposits. The following ensures 1 share can represent at most 3 RLUSD:
+
+- \`setMaxExchangeRate(GROVE_X_STEAKHOUSE_RLUSD_V2, 1e18, 3e18)\`",
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID": "0xa6e68f8214d2fb32e0deb2888ef4644c36401d18605447843e4f936529f6a3cb",
       "Owner Role Address": "The Owner role is held by Grove through its SubProxy at \`0x1369f7b2b38c76B6478c0f0E66D94923421891Ba\`.",
@@ -17035,6 +17316,9 @@ The co-curator addresses are:
       "Deposit Rate Limit / maxAmount": "50,000,000 USDG",
       "Deposit Rate Limit / slope": "50,000,000 USDG per day",
       "Inflow RateLimitID": "0x96c916a067daaa7b0861108a6239e40f33bb9fe1be08e2813fb9fc2344e19ef7",
+      "Max Exchange Rate": "Controllers now have protections that require a \`maxExchangeRate\` to be set for deposits. The following ensures 1 share can represent at most 2 USDG.
+
+- \`setMaxExchangeRate(GROVE_X_STEAKHOUSE_USDG_V2_MORPHO_VAULT, 1e18, 2e6)\`",
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID": "0x0fceada3d6963c0045d4b0394172af9c863234669e35625191cb3372558bf596",
       "Owner Role Address": "The Owner role is held by Grove through its SubProxy at \`0x1369f7b2b38c76B6478c0f0E66D94923421891Ba\`.",
@@ -17135,6 +17419,9 @@ The co-curator addresses are:
       "Deposit Rate Limit / maxAmount": "0",
       "Deposit Rate Limit / slope": "0",
       "Inflow RateLimitID": "0x4dc0c7cd471560aa12324cb36f720d7d301ef230d3ae772ae07b681725ae7b66",
+      "Max Exchange Rate": "Controllers now have protections that require a \`maxExchangeRate\` to be set for deposits. The following ensures 1 share can represent at most 3 PYUSD:
+
+- \`setMaxExchangeRate(SENTORA_PYUSD_MAIN_V2, 1e18, 3e6)\`",
       "Maximum Exposure": "The Maximum Exposure for this Instance is 0 USD.",
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID": "0x8edef92c8bf76460b6b832a88c63768022ac5aa2bd862fb858905a0f024bff8b",
@@ -17155,6 +17442,9 @@ The co-curator addresses are:
       "Deposit Rate Limit / maxAmount": "0",
       "Deposit Rate Limit / slope": "0",
       "Inflow RateLimitID": "0x944bbb34c3717aacc72419f43d62f5a01d2ebd7a9157ba9975fd7d971deb803f",
+      "Max Exchange Rate": "Controllers now have protections that require a \`maxExchangeRate\` to be set for deposits. The following ensures 1 share can represent at most 3 RLUSD:
+
+- \`setMaxExchangeRate(SENTORA_RLUSD_MAIN_V2, 1e18, 3e18)\`",
       "Maximum Exposure": "The Maximum Exposure for this Instance is 0 USD.",
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID": "0xfc41a8cf89ec93b54bbf6960204c29c48a7ed98ec4a88dade68149dee919e788",
@@ -17218,13 +17508,23 @@ The co-curator addresses are:
       "Inflow Rate Limit / maxAmount": "5,000,000 USDS",
       "Inflow Rate Limit / slope": "5,000,000 USDS per day",
       "Inflow RateLimitID": "0x1a86f9199a894b97364bd328ccf0a718073f81ec34f7febd5303937f8cacd73c",
+      "Instance Configuration Parameters": "The configuration parameters for this Instance are as follows:
+
+- Max Swap Size: 50,000,000 USD
+- Staleness Threshold: seven (7) days
+- Fees: 0
+- Credit Token Deposits: Disabled
+- Credit Token Withdrawals: Disabled
+- Stablecoin Swaps: Disabled",
       "Maximum Allocation": "The maximum allocation for this Instance is 2,500,000 USDS.",
       "Network": "Ethereum Mainnet",
       "Outflow Rate Limit / maxAmount": "Unlimited",
       "Outflow RateLimitID": "0xac6b1419c7365d44c458289fbd4b91c1913427601113863b9293594a6885baff",
       "Owner Timelock Contract Address": "0xdB8C7c814E9780659B23478EF4Bda9032CC9Ff34",
       "Pocket Contract Address": "0x39548FeF138370Db06e172eF0739894b2a613DF9",
+      "Proposer Role Holder": "The \`PROPOSER_ROLE\` of the Owner Timelock is held by Securitize at \`0x453A28B31fdc31858C35B02bc3A42BCD8bfbAd3a\`.",
       "Rate Limits": "The Rate Limits for this Interim Deployment are defined in [A.6.1.1.2.2.6.1.3.1.14.2.2.4 - Rate Limits](8e7f9afb-d4c6-49ac-a956-1a65817d709f).",
+      "Redeemer Role Holder": "The \`REDEEMER_ROLE\`, as defined in [A.6.1.1.2.2.6.1.2.2.1.1.2.5 - Tokenized Treasury Redeemer Role](fbeb1921-37eb-465b-97fa-004c8e0925b1), is held by Securitize at \`0x488F27168a19472c51f003fbC5b75B1ACc3B7b4c\`.",
       "Securitize Redemption Wallet Address": "0x8780Dd016171B91E4Df47075dA0a947959C34200",
       "Target Protocol": "Securitize",
       "Token": "BUIDL",
@@ -17245,6 +17545,14 @@ The co-curator addresses are:
       "Inflow Rate Limit / maxAmount": "50,000,000 USDS",
       "Inflow Rate Limit / slope": "50,000,000 USDS per day",
       "Inflow RateLimitID": "0x44ad4f925dffddd260f6ba5813208bf35b11b254e79611cbc8443c1504f68e68",
+      "Instance Configuration Parameters": "The configuration parameters for this Instance are as follows:
+
+- Max Swap Size: 50,000,000 USD
+- Staleness Threshold: seven (7) days
+- Fees: 0
+- Credit Token Deposits: Disabled
+- Credit Token Withdrawals: Disabled
+- Stablecoin Swaps: Disabled",
       "JTRSY Rate Provider Address": "0x29209ceCFeFa6f675E6f1f829320D67cE2b025E5",
       "Maximum Exposure": "Total exposure through this Instance may not exceed 1,500,000,000 USDS.",
       "Network": "Ethereum Mainnet",
@@ -17252,7 +17560,9 @@ The co-curator addresses are:
       "Outflow RateLimitID": "0x0d8db6f922b464d5eb8ac718bef62b82b05d9bd0ea5dafd09ccd0461d4d98e12",
       "Owner Timelock Contract Address": "0xA52dC9876aB4A9DB6dAfbb83410554086054d140",
       "Pocket Contract Address": "0x2Cd296095788A2741e72056D66B3Ae1fAeE23ea2",
+      "Proposer Role Holder": "The \`PROPOSER_ROLE\` of the Owner Timelock is held by Anemoy at \`0x9184DdBCc4824B76CE2AEFA72534a1a87aA5037c\`.",
       "Rate Limits": "The Rate Limits for this Instance are defined in [A.6.1.1.2.2.6.1.3.1.14.1.2.4 - Rate Limits](abc0b1fc-4922-40f1-8ea9-60fba89f0e5f).",
+      "Redeemer Role Holder": "The \`REDEEMER_ROLE\`, as defined in [A.6.1.1.2.2.6.1.2.2.1.1.2.5 - Tokenized Treasury Redeemer Role](fbeb1921-37eb-465b-97fa-004c8e0925b1), is held by Anemoy at \`0xb6e8D3E47c4FC5606E6C24D097Dd1791885Ce05a\`.",
       "Target Protocol": "Centrifuge",
       "Token": "JTRSY",
       "Token Address": "0x8c213ee79581Ff4984583C6a801e5263418C4b86",
@@ -17273,6 +17583,10 @@ The co-curator addresses are:
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID (AUSD)": "0xf353a8cb19089be9c21260f788c98069b2cef6a8a4bf9d061b3e5e7629a85671",
       "Outflow RateLimitID (USDC)": "0x17c7a2da0785bd1ad67b8207080dbc243cfc4e573cbac18a68d0bd4b788a1dfc",
+      "Parameters For Stable Stable Pools / lowerTickBound": "-10",
+      "Parameters For Stable Stable Pools / maxTickDelta": "200",
+      "Parameters For Stable Stable Pools / twapSecondsAgo": "600",
+      "Parameters For Stable Stable Pools / upperTickBound": "+10",
       "Pool Address": "0xbAFeAd7c60Ea473758ED6c6021505E8BBd7e8E5d",
       "Target Protocol": "Uniswap v3 AUSD/USDC",
       "Token": "Uniswap V3 AUSD/USDC Pool",
@@ -17293,6 +17607,10 @@ The co-curator addresses are:
       "Inflow RateLimitID (USDC)": "0x6e850dcb18bea10055c82d1e3753f551b1228d04b81350ba117235de19f9a0da",
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID (AUSD)": "0x7dd93dac252469b97c259284118454a6a09efd0e5f781dec59acc240f8f88402",
+      "Parameters For Stable Stable Pools / lowerTickBound": "-10",
+      "Parameters For Stable Stable Pools / maxTickDelta": "200",
+      "Parameters For Stable Stable Pools / twapSecondsAgo": "600",
+      "Parameters For Stable Stable Pools / upperTickBound": "+10",
       "Pool Address": "0xbAFeAd7c60Ea473758ED6c6021505E8BBd7e8E5d",
       "Swap Rate Limit / maxAmount": "5,000,000 AUSD/USDC",
       "Swap Rate Limit / maxSlippage": "0.1%",
@@ -17664,15 +17982,55 @@ The Morpho Blue Public Allocator is a permissionless contract. Public allocation
     "agent": "A.6.1.1.7",
     "name": "Base - Osero x Gauntlet USDC Prime Morpho Vault V2",
     "params": {
+      "Abdicated Functions": "Of the functions subject to [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569), the following have been permanently abdicated and can never be called:
+
+- \`setAdapterRegistry\`
+- \`setReceiveAssetsGate\`
+- \`setReceiveSharesGate\`
+- \`setSendSharesGate\`",
+      "Allocator Role Addresses": "The Allocator role is held by Gauntlet at \`0x6939A35d32E9bE623e08aA0bceD96D4baC170bB3\`.",
       "Asset Supplied By Osero Liquidity Layer": "USDC",
       "Capital Ratio Requirement": "The Capital Ratio Requirement for this Instance, as specified in [A.3.2.1.1.1 - Capital Ratio Requirement](3828778e-0197-4ce9-a836-6770d04f2ea9), is 5%.",
+      "Curator Role Address": "The Curator role is held jointly by Soter Labs and Gauntlet through the Curator Multisig, which is deployed separately on Base at the same address and with the same co-curators as specified in [A.6.1.1.7.2.6.1.3.1.1.1.4.1.2 - Curator Role Address](d13f341a-5471-42a2-ab00-a3148cd38917).",
       "Deposit Rate Limit / maxAmount": "50,000,000 USDC",
       "Deposit Rate Limit / slope": "50,000,000 USDC per day",
+      "Force-Deallocate Penalty": "The force-deallocate penalty is withdrawn from the account that authorizes a forced withdrawal of assets from the Morpho Market V1 adapter at \`0x8BA35B5303c5B2550fFE76dC9764458A1cE2ba8a\`, as a percentage of the assets withdrawn:
+
+Force-Deallocate Penalty: 0.01%",
+      "Functions Without A Timelock": "Of the functions subject to [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569), the following are not subject to a timelock delay:
+
+- \`setForceDeallocatePenalty\`
+- \`setIsAllocator\`",
       "Inflow RateLimitID": "0x4530b5750e1bd4febbd736da62648a217afd5809f6d9f626fdae219ba97adf32",
+      "Maximum Exchange Rate": "The maximum exchange rate for this Instance is two (2) USDC per whole vault share, set by calling the \`erc4626_setMaxExchangeRate\` function on the Diamond PAU Controller, as specified in [A.2.2.10.1.1.1.2.5.2.6.4 - Set Maximum Exchange Rate For ERC-4626 Vault](3cbc5171-858d-4e36-bc81-da1b323052de).
+
+- \`erc4626_setMaxExchangeRate(OGUSDCB_VAULT, 1e18, 2e6)\`",
       "Maximum Exposure": "The aggregate exposure of this Instance and the Instance specified in [A.6.1.1.7.2.6.1.3.1.1.1 - Ethereum Mainnet - Osero x Gauntlet USDC Prime Morpho Vault V2 Instance Configuration Document](6f00b7cd-21b5-4a8b-ae29-a97669d953ed) must not exceed 80,000,000 USDC.",
       "Network": "Base",
       "Outflow RateLimitID": "0x6962440fb603fec4e7a4a755188471e31b1701e8f60323358e62b6e0f0c596aa",
+      "Owner Role Address": "The Owner role is held by Osero through the Osero Executor on Base, as specified in [A.6.1.1.7.2.6.1.2.1.1.1.1.2.1 - Osero Executor](b9b01ba6-426a-4fc4-a166-73ed8e7f8882).",
+      "Sentinel Role Addresses": "The Sentinel role is held by the following entities at the corresponding addresses:
+
+| Entity | Address |
+| --- | --- |
+| Gauntlet | \`0x6a0dC94d80429dd4B03E8838CE8d6BEE725bE39B\` |
+| Soter Labs | \`0xf51A112fB2cB63E3CB3eeB7feA8c7c58625868C7\` |",
+      "Seven-Day Timelocks": "Of the functions subject to [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569), the following have a timelock delay of seven (7) days:
+
+- \`abdicate\`
+- \`addAdapter\`
+- \`increaseAbsoluteCap\`
+- \`increaseRelativeCap\`
+- \`increaseTimelock\`
+- \`removeAdapter\`
+- \`setSendAssetsGate\`",
       "Target Protocol": "Morpho",
+      "Three-Day Timelocks": "Of the functions subject to [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569), the following have a timelock delay of three (3) days:
+
+- \`setManagementFee\`
+- \`setManagementFeeRecipient\`
+- \`setPerformanceFee\`
+- \`setPerformanceFeeRecipient\`",
       "Token": "ogUSDCb",
       "Token Address": "0x8c1e205C408b90A0dDDbD53594049a379557c651",
       "Underlying Asset Address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -17685,17 +18043,69 @@ The Morpho Blue Public Allocator is a permissionless contract. Public allocation
     "agent": "A.6.1.1.7",
     "name": "Ethereum Mainnet - Osero x Gauntlet USDC Prime Morpho Vault V2",
     "params": {
+      "Abdicated Functions": "Of the functions subject to [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569), the following have been permanently abdicated and can never be called:
+
+- \`setAdapterRegistry\`
+- \`setReceiveAssetsGate\`
+- \`setReceiveSharesGate\`
+- \`setSendSharesGate\`",
+      "Allocator Role Addresses": "The Allocator role is held by the following entities at the corresponding addresses:
+
+| Entity | Address |
+| --- | --- |
+| Gauntlet | \`0x6939A35d32E9bE623e08aA0bceD96D4baC170bB3\` |
+| Soter Labs and Gauntlet, through the Curator Multisig | \`0x256DaC8fad2788F4182A42cE8F26029F0DEd7cf9\` |",
       "Asset Supplied By Osero Liquidity Layer": "USDC",
       "Capital Ratio Requirement": "The Capital Ratio Requirement for this Instance, as specified in [A.3.2.1.1.1 - Capital Ratio Requirement](3828778e-0197-4ce9-a836-6770d04f2ea9), is 5%.",
+      "Curator Role Address": "The Curator role is held jointly by Soter Labs and Gauntlet through the Curator Multisig at \`0x256DaC8fad2788F4182A42cE8F26029F0DEd7cf9\`.
+
+The co-curator addresses are:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0x037A8456FB92dB66590C0060eE4174cC6812f518\` |
+| Gauntlet | \`0x9E33faAE38ff641094fa68c65c2cE600b3410585\` |",
       "Deposit Rate Limit / maxAmount": "50,000,000 USDC",
       "Deposit Rate Limit / slope": "50,000,000 USDC per day",
       "Deposit Rate Limit Default / maxAmount": "5,000,000 USDC",
       "Deposit Rate Limit Default / slope": "650,000 USDC per day",
+      "Force-Deallocate Penalty": "The force-deallocate penalty is withdrawn from the account that authorizes a forced withdrawal of assets from the Morpho Market V1 adapter at \`0x9DD0Ceb7caC214777014d2f664dB3C20f0838D53\`, as a percentage of the assets withdrawn:
+
+Force-Deallocate Penalty: 0.01%",
+      "Functions Without A Timelock": "Of the functions subject to [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569), the following are not subject to a timelock delay:
+
+- \`setForceDeallocatePenalty\`
+- \`setIsAllocator\`",
       "Inflow RateLimitID": "0xfc26a91cf7b79b531d45dcc431ee59e4f2504f51cb33e2b67960808a104c92ef",
+      "Maximum Exchange Rate": "The maximum exchange rate for this Instance is two (2) USDC per whole vault share, set by calling the \`erc4626_setMaxExchangeRate\` function on the Diamond PAU Controller, as specified in [A.2.2.10.1.1.1.2.5.2.6.4 - Set Maximum Exchange Rate For ERC-4626 Vault](3cbc5171-858d-4e36-bc81-da1b323052de).
+
+- \`erc4626_setMaxExchangeRate(OGUSDCP_VAULT, 1e18, 2e6)\`",
       "Maximum Exposure": "The aggregate exposure of this Instance and the Instance specified in [A.6.1.1.7.2.6.1.3.2.1.1 - Base - Osero x Gauntlet USDC Prime Morpho Vault V2 Instance Configuration Document](45ea09fa-1aa7-4182-a784-456bedf62eb1) must not exceed 80,000,000 USDC.",
       "Network": "Ethereum Mainnet",
       "Outflow RateLimitID": "0xcab6bfa8f90f2360ea56d52b48e71b2b98ee14414a2fd578d01dcfeb41cf97ca",
+      "Owner Role Address": "The Owner role is held by Osero through its SubProxy at \`0x24fdcd3bFA5C2553e05B2f9AD0365EBC296278D3\`.",
+      "Sentinel Role Addresses": "The Sentinel role is held by the following entities at the corresponding addresses:
+
+| Entity | Address |
+| --- | --- |
+| Gauntlet | \`0x6a0dC94d80429dd4B03E8838CE8d6BEE725bE39B\` |
+| Soter Labs | \`0xf51A112fB2cB63E3CB3eeB7feA8c7c58625868C7\` |",
+      "Seven-Day Timelocks": "Of the functions subject to [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569), the following have a timelock delay of seven (7) days:
+
+- \`abdicate\`
+- \`addAdapter\`
+- \`increaseAbsoluteCap\`
+- \`increaseRelativeCap\`
+- \`increaseTimelock\`
+- \`removeAdapter\`
+- \`setSendAssetsGate\`",
       "Target Protocol": "Morpho",
+      "Three-Day Timelocks": "Of the functions subject to [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569), the following have a timelock delay of three (3) days:
+
+- \`setManagementFee\`
+- \`setManagementFeeRecipient\`
+- \`setPerformanceFee\`
+- \`setPerformanceFeeRecipient\`",
       "Token": "ogusdcp",
       "Token Address": "0x802148D518A6De2aF866f9A61ffB5e5C39156dB2",
       "Underlying Asset Address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",

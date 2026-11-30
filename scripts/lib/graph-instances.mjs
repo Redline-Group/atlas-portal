@@ -167,3 +167,16 @@ export function extractInstanceParams(icd, childrenByDocNo) {
     childrenByDocNo,
   );
 }
+
+const OPERATIONAL_PARAMS_RE = /^instance-specific operational parameters$/i;
+
+// An instance entity's params: the canonical `Parameters` walk, plus its
+// `Instance-specific Operational Parameters` sibling, where a Spark Savings v2
+// ICD states its real RateLimitIDs and limits while `Parameters` holds only
+// placeholders. A key both state keeps the canonical value.
+export function extractIcdParams(icd, childrenByDocNo) {
+  const params = extractInstanceParams(icd, childrenByDocNo);
+  const operational = (childrenByDocNo.get(icd.doc_no) ?? []).find((c) => OPERATIONAL_PARAMS_RE.test(c.title.trim()));
+  for (const [k, v] of Object.entries(extractParamsFromRoot(operational, childrenByDocNo))) params[k] ??= v;
+  return params;
+}

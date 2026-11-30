@@ -12,6 +12,7 @@ import {
   classifyIcd,
   buildChildrenIndex,
   extractInstanceParams,
+  extractIcdParams,
 } from "../scripts/lib/graph-instances.mjs";
 
 function mkDoc(id: string, doc_no: string, title: string, opts: Partial<Record<string, unknown>> = {}) {
@@ -393,5 +394,42 @@ describe("extractInstanceParams: a limits group that also has a child", () => {
     expect(params["Deposit Rate Limits / maxAmount"]).toEqual(["5,000,000 USDC", "dep", "A.6.1.1.7.2.6.1.3.1.2.1.2.4.1"]);
     expect(params["Deposit Rate Limits / slope"][0]).toBe("650,000 USDC per day");
     expect(params["Deposit Rate Limit Default / maxAmount"][1]).toBe("def");
+  });
+});
+
+describe("extractIcdParams", () => {
+  // The Spark Savings v2 shape: `Parameters` holds placeholders, the real
+  // RateLimitIDs and limits sit under `Instance-specific Operational Parameters`.
+  const icd = mkDoc("icd", "A.6.1.1.1.2.6.1.3.3.1.1", "Arbitrum - Spark Savings v2 USDT Diamond PAU Instance Configuration Document");
+  const docs = [
+    icd,
+    mkDoc("p", "A.6.1.1.1.2.6.1.3.3.1.1.2", "Parameters", { content: "The documents herein define the parameters." }),
+    mkDoc("net", "A.6.1.1.1.2.6.1.3.3.1.1.2.1", "Network", { content: "Arbitrum" }),
+    mkDoc("ids", "A.6.1.1.1.2.6.1.3.3.1.1.2.3", "Rate Limit IDs", { content: "The specific `RateLimitID`(s) will be specified in a future iteration." }),
+    mkDoc("op", "A.6.1.1.1.2.6.1.3.3.1.1.4", "Instance-specific Operational Parameters", { content: "The documents herein contain operational parameters." }),
+    mkDoc("op-net", "A.6.1.1.1.2.6.1.3.3.1.1.4.1", "Network", { content: "Ethereum" }),
+    mkDoc("take-id", "A.6.1.1.1.2.6.1.3.3.1.1.4.2", "Take Rate Limit ID", {
+      content: "The Take RateLimitID is: `0x848f12eb0a19b9a33294615f6ba284a2f74a1d98d218fec1ce52f19e106c9ac2`",
+    }),
+    mkDoc("take", "A.6.1.1.1.2.6.1.3.3.1.1.4.3", "Take Rate Limit", {
+      content: "The take rate limit parameters are:\n\n- `maxAmount`: 10,000,000 USDT0\n- `slope`: 200,000,000 USDT0 per day",
+    }),
+  ];
+  const params = extractIcdParams(icd, buildChildrenIndex(docs));
+
+  it("adds the operational section's rate limit ID and values", () => {
+    expect(params["Take Rate Limit ID"]?.[0]).toBe("0x848f12eb0a19b9a33294615f6ba284a2f74a1d98d218fec1ce52f19e106c9ac2");
+    expect(params["Take Rate Limit / maxAmount"]?.[0]).toBe("10,000,000 USDT0");
+    expect(params["Take Rate Limit / slope"]?.[1]).toBe("take");
+  });
+
+  it("keeps the canonical Parameters value when both sections state a key", () => {
+    expect(params["Network"]?.[0]).toBe("Arbitrum");
+  });
+
+  it("matches extractInstanceParams for an ICD without the operational section", () => {
+    const plain = docs.filter((d) => !d.doc_no.startsWith("A.6.1.1.1.2.6.1.3.3.1.1.4"));
+    const children = buildChildrenIndex(plain);
+    expect(extractIcdParams(icd, children)).toEqual(extractInstanceParams(icd, children));
   });
 });
