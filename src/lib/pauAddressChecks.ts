@@ -13,7 +13,7 @@ import { VALUE_PARAM_RE } from "./pauParams.ts";
 import { chainInText, instanceChain } from "./pauInstanceChain.ts";
 import { instanceKeys, listedAddresses, sharedAddresses, type ValueSource } from "./pauInstanceKeys.ts";
 import { isUnstated, NOT_INDEXED } from "./plainCheck.ts";
-import { vaultRoleOf } from "./vaultRoles.ts";
+import { namesRoleHolder } from "./vaultRoles.ts";
 
 export { NOT_INDEXED };
 
@@ -116,9 +116,9 @@ function underlyingCheck(address: string, src: ValueSource, chain: string | null
   return { ...base, status: onchain.includes(address) ? "match" : "mismatch" };
 }
 
-/** One param's check, or null for a param that is neither an ID nor an address, or names a vault role. */
+/** One param's check, or null for a param that is neither an ID nor an address, or names a role holder or an implementation. */
 function paramCheck(src: ValueSource, name: string, value: string, all: StoredPauSnapshot[], shared: Set<string>): AddressCheck | null {
-  if (vaultRoleOf(name)) return null;
+  if (namesRoleHolder(name) || /implementation/i.test(name)) return null;
   const chain = chainInText(name) ?? instanceChain(src);
   const snaps = chain ? all.filter((s) => s.chain === chain) : [];
   const v = value.trim();

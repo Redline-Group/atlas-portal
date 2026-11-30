@@ -427,6 +427,10 @@ describe("extractIcdParams", () => {
     expect(params["Network"]?.[0]).toBe("Arbitrum");
   });
 
+  it("keeps an operational value that differs from the canonical one under the section's name", () => {
+    expect(params["Instance-specific Operational Parameters / Network"]?.[0]).toBe("Ethereum");
+  });
+
   it("matches extractInstanceParams for an ICD without the operational section", () => {
     const plain = docs.filter((d) => !d.doc_no.startsWith("A.6.1.1.1.2.6.1.3.3.1.1.4"));
     const children = buildChildrenIndex(plain);

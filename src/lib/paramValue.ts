@@ -125,10 +125,8 @@ export function parseDecoratedValue(raw: string): ParsedValue | null {
   return parseValue(rhs) ?? parseValue(stripDecoration(rhs));
 }
 
-// A kv value stating two limits on one line, each named after the key plus its
-// field: "10,000,000 USDT maximum and 200,000,000 USDT per day", or backticked
-// pairs ("`maxAmount`: 25,000,000 AUSD, `slope`: 25,000,000 AUSD per day").
-// Every part must parse or the line yields nothing.
+// Two limits on one line ("X maximum and Y per day", "`maxAmount`: X, `slope`: Y"),
+// one value per "<key> <field>"; every part must parse or the line yields nothing.
 const MAX_AND_RATE_RE = /^(.+?)\s+maximum\s+and\s+(.+?\s+per\s+day)$/i;
 const BACKTICK_PAIR_RE = /^`([A-Za-z]\w*)`\s*:\s*(.+)$/;
 

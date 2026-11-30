@@ -157,9 +157,8 @@ export function extractParamsFromRoot(rootDoc, childrenByDocNo) {
   return params;
 }
 
-// The canonical ICD case: params under the ICD's `Parameters` child. Unchanged
-// contract — the graph build (graph-entities.ts) and the eval query generator
-// both depend on exactly this behavior.
+// The canonical ICD case: params under the ICD's `Parameters` child only. The eval
+// query generator depends on exactly this; the graph build uses extractIcdParams.
 export function extractInstanceParams(icd, childrenByDocNo) {
   const direct = childrenByDocNo.get(icd.doc_no) ?? [];
   return extractParamsFromRoot(
@@ -170,13 +169,13 @@ export function extractInstanceParams(icd, childrenByDocNo) {
 
 const OPERATIONAL_PARAMS_RE = /^instance-specific operational parameters$/i;
 
-// An instance entity's params: the canonical `Parameters` walk, plus its
-// `Instance-specific Operational Parameters` sibling, where a Spark Savings v2
-// ICD states its real RateLimitIDs and limits while `Parameters` holds only
-// placeholders. A key both state keeps the canonical value.
+// Spark Savings v2 ICDs state their real RateLimitIDs and limits in the operational
+// section, leaving `Parameters` placeholders; a key both state differently keeps both.
 export function extractIcdParams(icd, childrenByDocNo) {
   const params = extractInstanceParams(icd, childrenByDocNo);
   const operational = (childrenByDocNo.get(icd.doc_no) ?? []).find((c) => OPERATIONAL_PARAMS_RE.test(c.title.trim()));
-  for (const [k, v] of Object.entries(extractParamsFromRoot(operational, childrenByDocNo))) params[k] ??= v;
+  for (const [k, v] of Object.entries(extractParamsFromRoot(operational, childrenByDocNo))) {
+    params[k in params && params[k][0] !== v[0] ? `${operational.title.trim()} / ${k}` : k] ??= v;
+  }
   return params;
 }

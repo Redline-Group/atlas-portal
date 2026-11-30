@@ -28,10 +28,8 @@ export function extractKv(n: AtlasNode): ExtractedRow[] {
     // sentence-shaped false positives like "The only exceptions ... are if: 1)
     // a signer self-reports ..." (value starts with a digit but the full RHS
     // never validates as number[+multiplier][+unit]).
-    // paramValue.ts's parseKvValues: one value (raw, then with the atlas's usual
-    // decoration stripped), else a line stating two limits, one row each. Shared
-    // rather than local because liveness.ts's statesAValue must recognise exactly
-    // the lines this extractor turns into rows.
+    // Shared with statesAValue (paramValue.ts), which must recognise exactly the lines
+    // this extractor turns into rows.
     for (const { key, parsed } of parseKvValues(m[1], m[2])) {
       const name = normalizeName(key);
       if (name) rows.push({ uuid: n.id, doc_no: n.doc_no, name, value: parsed.value, num: parsed.num, unit: parsed.unit, context: truncateContext(line), source: "kv" });
