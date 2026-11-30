@@ -125,6 +125,27 @@ export function parseDecoratedValue(raw: string): ParsedValue | null {
   return parseValue(rhs) ?? parseValue(stripDecoration(rhs));
 }
 
+// A kv value stating two limits on one line, each named after the key plus its
+// field: "10,000,000 USDT maximum and 200,000,000 USDT per day", or backticked
+// pairs ("`maxAmount`: 25,000,000 AUSD, `slope`: 25,000,000 AUSD per day").
+// Every part must parse or the line yields nothing.
+const MAX_AND_RATE_RE = /^(.+?)\s+maximum\s+and\s+(.+?\s+per\s+day)$/i;
+const BACKTICK_PAIR_RE = /^`([A-Za-z]\w*)`\s*:\s*(.+)$/;
+
+function compoundParts(rhs: string): [string, string][] {
+  const both = MAX_AND_RATE_RE.exec(rhs);
+  if (both) return [["maxAmount", both[1]], ["slope", both[2]]];
+  const pairs = rhs.split(/,\s*(?=`)/).map((p) => BACKTICK_PAIR_RE.exec(p.trim()));
+  return pairs.length > 1 && pairs.every(Boolean) ? pairs.map((m) => [m![1], m![2]]) : [];
+}
+
+export function parseKvValues(key: string, raw: string): { key: string; parsed: ParsedValue }[] {
+  const single = parseDecoratedValue(raw);
+  if (single) return [{ key, parsed: single }];
+  const parts = compoundParts(raw.trim().replace(/[.;]$/, "")).map(([field, v]) => ({ key: `${key} ${field}`, parsed: parseDecoratedValue(v) }));
+  return parts.length > 1 && parts.every((p) => p.parsed) ? (parts as { key: string; parsed: ParsedValue }[]) : [];
+}
+
 // "Does this line state a value?" — ONE definition, shared by the extractor
 // that turns such lines into param rows (paramExtract.ts) and by the liveness
 // gate that must not call a doc unspecified when it states something
@@ -134,6 +155,6 @@ export function parseDecoratedValue(raw: string): ParsedValue | null {
 // for a false "the atlas doesn't specify X".
 export function statesAValue(text: string): boolean {
   const kv = KV_LINE_RE.exec(text);
-  if (kv && parseDecoratedValue(kv[2])) return true;
+  if (kv && parseKvValues(kv[1], kv[2]).length > 0) return true;
   return BACKTICK_NUM_RE.test(text) || BARE_PERCENT_RE.test(text);
 }
