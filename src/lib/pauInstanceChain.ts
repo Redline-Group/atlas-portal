@@ -3,7 +3,7 @@
 // ("Ethereum Mainnet", "Arbitrum One", "X Layer"). Null when neither names
 // exactly one known chain, or the two disagree. A value whose chain is not known
 // is never compared, so it can never be read against another chain's contract.
-import chainRegistry from "../data/chain-registry.json";
+import chainRegistry from "../data/chain-registry.json" with { type: "json" };
 import type { StoredPauSnapshot } from "./pau.ts";
 import type { ValueSource } from "./pauInstanceKeys.ts";
 

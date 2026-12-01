@@ -210,19 +210,43 @@ function venueFixture() {
 }
 
 describe("findCousinDocs — multi-instance primitives", () => {
-  it("matches a nested doc by title within same-venue instances, own prime first, completed last", () => {
-    const { atlas, graph, sOwner, sOwner2, gOwner, gOldOwner } = venueFixture();
-    // Not Spark's Aave market (another venue), and not Grove's suffix-aligned "Allocator Role Addresses".
+  it("matches a nested doc by title within same-venue, same-chain, same-status instances", () => {
+    const { atlas, graph, sOwner, sOwner2, gOwner } = venueFixture();
+    // Not Spark's Aave market (another venue), not Grove's completed Morpho (other status),
+    // and not Grove's suffix-aligned "Allocator Role Addresses".
     expect(findCousinDocs(sOwner.id, atlas, graph)).toEqual([
       { node: sOwner2, agent: "Spark" },
       { node: gOwner, agent: "Grove" },
-      { node: gOldOwner, agent: "Grove", completed: true },
     ]);
   });
 
-  it("matches an ICD root to the other ICDs at its venue", () => {
+  it("matches an ICD root to the other active same-chain ICDs at its venue", () => {
     const { atlas, graph, sVault, sVault2 } = venueFixture();
-    expect(findCousinDocs(sVault.id, atlas, graph).map((c) => c.node.id)).toEqual([sVault2.id, "g-v1", "g-old"]);
+    expect(findCousinDocs(sVault.id, atlas, graph).map((c) => c.node.id)).toEqual([sVault2.id, "g-v1"]);
+  });
+
+  it("does not pair the same venue across chains or statuses", () => {
+    const { atlas, graph, sVault } = venueFixture();
+    const add = (id: string, doc_no: string, title: string) => {
+      const n = makeNode({ id, doc_no, title });
+      atlas.docs[id] = n;
+      atlas.docNoToId.set(doc_no, id);
+      return n;
+    };
+    add("s-base", "A.6.1.1.1.2.6.1.3.2", "Base");
+    add("s-base-morpho", "A.6.1.1.1.2.6.1.3.2.1", "Morpho");
+    const baseVault = add("s-base-v", "A.6.1.1.1.2.6.1.3.2.1.1", "Base Morpho USDC Instance Configuration Document");
+    graph.instances.push(
+      makeGraphEntity({
+        id: "i-base",
+        name: "Base - Morpho USDC",
+        st: "allocation-system",
+        did: baseVault.id,
+        m: JSON.stringify({ agent_doc_id: "s" }),
+      }),
+    );
+    expect(findCousinDocs(sVault.id, atlas, graph).map((c) => c.node.id)).not.toContain(baseVault.id);
+    expect(findCousinDocs(sVault.id, atlas, graph).map((c) => c.node.id)).not.toContain("g-old");
   });
 
   it("files a regrouped ICD narrowly: an unrecognised filing matches by instance name, not venue", () => {
@@ -317,6 +341,66 @@ describe("findCousinDocs — instances filed under a status heading", () => {
     }
     // The same kind (Skybase's 1inch) leads, ahead of Keel's own Solana Bridge and Skybase's CoW Swap.
     expect(findCousinDocs("k-1inch-p", atlas, graph).map((c) => c.node.id)).toEqual(["b-1inch-p", "k-bridge-p", "b-cow-p"]);
+  });
+
+  it("does not pair on a single shared word inside a longer name", () => {
+    const n = (id: string, doc_no: string, title: string) => makeNode({ id, doc_no, title });
+    const docs = [
+      n("b", "A.6.1.1.4", "Skybase"),
+      n("b-act", "A.6.1.1.4.2.5.1.2", "Active Instances"),
+      n("b-done", "A.6.1.1.4.2.5.1.3", "Completed Instances"),
+      n("b-lazy", "A.6.1.1.4.2.5.1.2.1", "Lazy Summer Protocol Instance Configuration Document"),
+      n("b-summer", "A.6.1.1.4.2.5.1.3.1", "Summer.fi Instance Configuration Document"),
+      n("b-sky", "A.6.1.1.4.2.5.1.2.2", "Sky.money App Instance Configuration Document"),
+      n("b-widgets", "A.6.1.1.4.2.5.1.2.3", "Sky.money Open Source Widgets Instance Configuration Document"),
+    ];
+    const inst = (id: string, name: string, did: string) =>
+      makeGraphEntity({ id, name, st: "distribution-reward", did, m: JSON.stringify({ agent_doc_id: "b" }) });
+    const graph = makeGraphData({
+      participants: [makeGraphEntity({ id: "b", name: "Skybase", et: "agent", st: "prime", did: "b" })],
+      instances: [
+        inst("1", "Lazy Summer Protocol", "b-lazy"),
+        inst("2", "Summer.fi", "b-summer"),
+        inst("3", "Sky.money App", "b-sky"),
+        inst("4", "Sky.money Open Source Widgets", "b-widgets"),
+      ],
+    });
+    const atlas = makeAtlasBundle(docs);
+    expect(findCousinDocs("b-lazy", atlas, graph)).toEqual([]);
+    expect(findCousinDocs("b-sky", atlas, graph).map((c) => c.node.id)).toEqual(["b-widgets"]);
+  });
+
+  it("pairs one-per-prime instances across names (Amatsu meets Ozone; Avalanche meets Solana)", () => {
+    const n = (id: string, doc_no: string, title: string) => makeNode({ id, doc_no, title });
+    const docs = [
+      n("s", "A.6.1.1.1", "Spark"), n("g", "A.6.1.1.2", "Grove"), n("k", "A.6.1.1.3", "Keel"),
+      n("s-act", "A.6.1.1.1.2.2.1.2", "Active Instances"),
+      n("g-act", "A.6.1.1.2.2.2.1.2", "Active Instances"),
+      n("k-done", "A.6.1.1.3.2.5.3.3", "Completed Instances"),
+      n("g-ava-parent", "A.6.1.1.2.2.5.3.2", "Active Instances"),
+      n("s-amatsu", "A.6.1.1.1.2.2.1.2.1", "Amatsu Instance Configuration Document"),
+      n("g-ozone", "A.6.1.1.2.2.2.1.2.1", "Ozone Instance Configuration Document"),
+      n("g-ava", "A.6.1.1.2.2.5.3.2.1", "Avalanche Instance Configuration Document"),
+      n("k-sol", "A.6.1.1.3.2.5.3.3.1", "Solana Instance Configuration Document"),
+    ];
+    const inst = (id: string, name: string, did: string, agent: string, st: string) =>
+      makeGraphEntity({ id, name, st, did, m: JSON.stringify({ agent_doc_id: agent }) });
+    const graph = makeGraphData({
+      participants: [
+        makeGraphEntity({ id: "s", name: "Spark", et: "agent", st: "prime", did: "s" }),
+        makeGraphEntity({ id: "g", name: "Grove", et: "agent", st: "prime", did: "g" }),
+        makeGraphEntity({ id: "k", name: "Keel", et: "agent", st: "prime", did: "k" }),
+      ],
+      instances: [
+        inst("1", "Amatsu", "s-amatsu", "s", "executor-accord"),
+        inst("2", "Ozone", "g-ozone", "g", "executor-accord"),
+        inst("3", "Avalanche", "g-ava", "g", "pioneer-chain"),
+        inst("4", "Solana", "k-sol", "k", "pioneer-chain"),
+      ],
+    });
+    const atlas = makeAtlasBundle(docs);
+    expect(findCousinDocs("s-amatsu", atlas, graph).map((c) => c.node.id)).toEqual(["g-ozone"]);
+    expect(findCousinDocs("g-ava", atlas, graph).map((c) => c.node.id)).toEqual(["k-sol"]);
   });
 });
 

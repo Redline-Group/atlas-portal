@@ -3,8 +3,13 @@ import { icdFiling, isStatusDirectory } from "./cousinFiling";
 
 describe("icdFiling", () => {
   it("reads a venue filing: status › chain › venue › ICD", () => {
-    expect(icdFiling(["Morpho", "Ethereum Mainnet Instances", "Active Instances"])).toEqual({ kind: "venue", venue: "morpho", completed: false });
-    expect(icdFiling(["Aave", "Base", "Completed Instances"])).toEqual({ kind: "venue", venue: "aave", completed: true });
+    expect(icdFiling(["Morpho", "Ethereum Mainnet Instances", "Active Instances"])).toEqual({
+      kind: "venue",
+      venue: "morpho",
+      chain: "ethereum",
+      completed: false,
+    });
+    expect(icdFiling(["Aave", "Base", "Completed Instances"])).toEqual({ kind: "venue", venue: "aave", chain: "base", completed: true });
   });
 
   it("reads a direct filing under a status heading", () => {
