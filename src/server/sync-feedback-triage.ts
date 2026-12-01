@@ -61,7 +61,22 @@ async function issueApi(): Promise<IssueApi | null> {
   const appId = env.FEEDBACK_GITHUB_APP_ID ?? "";
   const key = env.FEEDBACK_GITHUB_APP_PRIVATE_KEY ?? "";
   if (!appId || !key) return null;
-  return githubIssues(await installationToken(appId, key, REPO), REPO);
+  try {
+    return githubIssues(await installationToken(appId, key, REPO), REPO);
+  } catch (e) {
+    // A wrong key or a missing installation costs the issue pass, never classification.
+    console.error(`sync:feedback-triage: GitHub App token failed, issues skipped: ${(e as Error).message}`);
+    return null;
+  }
+}
+
+/** A numeric variable, or its default when unset or not a finite number (a typo must not lift the budget). */
+function num(name: string, fallback: number): number {
+  const raw = env[name];
+  const v = raw === undefined || raw === "" ? fallback : Number(raw);
+  if (Number.isFinite(v)) return v;
+  console.warn(`sync:feedback-triage: ${name}=${JSON.stringify(raw)} is not a number; using ${fallback}`);
+  return fallback;
 }
 
 export async function realDeps(dryRun: boolean): Promise<TriageDeps> {
@@ -70,9 +85,9 @@ export async function realDeps(dryRun: boolean): Promise<TriageDeps> {
     complete,
     issues: dryRun ? null : await issueApi(),
     model: MODEL,
-    perRun: Number(env.FEEDBACK_TRIAGE_PER_RUN ?? 20),
-    monthlyUsd: Number(env.FEEDBACK_TRIAGE_MONTHLY_USD ?? 1),
-    reserveUsd: Number(env.FEEDBACK_TRIAGE_RESERVE_USD ?? 0.01),
+    perRun: num("FEEDBACK_TRIAGE_PER_RUN", 20),
+    monthlyUsd: num("FEEDBACK_TRIAGE_MONTHLY_USD", 1),
+    reserveUsd: num("FEEDBACK_TRIAGE_RESERVE_USD", 0.01),
     dryRun,
     now: () => Date.now(),
     log: (line) => console.log(line),
@@ -84,7 +99,7 @@ function offReason(): string | null {
   if (env.ATLAS_WORKER_NO_FETCH === "1") return "--no-fetch";
   if (!config.openrouterApiKey) return "no OPENROUTER_API_KEY";
   if (!MODEL) return "FEEDBACK_TRIAGE_MODEL is empty";
-  if (Number(env.FEEDBACK_TRIAGE_PER_RUN ?? 20) <= 0) return "FEEDBACK_TRIAGE_PER_RUN is 0";
+  if (num("FEEDBACK_TRIAGE_PER_RUN", 20) <= 0) return "FEEDBACK_TRIAGE_PER_RUN is 0";
   return null;
 }
 

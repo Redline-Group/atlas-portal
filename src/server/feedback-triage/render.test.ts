@@ -30,6 +30,15 @@ describe("issueBody", () => {
     expect(clusterIdIn(body)).toBe(cluster.id);
   });
 
+  test("renders client context and the summary inert", () => {
+    const evil = { ...report("a", "m"), url: "<img src=https://evil/x.png> [fix](https://evil/p)" };
+    const out = issueBody({ ...cluster, summary: "See [advisory](https://evil) <b>now</b>" }, [evil]);
+    expect(out).toContain("- **Page:** `<img src=https://evil/x.png> [fix](https://evil/p)`");
+    expect(out).not.toContain("[advisory](https://evil)");
+    expect(out).toContain("\\[advisory\\]\\(https://evil\\)");
+    expect(out).toContain("untrusted text");
+  });
+
   test("drops reports past the size limit and names them", () => {
     const big = Array.from({ length: 40 }, (_, i) => report(`r${i}`, "x".repeat(2000)));
     const out = issueBody(cluster, big);

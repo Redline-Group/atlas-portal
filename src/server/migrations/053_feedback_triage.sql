@@ -3,7 +3,8 @@
 -- same problem, and opens one GitHub issue per cluster.
 --
 -- feedback.status moves new → triaged → issued | duplicate | spam, and to
--- closed when the cluster's issue is closed. The values are listed in
+-- closed when the cluster's issue is closed. A report the model cannot
+-- classify after triage_failures unusable replies is parked as unparsed. The values are listed in
 -- feedback-triage/types.ts; the column stays TEXT, as 019 made it.
 CREATE TABLE IF NOT EXISTS feedback_cluster (
   id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -24,6 +25,7 @@ ALTER TABLE feedback ADD COLUMN IF NOT EXISTS cluster_id   UUID REFERENCES feedb
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS triaged_at   TIMESTAMPTZ;
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS triage_model TEXT;
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS triage_cost  DOUBLE PRECISION;
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS triage_failures INT NOT NULL DEFAULT 0;
 
 CREATE INDEX IF NOT EXISTS feedback_status  ON feedback(status, created_at);
 CREATE INDEX IF NOT EXISTS feedback_cluster_members ON feedback(cluster_id);

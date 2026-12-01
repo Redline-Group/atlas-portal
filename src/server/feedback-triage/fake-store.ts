@@ -25,13 +25,15 @@ class FakeStore implements TriageStore {
 
   newReports = async (limit: number) => this.reports.filter((r) => r.status === "new").slice(0, limit);
   openClusters = async () => this.clusters.filter((c) => c.issueState !== "closed");
-  issuedClusters = async () => this.clusters.filter((c) => c.issueNumber && c.issueState === "open");
+  issuedClusters = async () => this.clusters.filter((c) => c.issueNumber);
+  failures = new Map<string, number>();
   loadSpend = async (m: string) => this.spend.get(m) ?? 0;
   addSpend = async (m: string, usd: number) => void this.spend.set(m, (this.spend.get(m) ?? 0) + usd);
   dirtyClusters = async () =>
     this.clusters.filter((c) => c.dirty && c.issueState !== "closed").map((cluster) => ({ cluster, members: this.membersOf(cluster.id) }));
 
   async applyVerdict(r: Report, v: Verdict) {
+    if (r.status !== "new") return undefined;
     let id: string | null = null;
     if (v.category !== "spam" && v.duplicateOf) {
       id = v.duplicateOf;
@@ -48,6 +50,19 @@ class FakeStore implements TriageStore {
     const c = this.cluster(id);
     Object.assign(c, { issueNumber, issueState: c.issueState ?? "open", dirty: false });
     this.membersOf(id).forEach((r, i) => (r.status = i === 0 ? "issued" : "duplicate"));
+  }
+
+  async recordFailure(id: string, max: number) {
+    const n = (this.failures.get(id) ?? 0) + 1;
+    this.failures.set(id, n);
+    const r = this.reports.find((x) => x.id === id)!;
+    if (n >= max) r.status = "unparsed";
+    return r.status === "unparsed";
+  }
+
+  async reopenCluster(id: string) {
+    Object.assign(this.cluster(id), { issueState: "open", dirty: true });
+    for (const r of this.reports) if (r.clusterId === id && r.status === "closed") r.status = "triaged";
   }
 
   async closeCluster(id: string) {

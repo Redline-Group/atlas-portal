@@ -92,7 +92,53 @@ describe("runTriage", () => {
     const gh = fakeIssues([{ number: 7, state: "closed", body: `<!-- feedback-cluster:${id} -->` }]);
     await runTriage(deps(f.store, [{ category: "bug" }], gh.api));
     expect(gh.made[0].number).toBe(7);
+    await runTriage(deps(f.store, [], gh.api));
     expect(f.reports[0].status).toBe("closed");
+  });
+
+  test("a report after its issue closed opens a new issue instead of joining the closed one", async () => {
+    const f = fakeStore([report("a", "one")]);
+    const existing: IssueRef[] = [];
+    const gh = fakeIssues(existing);
+    await runTriage(deps(f.store, [{ category: "bug" }], gh.api));
+    existing.push({ number: 100, state: "closed", body: gh.made[0].body });
+    f.reports.push(report("bb", "one again"));
+    // The closed cluster is not offered, so a reply naming it is refused and the closed issue is untouched.
+    await runTriage(deps(f.store, [{ category: "bug", duplicate_of: "FIRST" }], gh.api));
+    expect(f.reports.map((r) => r.status)).toEqual(["closed", "new"]);
+    await runTriage(deps(f.store, [{ category: "bug" }], gh.api));
+    expect(f.reports.map((r) => r.status)).toEqual(["closed", "issued"]);
+    expect(gh.made.map((m) => m.number)).toEqual([100, 101]);
+  });
+
+  test("a reopened issue reopens its cluster and its reports", async () => {
+    const f = fakeStore([report("a", "one")]);
+    const existing: IssueRef[] = [];
+    const gh = fakeIssues(existing);
+    await runTriage(deps(f.store, [{ category: "bug" }], gh.api));
+    existing.push({ number: 100, state: "closed", body: gh.made[0].body });
+    await runTriage(deps(f.store, [], gh.api));
+    expect(f.reports[0].status).toBe("closed");
+    existing[0].state = "open";
+    await runTriage(deps(f.store, [], gh.api));
+    expect(f.reports[0].status).toBe("issued");
+    expect(f.clusters[0].issueState).toBe("open");
+  });
+
+  test("a report that keeps getting unusable replies is parked", async () => {
+    const f = fakeStore([report("a", "x")]);
+    for (let i = 0; i < 3; i++) await runTriage(deps(f.store, [{ category: "nope" }], null));
+    expect(f.reports[0].status).toBe("unparsed");
+  });
+
+  test("a GitHub listing failure still classifies", async () => {
+    const f = fakeStore([report("a", "x")]);
+    const gh = fakeIssues();
+    gh.api.listFeedbackIssues = async () => {
+      throw new Error("502");
+    };
+    await runTriage(deps(f.store, [{ category: "bug" }], gh.api));
+    expect(f.reports[0].status).toBe("triaged");
   });
 
   test("dry run writes nothing", async () => {

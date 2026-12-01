@@ -7,7 +7,7 @@ export const SEVERITIES = ["low", "medium", "high"] as const;
 export type Severity = (typeof SEVERITIES)[number];
 
 /** Values of feedback.status. Only `new` rows are read by the classify pass. */
-export type FeedbackStatus = "new" | "triaged" | "issued" | "duplicate" | "spam" | "closed";
+export type FeedbackStatus = "new" | "triaged" | "issued" | "duplicate" | "spam" | "closed" | "unparsed";
 
 export interface ConsoleEntry {
   level: string;
@@ -51,12 +51,17 @@ export interface Verdict {
 export interface TriageStore {
   newReports(limit: number): Promise<Report[]>;
   openClusters(): Promise<Cluster[]>;
-  /** Files the report: joins `verdict.duplicateOf`, or a new cluster when it is null. Returns the cluster id (null for spam). */
-  applyVerdict(report: Report, verdict: Verdict, model: string, cost: number | null): Promise<string | null>;
+  /** Files the report: joins `verdict.duplicateOf`, or a new cluster when it is null. Returns the cluster id (null for spam), or undefined when the row is no longer new and nothing was written. */
+  applyVerdict(report: Report, verdict: Verdict, model: string, cost: number | null): Promise<string | null | undefined>;
+  /** Counts one unusable reply; at `max` the row is parked as `unparsed`. Returns whether it was parked. */
+  recordFailure(reportId: string, max: number): Promise<boolean>;
   dirtyClusters(): Promise<{ cluster: Cluster; members: Report[] }[]>;
   /** Records the issue and marks members: the earliest `issued`, the rest `duplicate`. */
   markIssued(clusterId: string, issueNumber: number): Promise<void>;
   closeCluster(clusterId: string): Promise<void>;
+  /** Back to open after its issue was reopened: members return to `triaged` and the issue is re-rendered. */
+  reopenCluster(clusterId: string): Promise<void>;
+  /** Every cluster that has an issue, open or closed. */
   issuedClusters(): Promise<Cluster[]>;
   loadSpend(month: string): Promise<number>;
   addSpend(month: string, usd: number): Promise<void>;

@@ -4,19 +4,20 @@
 
 ## The pass (`run.ts`)
 
-1. **Classify**: one request per `status='new'` report (`FEEDBACK_TRIAGE_MODEL`, a flash-tier model, about $0.001 each). The request carries the report and the open clusters (`prompt.ts`). The reply sets the category, severity, `duplicate_of` and a title and summary. A report that joins a cluster rewrites that cluster's title and summary.
-2. **Issue**: each cluster whose issue is behind (`dirty`) gets one issue opened or edited. The body is rendered by `issue-body.ts`: the summary first, then every member report verbatim. The earliest member becomes `issued` and the rest `duplicate`.
-3. **Sync back**: a closed issue moves its cluster and members to `closed`. A closed cluster is not offered for dedupe again, so a recurrence opens a new issue.
+1. **Sync back** (first, so a closed cluster is never offered for dedupe): a closed issue moves its cluster and members to `closed`, and a recurrence then opens a new issue. A reopened issue moves them back to open and `triaged`, and its body is re-rendered.
+2. **Classify**: one request per `status='new'` report (`FEEDBACK_TRIAGE_MODEL`, a flash-tier model, about $0.001 each). The request carries the report and the open clusters (`prompt.ts`). The reply sets the category, severity, `duplicate_of` and a title and summary. A report that joins a cluster rewrites that cluster's title and summary.
+3. **Issue**: each cluster whose issue is behind (`dirty`) gets one issue opened or edited. The body is rendered by `issue-body.ts`: the summary first, then every member report verbatim. The earliest member becomes `issued` and the rest `duplicate`.
 
 Status values are listed in `types.ts` (`FeedbackStatus`).
 
 ## Rules
 
-- **A verdict is written only from a whole, valid reply.** Its enums must parse, and its `duplicate_of` must be a cluster that was offered. Otherwise the report stays `new`. A failed request ends the run.
+- **A verdict is written only from a whole, valid reply.** Its enums must parse, and its `duplicate_of` must be a cluster that was offered. Otherwise the report stays `new`; after `MAX_FAILURES` unusable replies it is parked as `unparsed`, so it is not paid for every run. A failed request ends the run. A verdict for a row that is no longer `new` writes nothing, not even its cluster.
 - **Spend stays under `FEEDBACK_TRIAGE_MONTHLY_USD`**, recorded per UTC month in `feedback_triage_spend` from the cost OpenRouter reports. A request that reports no cost is charged `FEEDBACK_TRIAGE_RESERVE_USD`. Only a timeout counts as maybe billed.
 - **No issue text may contain a live `@claude`.** Issues are opened by the `redline-atlas-updater` App, which `claude.yml` allow-lists, so a mention would start a fix run. `defang` breaks every `@` from a report or the model. Fixes are requested by a person commenting on the issue.
+- **Nothing a reporter or the model writes renders as markdown or HTML outside a fence.** Context values are inline code and the summary is escaped (`issue-body.ts`). The body opens with a caution that the reports are untrusted, for the fix agent a maintainer may start on the issue.
 - **An issue is found again by its marker** (`<!-- feedback-cluster:<id> -->`), so a crash between create and record does not open a second one.
 - **Issues are public.** Report text goes in verbatim (already passed through `redact` at submission), and the reporter is never identified.
-- GitHub access is an installation token of the App (`FEEDBACK_GITHUB_APP_ID` / `_PRIVATE_KEY`, `github.ts`), not a connector or a personal token. Without them, reports are classified and stay `triaged`.
+- GitHub access is an installation token of the App (`FEEDBACK_GITHUB_APP_ID` / `_PRIVATE_KEY`, `github.ts`), not a connector or a personal token. Without them, or when the token or the issue listing fails, reports are still classified and stay `triaged`.
 
 The unit tests run on `fake-store.ts`. A change to `store-pg.ts` needs a run against a real Postgres (the `postgres-jsonb` skill).
