@@ -33,6 +33,10 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-12-01
+
+- Limited cousin instances at the same venue to the same chain and status, and stopped pairing instances whose names share only one word.
+
 ## 2026-11-30
 
 - Added the Spark Savings vaults' role addresses, risk parameters and take and transfer rate limits to their instances, and checked those rate limits against the contract.

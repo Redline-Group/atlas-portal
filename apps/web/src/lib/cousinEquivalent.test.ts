@@ -43,6 +43,23 @@ describe("equivalentDoc", () => {
     expect(find(".2.1")).toBeNull();
   });
 
+  it("treats a parent titled with & as the same as one titled with And", () => {
+    const { find } = atlas(
+      [[".2", "Security Requirements & Compromise Procedure"], [".2.1", "Operational Security"]],
+      [[".2", "Security Requirements And Compromise Procedure"], [".2.1", "Operational Security"]],
+    );
+    expect(find(".2.1")).toBe("g.2.1");
+  });
+
+  it("treats Monolithic Mainnet Controller headings as Mainnet Controller ones", () => {
+    const { find } = atlas(
+      [[".2", "Controller Functions"], [".2.1", "Mainnet Controller Contract Functions"], [".2.1.1", "Relayer Functions"]],
+      [[".2", "Controller Functions"], [".2.1", "Monolithic Mainnet Controller Contract Functions"], [".2.1.1", "Relayer Functions"]],
+    );
+    expect(find(".2.1")).toBe("g.2.1");
+    expect(find(".2.1.1")).toBe("g.2.1.1");
+  });
+
   it("rejects a path on another chain, and sets aside a heading that only names one", () => {
     const { find } = atlas(
       [[".1", "Arbitrum"], [".1.1", "Controller Contract"], [".2", "Allocator Contract Addresses"], [".2.1", "Allocator Registry Contract"]],

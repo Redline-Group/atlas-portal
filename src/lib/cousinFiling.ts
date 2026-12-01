@@ -9,9 +9,11 @@
 // Anything else is "unknown", which cousin matching treats narrowly (by the
 // instance's name, never its venue) so a regrouping upstream shrinks the list.
 
+import { chainInText } from "./pauInstanceChain.ts";
+
 export type IcdFiling =
   | { kind: "direct"; completed: boolean }
-  | { kind: "venue"; venue: string; completed: boolean }
+  | { kind: "venue"; venue: string; chain: string; completed: boolean }
   | { kind: "unknown"; completed: boolean };
 
 // A status heading leads with the status ("Active Instances", "Completed
@@ -26,12 +28,21 @@ export const isStatusDirectory = (title: string | undefined): boolean => STATUS_
 
 const isCompletedDirectory = (title: string | undefined): boolean => /^completed\b/i.test((title ?? "").trim());
 
+// A venue filing's chain heading with no named chain is Ethereum Mainnet (same
+// default cousinPaths.ts uses for an unmarked Liquidity Layer section).
+const DEFAULT_CHAIN = "ethereum";
+
 /** `headings` are the ICD's ancestor titles, nearest first. */
 export function icdFiling(headings: (string | undefined)[]): IcdFiling {
   const [parent, grandparent, great] = headings;
   if (isStatusDirectory(parent)) return { kind: "direct", completed: isCompletedDirectory(parent) };
   if (parent && grandparent && !isStatusDirectory(grandparent) && isStatusDirectory(great)) {
-    return { kind: "venue", venue: normTitle(parent), completed: isCompletedDirectory(great) };
+    return {
+      kind: "venue",
+      venue: normTitle(parent),
+      chain: chainInText(grandparent) ?? DEFAULT_CHAIN,
+      completed: isCompletedDirectory(great),
+    };
   }
   return { kind: "unknown", completed: headings.slice(0, 4).some(isCompletedDirectory) };
 }

@@ -39,14 +39,20 @@ function agentRe(docs: Docs): RegExp | null {
 }
 
 const maskAgents = (docs: Docs, title: string | undefined): string => {
-  const t = (title ?? "").toLowerCase();
+  // "&" is the same word as "and" in atlas headings ("Security Requirements & …"
+  // vs "Security Requirements And …"), so spell it out before stripping marks.
+  // "Monolithic" is layout noise on Liquidity Layer headings ("Monolithic Mainnet
+  // Controller Contract Functions" is the same part as "Mainnet Controller
+  // Contract Functions").
+  const t = (title ?? "").toLowerCase().replace(/&/g, " and ").replace(/\bmonolithic\b/g, " ");
   const re = agentRe(docs);
   return re ? t.replace(re, ` ${AGENT} `) : t;
 };
 
-// How titles compare for cousins: case, spacing and punctuation ignored, and any
-// Prime Agent's name stands for "the agent", so "Spark Liquidity Layer Addresses"
-// meets "Grove Liquidity Layer Addresses" and "Rate Limit ID" meets "RateLimitID".
+// How titles compare for cousins: case, spacing and punctuation ignored, "&" as
+// "and", "Monolithic" dropped, and any Prime Agent's name stands for "the
+// agent", so "Spark Liquidity Layer Addresses" meets "Grove Liquidity Layer
+// Addresses" and "Rate Limit ID" meets "RateLimitID".
 export function titleKeyer(docs: Docs): (title: string | undefined) => string {
   return (title) => maskAgents(docs, title).replace(/[^a-z0-9#]/g, "");
 }

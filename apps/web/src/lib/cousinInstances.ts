@@ -39,28 +39,57 @@ function isMultiInstance(pool: GraphEntity[], st: string): boolean {
 }
 
 // Words that say what an instance is: its name past any "<Chain> - " prefix,
-// without filler, chain names or the agent mark.
-const FILLER = new Set(["#", "app", "protocol", "the", "and", "of", "for", "via"]);
+// without filler, ICD boilerplate, chain names or the agent mark.
+const FILLER = new Set(["#", "app", "protocol", "the", "and", "of", "for", "via", "instance", "configuration", "document"]);
 const kindWords = (atlas: Atlas, name: string) =>
   [...titleWords(atlas.docs, name.slice(name.indexOf(" - ") + 1))].filter((w) => w.length > 2 && !FILLER.has(w) && !isChainWord(w));
 
-// Instances of a multi-instance primitive are cousins when they sit at the same
-// venue; failing that (instances filed straight under a status heading, one per
-// integrator) when their names share a word that says what they are, so "1inch"
-// meets "1inch" and "Sky.money App" meets "Sky.money Open Source Widgets", but
-// "Solana Bridge" meets only another bridge. Inside such ICDs, which share one
-// template, a field (`nested`) meets the same field in every instance of the
-// primitive. `pool` already holds one primitive.
+// When kind words are empty (a chain-named ICD like "Avalanche …"), the name
+// itself — ICD suffix and chain prefix stripped — is the product key.
+function productKey(atlas: Atlas, name: string): string {
+  const body = name.replace(/\s*instance configuration document\s*$/i, "").trim();
+  const cut = body.indexOf(" - ");
+  return [...titleWords(atlas.docs, cut >= 0 ? body.slice(cut + 3) : body)].sort().join(" ");
+}
+
+// Direct-filed names match when they share two kind words ("Sky.money App" /
+// "Sky.money Open Source Widgets"), or when each name is only one kind word and
+// those words are the same ("1inch" / "1inch", "Solana Bridge" / "Base Bridge").
+// A single shared word inside a longer name is not enough ("summer" alone does
+// not pair Lazy Summer Protocol with Summer.fi). ICD boilerplate
+// (instance/configuration/document) never counts as a kind word. Chain-only
+// names with no kind words left match only when their product keys are equal.
+function sameKindWords(atlas: Atlas, aName: string, bName: string): boolean {
+  const a = new Set(kindWords(atlas, aName));
+  const b = new Set(kindWords(atlas, bName));
+  let shared = 0;
+  for (const w of a) if (b.has(w)) shared++;
+  if (shared >= 2) return true;
+  if (shared === 1 && a.size === 1 && b.size === 1) return true;
+  if (a.size === 0 && b.size === 0) {
+    const key = productKey(atlas, aName);
+    return key.length > 0 && key === productKey(atlas, bName);
+  }
+  return false;
+}
+
+// Venue-filed instances are cousins only at the same venue, chain and status
+// (Morpho on Ethereum Active does not meet Morpho on Base, or a completed one).
+// Direct-filed instances fall back to kind words, except that inside them, as
+// they share one template, a field (`nested`) meets the same field in every
+// instance of the primitive. `pool` already holds one primitive.
 function sameKind(atlas: Atlas, a: { ent: GraphEntity; filing: IcdFiling }, b: { ent: GraphEntity; filing: IcdFiling }, nested: boolean): boolean {
-  if (a.filing.kind === "venue" && b.filing.kind === "venue") return a.filing.venue === b.filing.venue;
+  if (a.filing.kind === "venue" && b.filing.kind === "venue") {
+    return a.filing.venue === b.filing.venue && a.filing.chain === b.filing.chain && a.filing.completed === b.filing.completed;
+  }
   if (nested && a.filing.kind === "direct" && b.filing.kind === "direct") return true;
-  const words = new Set(kindWords(atlas, a.ent.name));
-  return kindWords(atlas, b.ent.name).some((w) => words.has(w));
+  return sameKindWords(atlas, a.ent.name, b.ent.name);
 }
 
 /**
- * Cousins of `target`, which `hit` covers: same primitive and pool, matched as
- * above when the primitive is multi-instance, else one per other prime; ranked
+ * Cousins of `target`, which `hit` covers: same primitive and pool, matched by
+ * kind (venue+chain+status, or kind words) when the primitive is multi-instance,
+ * else one per other prime (Amatsu meets Ozone; Avalanche meets Solana); ranked
  * and capped by cousinRank.ts.
  */
 export function instanceCousins(atlas: Atlas, target: AtlasNode, hit: GraphEntity, pool: GraphEntity[], limit = MAX_COUSINS): CousinMatch[] {
