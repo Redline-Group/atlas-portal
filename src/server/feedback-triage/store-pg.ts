@@ -62,7 +62,7 @@ export const realStore: TriageStore = {
   },
   async applyVerdict(report, v, model, cost) {
     return sql.begin(async (tx) => {
-      // The row first: when it is no longer new, nothing (no cluster) is written.
+      // The row first: a row whose status is not new gets nothing written, not even a cluster.
       const claimed = (await tx`SELECT 1 FROM feedback WHERE id = ${report.id}::uuid AND status = 'new' FOR UPDATE`) as Row[];
       if (claimed.length === 0) return undefined;
       const clusterId = await fileInCluster(tx, v);

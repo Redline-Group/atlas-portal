@@ -51,7 +51,7 @@ export interface Verdict {
 export interface TriageStore {
   newReports(limit: number): Promise<Report[]>;
   openClusters(): Promise<Cluster[]>;
-  /** Files the report: joins `verdict.duplicateOf`, or a new cluster when it is null. Returns the cluster id (null for spam), or undefined when the row is no longer new and nothing was written. */
+  /** Files the report: joins `verdict.duplicateOf`, or a new cluster when it is null. Returns the cluster id (null for spam), or undefined when the row is not `new` (then nothing is written). */
   applyVerdict(report: Report, verdict: Verdict, model: string, cost: number | null): Promise<string | null | undefined>;
   /** Counts one unusable reply; at `max` the row is parked as `unparsed`. Returns whether it was parked. */
   recordFailure(reportId: string, max: number): Promise<boolean>;
