@@ -6,6 +6,39 @@ Newest entry first.
 
 ---
 
+## 2026-12-02 · srUSDS (External Senior Risk Capital) is written as live but not deployed
+
+Atlas commit `9c21ea8`. Checked 2026-12-02.
+
+### 1. The atlas describes srUSDS in the present tense
+
+- [A.3.2.2.4.2.1 srUSDS Contract](/atlas?id=30e9de3a-d67f-4b89-a777-a9781aab9b1a): "Users can deposit USDS into the srUSDS contract to provide External Senior Risk Capital to the SRC system". No address is given (A.3.2.2.4.2.1). The document predates the first git snapshot (2025-05-28) and its wording was last substantively edited on 2025-08-15.
+- [A.3.2.2.4.2.2 Deposit And Redemption Queues](/atlas?id=38a99586-4a13-4ce3-8b2f-cee025e0c390): the contract "utilizes distinct queues", processed at each Monthly Settlement Cycle (A.3.2.2.4.2.2).
+- The Monthly Settlement Cycle lists "Queued conversions between USDS and srUSDS within the SRC system are processed" as step 3 of every cycle (A.2.4.1.1).
+- TSRC is ISRC plus "available External Senior Risk Capital (ESRC) from the srUSDS contract", with "Additional operational details … defined in a future iteration of the Atlas" (A.3.2.2.4.3.2).
+- Conversion rate, monthly yield, ESRC earnings fee and an srUSDS Distribution Reward are all specified (A.3.2.2.4.2.3, A.3.2.2.4.2.3.2, A.3.2.2.4.2.3.3.2, A.3.2.2.4.2.4).
+
+Unlike TEJRC (entry below), srUSDS reads as an operating system, not a placeholder.
+
+### 2. No deployment exists
+
+- **Sky chainlog** (`chainlog.skyeco.com`, mainnet, 506 keys): no srUSDS, ESRC or senior-risk entry. The only token of this family is `STUSDS` (stUSDS, plus its rate setter and Mom).
+- **Ethereum token search** (Blockscout): no srUSDS token. Every "sr…" hit is unrelated: Strata Senior USDe / USDat (`srUSDe`, `srUSDat`) and their Pendle, Aave and Euler wrappers, and Reservoir `srUSD`. Name collisions worth knowing about.
+- **Code**: a public repository [`sky-ecosystem/srusds`](https://github.com/sky-ecosystem/srusds) exists. Seen through GitHub search only (file list and commit messages, not file contents):
+  - It holds `SrUsds.sol`, `SrUsdsQueues.sol`, `SrUsdsMom.sol`, `SrUsdsBeam.sol`, deploy and init scripts, tests and Certora specs.
+  - Commit history: first commit 2025-11-24; a gap to a handler draft on 2026-03-03; then the design reworked into "two contracts (sUSDS-like token + LCTSQueues vault)" on 2026-10-23; loss handling and accounting "as sUSDS does" / "as stUSDS does" through 2026-11-02; Certora specs added 2026-11-24 (the latest commit).
+  - The deploy script is a template that reads addresses from the chainlog; no deployed address is recorded anywhere it matches.
+
+**Reading:** srUSDS is in development with formal verification under way, but it is not deployed. So ESRC is zero, TSRC is ISRC alone, and step 3 of every Monthly Settlement Cycle (A.2.4.1.1) has nothing to process. The atlas gives no sign of this — no "pending" marker like the Grove instances' coverage flag, and no "future iteration" note on the contract itself.
+
+### Open follow-ups
+
+- [ ] Check the repository README and deploy script contents for audit status and target date (needs read access to `sky-ecosystem/srusds`).
+- [ ] The deploy wiring takes `USDS_JOIN`, `MCD_VOW` and `SUSDS`; confirm whether deposits end up held as sUSDS, since the atlas only says USDS (A.3.2.2.4.2.1).
+- [ ] Check L2 chainlogs; only Ethereum mainnet was searched.
+
+---
+
 ## 2026-12-02 · Tokenized External Junior Risk Capital (TEJRC) has no contract and no known use
 
 Atlas commit `9c21ea8`.
