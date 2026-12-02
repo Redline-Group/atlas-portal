@@ -6,6 +6,22 @@ Newest entry first.
 
 ---
 
+## 2026-12-02 · No Senior Risk Capital of any kind is in use
+
+Atlas commit `9c21ea8`. Question asked: what is an example of Senior Risk Capital actually in use today? None found. The atlas names three routes to it (A.3.2.1.2.2.2) and each is closed:
+
+| Route | Atlas | Status |
+|---|---|---|
+| External (ESRC) via srUSDS | A.3.2.1.2.2.2.1.2, A.3.2.2.4.2.1 | Contract not deployed (entry below) |
+| Internal (ISRC), sold to Primes in the monthly origination auction as OSRC | A.2.3.1.3, A.3.2.2.4.3 | ISRC is defined as a share of Aggregate Backstop Capital (A.2.3.1.3), but it only reaches a Prime through the auction. The auction's timing, bidding and allocation documents each defer "Additional operational details" to "a future iteration of the Atlas" (A.3.2.2.4.3.1, A.3.2.2.4.3.3, A.3.2.2.4.3.4). The latest published settlement (MSC #14, October 2026, Soter workbook — not atlas) has no OSRC charge, and Soter's settlement repositories contain no "Senior Risk" or OSRC term |
+| Renting OSRC from another Prime | A.2.2.10.2, A.3.2.2.4.4 | The Risk Capital Rental Primitive's Global Activation Status is `Inactive` for all eight Primes (Spark A.6.1.1.1.2.6.2.1.1, Grove A.6.1.1.2.2.6.2.1.1, Keel A.6.1.1.3.2.6.2.1.1, Skybase A.6.1.1.4.2.6.2.1.1, Obex A.6.1.1.5.2.6.2.1.1, Pattern A.6.1.1.6.2.6.2.1.1, Osero A.6.1.1.7.2.6.2.1.1, Launch Agent 7 A.6.1.1.8.2.6.2.1.1), and every Active Instances folder is empty. Nothing to rent in any case: there is no OSRC |
+
+The only inter-Prime risk-capital arrangement the atlas records is Grove renting Spark 50% of the RRC for Spark's USDe/sUSDe positions, and that is a **Junior** rental (A.2.8.2.1.2.9.2) — with the Rental Primitive marked inactive, and Spark's Ethena positions closed since 2025-10 (entry further below).
+
+**Reading:** SRC is fully specified as a loss layer, with an SPJ ratio for each JRC type (A.3.2.2.2.2.2) and a whole origination market, but no Prime can hold any. Every Prime's capital stack is junior capital only. Not checked: the Primes' own TRC Reports, which the atlas does not publish.
+
+---
+
 ## 2026-12-02 · srUSDS (External Senior Risk Capital) is written as live but not deployed
 
 Atlas commit `9c21ea8`. Checked 2026-12-02.
