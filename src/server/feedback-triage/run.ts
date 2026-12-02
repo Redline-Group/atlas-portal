@@ -86,10 +86,7 @@ async function syncBack(deps: TriageDeps, refs: IssueRef[]): Promise<void> {
   }
 }
 
-interface GitHub {
-  issues: IssueApi;
-  refs: IssueRef[];
-}
+type GitHub = { issues: IssueApi; refs: IssueRef[] };
 
 /** The GitHub side, opened and synced back before classify (so a closed cluster is never offered); null when off or unavailable. */
 async function openGitHub(deps: TriageDeps): Promise<GitHub | null> {

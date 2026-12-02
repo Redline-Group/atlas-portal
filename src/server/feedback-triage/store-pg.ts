@@ -23,15 +23,7 @@ const toReport = (r: Row): Report => ({
   clusterId: r.cluster_id,
 });
 
-const toCluster = (r: Row): Cluster => ({
-  id: r.id,
-  title: r.title,
-  summary: r.summary,
-  category: r.category,
-  severity: r.severity,
-  issueNumber: r.issue_number,
-  issueState: r.issue_state,
-});
+const toCluster = (r: Row): Cluster => ({ id: r.id, title: r.title, summary: r.summary, category: r.category, severity: r.severity, issueNumber: r.issue_number, issueState: r.issue_state });
 
 /** The cluster a verdict files under: the one it joins (whose title and summary it rewrites), a new one, or none for spam. */
 async function fileInCluster(tx: typeof sql, v: Verdict): Promise<string | null> {
