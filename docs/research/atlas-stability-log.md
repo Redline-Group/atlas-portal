@@ -6,6 +6,54 @@ Newest entry first.
 
 ---
 
+## 2026-12-02 · Tokenized External Junior Risk Capital (TEJRC) has no contract and no known use
+
+Atlas commit `9c21ea8`.
+
+### 1. What the atlas says
+
+> Tokenized External Junior Risk Capital (TEJRC) · A.3.2.1.2.2.1.1.3 ([link](/atlas?id=6dd3c9c2-414b-4f06-bbc7-944f67e1cd89)) :
+>
+> Tokenized External Junior Risk Capital is capital provided by external capital providers depositing sUSDS into the Tokenized External Junior Risk Capital smart contract, from which Primes can encumber funds. The details of this contract will be specified in a future iteration of the Atlas.
+
+- That is the whole specification. The document has existed since before the first git snapshot (2025-05-28) and was last edited on 2025-08-15 (history of A.3.2.1.2.2.1.1.3), so the contract has been "future iteration" for at least 18 months — the same open-ended deferral as "near term" in the entry below.
+- No address appears in it or anywhere else in the atlas, and the contract has no Instance, Primitive or Agent Artifact entry.
+
+**Left unspecified:** the contract and its address; whether it is one shared contract (the definition says "the … smart contract", singular, A.3.2.1.2.2.1.1.3) or one token per Prime; what "encumber" means and how a Prime does it; how a Prime loss is passed to TEJRC holders; the reward; deposits, withdrawals and lock-ups; and who deploys and administers the contract.
+
+### 2. Yet the rest of the framework already depends on it
+
+TEJRC is wired into operative rules as if it existed:
+
+| Rule | What it does with TEJRC |
+|---|---|
+| EPI ratio · A.3.2.1.2.3.1.1, A.3.2.2.2.2.1 | Caps PEJRC + TEJRC at 1.00× a Prime's IJRC |
+| SPJ values · A.3.2.2.2.2.2 | Sets EPI-acquired TEJRC at **0.50** SRC per unit, SPJ-acquired TEJRC at 0 — a calibrated parameter for a contract that does not exist |
+| Tip JRC · A.3.2.2.2.1.1 | Counts TEJRC in the 10% Tip JRC base |
+| SRC enablement · A.3.2.2.4.4.2 | Lists TEJRC as JRC that can enable rented OSRC |
+| TRC Report · A.2.2.10.1.1.3.2.1.2.3.2 | The report must give, for each TEJRC source, "the identifier of the TEJRC smart contract or facility" — a field no Prime can fill |
+| GovOps validation · A.2.2.10.1.1.3.2.1.3.2.1 | Core GovOps must validate reported TEJRC "by cross-referencing data from the relevant smart contract systems … querying TEJRC pool contracts" — there is nothing to query |
+
+Consequence: every Prime's TEJRC is zero today, and the TRC Definition ([A.3.2.1.2.1](/atlas?id=6f6b25d6-f73c-4733-ba37-12a0a411433c)) says TEJRC commitments "not yet formally codified within the Atlas, cannot contribute towards a Prime's TRC" (A.3.2.1.2.1). So the 0.50 SPJ value and the TEJRC reporting and validation steps are dormant text that will take effect, unrevised, the day a contract is named.
+
+### 3. Nothing on-chain
+
+- No contract named or labelled EJRC/TEJRC turns up in Blockscout's Ethereum search, and none is in Redline's address or liquidity-layer data.
+- Forum research (supplied with this note, not re-checked here) finds TEJRC only as a planned product, with no contract, ticker or launch:
+  - "Sky Ecosystem Entities and the Treasury Management Function", 2025-08-07 ([forum 26985](https://forum.skyeco.com/t/26985)): expert users "buy TEJRC tokens of a specific Prime Agent" and lose principal if that Prime has a loss. That describes one token per Prime, not one shared contract.
+  - "Sky Agent Framework: Protocol Roadmap", 2025-11-13 ([forum 27417](https://forum.skyeco.com/t/27417)): "Tokenized EJRC" is a roadmap item; the user deposits **USDS** and receives an EJRC token. The atlas says **sUSDS** (A.3.2.1.2.2.1.1.3).
+  - BA Labs product update, 2025-07-08 ([forum 26631/15](https://forum.skyeco.com/t/26631/15)): repeats the atlas definition; no contract.
+  - Later mentions up to 2026-07 are atlas edit proposals and vote summaries (for example the SEJRC → PEJRC rename); none announces a deployment.
+- Related tokens, per the same research: srUSDS (the senior pool, A.3.2.1.2.2.2.1.2) still described as in development in May 2026; Tokenized Isolated ESRC is roadmap only; stUSDS is live but funds borrowing against staked SKY, not Prime risk capital.
+
+### Open follow-ups
+
+- [ ] Re-check the forum sources above and record the exact quotes.
+- [ ] Settle USDS vs sUSDS as the deposit asset.
+- [ ] Ask whether the 0.50 SPJ value for TEJRC (A.3.2.2.2.2.2) was ever calibrated against a design, or is a placeholder.
+
+---
+
 ## 2026-12-02 · "Near term" in Perpetual Positions, and whether the Ethena positions exist
 
 Atlas commit `9c21ea8`. Chain read at Ethereum block 26,543,296 (public RPC) and via Blockscout transfer history.
