@@ -6,6 +6,62 @@ Newest entry first.
 
 ---
 
+## 2026-12-02 · Risk Capital penalties are switched off with no end condition
+
+Atlas commit `9c21ea8`. Revisit this before a breach makes it urgent.
+
+### 1. The exemption
+
+> Short-Term Exemption · A.3.2.2.7.2.1.1.7 ([link](/atlas?id=829e886b-0d00-488a-bb27-27f12dae9b3b)) :
+>
+> While the Risk Framework undergoes refinement, penalties for any Prime Agent breaches of Required Risk Capital will be calculated by Core GovOps once the infrastructure is in place to do so. This calculation serves the purposes of system monitoring, data gathering, and framework calibration. However, throughout this interim phase, such calculated penalties will not be formally assessed against Prime Agents, and consequently, Prime Agents will not be required to make payment for these penalties. Notwithstanding this temporary exemption from penalty payment, Prime Agents are expected to maintain a Encumbrance Ratio of less than or equal to 90%. See [A.3.2.2.7.2.1.1.1 - Encumbrance Ratio](5435f680-aaaa-461a-bcae-4056bb8964d9).
+
+- **No end condition.** It lasts "while the Risk Framework undergoes refinement" (A.3.2.2.7.2.1.1.7) — no date, no owner, no test for when refinement is done. A framework is always being refined, so as written it never ends on its own.
+- **Age.** Added 2025-06-07, last edited 2025-11-07 (history of A.3.2.2.7.2.1.1.7): "short-term" has lasted about 18 months.
+- **Even the shadow calculation is conditional.** Core GovOps calculates penalties only "once the infrastructure is in place to do so" (A.3.2.2.7.2.1.1.7), and nothing says whether it is. No published penalty ledger was found; the October 2026 settlement (MSC #14, Soter workbook — not atlas) has no penalty line.
+- **The 90% Encumbrance Ratio is an expectation with no consequence.** Primes "are expected to" stay at or below it (A.3.2.2.7.2.1.1.7), and nothing happens if they do not.
+- **What is suspended is fully built.** Breach severity, length, separate Low and High Severity penalty schedules, and collection from the Prime's SubProxy by Sky Governance are all specified (A.3.2.2.7.2.1.1.2 to A.3.2.2.7.2.1.1.6).
+
+### 2. Every other penalty in the Stability Scope is also waived or unwritten
+
+| Penalty | Atlas | State |
+|---|---|---|
+| Operational Executor Agents, for capital failures of the Primes they supervise | A.3.2.2.7.2.2.1 | "In the near term there are no penalties"; collateral and an "insurer" role are future |
+| Not supplying capital after a methodology or parameter change | A.3.2.2.6.2.2 | No penalties "in the near term" |
+| Minimum Actively Stabilizing Collateral | A.3.3.2.2.2 | No penalties "in the near term"; failures are only reported |
+| Late Risk Capital data | A.3.2.2.5.2.3 | Monetary penalties "must be developed" in the future |
+| Failing to maintain an Agent Artifact | A.1.14.2.10.3 | "will be specified in a future iteration of the Atlas" |
+
+The only enforcement left is non-monetary: Operational GovOps must reduce a Prime's Allocation Conduit exposure for late data (A.3.2.2.5.2.3), and when a Prime does not work in good faith to supply capital after a methodology change (A.3.2.2.6.2.2). Beyond that, Root Control by Executive Vote (A.1.14.1.6).
+
+So "agents are exempt from any penalties" holds within the Stability Scope. Outside it some penalties are live, for example a Prime Spell Security Incident (A.1.10.2.3.2.2.1.3.4) and the Token Launch Penalty (A.2.8.2.2.2.7.1.2).
+
+### 3. Other parts of the atlas read as if penalties apply
+
+- The Monthly Settlement Cycle lists "the calculation and application of retroactive penalties" as step 6 of every cycle (A.2.4.1.1).
+- TRC Report validation ends in "Finalized Determination Of TRC Position And Penalties", where undetected shortfalls are "assessed and applied retroactively" (A.2.2.10.1.1.3.2.1.3.3).
+- None of these points to the exemption. A reader of the Support Scope alone would conclude penalties are in force.
+- Open question: may breaches during the exemption be charged retroactively once it ends? A.2.2.10.1.1.3.2.1.3.3 allows retroactive assessment; A.3.2.2.7.2.1.1.7 says interim penalties "will not be formally assessed". The atlas does not reconcile the two.
+
+### 4. Why fix it before it is needed
+
+- Once a real breach happens, turning penalties on becomes a decision about one named Prime, so it is much harder to make neutrally.
+- Prime capital stacks are junior-only (entry below: no Senior Risk Capital, TEJRC or srUSDS in use), so the loss layer the penalties protect is thinner than the framework assumes.
+
+**A possible edit:** replace the open-ended clause with
+- a dated sunset, or an objective trigger (for example, the OVRC infrastructure live plus N consecutive cycles of published shadow penalties);
+- Core GovOps publishing the shadow-penalty calculation every Monthly Settlement Cycle (today it is only calculated, A.3.2.2.7.2.1.1.7);
+- an explicit answer on whether breaches during the exemption are chargeable later;
+- the same treatment for the other near-term waivers in the table above;
+- a pointer to the exemption from A.2.4.1.1 and A.2.2.10.1.1.3.2.1.3.3.
+
+### Open follow-ups
+
+- [ ] Find out whether Core GovOps has the infrastructure in place and publishes shadow penalties anywhere (forum MSC posts).
+- [ ] Check whether any Prime has run above the 90% Encumbrance Ratio.
+
+---
+
 ## 2026-12-02 · No Senior Risk Capital of any kind is in use
 
 Atlas commit `9c21ea8`. Question asked: what is an example of Senior Risk Capital actually in use today? None found. The atlas names three routes to it (A.3.2.1.2.2.2) and each is closed:
