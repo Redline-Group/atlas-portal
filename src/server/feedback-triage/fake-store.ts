@@ -73,6 +73,6 @@ export class FakeStore implements TriageStore {
 
   async closeCluster(id: string) {
     this.cluster(id).issueState = "closed";
-    for (const r of this.membersOf(id)) r.status = "closed";
+    for (const r of this.membersOf(id)) Object.assign(r, r.status === "triaged" ? { status: "new", clusterId: null } : { status: "closed" });
   }
 }

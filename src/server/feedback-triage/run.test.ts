@@ -163,6 +163,36 @@ describe("runTriage", () => {
     expect(f.reports[0].status).toBe("triaged");
   });
 
+  test("a report triaged into a cluster whose issue closed unseen is filed afresh", async () => {
+    const f = new FakeStore([report("a", "one")]);
+    const gh = fakeIssues();
+    await runTriage(deps(f, [{ category: "bug" }], gh.api));
+    gh.all[0].state = "closed";
+    f.reports.push(report("bb", "one again"));
+    const down = { ...gh.api, listFeedbackIssues: async () => Promise.reject(new Error("timeout")) };
+    await runTriage(deps(f, [{ category: "bug", duplicate_of: "FIRST" }], down));
+    expect(f.reports[1].status).toBe("triaged");
+    await runTriage(deps(f, [{ category: "bug" }], gh.api));
+    expect(f.reports.map((r) => r.status)).toEqual(["closed", "issued"]);
+    expect(f.reports[1].clusterId).not.toBe(f.reports[0].clusterId);
+  });
+
+  test("one rejected issue does not hold back the others", async () => {
+    const f = new FakeStore([report("a", "one", "2026-11-01T00:00:00Z"), report("bb", "two", "2026-11-02T00:00:00Z")]);
+    const gh = fakeIssues();
+    const create = gh.api.create;
+    let first = true;
+    gh.api.create = async (t, b, l) => {
+      if (first) {
+        first = false;
+        throw new Error("422");
+      }
+      return create(t, b, l);
+    };
+    await runTriage(deps(f, [{ category: "bug" }, { category: "ux" }], gh.api));
+    expect(f.reports.map((r) => r.status)).toEqual(["triaged", "issued"]);
+  });
+
   test("dry run writes nothing", async () => {
     const f = new FakeStore([report("a", "x")]);
     const gh = fakeIssues();

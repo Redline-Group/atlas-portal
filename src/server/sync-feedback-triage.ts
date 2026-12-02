@@ -72,7 +72,7 @@ function realDeps(dryRun: boolean): TriageDeps {
     complete,
     openIssues: issueOpener(),
     model: MODEL,
-    perRun: count("FEEDBACK_TRIAGE_PER_RUN", env.FEEDBACK_TRIAGE_PER_RUN, 20),
+    perRun: Math.floor(count("FEEDBACK_TRIAGE_PER_RUN", env.FEEDBACK_TRIAGE_PER_RUN, 20)),
     monthlyUsd: count("FEEDBACK_TRIAGE_MONTHLY_USD", env.FEEDBACK_TRIAGE_MONTHLY_USD, 1),
     reserveUsd: count("FEEDBACK_TRIAGE_RESERVE_USD", env.FEEDBACK_TRIAGE_RESERVE_USD, 0.01),
     dryRun,

@@ -129,7 +129,12 @@ async function publishPass(deps: TriageDeps, { issues, refs }: GitHub): Promise<
   // Labels go on at create only; an update never sends them.
   const creating = dirty.filter((d) => !d.cluster.issueNumber && !byCluster.has(d.cluster.id));
   if (creating.length) await issues.ensureLabels([...new Set(creating.flatMap((d) => labelsFor(d.cluster)))]);
-  for (const { cluster, members } of dirty) await publish(deps, issues, cluster, members, byCluster.get(cluster.id) ?? null);
+  for (const { cluster, members } of dirty) {
+    // One rejected issue must not hold back the clusters behind it.
+    await publish(deps, issues, cluster, members, byCluster.get(cluster.id) ?? null).catch((e: Error) =>
+      deps.log(`feedback-triage: publishing cluster ${cluster.id} failed: ${e.message}`),
+    );
+  }
 }
 
 export async function runTriage(deps: TriageDeps): Promise<void> {

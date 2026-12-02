@@ -4,7 +4,7 @@
 
 ## The pass (`run.ts`)
 
-1. **Sync back** (first, so a closed cluster is never offered for dedupe), from the list of **open** `feedback`-labelled issues: an issued cluster whose issue is not in it moves with its members to `closed`, and a recurrence then opens a new issue. A closed cluster whose issue is back in the list moves to open and `triaged`, and its body is re-rendered. Removing the `feedback` label by hand therefore reads as closing the issue. A listing that would be cut short (`MAX_PAGES`, `github.ts`) throws instead.
+1. **Sync back** (first, so a closed cluster is never offered for dedupe), from the list of **open** `feedback`-labelled issues: an issued cluster whose issue is not in it moves to `closed` with its published members; a member never published (triaged while GitHub was unreachable) goes back to `new` to be filed afresh. A recurrence then opens a new issue. A closed cluster whose issue is back in the list moves to open and `triaged`, and its body is re-rendered. Removing the `feedback` label by hand therefore reads as closing the issue. A listing that would be cut short (`MAX_PAGES`, `github.ts`) throws instead.
 2. **Classify**: one request per `status='new'` report (`FEEDBACK_TRIAGE_MODEL`, a flash-tier model, about $0.001 each). The request carries the report and the open clusters (`prompt.ts`). The reply sets the category, severity, `duplicate_of` and a title and summary. A report that joins a cluster rewrites that cluster's title and summary.
 3. **Issue**: each cluster whose issue is behind (`dirty`) gets one issue opened or edited. The body is rendered by `issue-body.ts`: the summary first, then every member report verbatim. The earliest member becomes `issued` and the rest `duplicate`.
 

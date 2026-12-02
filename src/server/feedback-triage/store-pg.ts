@@ -99,6 +99,8 @@ export const realStore: TriageStore = {
   async closeCluster(clusterId) {
     await sql.begin(async (tx) => {
       await tx`UPDATE feedback_cluster SET issue_state = 'closed', updated_at = now() WHERE id = ${clusterId}::uuid`;
+      // A member never published in the issue goes back to new, to be filed afresh.
+      await tx`UPDATE feedback SET status = 'new', cluster_id = NULL WHERE cluster_id = ${clusterId}::uuid AND status = 'triaged'`;
       await tx`UPDATE feedback SET status = 'closed' WHERE cluster_id = ${clusterId}::uuid AND status IN ${LIVE}`;
     });
   },
