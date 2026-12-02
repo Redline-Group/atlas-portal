@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS feedback_cluster (
   updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- category, severity, triaged_at, triage_model and triage_cost are kept for
+-- querying and auditing feedback in SQL; the pass itself reads the cluster's copy.
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS category     TEXT;
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS severity     TEXT;
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS cluster_id   UUID REFERENCES feedback_cluster(id) ON DELETE SET NULL;

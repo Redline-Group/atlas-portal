@@ -12,7 +12,6 @@ const cluster: Cluster = {
   severity: "high",
   issueNumber: null,
   issueState: null,
-  dirty: true,
 };
 
 describe("issueBody", () => {

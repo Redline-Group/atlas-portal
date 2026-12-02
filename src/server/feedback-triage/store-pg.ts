@@ -1,10 +1,13 @@
 // Postgres side of the triage pass (migrations 019 and 053). Follows the
 // postgres-jsonb skill: jsonb columns arrive decoded, timestamps are read as ::text.
 import { sql } from "../db.ts";
-import type { Cluster, Report, TriageStore, Verdict } from "./types.ts";
+import { LIVE_STATUSES, type Cluster, type Report, type TriageStore, type Verdict } from "./types.ts";
 
-// Column lists are repeated in each query: Bun.sql fragments are not nested anywhere in this codebase.
 type Row = Record<string, any>;
+
+const REPORT_COLS = sql`f.id::text AS id, f.created_at::text AS created_at, f.message, f.url, f.node_id, f.app_commit, f.atlas_commit, f.user_agent, f.console, f.status, f.cluster_id::text AS cluster_id`;
+const CLUSTER_COLS = sql`id::text AS id, title, summary, category, severity, issue_number, issue_state`;
+const LIVE = sql(LIVE_STATUSES as unknown as string[]);
 
 const toReport = (r: Row): Report => ({
   id: r.id,
@@ -28,10 +31,7 @@ const toCluster = (r: Row): Cluster => ({
   severity: r.severity,
   issueNumber: r.issue_number,
   issueState: r.issue_state,
-  dirty: r.dirty,
 });
-
-const REPORT_STATES = ["triaged", "issued", "duplicate"];
 
 /** The cluster a verdict files under: the one it joins (whose title and summary it rewrites), a new one, or none for spam. */
 async function fileInCluster(tx: typeof sql, v: Verdict): Promise<string | null> {
@@ -51,12 +51,12 @@ async function fileInCluster(tx: typeof sql, v: Verdict): Promise<string | null>
 
 export const realStore: TriageStore = {
   async newReports(limit) {
-    const rows = (await sql`SELECT id::text AS id, created_at::text AS created_at, message, url, node_id, app_commit, atlas_commit, user_agent, console, status, cluster_id::text AS cluster_id FROM feedback WHERE status = 'new' ORDER BY created_at LIMIT ${limit}`) as Row[];
+    const rows = (await sql`SELECT ${REPORT_COLS} FROM feedback f WHERE f.status = 'new' ORDER BY f.created_at LIMIT ${limit}`) as Row[];
     return rows.map(toReport);
   },
   async openClusters() {
     const rows = (await sql`
-      SELECT id::text AS id, title, summary, category, severity, issue_number, issue_state, dirty FROM feedback_cluster
+      SELECT ${CLUSTER_COLS} FROM feedback_cluster
       WHERE issue_state IS DISTINCT FROM 'closed' ORDER BY updated_at DESC LIMIT 200`) as Row[];
     return rows.map(toCluster);
   },
@@ -64,23 +64,25 @@ export const realStore: TriageStore = {
     return sql.begin(async (tx) => {
       // The row first: a row whose status is not new gets nothing written, not even a cluster.
       const claimed = (await tx`SELECT 1 FROM feedback WHERE id = ${report.id}::uuid AND status = 'new' FOR UPDATE`) as Row[];
-      if (claimed.length === 0) return undefined;
+      if (claimed.length === 0) return { written: false as const };
       const clusterId = await fileInCluster(tx, v);
       await tx`
         UPDATE feedback SET category = ${v.category}, severity = ${v.severity}, cluster_id = ${clusterId}::uuid,
           status = ${v.category === "spam" ? "spam" : "triaged"}, triaged_at = now(),
           triage_model = ${model}, triage_cost = ${cost}
-        WHERE id = ${report.id}::uuid AND status = 'new'`;
-      return clusterId;
+        WHERE id = ${report.id}::uuid`;
+      return { written: true as const, clusterId };
     });
   },
   async dirtyClusters() {
-    const clusters = ((await sql`SELECT id::text AS id, title, summary, category, severity, issue_number, issue_state, dirty FROM feedback_cluster WHERE dirty AND issue_state IS DISTINCT FROM 'closed'`) as Row[]).map(toCluster);
-    const members = async (id: string) =>
-      ((await sql`
-        SELECT id::text AS id, created_at::text AS created_at, message, url, node_id, app_commit, atlas_commit, user_agent, console, status, cluster_id::text AS cluster_id FROM feedback
-        WHERE cluster_id = ${id}::uuid AND status IN ${sql(REPORT_STATES)} ORDER BY created_at`) as Row[]).map(toReport);
-    return Promise.all(clusters.map(async (cluster) => ({ cluster, members: await members(cluster.id) })));
+    const clusters = ((await sql`
+      SELECT ${CLUSTER_COLS} FROM feedback_cluster WHERE dirty AND issue_state IS DISTINCT FROM 'closed'`) as Row[]).map(toCluster);
+    if (clusters.length === 0) return [];
+    const members = ((await sql`
+      SELECT ${REPORT_COLS} FROM feedback f JOIN feedback_cluster c ON c.id = f.cluster_id
+      WHERE c.dirty AND c.issue_state IS DISTINCT FROM 'closed' AND f.status IN ${LIVE}
+      ORDER BY f.created_at`) as Row[]).map(toReport);
+    return clusters.map((cluster) => ({ cluster, members: members.filter((m) => m.clusterId === cluster.id) }));
   },
   async markIssued(clusterId, issueNumber) {
     await sql.begin(async (tx) => {
@@ -91,13 +93,13 @@ export const realStore: TriageStore = {
       await tx`
         UPDATE feedback f SET status = CASE WHEN f.id = first.id THEN 'issued' ELSE 'duplicate' END
         FROM (SELECT id FROM feedback WHERE cluster_id = ${clusterId}::uuid ORDER BY created_at LIMIT 1) first
-        WHERE f.cluster_id = ${clusterId}::uuid AND f.status IN ${sql(REPORT_STATES)}`;
+        WHERE f.cluster_id = ${clusterId}::uuid AND f.status IN ${LIVE}`;
     });
   },
   async closeCluster(clusterId) {
     await sql.begin(async (tx) => {
       await tx`UPDATE feedback_cluster SET issue_state = 'closed', updated_at = now() WHERE id = ${clusterId}::uuid`;
-      await tx`UPDATE feedback SET status = 'closed' WHERE cluster_id = ${clusterId}::uuid AND status IN ${sql(REPORT_STATES)}`;
+      await tx`UPDATE feedback SET status = 'closed' WHERE cluster_id = ${clusterId}::uuid AND status IN ${LIVE}`;
     });
   },
   async reopenCluster(clusterId) {
@@ -107,8 +109,7 @@ export const realStore: TriageStore = {
     });
   },
   async issuedClusters() {
-    const rows = (await sql`SELECT id::text AS id, title, summary, category, severity, issue_number, issue_state, dirty FROM feedback_cluster WHERE issue_number IS NOT NULL`) as Row[];
-    return rows.map(toCluster);
+    return ((await sql`SELECT ${CLUSTER_COLS} FROM feedback_cluster WHERE issue_number IS NOT NULL`) as Row[]).map(toCluster);
   },
   async recordFailure(reportId, max) {
     const rows = (await sql`

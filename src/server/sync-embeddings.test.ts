@@ -52,7 +52,7 @@ let unsafeCalls: UnsafeCall[] = [];
 let ended = false;
 let begins = 0;
 // Advisory-lock recording. lockFree=false simulates another reconcile already
-// holding EMBED_LOCK_KEY; reserveThrows simulates a pool that cannot hand out a
+// holding LOCK_KEYS.embeddings; reserveThrows simulates a pool that cannot hand out a
 // dedicated connection at all (the fail-OPEN path).
 let lockFree = true;
 let reserveThrows = false;
@@ -210,7 +210,7 @@ describe("batchSizeFromEnv", () => {
 
 // A hung provider socket is the one way this reconcile stops making progress
 // without failing — a fetch that never returns never throws, so withRetry never
-// sees it — and under EMBED_LOCK_KEY that also stands every worker tick down.
+// sees it — and under LOCK_KEYS.embeddings that also stands every worker tick down.
 // The ceiling is what makes the lock holder always finish or throw.
 describe("embedTimeoutFromEnv", () => {
   it("reads EMBED_REQUEST_TIMEOUT_MS from the given env", () => {

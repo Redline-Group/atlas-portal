@@ -36,19 +36,22 @@ export async function installationToken(appId: string, key: string, repo: string
   return minted.token as string;
 }
 
-async function listAll(f: Fetch, token: string, repo: string): Promise<IssueRef[]> {
+// Open issues only: an issued cluster missing from this list reads as closed, so
+// a listing cut short must throw rather than return part of the set.
+const MAX_PAGES = 20;
+async function listOpen(f: Fetch, token: string, repo: string): Promise<IssueRef[]> {
   const out: IssueRef[] = [];
-  for (let page = 1; page <= 20; page++) {
-    const rows = (await call(f, token, "GET", `/repos/${repo}/issues?labels=${LABEL}&state=all&per_page=100&page=${page}`)) as any[];
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const rows = (await call(f, token, "GET", `/repos/${repo}/issues?labels=${LABEL}&state=open&per_page=100&page=${page}`)) as any[];
     for (const r of rows) if (!r.pull_request) out.push({ number: r.number, state: r.state, body: r.body ?? "" });
-    if (rows.length < 100) break;
+    if (rows.length < 100) return out;
   }
-  return out;
+  throw new Error(`more than ${MAX_PAGES * 100} open feedback issues; refusing a partial listing`);
 }
 
 export function githubIssues(token: string, repo: string, f: Fetch = politeFetch): IssueApi {
   return {
-    listFeedbackIssues: () => listAll(f, token, repo),
+    listFeedbackIssues: () => listOpen(f, token, repo),
     async ensureLabels(names) {
       for (const name of names) {
         // 422 means the label exists already.

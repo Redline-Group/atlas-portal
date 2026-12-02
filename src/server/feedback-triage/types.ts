@@ -9,10 +9,8 @@ export type Severity = (typeof SEVERITIES)[number];
 /** Values of feedback.status. Only `new` rows are read by the classify pass. */
 export type FeedbackStatus = "new" | "triaged" | "issued" | "duplicate" | "spam" | "closed" | "unparsed";
 
-export interface ConsoleEntry {
-  level: string;
-  text: string;
-}
+/** The statuses of a report that still belongs to its cluster's issue. */
+export const LIVE_STATUSES = ["triaged", "issued", "duplicate"] as const satisfies readonly FeedbackStatus[];
 
 export interface Report {
   id: string;
@@ -23,7 +21,7 @@ export interface Report {
   appCommit: string | null;
   atlasCommit: string | null;
   userAgent: string | null;
-  console: ConsoleEntry[];
+  console: { level: string; text: string }[];
   status: FeedbackStatus;
   clusterId: string | null;
 }
@@ -36,7 +34,6 @@ export interface Cluster {
   severity: Severity;
   issueNumber: number | null;
   issueState: "open" | "closed" | null;
-  dirty: boolean;
 }
 
 /** What one model reply decides for one report. */
@@ -48,11 +45,13 @@ export interface Verdict {
   summary: string;
 }
 
+export type ApplyResult = { written: false } | { written: true; clusterId: string | null };
+
 export interface TriageStore {
   newReports(limit: number): Promise<Report[]>;
   openClusters(): Promise<Cluster[]>;
-  /** Files the report: joins `verdict.duplicateOf`, or a new cluster when it is null. Returns the cluster id (null for spam), or undefined when the row is not `new` (then nothing is written). */
-  applyVerdict(report: Report, verdict: Verdict, model: string, cost: number | null): Promise<string | null | undefined>;
+  /** Files the report: joins `verdict.duplicateOf`, or a new cluster when it is null (none for spam). Writes nothing when the row is not `new`. */
+  applyVerdict(report: Report, verdict: Verdict, model: string, cost: number | null): Promise<ApplyResult>;
   /** Counts one unusable reply; at `max` the row is parked as `unparsed`. Returns whether it was parked. */
   recordFailure(reportId: string, max: number): Promise<boolean>;
   dirtyClusters(): Promise<{ cluster: Cluster; members: Report[] }[]>;
@@ -79,7 +78,7 @@ export interface IssueRef {
 }
 
 export interface IssueApi {
-  /** Every issue carrying the feedback label, open and closed. */
+  /** Every open issue carrying the feedback label. */
   listFeedbackIssues(): Promise<IssueRef[]>;
   ensureLabels(names: string[]): Promise<void>;
   create(title: string, body: string, labels: string[]): Promise<number>;
@@ -89,8 +88,8 @@ export interface IssueApi {
 export interface TriageDeps {
   store: TriageStore;
   complete(system: string, user: string): Promise<Completion>;
-  /** Null when no GitHub App is configured: reports are triaged but no issue is opened. */
-  issues: IssueApi | null;
+  /** Opens the GitHub side when a run reaches it; null when no App is configured (reports are triaged, no issue is opened). */
+  openIssues: (() => Promise<IssueApi>) | null;
   model: string;
   perRun: number;
   monthlyUsd: number;

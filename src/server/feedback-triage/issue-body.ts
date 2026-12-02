@@ -3,22 +3,23 @@
 //
 // No rendered text may contain a live "@claude": the issue is opened by an App
 // claude.yml allow-lists, so a mention would start a fix run nobody asked for.
-// Every "@" from a report or the model gets a zero-width space after it.
+// issueTitle and issueBody defang their whole output once: every "@" before a
+// word character gets a zero-width space after it, whatever field it came from.
 import type { Cluster, Report } from "./types.ts";
 
 export const LABEL = "feedback";
 export const labelsFor = (c: Cluster) => [LABEL, `feedback:${c.category}`, `severity:${c.severity}`];
 
-export const marker = (clusterId: string) => `<!-- feedback-cluster:${clusterId} -->`;
+const marker = (clusterId: string) => `<!-- feedback-cluster:${clusterId} -->`;
 const MARKER_RE = /<!-- feedback-cluster:([0-9a-f-]{36}) -->/;
 export const clusterIdIn = (body: string): string | null => body.match(MARKER_RE)?.[1] ?? null;
 
-export const defang = (s: string) => s.replace(/@(?=\w)/g, "@\u200b");
+const defang = (s: string) => s.replace(/@(?=\w)/g, "@\u200b");
 
 // Client-supplied and model-written text never renders as markdown or HTML: a
 // public issue posted as the org's bot must not carry injected links or images.
-const inlineCode = (s: string) => `\`${defang(s).replace(/`/g, "'").replace(/\s+/g, " ")}\``;
-export const escapeMd = (s: string) => defang(s).replace(/[\\`*_{}[\]()<>#+!|~-]/g, "\\$&");
+const inlineCode = (s: string) => `\`${s.replace(/`/g, "'").replace(/\s+/g, " ")}\``;
+const escapeMd = (s: string) => s.replace(/[\\`*_{}[\]()<>#+!|~-]/g, "\\$&");
 
 /** A fence longer than any backtick run inside, so a report cannot close it. */
 function fenced(s: string): string {
@@ -41,11 +42,11 @@ function context(r: Report): string {
 }
 
 function reportSection(r: Report, i: number, total: number): string {
-  const parts = [`### Report ${i + 1} of ${total}`, context(r), "", fenced(defang(r.message))];
+  const parts = [`### Report ${i + 1} of ${total}`, context(r), "", fenced(r.message)];
   const tail = r.console.slice(-15);
   if (tail.length) {
     const lines = tail.map((e) => `[${e.level}] ${e.text}`).join("\n");
-    parts.push("", "<details><summary>Console</summary>", "", fenced(defang(lines)), "", "</details>");
+    parts.push("", "<details><summary>Console</summary>", "", fenced(lines), "", "</details>");
   }
   return parts.join("\n");
 }
@@ -71,7 +72,7 @@ export function issueBody(c: Cluster, members: Report[]): string {
     "_To ask for a fix proposal, comment with an at-mention of claude and what you want (for example: \"propose a fix\")._",
   ];
   const sections = fitSections(members.map((r, i) => reportSection(r, i, members.length)), members);
-  return [...head, ...sections, "", ...foot].join("\n");
+  return defang([...head, ...sections, "", ...foot].join("\n"));
 }
 
 // GitHub refuses a body over 65,536 characters; the newest reports are dropped first, by id.
