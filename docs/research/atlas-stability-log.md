@@ -6,6 +6,158 @@ Newest entry first.
 
 ---
 
+## 2026-12-04 · Demand Absorption Buffer: a requirement with no monitor and no penalty
+
+Atlas commit `ff0f506`.
+
+### 1. What the atlas says
+
+Minimum Demand Absorption Buffer · A.3.3.2.3 ([link](/atlas?id=1e129119-a2ce-4978-b235-c50f2a1c5e2e)) :
+
+> Every Prime Agent must maintain a Demand Absorption Buffer equal to 25% of their required Actively Stabilizing Collateral.
+
+Penalties For Failing To Satisfy Demand Absorption Buffer Requirement · A.3.3.2.3.2 ([link](/atlas?id=eabe411c-6325-4732-8615-8fb9f2037945)) :
+
+> Penalties for failing to maintain the Minimum Demand Absorption Buffer will be specified in a future iteration of the Asset Liability Management framework.
+
+- In effect the requirement is 25% of 5%, so 1.25% of each Prime's Collateral Portfolio (A.3.3.2.3, A.3.3.2.2).
+- What counts (A.3.3.2.3.1): USDS for sale at no more than 1.001 USD; USDS or DAI in PSMs; or "autonomous systems that generate USDS dynamically through the allocation as needed".
+- The penalty clause is flagged as a placeholder: its content is not yet specified (A.3.3.2.3.2).
+- **Age.** The clause predates the atlas's git history: it first appeared between Atlas v2 genesis (2024-09-02) and the first git snapshot (2025-05-28), per the history of A.3.3.2.3.2. Its text has not changed since, so "a future iteration" has been pending for at least 18 months and perhaps more than two years.
+
+### 2. Is there a monitor? Not in the atlas
+
+The Demand Absorption Buffer subtree is only these three documents (A.3.3.2.3, A.3.3.2.3.1, A.3.3.2.3.2). Unlike its two neighbours, nobody is assigned to check it:
+
+| Requirement | Who checks it | Atlas |
+|---|---|---|
+| Risk Capital | Core GovOps, every Settlement Cycle | A.3.2.2.7.1 |
+| Minimum ASC | The Core Council Risk Advisor builds a detection tool; violations reported within 24h | A.3.3.2.2.2.1 |
+| Demand Absorption Buffer | **Nobody named** | A.3.3.2.3 subtree |
+
+- The ASC tool (A.3.3.2.2.2.1) detects failures to keep the *Minimum Actively Stabilizing Collateral*. The DAB is a subset of ASC (A.3.3.2.3.1), but a Prime can meet the ASC minimum entirely with non-DAB assets, so that tool does not cover the DAB by its own terms.
+- Outside the atlas, I found no public DAB monitor: no line in Soter's MSC workbooks, nothing on the Sky forum MSC posts I checked, nothing in this repo.
+
+### 3. Could one be built? Mostly from the chain
+
+- **USDS/DAI in PSMs** and **USDS held for sale** are on-chain balances of a Prime's ALM proxy.
+- **"Autonomous systems that generate USDS dynamically"** (A.3.3.2.3.1) best matches a Prime's live USDS mint rate limit. That is on-chain too (Redline already reads every PAU's limits).
+  - Example: Keel's Ethereum `LIMIT_USDS_MINT` has a 10,000 USDS ceiling and refills 5,000 per day (read 2026-12-04 from rate-limits contract `0x65e7b39e508944f7c4278d3e4580f84eb20b26a7`; set in tx `0x0af39af5…b2e3`).
+  - That is a few thousand dollars of "dynamic" buffer.
+- **The denominator** (Collateral Portfolio) is off-chain. Soter's settlement workbooks are the closest public source.
+- **Gap in the definition:** the atlas does not say whether unused mint headroom counts at its full value or needs some backing. That decides whether most Primes trivially comply.
+
+### 4. How would the ecosystem know a monitor exists?
+
+Today it would not:
+- **The ASC tool has no published output.** Its reports go to five named parties privately (A.3.3.2.2.2.1), and the atlas has no Active Data, URL or registry entry for the tool.
+- **The same would hold for a DAB monitor** unless the atlas names it.
+
+The pattern elsewhere in the atlas is an Active Data document that lists the live instance (address, URL, responsible party), so a monitor's existence becomes an atlas fact that can be audited.
+
+### 5. When to switch penalties on
+
+The usual sequence, and where each of the three stands:
+
+| Step | Risk Capital | Minimum ASC | DAB |
+|---|---|---|---|
+| Rule written | yes (A.3.2.2) | yes (A.3.3.2.2) | yes (A.3.3.2.3) |
+| Measurement method defined | yes | yes | partly (§3 gap) |
+| Monitor assigned | yes (A.3.2.2.7.1) | yes (A.3.3.2.2.2.1) | **no** |
+| Monitor public | no | no | no |
+| Penalty specified | yes, suspended (A.3.2.2.7.2.1.1.7) | no (A.3.3.2.2.2) | no (A.3.3.2.3.2) |
+
+**A possible trigger for this and its neighbours:** penalties start after the monitor's output has been published for N consecutive Monthly Settlement Cycles with a stated compliance baseline. Grace periods and cure windows would be written in advance, before any Prime is in breach. This gives Primes notice, tests the monitor on real data, and keeps the decision away from any one named Prime (see the Risk Capital entry below).
+
+**A possible edit:**
+- a DAB monitoring clause, assigning someone (the Core Council Risk Advisor's ASC tool is the natural home) to measure DAB each cycle;
+- a clarification of how mint headroom counts toward the DAB;
+- an Active Data entry naming the monitor and where its results are published;
+- a dated or triggered sunset for "a future iteration".
+
+### Open follow-ups
+
+- [ ] Ask whether the Core Council Risk Advisor's ASC tool (A.3.3.2.2.2.1) also measures DAB, and whether either has any output.
+- [ ] Compute each Prime's DAB from chain data (PSM balances and mint headroom) against 1.25% of its Collateral Portfolio from the latest MSC workbook.
+
+---
+
+## 2026-12-04 · Minimum Actively Stabilizing Collateral: no penalty, an unverifiable detection tool, an untested Keel exemption
+
+Atlas commit `ff0f506`.
+
+### 1. The detection tool
+
+Penalties For Failing To Satisfy Actively Stabilizing Collateral Requirement · A.3.3.2.2.2 ([link](/atlas?id=51de8003-cdf3-4f86-93a1-1cc3424f299e)) :
+
+> In the near term there will be no penalties for Prime Agents for failing to maintain the Minimum Actively Stabilizing Collateral. Instead, failures to maintain the Minimum Actively Stabilizing Collateral will be detected and reported as specified in A.3.3.2.2.2.1 - Reporting Of Failures To Satisfy Actively Stabilizing Collateral Requirement.
+
+Reporting Of Failures To Satisfy Actively Stabilizing Collateral Requirement · A.3.3.2.2.2.1 ([link](/atlas?id=b74ba49a-de9e-4c4c-866c-b04d9dd208f7)) :
+
+> In the near term, the Core Council Risk Advisor must develop a tool to automatically detect and report failures by Prime Agents to maintain the Minimum Actively Stabilizing Collateral. Each violation by a Prime Agent must be reported within 24 hours to the following parties: [the Core Facilitator; Core GovOps; the Operational Facilitator for the Prime Agent; Operational GovOps for the Prime Agent; and the Prime Agent.]
+
+- **Has it been built? Unknown, and not checkable from outside.**
+  - The duty is to "develop" the tool (A.3.3.2.2.2.1). It has no deadline and no clause saying it must run.
+  - All five recipients are insiders, and nothing is published.
+  - Searched: Soter's settlement-cycle code and MSC workbooks (no stabilizing-collateral check), the msc-dashboard, the Sky forum MSC posts and this repo. Nothing found.
+- **The intent to run it is clear from the text.** A "24 hours" reporting window (A.3.3.2.2.2.1) only makes sense for a tool that is running. Reading "develop" as "develop and operate" is reasonable, but the atlas should say so.
+- **Age.** A.3.3.2.2.2.1 was added 2025-10-31, about 13 months ago, the same day as the Keel exemption below.
+
+### 2. The Keel exemption
+
+Near Term Exemption For Keel · A.3.3.2.2.3 ([link](/atlas?id=864611dd-38cd-493e-b594-a85610a9c63e)) :
+
+> In the near term, due to limitations in the infrastructure on Solana, Keel is exempt from the requirement to maintain the Minimum Actively Stabilizing Collateral. This exemption will be removed in a future iteration of the Asset Liability Management Framework.
+
+- **Scope vs reason.**
+  - The reason given is Solana (A.3.3.2.2.3), but the exemption covers all of Keel.
+  - Keel also has an Ethereum monolithic ALM: controller `0xef26bdc34f35669c235345aef24a251b1ee80ef3`, proxy `0xa5139956ec99ae2e51ea39d0b57c42b6d8db0758`.
+- **In practice the gap is small today.** Keel's Ethereum deployment acts as a bridge to Solana (on-chain, read 2026-12-04):
+  - The proxy holds about 1.51 USDS and 1 USDC.
+  - The USDS mint limit is 10,000.
+  - The large limits are routes to Solana: CCTP domain 5 and LayerZero endpoint 30168, 100M each, plus a 100M sUSDS deposit and a 100M USDS→USDC swap.
+- **Still worth tightening:**
+  - Nothing names the "limitations", so nobody can test whether they are gone.
+  - Keel's Solana controller now carries USDS, USDC and USDT limits (25M ceilings, 10M/day refill).
+  - Whether that is enough to hold ASC on Solana is exactly the question the exemption should answer, and it does not say what would (A.3.3.2.2.3).
+- **Settlement context (Soter workbook, not atlas):** Keel's October 2026 cycle is "demand only": To Sky 0, supply kept 0, agent rate 34,033.81 USDS (MSC #14). The ASC incentive below would therefore pay Keel nothing even without the exemption.
+
+### 3. Incentive, not penalty
+
+- **What is paid.** Incentive = Eligible ASC × (Base Rate − SOFR), per block, paid monthly through the Monthly Settlement Cycle (A.3.3.2.2.4.1, A.3.3.2.2.4.2).
+- **The cap.** Eligible ASC is the lesser of the Prime's ASC and its Minimum ASC (A.3.3.2.2.4.1.1).
+  - So nothing is earned above 5%.
+  - A Prime below 5% simply earns less. Missing the minimum costs only the forgone incentive on the shortfall.
+- **No penalty in either direction.**
+  - Penalties for falling short are off (A.3.3.2.2.2).
+  - The Low Yield ASC Penalty for holding too much low-yield ASC (A.2.4.1.2.2.1.1.2.3.2) sits under Stage 1 Simplified P&L. Stage 1 covered 2025-07-01 to 2025-10-31 (A.2.4.1.2.2.1.2).
+  - Stage 2 runs from 2025-11-01 without the Simplified P&L (A.2.4.1.2.2.2.1, A.2.4.1.2.2.2.2), so that penalty no longer applies either.
+- **The sign can flip.** SOFR is the NY Fed rate (A.3.3.2.2.4.1.3). Whenever Base Rate is below SOFR the formula yields a negative "incentive", and the atlas does not say whether that is floored at zero or charged.
+- **Not visible in settlement.** I found no ASC-incentive line in Soter's MSC workbooks. Whether it is paid, netted or not yet implemented is unknown.
+
+### 4. Is it time to re-evaluate?
+
+Arguments that it is:
+- The detection tool (A.3.3.2.2.2.1) should exist by now (13 months), so a compliance record should exist. If it does not, that is itself the finding.
+- An incentive capped at the minimum rewards hitting 5% but gives no reason to stay there in stress, which is when ASC matters.
+- The Low Yield ASC Penalty's lapse with Stage 1 removed the only consequence tied to ASC. It may have been unintended: nothing in Stage 2 replaces it.
+- It is the same open-ended "near term" pattern as the Risk Capital waiver below. Turning penalties on is easier before anyone is in breach.
+
+**A possible edit:**
+- "develop *and operate*" in A.3.3.2.2.2.1, with a date, and a published monthly summary of violations (counts per Prime are enough);
+- the Keel exemption limited to Keel's Solana holdings and tied to a named, testable condition;
+- an explicit zero floor (or not) on the incentive;
+- a decision on whether the Low Yield ASC Penalty was meant to lapse;
+- a penalty that starts after N cycles of published detection data (see the DAB entry above for the sequence).
+
+### Open follow-ups
+
+- [ ] Ask the Core Council Risk Advisor (forum) whether the ASC tool exists and has ever reported a violation.
+- [ ] Find where, if anywhere, the ASC incentive appears in MSC settlement (Soter workbooks or the Executive Vote payment lines).
+- [ ] Check Keel's Solana ALM holdings to see whether ASC-eligible assets are already held there.
+
+---
+
 ## 2026-12-02 · Risk Capital penalties are switched off with no end condition
 
 Atlas commit `9c21ea8`. Revisit this before a breach makes it urgent.
