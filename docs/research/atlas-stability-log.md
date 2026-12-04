@@ -6,6 +6,93 @@ Newest entry first.
 
 ---
 
+## 2026-12-04 · Peg Defense Event is defined over LayerZero DEXes, which carry about 1% of bridged USDS
+
+Atlas commit `ff0f506`. On-chain balances read at Ethereum block 26,556,033.
+
+### 1. The definition
+
+Peg Defense Event Definition · A.3.3.2.4.1 ([link](/atlas?id=cc9b27bc-7c4e-46fd-a57c-d857875079dd)) :
+
+> A Peg Defense Event is a situation where the average price of USDS on DEXes that are connected via LayerZero falls below 0.999 USD per USDS.
+
+Peg Defense Obligations · A.3.3.2.4.2 ([link](/atlas?id=816e01d2-76a7-45ea-a770-22e4d3bc1247)) :
+
+> In a Peg Defense Event, all Prime Agents must immediately begin to buy USDS at a rate of at least 6.25% of their Actively Stabilizing Collateral requirement every six (6) hours. […]
+
+- **Age.** The definition predates the atlas's git history (first seen between 2024-09-02 and 2025-05-28, history of A.3.3.2.4.1) and has not changed since.
+  - That is before any LayerZero bridge existed: the Solana SkyLink Bridge was deployed in November 2025 (A.4.2.2.2.2), the Avalanche one in April 2026 (A.4.2.2.3.2).
+  - So when written, no USDS DEX was "connected via LayerZero" at all.
+- **Penalties for not defending the peg** are a placeholder, "a future iteration" (A.3.3.2.4.3).
+- **The alert tool** that computes the average is "will develop" (A.3.3.2.4.1.1), with no date and no published status. It is the same pattern as the ASC tool below.
+
+### 2. Is Sky using LayerZero exclusively? No, and LayerZero is the small part
+
+The atlas's SkyLink Bridges section covers only LayerZero bridges: "the LayerZero-based SkyLink bridges deployed by the Sky Ecosystem" (A.4.2.2).
+
+| Bridge | Atlas | Technology |
+|---|---|---|
+| Solana SkyLink | A.4.2.2.2 | LayerZero OFT; token bridge validators LayerZero + Nethermind, 2/2 (A.4.2.2.2.3.3.1.1, A.4.2.2.2.3.3.1.2); 5M USDS/day net (A.4.2.2.2.3.2.2) |
+| Avalanche SkyLink | A.4.2.2.3 | LayerZero; USDS rate limit 0/day (A.4.2.2.3.3.2.2) |
+| Plasma SkyLink | A.4.2.2.4 | LayerZero; not deployed (A.4.2.2.4.2) |
+
+The general definition of Skylink is broader, "connecting USDS, SKY and other Sky Ecosystem tokens from the Ethereum Mainnet to other chains and L2 protocols" (A.0.1.1.33).
+
+But the chainlog's other bridges are the native rollup token bridges (Arbitrum, Base, Optimism, Unichain). The Protocol Scope's SkyLink article does not document them. They appear in the atlas only as placeholders in the Spark artifact ("Bridge USDS / sUSDS Using OP Token Bridge … will be specified in a future iteration", A.6.1.1.1.2.6.1.2.2.1.2.1.2.5.2).
+
+**What is locked on Ethereum behind each bridge** (chainlog addresses, on-chain read; amounts rounded):
+
+| Bridge (chainlog key) | USDS | sUSDS | DAI |
+|---|---:|---:|---:|
+| `ARBITRUM_ESCROW` (native) | 0.47M | 427.0M | 14.8M |
+| `BASE_ESCROW` (native) | 4.1M | 10.8M | 0 |
+| `OPTIMISM_ESCROW` (native) | ~0 | 4.3M | 13.5M |
+| `UNICHAIN_ESCROW` (native) | ~0 | 0.15M | 0 |
+| `STARKNET_ESCROW` (native, legacy DAI) | 0 | 0 | 0.37M |
+| `USDS_OFT` (LayerZero, Solana + Avalanche) | 3.75M | n/a | n/a |
+| `SUSDS_OFT` (LayerZero) | n/a | 0 | n/a |
+
+LayerZero carries about 3.75M of roughly 480M bridged USDS/sUSDS/DAI, under 1%. The native bridges carry the other ~99%, about 90% of it as sUSDS on Arbitrum.
+
+### 3. What the definition includes and excludes
+
+- **Excludes** USDS DEX liquidity on Arbitrum, Base, Optimism and Unichain. A depeg there, including one caused by a native-bridge failure, does not count (A.3.3.2.4.1).
+- **Ethereum Mainnet is ambiguous.** It is the hub of the LayerZero adapter, so its DEXes could count as "connected via LayerZero", but the text does not say so. That is where most USDS DEX liquidity is, so this ambiguity decides whether the definition works at all.
+- **"Average price" is undefined.** It does not say whether the average is weighted by volume or liquidity, which DEXes count, or over what window (A.3.3.2.4.1). An unweighted average lets a thin pool move it.
+
+### 4. What happens if LayerZero fails
+
+- **Outage or freeze.**
+  - Either freezer multisig can halt the Solana bridge: Ethereum 2/5 (A.4.2.2.1.2) or Solana 2/4 (A.4.2.2.2.3.1.1.2).
+  - Once frozen, Solana USDS is cut off from Ethereum redemption, and it is unclear whether Solana DEXes are still "connected via LayerZero".
+  - The definition's scope becomes ambiguous exactly when it is needed.
+- **Exploit (forged message mints unbacked USDS on Solana).**
+  - Unbacked USDS sold on Solana DEXes pushes the LayerZero-DEX average under 0.999. That is a Peg Defense Event (A.3.3.2.4.1).
+  - Every Prime would then be obliged to buy USDS at 6.25% of its ASC requirement every six hours (A.3.3.2.4.2), which means buying the unbacked tokens.
+  - The atlas has no carve-out for a bridge exploit, and nothing says a frozen bridge's tokens stop counting.
+  - Exposure is bounded by the 5M/day net rate limit (A.4.2.2.2.3.2.2) and the 2/2 validator quorum (A.4.2.2.2.3.3.1.2).
+- **Native-bridge failure (the larger risk by value).** A failure on Arbitrum, where ~427M sUSDS sits, could depeg USDS there and trigger nothing, because those DEXes are outside the definition (A.3.3.2.4.1).
+- **In practice the trigger has no teeth either way.** Penalties are unwritten (A.3.3.2.4.3) and the alert tool's status is unknown (A.3.3.2.4.1.1).
+
+### 5. Reading
+
+The definition looks written for a planned world where every SkyLink bridge would be LayerZero. It was never updated when the native rollup bridges ended up carrying almost everything. As written, it watches the smallest bridge, is unclear about Ethereum Mainnet, and could oblige Primes to buy tokens minted by a bridge exploit.
+
+**A possible edit:**
+- define the event over a named, liquidity-weighted set of USDS venues on every chain where Sky-recognised USDS circulates, with Ethereum Mainnet named explicitly, whatever the bridge;
+- name a time window for the average;
+- exclude venues on a chain whose bridge is frozen or under a declared incident, so Primes are never obliged to buy unbacked tokens;
+- document the native rollup bridges in A.4.2 alongside the LayerZero ones, with their escrows, rate limits and freezer arrangements;
+- give the alert tool (A.3.3.2.4.1.1) a date and a public output.
+
+### Open follow-ups
+
+- [ ] Measure USDS DEX liquidity per chain (Ethereum, Solana, Base, Arbitrum, Optimism, Unichain) to show which venues the definition actually watches.
+- [ ] Check whether the native rollup bridges have freezer or rate-limit arrangements anywhere in the atlas.
+- [ ] Ask whether the Peg Defense alert tool exists and which venues it averages.
+
+---
+
 ## 2026-12-04 · Demand Absorption Buffer: a requirement with no monitor and no penalty
 
 Atlas commit `ff0f506`.
