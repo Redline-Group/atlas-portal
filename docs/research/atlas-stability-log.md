@@ -6,6 +6,75 @@ Newest entry first.
 
 ---
 
+## 2026-12-04 · Sky Core Vaults: closed to new debt, still holding ~$368M, "gradually being deprecated" with no end state
+
+Atlas commit `ff0f506`. On-chain reads at Ethereum block 26,556,421 (`MCD_VAT.ilks`, `MCD_JUG.ilks`, every type in `ILK_REGISTRY`).
+
+### 1. What the atlas says
+
+Native Vault Engine · A.3.7.1.1 ([link](/atlas?id=950c138e-c5f6-4ff9-92c0-35a3e1ef0ad3)) :
+
+> The Sky Core Vaults are gradually being deprecated over time to incentivize users to migrate to SparkLend and other borrowing platforms offered by Prime Agents (see A.3.7.1.1.2.3 - Stability Fee). During the transition period, the Core Vaults will have a limited set of collateral types and risk parameters that Core GovOps, in consultation with the Core Council Risk Advisor, must implement according to the following subdocuments.
+
+- **The tool is the fee.** "The Stability Fees must be gradually increased over time to incentivize users to migrate to SparkLend and other borrowing platforms offered by Prime Agents" (A.3.7.1.1.2.3).
+- **The offboarding rules:**
+  - "the Core Facilitator must offboard collateral types … if they fall below a total debt of 20 million" (A.3.7.1.1.3.1);
+  - WBTC types are kept "only for the purpose of Stability Fee consistency" and "should be offboarded" (A.3.7.1.1.3.2);
+  - all others go "when the Core Facilitator deems it appropriate and when new mechanisms are in place" (A.3.7.1.1.3.3).
+- **Age.**
+  - The Native Vault Engine traces to MIP104 §14.3 (2023-05-01).
+  - On 2025-10-02 its text changed from "will be upgraded to support Agent ownership and transferred to the first Agent incubated" to "gradually being deprecated" (history of A.3.7.1.1).
+  - So the deprecation plan is about 14 months old. It has no end date, no end state (closed? migrated? forced?) and no debt target.
+
+### 2. What the chain shows
+
+| Vault type | Atlas | Debt (USDS/DAI) | Debt ceiling | Stability fee |
+|---|---|---:|---:|---:|
+| ETH-C | A.3.7.1.1.1.3 | 178.22M | 0 | 10.25% |
+| ETH-A | A.3.7.1.1.1.1 | 176.67M | 0 | 10.50% |
+| WSTETH-B | A.3.7.1.1.1.5 | 5.11M | 0 | 11.25% |
+| WSTETH-A | A.3.7.1.1.1.4 | 4.31M | 0 | 11.50% |
+| ETH-B | A.3.7.1.1.1.2 | 1.75M | 0 | 11.00% |
+| WBTC-C | A.3.7.1.1.1.8 | 1.07M | 0 | 15.25% |
+| WBTC-A | A.3.7.1.1.1.6 | 0.58M | 0 | 15.50% |
+| WBTC-B | A.3.7.1.1.1.7 | 0.08M | 0 | 16.00% |
+| **Total** | | **≈ 367.8M** | | |
+
+- **Closed to new borrowing.** Every type has a zero debt ceiling, matching the atlas (each Vault Types document says "Debt Ceiling: 0 Dai" or "DC-IAM `line`: 0 Dai").
+- **Not closed.** About 368M of debt remains, 96% of it in ETH-A and ETH-C, paying 10–16%.
+- **Deprecated in the sense of "frozen and priced to leave"**, not offboarded or wound down.
+
+### 3. Where it does not match its own rules
+
+- **Below the 20M offboarding line, but still listed with ordinary parameters.** ETH-B (1.75M), WSTETH-A (4.31M) and WSTETH-B (5.11M) are each below the threshold at which the Core Facilitator "must offboard" (A.3.7.1.1.3.1).
+  - Their debt ceilings are zero, but nothing else of offboarding shows: liquidation ratios stay at 130–175% and they remain listed as Vault Types.
+  - The atlas does not define what "offboard" means here. If the zero ceiling is the offboarding, the rule is met and the listing is stale. If more is meant (forced closure by raising the liquidation ratio), the rule is unmet.
+- **WBTC "should be offboarded" (A.3.7.1.1.3.2) and has no trigger.** It falls under "when the Core Facilitator deems it appropriate" (A.3.7.1.1.3.3).
+- **A dated clause has expired.** The oracle rule fixes Chronicle v3 "until at least January 1st 2026" and considers other oracles "only … until January 1st, 2026" (A.3.7.1.1.4). Eleven months on, neither half has been updated, so it is unclear what oracle policy applies now.
+- **The fee duty has no target.** "Gradually increased" (A.3.7.1.1.2.3) has no rate, ceiling or cadence. Fees are set through SP-BEAM, and nothing says when the increases end.
+
+### 4. Context
+
+- **Revenue still flows.** Vault income is part of Sky's net revenue as "Sky Core Vault Income" (A.2.3.1.2.1.2.6.1). At ~10.4% on ~368M this is roughly 38M a year, so there is an economic reason not to force closure. The atlas does not say whether the intent is to wait for organic run-off or to close the vaults.
+- **SKY-backed borrowing is a separate vault.**
+  - Its definition sits next to the Native Vault Engine's in the same income clause (A.2.3.1.2.1.2.6.1).
+  - It is not part of this deprecation: its debt ceiling is dynamic (A.4.4.1.3.4).
+  - On-chain `LSEV2-SKY-A` holds 90.2M of debt with a current ceiling of 0 and a 41.67% borrow rate. That is a stress signal for a different entry.
+- **Legacy RWA vaults** (RWA009, RWA002, RWA005, RWA004; about 66.7M together) are governed separately (A.3.3.2.7.2.2), not by this Article.
+
+**A possible edit:**
+- state the end state (organic run-off, or forced closure on a date) and a debt level at which the Article is removed;
+- define "offboard" in A.3.7.1.1.3.1, so a zero-ceiling type below 20M is either explicitly done or explicitly due;
+- give "gradually increased" (A.3.7.1.1.2.3) a schedule or a stop condition;
+- update the expired oracle dates (A.3.7.1.1.4).
+
+### Open follow-ups
+
+- [ ] Pull the stability-fee history (SP-BEAM changes) to see whether fees are still being raised.
+- [ ] Check the trend of Core Vault debt over 2025–2026 to estimate organic run-off.
+
+---
+
 ## 2026-12-04 · SKY Backstop: "automatic" on paper, switched off on-chain, "temporarily limitless" since at least 2024
 
 Atlas commit `ff0f506`. On-chain reads at Ethereum block 26,556,386.
