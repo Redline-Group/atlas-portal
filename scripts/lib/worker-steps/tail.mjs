@@ -78,4 +78,15 @@ export const TAIL_LANES = [
         env: { ...ctx.env, ...(ctx.noFetch ? { ATLAS_WORKER_NO_FETCH: "1" } : {}) },
       }),
   },
+  {
+    // Feedback triage (feedback.status, feedback_cluster): new reports classified
+    // inside a monthly budget and filed as GitHub issues. Under --no-fetch it is off.
+    id: "feedback-triage",
+    phase: "tail",
+    skipWhenInert: "feedback triage skipped (PR environment) — it calls OpenRouter and GitHub",
+    run: (ctx) =>
+      ctx.runAsync("bun", ["src/server/sync-feedback-triage.ts"], {
+        env: { ...ctx.env, ...(ctx.noFetch ? { ATLAS_WORKER_NO_FETCH: "1" } : {}) },
+      }),
+  },
 ];
