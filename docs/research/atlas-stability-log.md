@@ -2,6 +2,8 @@
 
 Findings from a full reading of the Sky Atlas Stability Scope (`A.3`). Each entry records what the atlas says, what the chain shows where it was read, and why it matters. Atlas references are document numbers, with `/atlas?id=<uuid>` links on quoted documents. On-chain readings cite the block they were read at (2–4 December 2026). Atlas text is as of commit `3258eea`.
 
+Every entry has the same layout: an **Evidence** line naming what was checked, then *What the atlas says*, *What we found* (one sub-section per point), *Why it matters*, *Possible edit* and *Open follow-ups*.
+
 ---
 
 ## Summary
@@ -82,11 +84,13 @@ A natural next step is to turn the Priority 1 and 2 rows, and the formula contra
 
 ---
 
+---
+
 ## SKY Backstop: "automatic" on paper, switched off on-chain, "temporarily limitless" since at least 2024
 
-On-chain reads at Ethereum block 26,556,386.
+**Evidence:** atlas text and history; on-chain reads at Ethereum block 26,556,386; GitHub and web search.
 
-### 1. What the atlas says
+### What the atlas says
 
 SKY Backstop · A.3.6 ([link](/atlas?id=4d8b0d82-97da-4041-b185-4b98c2779cbe)) :
 
@@ -118,7 +122,9 @@ The rest of the Article (A.3.6) has the same shape: each section says what must 
   - Neither has been edited since.
 - **Nobody is named.** A.3.6.1 and A.3.6.2 say the rate and maximum "must be continuously assessed" in the passive voice. No role is assigned (not the Core Council Risk Advisor, not Core GovOps, not a Facilitator), and there is no cadence and no output.
 
-### 2. Is it being assessed?
+### What we found
+
+#### Is it being assessed?
 
 Not visibly, and there is little to assess, because the mechanism is switched off.
 
@@ -140,7 +146,17 @@ Not visibly, and there is little to assess, because the mechanism is switched of
   - No public document, forum post or code found assesses a SKY backstop emission rate or maximum. A GitHub code search for "SKY Backstop" finds only copies of the atlas.
   - The atlas records no assessor and no result.
 
-### 3. Why it matters
+#### The 24 billion SKY airdrop
+
+Post Backstop Settlement · A.3.7.1.6.2 ([link](/atlas?id=1edfed11-0234-4d15-b52b-37d7493565cd)) ends:
+
+> If losses still exceed what the SKY Backstop can absorb, Sky will adjust the USDS target price below $1 to the extent necessary to settle the remaining deficit; Sky will then distribute 24 billion SKY to USDS holders via an airdrop.
+
+- **The figure has no stated basis.** No rationale is attached to 24 billion (A.3.7.1.6.2).
+- **It matches the original supply, not today's.** The initial SKY supply "is derived from the total number of legacy MKR tokens as of the launch of Sky, multiplied by the conversion ratio of 24,000" (A.4.1.2.2.1). A million MKR at that ratio is 24 billion SKY, which is the order of the original supply. Supply has been burned down since (A.4.1.2.2.3), and the airdrop figure is not tied to what remains.
+- **Its trigger is absorption, not emission.** The clause runs when losses exceed "what the SKY Backstop can absorb" (A.3.7.1.6.2). "Limitless" (A.3.6.1.1) is about emission, not about how much loss SKY sales can absorb in a falling market, so this branch is reachable, as is a halt (A.3.6.5).
+
+### Why it matters
 
 - **It is the last line of defence, and the order before it is now explicit.** The atlas orders it as:
   1. Prime capital;
@@ -152,17 +168,8 @@ Not visibly, and there is little to assess, because the mechanism is switched of
 - **Token-supply promises lean on it.** "No new SKY tokens may be emitted except for (1) emissions required to recapitalize the protocol if it is at risk of insolvency (see A.3.6 - SKY Backstop) …" (A.4.1.2.2.2). Holders reading that would assume a defined, bounded backstop. Today the exception is unbounded and undefined.
 - **"Limitless" idles one of the worst-case triggers.** A.3.6.5 has two: the backstop limit "is reached and not overridden", or the backstop "is halted during the event". The first cannot fire while the backstop is limitless (A.3.6.1.1); the second can (A.3.6.4).
 
-**The 24 billion SKY airdrop.**
+### Possible edit
 
-Post Backstop Settlement · A.3.7.1.6.2 ([link](/atlas?id=1edfed11-0234-4d15-b52b-37d7493565cd)) ends:
-
-> If losses still exceed what the SKY Backstop can absorb, Sky will adjust the USDS target price below $1 to the extent necessary to settle the remaining deficit; Sky will then distribute 24 billion SKY to USDS holders via an airdrop.
-
-- **The figure has no stated basis.** No rationale is attached to 24 billion (A.3.7.1.6.2).
-- **It matches the original supply, not today's.** The initial SKY supply "is derived from the total number of legacy MKR tokens as of the launch of Sky, multiplied by the conversion ratio of 24,000" (A.4.1.2.2.1). A million MKR at that ratio is 24 billion SKY, which is the order of the original supply. Supply has been burned down since (A.4.1.2.2.3), and the airdrop figure is not tied to what remains.
-- **Its trigger is absorption, not emission.** The clause runs when losses exceed "what the SKY Backstop can absorb" (A.3.7.1.6.2). "Limitless" (A.3.6.1.1) is about emission, not about how much loss SKY sales can absorb in a falling market, so this branch is reachable, as is a halt (A.3.6.5).
-
-**A possible edit:**
 - update A.3.6 to describe the deployed state: debt auctions are disabled, and recapitalization requires an Executive Vote;
 - or, if an automatic backstop is wanted, name the contract, the token (SKY, not MKR) and the parameters;
 - assign the "continuously assessed" duty (A.3.6.1, A.3.6.2) to a named role (the Core Council Risk Advisor is the obvious one), with a cadence and a published result;
@@ -179,9 +186,9 @@ Post Backstop Settlement · A.3.7.1.6.2 ([link](/atlas?id=1edfed11-0234-4d15-b52
 
 ## Keepers: Chainlink's payment stream ended in May 2026, its upkeep went quiet in August, and the atlas lists no addresses
 
-On-chain reads at Ethereum block 26,556,505; recent transactions from the Blockscout API.
+**Evidence:** atlas text; on-chain reads at Ethereum block 26,556,505; recent transactions from the Blockscout API.
 
-### 1. What the atlas says
+### What the atlas says
 
 Keepers · A.3.7.1.4 ([link](/atlas?id=f2bba617-0bc5-4983-8885-4ab686ae4fc7)) :
 
@@ -204,7 +211,9 @@ TechOps Services · A.3.7.1.4.2 ([link](/atlas?id=cc7914f8-61bd-4cc6-933c-715cef
   - TechOps has no payment stream listed.
 - **Stale stream terms.** Three years from 29 May 2023 ended on 29 May 2026 (A.3.7.1.4.1), and the text still reads as current.
 
-### 2. Where to find them (Sky chainlog, not atlas)
+### What we found
+
+#### Where to find them (Sky chainlog, not atlas)
 
 | What | Address |
 |---|---|
@@ -217,7 +226,7 @@ TechOps Services · A.3.7.1.4.2 ([link](/atlas?id=cc7914f8-61bd-4cc6-933c-715cef
 
 The top-up contract's `linkToken()` is LINK and its `keeperRegistry()` is the registry above. That is how the stream is identified as Chainlink's.
 
-### 3. The payment stream
+#### The payment stream
 
 `MCD_VEST_DAI` (`0xa4c22f0e25C6630B2017979AcF1f865e94695C4b`) holds three identical 1,500-a-day awards from the same 2023 batch, all paying `NetworkPaymentAdapter` contracts:
 
@@ -233,7 +242,7 @@ The top-up contract's `linkToken()` is LINK and its `keeperRegistry()` is the re
   - The sequencer now lists only `SKY` and `CHAINLINK`. Awards 30 and 31 point at adapters whose treasury is unset, and they stopped drawing with about 1.10M DAI unclaimed.
   - Which providers they were is not established here. They were most likely the other keeper networks of 2023, since only Chainlink and TechOps remain in the atlas.
 
-### 4. Are they running?
+#### Are they running?
 
 - **The jobs are.** `CRON_ORACLE_JOB` was worked on 2026-11-24, 26, 27 (twice) and 28, every time by one address, `0x39C9fb0257C054609DE6ea4f68391f072B860de3`.
   - Whose address that is is not established on-chain here. The atlas gives TechOps the `SKY` lane (A.3.7.1.4.2), so it is likely TechOps.
@@ -246,11 +255,12 @@ The top-up contract's `linkToken()` is LINK and its `keeperRegistry()` is the re
   So Chainlink kept working for about ten weeks after its stream ended, on its remaining LINK, then stopped performing on this registry with LINK still in it. Why is not visible here: the cause could be a registry migration, a change in the sequencer, or the `SKY` lane winning every window.
 - **So, in practice, one keeper.** If the reading above is right, and the other eight jobs follow the oracle job (not checked), Sky's scheduled protocol upkeep has a single operator (A.3.7.1.4.2) and a single address. That is the opposite of the redundancy the Article's "operate continuously and reliably" implies (A.3.7.1.4).
 
-### 5. Why it matters
+### Why it matters
 
 The nine jobs maintain debt ceilings (autoline), oracles, D3M and Lite PSM buffers, rewards distribution, the flapper, and the Clipper and Starguard emergency paths. A stale oracle or an un-poked emergency path during a stress event is a stability failure. The atlas promises funding (A.3.7.1.4), but the only funding it records ended six months ago (A.3.7.1.4.1).
 
-**A possible edit:**
+### Possible edit
+
 - list the sequencer, each job, each network's keeper or upkeep address and each payment stream as Active Data, so they can be checked;
 - update A.3.7.1.4.1 to say the stream ended on 2026-05-23, and either record a renewal or remove Chainlink as a provider;
 - record TechOps' funding source, or that it has none;
@@ -266,9 +276,9 @@ The nine jobs maintain debt ceilings (autoline), oracles, D3M and Lite PSM buffe
 
 ## Peg Defense Event: defined over LayerZero DEXes (under 1% of bridged USDS, sUSDS and DAI), no public alert tool, penalties deferred
 
-On-chain balances read at Ethereum block 26,556,033.
+**Evidence:** atlas text and history; on-chain balances at Ethereum block 26,556,033; GitHub, web and press search.
 
-### 1. The definition
+### What the atlas says
 
 Peg Defense Event Definition · A.3.3.2.4.1 ([link](/atlas?id=cc9b27bc-7c4e-46fd-a57c-d857875079dd)) :
 
@@ -291,7 +301,9 @@ Peg Defense Obligations · A.3.3.2.4.2 ([link](/atlas?id=816e01d2-76a7-45ea-a770
 - **The alert tool** that computes the average is "will develop" (A.3.3.2.4.1.1), with no date and no published status. It is the same pattern as the ASC tool below.
 - **Keel's exemption is silent on peg defense.** Keel's exemption from the Minimum ASC requirement (A.3.3.2.2.3) does not say whether its peg-defense duty, which is a share of that requirement, is zero as well. The exemption names the minimum-ASC requirement only.
 
-### 2. Is Sky using LayerZero exclusively? No, and LayerZero is the small part
+### What we found
+
+#### Is Sky using LayerZero exclusively? No, and LayerZero is the small part
 
 The atlas's SkyLink Bridges section covers only LayerZero bridges: "the LayerZero-based SkyLink bridges deployed by the Sky Ecosystem" (A.4.2.2).
 
@@ -319,13 +331,13 @@ But the chainlog's other bridges are the native rollup token bridges (Arbitrum, 
 
 LayerZero carries about 3.75M of roughly 480M bridged USDS/sUSDS/DAI, under 1%. The native bridges carry the other ~99%, about 90% of all bridged value as sUSDS on Arbitrum. Counting USDS alone (about 8.3M bridged), LayerZero's share is about 45%; the native bridges' weight comes from sUSDS and DAI.
 
-### 3. What the definition includes and excludes
+#### What the definition includes and excludes
 
 - **Excludes** USDS DEX liquidity on Arbitrum, Base, Optimism and Unichain. A depeg there, including one caused by a native-bridge failure, does not count (A.3.3.2.4.1).
 - **Ethereum Mainnet is ambiguous.** It is the hub of the LayerZero adapter, so its DEXes could count as "connected via LayerZero", but the text does not say so. That is where most USDS DEX liquidity is, so this ambiguity decides whether the definition works at all.
 - **"Average price" is undefined.** It does not say whether the average is weighted by volume or liquidity, which DEXes count, or over what window (A.3.3.2.4.1). An unweighted average lets a thin pool move it.
 
-### 4. What happens if LayerZero fails
+#### What happens if LayerZero fails
 
 - **Outage or freeze.**
   - Either freezer multisig can halt the Solana bridge: Ethereum 2/5 (A.4.2.2.1.2) or Solana 2/4 (A.4.2.2.2.3.1.1.2).
@@ -339,7 +351,7 @@ LayerZero carries about 3.75M of roughly 480M bridged USDS/sUSDS/DAI, under 1%. 
 - **Native-bridge failure (the larger risk by value).** A failure on Arbitrum, where ~427M sUSDS sits, could depeg USDS there and trigger nothing, because those DEXes are outside the definition (A.3.3.2.4.1).
 - **In practice the trigger has no teeth either way.** Penalties are unwritten (A.3.3.2.4.3) and the alert tool's status is unknown (A.3.3.2.4.1.1).
 
-### 5. Where is the alert tool?
+#### Where is the alert tool?
 
 Peg Defense Event Alert Tool · A.3.3.2.4.1.1 ([link](/atlas?id=f2c381b3-96db-4f04-9817-6b69cdca8622)) :
 
@@ -367,7 +379,7 @@ Peg Defense Event Alert Tool · A.3.3.2.4.1.1 ([link](/atlas?id=f2c381b3-96db-4f
   - Whether USDS on any DEX traded below 0.999 then is unverified here: that needs archive price data.
   - Either way, no public Peg Defense Event alert or Prime peg-defense purchase was reported. A shared real-time alert would be the record that answers this, and none was found.
 
-### 6. Penalties are also "a future iteration"
+#### Penalties are also "a future iteration"
 
 Penalties For Failure To Satisfy Peg Defense Obligations · A.3.3.2.4.3 ([link](/atlas?id=438697e3-7c67-4fc4-b174-df4d2fee176f)) :
 
@@ -384,11 +396,12 @@ Penalties For Failure To Satisfy Peg Defense Obligations · A.3.3.2.4.3 ([link](
   - With no public alert either (A.3.3.2.4.1.1), nobody outside could easily show that a Prime should have bought.
 - **Order matters.** A penalty needs an agreed trigger. Until the alert tool exists and its venue set is fixed (section 3), there is nothing objective to penalise against. So the tool is the prerequisite, and its absence is the real blocker.
 
-### 7. Reading
+### Why it matters
 
 The definition looks written for a planned world where every SkyLink bridge would be LayerZero. It was never updated when the native rollup bridges ended up carrying almost everything. As written, it watches only venues reached by a bridge carrying under 1% of bridged value (about 45% of bridged USDS alone), is unclear about Ethereum Mainnet, and could oblige Primes to buy tokens minted by a bridge exploit. The tool that would detect it and the penalty that would enforce it are both still "future" (A.3.3.2.4.1.1, A.3.3.2.4.3). At the stated rate, cumulative purchases equal the whole ASC requirement after four days, with no maximum spend (A.3.3.2.4.2).
 
-**A possible edit:**
+### Possible edit
+
 - define the event over a named, liquidity-weighted set of USDS venues on every chain where Sky-recognised USDS circulates, with Ethereum Mainnet named explicitly, whatever the bridge;
 - name a time window for the average;
 - give the purchase duty (A.3.3.2.4.2) a stated maximum spend, and say what happens if the funding routes in A.3.3.2.4.2.1 run out;
@@ -409,9 +422,9 @@ The definition looks written for a planned world where every SkyLink bridge woul
 
 ## Risk Capital penalties are switched off with no end condition
 
-Revisit this before a breach makes it urgent.
+**Evidence:** atlas text and history; the October 2026 settlement workbook (Soter Labs, not atlas).
 
-### 1. The exemption
+### What the atlas says
 
 > Short-Term Exemption · A.3.2.2.7.2.1.1.7 ([link](/atlas?id=829e886b-0d00-488a-bb27-27f12dae9b3b)) :
 >
@@ -434,7 +447,9 @@ Three defects in that "fully built" machinery are independent of the waiver. The
   - The next document says that once a matter has been escalated, "Sky Governance then acts through a Governance Poll" (A.3.2.2.7.2.3.2).
   - Ordinary disagreements over penalties are only "may be escalated", not a mandatory Executive Vote. The clash is the two remedies that must go to an Executive Vote and are then resolved by a poll (A.3.2.2.7.2.3.1, A.3.2.2.7.2.3.2).
 
-### 2. Every other scheduled penalty is also waived or unwritten (one row is outside the Stability Scope)
+### What we found
+
+#### Every other scheduled penalty is also waived or unwritten (one row is outside the Stability Scope)
 
 | Penalty | Atlas | State |
 |---|---|---|
@@ -451,20 +466,22 @@ What remains is discretionary:
 
 So Prime-level monetary penalties inside the Stability Scope are waived or unwritten (table above). Outside it some penalties are live, for example a Prime Spell Security Incident (A.1.10.2.3.2.2.1.3.4) and the Token Launch Penalty (A.2.8.2.2.2.7.1.2).
 
-### 3. Other parts of the atlas read as if penalties apply
+#### Other parts of the atlas read as if penalties apply
 
 - The Monthly Settlement Cycle lists "the calculation and application of retroactive penalties" as step 6 of every cycle (A.2.4.1.1).
 - TRC Report validation ends in "Finalized Determination Of TRC Position And Penalties", where undetected shortfalls are "assessed and applied retroactively" (A.2.2.10.1.1.3.2.1.3.3).
 - None of these points to the exemption. A reader of the Support Scope alone would conclude penalties are in force.
 - Open question: may breaches during the exemption be charged retroactively once it ends? A.2.2.10.1.1.3.2.1.3.3 allows retroactive assessment; A.3.2.2.7.2.1.1.7 says interim penalties "will not be formally assessed". The atlas does not reconcile the two.
 
-### 4. Why fix it before it is needed
+### Why it matters
 
 - Once a real breach happens, turning penalties on becomes a decision about one named Prime, so it is much harder to make neutrally.
 - Prime capital stacks are junior-only (see the Senior Risk Capital, TEJRC and srUSDS entries), so the loss layer the penalties protect is thinner than the framework assumes.
 - The formula those penalties would apply to has its own defects, in the Risk Capital formulas entry. Switching the waiver off without fixing the loss-given-default sign (A.3.2.2.1.1.1.1.1.2) would assess a charge the prose cannot compute as a positive number.
 
-**A possible edit:** replace the open-ended clause with
+### Possible edit
+
+replace the open-ended clause with
 - a dated sunset, or an objective trigger (for example, the OVRC infrastructure live plus N consecutive cycles of published shadow penalties);
 - Core GovOps publishing the shadow-penalty calculation every Monthly Settlement Cycle (today it is only calculated, A.3.2.2.7.2.1.1.7);
 - an explicit answer on whether breaches during the exemption are chargeable later;
@@ -482,9 +499,15 @@ So Prime-level monetary penalties inside the Stability Scope are waived or unwri
 
 ## Risk Capital formulas: the prose loss cannot be positive, the rating cap empties the top bands, and the reference code disagrees with the prose in two further places
 
-No chain read. This entry collects the formula defects in A.3.2.2.1.
+**Evidence:** atlas text only; no chain read.
 
-### 1. Loss given default cannot be positive
+### What the atlas says
+
+The Instance RRC methodology (A.3.2.2.1) sets each Prime's capital requirement in three parts: financial (A.3.2.2.1.1), smart contract (A.3.2.2.1.2) and administrative (A.3.2.2.1.3). Each part is given as prose formulas, and two have Python reference implementations (A.3.2.2.1.1.1.1.5, A.3.2.2.1.2.3.4). The findings below are places where the prose contradicts itself or its own reference code; each quotes the formula it concerns.
+
+### What we found
+
+#### Loss given default cannot be positive
 
 Calculate Loss Given Default · A.3.2.2.1.1.1.1.1.2 ([link](/atlas?id=c9bd4928-d054-4e89-9a98-720c439b0db3)) :
 
@@ -498,7 +521,7 @@ LGD = min(1 - ((1 - LP) * (1 - S)) / LT, 0)
 - **The prose almost certainly meant `max`, not `min`.** As written, a position with a real loss given default is charged nothing, and a position whose recovery fraction exceeds one is charged a negative amount.
 - **The code's omissions happen to fit today.** CR and ECR are both 8.75% (A.3.2.2.1.1.1.1.1.5.1, A.3.2.2.1.1.1.1.1.5.3), so 1/CR × ECR equals 1 at the current parameters. The code's omission of those two factors matches the current numbers. It would not match if a buffer made ECR differ from CR.
 
-### 2. Effective Age is a weight, and it is measured in months
+#### Effective Age is a weight, and it is measured in months
 
 Legal Recourse Assets blend two exposures (A.3.2.2.1.2.4.2.2):
 
@@ -511,7 +534,7 @@ Exposure = Equivalent Loss * Effective Age + Raw Exposure * (1 - Effective Age)
 - **The cap is in years, and the conversion is unstated.** The Legal Recourse Asset document says the imported age "cannot exceed one (1) year" (A.3.2.2.1.2.4.2.2.2). Read in years, that makes it the 0–1 weight the formula needs, but nothing says to convert the month-based value.
 - **Left in months, the weight exceeds 1.** For example, a 3-month-old contract with TVL equal to the threshold gives 3 × ln 2 ≈ 2.08, and the complement goes negative. At a tenth of the threshold it would be 3 × ln 1.1 ≈ 0.29.
 
-### 3. The rating cap makes High and Extreme dead
+#### The rating cap makes High and Extreme dead
 
 Smart Contract Risk Rating Calculation · A.3.2.2.1.2.2 ([link](/atlas?id=00fd9362-f606-49bc-a425-9c96008be238)) :
 
@@ -538,7 +561,7 @@ The capital methodology that consumes the rating defines four bands (reference i
   - The cap at 30 (A.3.2.2.1.2.2.1) means a rating of 50 cannot occur, so the jump cannot occur either.
 - **The dead branches and the jump are one problem:** the top of the scale is specified and then cut off.
 
-### 4. Idle USDC is 25% and 0%
+#### Idle USDC is 25% and 0%
 
 | Rule | Atlas | Says |
 |---|---|---|
@@ -547,7 +570,7 @@ The capital methodology that consumes the rating defines four bands (reference i
 
 USDC sitting idle in a Prime wallet meets both near-term rules. Nothing says which one wins.
 
-### 5. The reference code freezes the rating, and defines exposure differently
+#### The reference code freezes the rating, and defines exposure differently
 
 - **The code fixes the rating that the prose varies.**
   - In the prose, thresholds are functions of the actual rating: `x_start(r) = i × (r_i − r)` (A.3.2.2.1.2.3.3.1.5.1).
@@ -556,7 +579,16 @@ USDC sitting idle in a Prime wallet meets both near-term rules. Nothing says whi
 - **Exposure at default differs.** The prose defines it as "the total amount of funds from the Allocation System that have been deployed into the decentralized lending protocol" (A.3.2.2.1.1.1.1.1.5.2). The code grosses each debt up by `exp((0.04 + borrow APY) × 1 year)` (A.3.2.2.1.1.1.1.5).
 - **One smaller mismatch.** The prose distance-to-default subtracts the debt's own yield r_s as well as its interest. The code subtracts borrow APY and does not subtract a yield on the debt.
 
-**A possible edit:**
+### Why it matters
+
+These formulas are the atlas's definition of how much capital a Prime needs (A.3.2.2.1). Two things soften their effect today:
+- penalties for falling short are waived (A.3.2.2.7.2.1.1.7);
+- a temporary dashboard can replace the atlas figures for listed instances (A.3.2.2.1.4).
+
+Neither removes the text. If either ends, the formulas apply as written, including a loss formula that cannot charge a positive amount (A.3.2.2.1.1.1.1.1.2) and rating bands that can never be reached (A.3.2.2.1.2.2.1).
+
+### Possible edit
+
 - replace `min` with `max` in the loss-given-default formula (A.3.2.2.1.1.1.1.1.2), and floor the result at 0, matching the reference code;
 - state Effective Age for Legal Recourse Assets as a fraction from 0 to 1, and show the conversion from the month-based definition;
 - either raise the rating cap or delete the High and Extreme branches until a rating can reach them, and until then say that a root backdoor is capped at 30;
@@ -564,13 +596,17 @@ USDC sitting idle in a Prime wallet meets both near-term rules. Nothing says whi
 - make the reference code take the actual rating in the medium branch;
 - make exposure at default the amount deployed, or change the prose if the gross-up is the intended definition.
 
+### Open follow-ups
+
+- [ ] Run both reference implementations on a sample position, with the prose and code variants, to show the size of each difference.
+
 ---
 
 ## Base Rate authority: the Executor Agents set it, and a GovOps multisig moves it on the Risk Advisor's instruction
 
-No chain read.
+**Evidence:** atlas text only; no chain read.
 
-### 1. Who the Stability Scope says sets the rate
+### What the atlas says
 
 Setting Base Rate · A.3.1.1.1 ([link](/atlas?id=9ced57db-dfcd-4ca3-ba29-b4803c91bb7c)) :
 
@@ -582,7 +618,9 @@ Implementation Of Rate Changes · A.3.1.1.3 ([link](/atlas?id=21a34a01-87a8-4753
 
 > The smart contracts that implement all of the Core Stability Parameters must be configured to allow the Core Executor Agents to modify the Core Stability Parameters using the Stability Parameter Bounded External Access Module. […]
 
-### 2. Who actually has the module
+### What we found
+
+#### Who actually has the module
 
 | What | Atlas | Says |
 |---|---|---|
@@ -595,7 +633,7 @@ The Core Executor Agents do not appear in the operator list, the instruction rul
 
 They do appear in one place, the module's own parameters: "All Stability Parameter Bounded External Access Module parameters can be modified by the Core Executor Agents, in consultation with the Core Council Risk Advisor", through the Operational Weekly Cycle or out-of-schedule Executive Votes (A.3.7.1.3.4). So the Executor Agents own the module's bounds. The day-to-day rate moves go through the operators.
 
-### 3. Why it matters
+### Why it matters
 
 - **Two readers get two different answers.**
   - A reader of A.3.1.1.1 thinks the Executor Agents decide the Base Rate and the Risk Advisor is consulted.
@@ -605,21 +643,25 @@ They do appear in one place, the module's own parameters: "All Stability Paramet
 
 The Lite PSM guideline those actors are told to follow is covered in the Lite PSM entry. This entry is only about who is allowed to act.
 
-**A possible edit:** pick one chain and write it in both articles (A.3.1.1.1, A.3.7.1.3.6). Either:
+### Possible edit
+
+pick one chain and write it in both articles (A.3.1.1.1, A.3.7.1.3.6). Either:
 - the Core Executor Agents instruct the GovOps operators, and A.3.7.1.3.6 says that; or
 - the Risk Advisor's instruction is the decision, and A.3.1.1.1 stops saying the Executor Agents set the rate.
 
 Either way, A.3.1.1.3 should name the actor the operator section actually grants.
 
+### Open follow-ups
+
+- [ ] Check recent SP-BEAM rate changes on the Sky Forum to see who requested each one.
+
 ---
 
 ## Genesis phase-out starts under the turbo-fill floor, and a negative Surplus Buffer is both normal and the crisis test
 
-No new chain read; amounts are the atlas figures.
+**Evidence:** atlas text only; amounts are the atlas figures; no new chain read.
 
-This is separate from the Genesis Capital Backstop automation entry. That entry is about how a haircut is transferred. This one is about when phase-out shrinks the backstop the haircut draws on.
-
-### 1. Phase-out is an accounting write-down
+### What the atlas says
 
 - **The definitions.**
   - An agent's Genesis Capital is the lesser of its eligible amount and its total capital. The eligible amount is capital contributed by Sky minus phased-out capital (A.3.7.1.6.6).
@@ -627,7 +669,9 @@ This is separate from the Genesis Capital Backstop automation entry. That entry 
 - **No money moves.** Phase-out increases Phased-Out Genesis Capital and so reduces the Genesis Capital subject to the backstop. It "does not involve any repayment or transfer of capital from the Genesis Agents to Sky" (A.3.7.1.6.6.2). The shrink is in the measure, not in a cash movement.
 - **Nothing is phased out yet.** Sky's contributions are 181.5 million USDS across the nine agents (A.3.7.1.6.6.1), and none of it is phased out (A.3.7.1.6.6.2.3.0.6.1).
 
-### 2. The floor that grows the backstop sits above the threshold that shrinks it
+### What we found
+
+#### The floor that grows the backstop sits above the threshold that shrinks it
 
 | Threshold | Level | Atlas | Effect |
 |---|---|---|---|
@@ -638,7 +682,7 @@ This is separate from the Genesis Capital Backstop automation entry. That entry 
 - **So the two overlap.** Between 125 million and 150 million, retention is in its fastest gear and phase-out is already on.
 - **Not all nine agents qualify.** An agent also needs its own eligibility: a liquid token with at least 10 million USDS of average daily trading volume over thirty days (A.3.7.1.6.6.2.1.2). Nine is the count of Genesis Agents, not the count of agents that qualify today.
 
-### 3. The extra amount can retire most of the excess in one month
+#### The extra amount can retire most of the excess in one month
 
 Per eligible agent, per month (A.3.7.1.6.6.2.2):
 - base: 1 million USDS (A.3.7.1.6.6.2.2.1);
@@ -646,13 +690,13 @@ Per eligible agent, per month (A.3.7.1.6.6.2.2):
 
 If all nine were eligible, the additional amounts alone would be 9/10 of the excess over 125 million, about 90% of it, plus 9 million of base. An agent's phased-out total cannot exceed the capital Sky contributed to that agent (A.3.7.1.6.6.2.2).
 
-### 4. The target and the floor answer different questions
+#### The target and the floor answer different questions
 
 - **One scales, one is fixed.** Target Aggregate Backstop Capital is 1.5% of circulating USDS supply (A.3.5.3.2.1). The floor is a fixed 150 million (A.3.5.3.2.2).
 - **They meet at 10 billion.** The two are equal when circulating supply is 10 billion, because 150 million / 0.015 = 10 billion.
 - **Below that, retention outlasts the target.** The target is then under 150 million, so Aggregate Backstop Capital can sit above the target and still be under the floor. A.2.3.1.2.3 keeps 50% in that region anyway, because the 50% branch is "below the floor" and does not mention the target.
 
-### 5. A negative Surplus Buffer is an input, and it is also the trigger
+#### A negative Surplus Buffer is an input, and it is also the trigger
 
 Allocated Genesis Capital "is the negative of the Surplus Buffer" (A.3.5.3.1.3). The sign matters:
 
@@ -665,19 +709,34 @@ Allocated Genesis Capital "is the negative of the Surplus Buffer" (A.3.5.3.1.3).
 - **It is also the crisis trigger.** The Genesis Capital Backstop is triggered by losses that "cannot be absorbed by the Sky Surplus Buffer" (A.3.7.1.6). Neither document says what absorption capacity a buffer that is already negative still has.
 - **The two documents assume different things.** The definition of Allocated Genesis Capital assumes the buffer's sign is informative in ordinary times. The backstop assumes a negative buffer is the point at which ordinary absorption has failed.
 
-**A possible edit:**
+### Why it matters
+
+Aggregate Backstop Capital is the loss layer behind Prime capital and the Surplus Buffer (A.3.7.1.6). Two rules move it in opposite directions over the same range:
+- retention grows it below 150 million (A.2.3.1.2.3);
+- phase-out shrinks it from 125 million (A.3.7.1.6.6.2.1.1).
+
+The rule that draws on it in a crisis also depends on a Surplus Buffer whose sign means different things in two documents (A.3.5.3.1.3, A.3.7.1.6). How much loss capacity exists when it is needed follows from how these are read.
+
+This is separate from the Genesis Capital Backstop automation entry. That entry is about how a haircut is transferred; this one is about how large the backstop is when it happens.
+
+### Possible edit
+
 - put the phase-out threshold (A.3.7.1.6.6.2.1.1) and the turbo-fill floor (A.3.5.3.2.2) in one order, or say explicitly that retention and phase-out are meant to run together between 125 million and 150 million;
 - apply the 50% retention (A.2.3.1.2.3) only when Aggregate Backstop Capital is also below the 1.5% target;
 - state the sign of Allocated Genesis Capital when the Surplus Buffer is positive (A.3.5.3.1.3);
 - state what "cannot be absorbed" means when the buffer is already negative (A.3.7.1.6).
 
+### Open follow-ups
+
+- [ ] Check current Aggregate Backstop Capital against the 125 million and 150 million thresholds.
+
 ---
 
 ## The Lite PSM "is being transitioned to Grove", and nothing on-chain has moved
 
-On-chain reads at Ethereum block 26,556,331.
+**Evidence:** atlas text and history; on-chain reads at Ethereum block 26,556,331; Grove's October 2026 settlement workbook (Soter Labs, not atlas).
 
-### 1. What the atlas says
+### What the atlas says
 
 Peg Stability Module · A.3.3.2.7.1 ([link](/atlas?id=29de21b4-0603-435e-8149-170f0ae2866a)) :
 
@@ -695,7 +754,9 @@ The same transition language appears in four more places:
 
 **Age.** "Grove" replaced "Launch Agent 1" in A.3.3.2.7.1.1 on 2025-07-04, and replaced "either offboarded or transitioned to Star Agents" in A.3.3.2.7.1 on 2025-07-11 (atlas history). The present-tense "is being transitioned" has stood for about 17 months.
 
-### 2. The accord has dates, and they are running out
+### What we found
+
+#### The accord has dates, and they are running out
 
 Sky's accord with Grove (Ecosystem Accord 2, A.2.8.2.2) is the only place that dates the transition:
 
@@ -711,7 +772,7 @@ Sky's accord with Grove (Ecosystem Accord 2, A.2.8.2.2) is the only place that d
 - **It is December 2026.** The "Beginning in 2025" step has no visible effect (section 3), and "Until 2026" and "2025-2026" end in weeks.
 - **Both the Stability Scope and the accord hinge on an undefined event.** Final control moves only at "full ASC implementation" (A.2.8.2.2.2.6.1.2), which nothing defines. Meanwhile ASC penalties are off, the ASC detection tool is unverified, and the Peg Defense alert tool is not recorded as built (see the Minimum ASC and Peg Defense entries).
 
-### 3. What the chain shows
+#### What the chain shows
 
 The Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d0788e411b06CfAF16853042`):
 
@@ -732,14 +793,15 @@ The Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d0788e411b06CfAF16853042
   - This is an inference from the totals: the workbook has no PSM line to confirm it either way.
 - **The PSM is still Sky Core's main policy input.** The Base Rate guidelines key off "PSM ASC", the Lite PSM's share of the Sky Collateral Portfolio (A.3.1.1.1.1.1). A PSM run by Grove for Grove's ASC would also have to change that rule, and nothing says how. Who is supposed to act on that guideline is a separate contradiction, in the Base Rate authority entry.
 
-### 4. Why it matters
+### Why it matters
 
 - **The largest stabilizing asset sits outside the Prime framework.** About 2.65B USD of USDC sits in the Lite PSM (section 3), held directly by Sky Core. The Prime-based ASC system is meant to replace this (A.3.3.2.7), yet its penalties are off (A.3.3.2.2.2, A.3.3.2.3.2, A.3.3.2.4.3).
 - **It is what actually held the peg.** Press reports of the November 2026 outflows credit the PSM, not Prime peg-defense purchases (see the Peg Defense entry).
 - **Indefinite "is being transitioned" text misleads.** A reader of A.3.3.2.7.1.1 or Grove's artifact would assume a live hand-over. A reader of the accord would assume Grove already has operational and accounting ownership and pays the Base Rate on the PSM. Neither shows on-chain or in settlement.
 - **The economics may have changed the plan.** The accord itself says Grove "should empty the PSM" if better ASC options exist (A.2.8.2.2.2.6.2.3). If the hand-over was quietly abandoned, the atlas should say so rather than keep describing it as underway.
 
-**A possible edit:**
+### Possible edit
+
 - replace "is being transitioned" with a status (planned / in progress / paused / abandoned), an owner and either a date or a named trigger;
 - define "full ASC implementation" (A.2.8.2.2.2.6.1.2) concretely, or replace it with a vote-gated step;
 - update the dated accord clauses (A.2.8.2.2.2.6.1.1, A.2.8.2.2.2.6.1.2, A.2.8.2.2.2.6.3.1) before they lapse, and say whether the Base Rate obligation on PSM assets (A.2.8.2.2.2.6.2.1) is in force;
@@ -756,7 +818,9 @@ The Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d0788e411b06CfAF16853042
 
 ## srUSDS (External Senior Risk Capital) is written as live but not deployed
 
-### 1. The atlas describes srUSDS in the present tense
+**Evidence:** atlas text and history; Sky chainlog; Blockscout token search; GitHub search.
+
+### What the atlas says
 
 - [A.3.2.2.4.2.1 srUSDS Contract](/atlas?id=30e9de3a-d67f-4b89-a777-a9781aab9b1a): "Users can deposit USDS into the srUSDS contract to provide External Senior Risk Capital to the SRC system". No address is given (A.3.2.2.4.2.1). The document predates the first git snapshot (2025-05-28) and its wording was last substantively edited on 2025-08-15.
 - [A.3.2.2.4.2.2 Deposit And Redemption Queues](/atlas?id=38a99586-4a13-4ce3-8b2f-cee025e0c390): the contract "utilizes distinct queues", processed at each Monthly Settlement Cycle (A.3.2.2.4.2.2).
@@ -766,7 +830,9 @@ The Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d0788e411b06CfAF16853042
 
 Unlike TEJRC (see the TEJRC entry), srUSDS reads as an operating system, not a placeholder.
 
-### 2. No deployment exists
+### What we found
+
+#### No deployment exists
 
 - **Sky chainlog** (`chainlog.skyeco.com`, mainnet, 506 keys): no srUSDS, ESRC or senior-risk entry. The only token of this family is `STUSDS` (stUSDS, plus its rate setter and Mom).
 - **Ethereum token search** (Blockscout): no srUSDS token. Every "sr…" hit is unrelated: Strata Senior USDe / USDat (`srUSDe`, `srUSDat`) and their Pendle, Aave and Euler wrappers, and Reservoir `srUSD`. Name collisions worth knowing about.
@@ -775,7 +841,15 @@ Unlike TEJRC (see the TEJRC entry), srUSDS reads as an operating system, not a p
   - Commit history: first commit 2025-11-24; a gap to a handler draft on 2026-03-03; then the design reworked into "two contracts (sUSDS-like token + LCTSQueues vault)" on 2026-10-23; loss handling and accounting "as sUSDS does" / "as stUSDS does" through 2026-11-02; Certora specs added 2026-11-24 (the latest commit).
   - The deploy script is a template that reads addresses from the chainlog; no deployed address is recorded anywhere it matches.
 
-**Reading:** srUSDS is in development with formal verification under way, but it is not deployed. So ESRC is zero, TSRC is ISRC alone, and step 3 of every Monthly Settlement Cycle (A.2.4.1.1) has nothing to process. The atlas gives no sign of this — no "pending" marker like the Grove instances' coverage flag, and no "future iteration" note on the contract itself.
+### Why it matters
+
+srUSDS is in development with formal verification under way, but it is not deployed. So ESRC is zero, TSRC is ISRC alone, and step 3 of every Monthly Settlement Cycle (A.2.4.1.1) has nothing to process. The atlas gives no sign of this — no "pending" marker like the Grove instances' coverage flag, and no "future iteration" note on the contract itself.
+
+### Possible edit
+
+- mark the srUSDS contract (A.3.2.2.4.2.1) as not yet deployed, and say that External Senior Risk Capital is zero until it is;
+- add the contract's address as Active Data once it is deployed;
+- note on step 3 of the Monthly Settlement Cycle (A.2.4.1.1) that it has nothing to process until then.
 
 ### Open follow-ups
 
@@ -787,6 +861,19 @@ Unlike TEJRC (see the TEJRC entry), srUSDS reads as an operating system, not a p
 
 ## No Senior Risk Capital of any kind is in use
 
+**Evidence:** atlas text; the October 2026 settlement workbook (Soter Labs, not atlas); GitHub search.
+
+### What the atlas says
+
+The atlas names three routes to Senior Risk Capital (A.3.2.1.2.2.2):
+- External Senior Risk Capital through the srUSDS contract (A.3.2.1.2.2.2.1.2);
+- Internal Senior Risk Capital, sold to Primes through a monthly origination auction (A.2.3.1.3, A.3.2.2.4.3);
+- renting it from another Prime (A.3.2.2.4.4).
+
+### What we found
+
+#### All three routes are closed
+
 No example of Senior Risk Capital in use today was found. The atlas names three routes to it (A.3.2.1.2.2.2) and each is closed:
 
 | Route | Atlas | Status |
@@ -795,15 +882,30 @@ No example of Senior Risk Capital in use today was found. The atlas names three 
 | Internal (ISRC), sold to Primes in the monthly origination auction as OSRC | A.2.3.1.3, A.3.2.2.4.3 | ISRC is defined as a share of Aggregate Backstop Capital (A.2.3.1.3), but it only reaches a Prime through the auction. The auction's timing, bidding and allocation documents each defer "Additional operational details" to "a future iteration of the Atlas" (A.3.2.2.4.3.1, A.3.2.2.4.3.3, A.3.2.2.4.3.4). The latest published settlement (MSC #14, October 2026, Soter workbook — not atlas) has no OSRC charge, and Soter's settlement repositories contain no "Senior Risk" or OSRC term |
 | Renting OSRC from another Prime | A.2.2.10.2, A.3.2.2.4.4 | The Risk Capital Rental Primitive's Global Activation Status is `Inactive` for all eight Primes (Spark A.6.1.1.1.2.6.2.1.1, Grove A.6.1.1.2.2.6.2.1.1, Keel A.6.1.1.3.2.6.2.1.1, Skybase A.6.1.1.4.2.6.2.1.1, Obex A.6.1.1.5.2.6.2.1.1, Pattern A.6.1.1.6.2.6.2.1.1, Osero A.6.1.1.7.2.6.2.1.1, Launch Agent 7 A.6.1.1.8.2.6.2.1.1), and every Active Instances folder is empty. Nothing to rent in any case: there is no OSRC |
 
+#### The only inter-Prime arrangement is junior
+
 The only inter-Prime risk-capital arrangement the atlas records is Grove renting Spark 50% of the RRC for Spark's USDe/sUSDe positions, and that is a **Junior** rental (A.2.8.2.1.2.9.2) — with the Rental Primitive marked inactive, and Spark's Ethena positions closed since 2025-10 (see the "Near term" / Ethena entry).
 
-**Reading:** SRC is fully specified as a loss layer, with an SPJ ratio for each JRC type (A.3.2.2.2.2.2) and a whole origination market, but no Prime can hold any. Every Prime's capital stack is junior capital only. Not checked: the Primes' own TRC Reports, which the atlas does not publish.
+### Why it matters
+
+SRC is fully specified as a loss layer, with an SPJ ratio for each JRC type (A.3.2.2.2.2.2) and a whole origination market, but no Prime can hold any. Every Prime's capital stack is junior capital only.
+
+### Possible edit
+
+- say in A.3.2.1.2.2.2 which Senior Risk Capital routes are open today (none), so the SPJ ratios (A.3.2.2.2.2.2) and the origination auction (A.3.2.2.4.3) read as dormant until one opens;
+- fill the auction's deferred operational details (A.3.2.2.4.3.1, A.3.2.2.4.3.3, A.3.2.2.4.3.4), or mark the auction as not yet running.
+
+### Open follow-ups
+
+- [ ] Check the Primes' own TRC Reports, which the atlas does not publish, for any Senior Risk Capital.
 
 ---
 
 ## Tokenized External Junior Risk Capital (TEJRC) has no contract and no known use
 
-### 1. What the atlas says
+**Evidence:** atlas text and history; Blockscout search; Redline address data; forum research supplied by the reviewer.
+
+### What the atlas says
 
 > Tokenized External Junior Risk Capital (TEJRC) · A.3.2.1.2.2.1.1.3 ([link](/atlas?id=6dd3c9c2-414b-4f06-bbc7-944f67e1cd89)) :
 >
@@ -814,7 +916,9 @@ The only inter-Prime risk-capital arrangement the atlas records is Grove renting
 
 **Left unspecified:** the contract and its address; whether it is one shared contract (the definition says "the … smart contract", singular, A.3.2.1.2.2.1.1.3) or one token per Prime; what "encumber" means and how a Prime does it; how a Prime loss is passed to TEJRC holders; the reward; deposits, withdrawals and lock-ups; and who deploys and administers the contract.
 
-### 2. Yet the rest of the framework already depends on it
+### What we found
+
+#### The rest of the framework already depends on it
 
 TEJRC is wired into operative rules as if it existed:
 
@@ -827,9 +931,7 @@ TEJRC is wired into operative rules as if it existed:
 | TRC Report · A.2.2.10.1.1.3.2.1.2.3.2 | The report must give, for each TEJRC source, "the identifier of the TEJRC smart contract or facility" — a field no Prime can fill |
 | GovOps validation · A.2.2.10.1.1.3.2.1.3.2.1 | Core GovOps must validate reported TEJRC "by cross-referencing data from the relevant smart contract systems … querying TEJRC pool contracts" — there is nothing to query |
 
-Consequence: every Prime's TEJRC is zero today, and the TRC Definition ([A.3.2.1.2.1](/atlas?id=6f6b25d6-f73c-4733-ba37-12a0a411433c)) says TEJRC commitments "not yet formally codified within the Atlas, cannot contribute towards a Prime's TRC" (A.3.2.1.2.1). So the 0.50 SPJ value and the TEJRC reporting and validation steps are dormant text that will take effect, unrevised, the day a contract is named.
-
-### 3. Nothing on-chain
+#### Nothing on-chain
 
 - No contract named or labelled EJRC/TEJRC turns up in Blockscout's Ethereum search, and none is in Redline's address or liquidity-layer data.
 - Forum research (supplied by the reviewer, not re-checked here) finds TEJRC only as a planned product, with no contract, ticker or launch:
@@ -838,6 +940,15 @@ Consequence: every Prime's TEJRC is zero today, and the TRC Definition ([A.3.2.1
   - BA Labs product update, 2025-07-08 ([forum 26631/15](https://forum.skyeco.com/t/26631/15)): repeats the atlas definition; no contract.
   - Later mentions up to 2026-07 are atlas edit proposals and vote summaries (for example the SEJRC → PEJRC rename); none announces a deployment.
 - Related tokens, per the same research: srUSDS (the senior pool, A.3.2.1.2.2.2.1.2) still described as in development in May 2026; Tokenized Isolated ESRC is roadmap only; stUSDS is live but funds borrowing against staked SKY, not Prime risk capital.
+
+### Why it matters
+
+every Prime's TEJRC is zero today, and the TRC Definition ([A.3.2.1.2.1](/atlas?id=6f6b25d6-f73c-4733-ba37-12a0a411433c)) says TEJRC commitments "not yet formally codified within the Atlas, cannot contribute towards a Prime's TRC" (A.3.2.1.2.1). So the 0.50 SPJ value and the TEJRC reporting and validation steps are dormant text that will take effect, unrevised, the day a contract is named.
+
+### Possible edit
+
+- either specify the contract in A.3.2.1.2.2.1.1.3: address, deposit asset, what "encumber" means, how losses pass to holders, withdrawals and lock-ups, and who administers it;
+- or mark TEJRC as not yet available, and say that the rules depending on it are dormant until then, starting with its 0.50 SPJ value (A.3.2.2.2.2.2) and the TRC Report fields (A.2.2.10.1.1.3.2.1.2.3.2).
 
 ### Open follow-ups
 
@@ -849,7 +960,20 @@ Consequence: every Prime's TEJRC is zero today, and the TRC Definition ([A.3.2.1
 
 ## Minimum Actively Stabilizing Collateral: no penalty, an unverifiable detection tool, an untested Keel exemption
 
-### 1. The detection tool
+**Evidence:** atlas text and history; Keel's on-chain balances and rate limits (read 2026-12-04); Keel's October 2026 settlement workbook (Soter Labs, not atlas).
+
+### What the atlas says
+
+Three documents govern the Minimum ASC requirement (A.3.3.2.2) in the near term:
+- no penalties, only detection and reporting by a tool the Core Council Risk Advisor must develop (A.3.3.2.2.2, A.3.3.2.2.2.1);
+- an exemption for Keel (A.3.3.2.2.3);
+- an incentive for meeting the requirement (A.3.3.2.2.4).
+
+Each is quoted in its section below.
+
+### What we found
+
+#### The detection tool
 
 Penalties For Failing To Satisfy Actively Stabilizing Collateral Requirement · A.3.3.2.2.2 ([link](/atlas?id=51de8003-cdf3-4f86-93a1-1cc3424f299e)) :
 
@@ -866,7 +990,7 @@ Reporting Of Failures To Satisfy Actively Stabilizing Collateral Requirement · 
 - **The intent to run it is clear from the text.** A "24 hours" reporting window (A.3.3.2.2.2.1) only makes sense for a tool that is running. Reading "develop" as "develop and operate" is reasonable, but the atlas should say so.
 - **Age.** A.3.3.2.2.2.1 was added 2025-10-31, about 13 months ago, the same day as the Keel exemption below.
 
-### 2. The Keel exemption
+#### The Keel exemption
 
 Near Term Exemption For Keel · A.3.3.2.2.3 ([link](/atlas?id=864611dd-38cd-493e-b594-a85610a9c63e)) :
 
@@ -885,7 +1009,7 @@ Near Term Exemption For Keel · A.3.3.2.2.3 ([link](/atlas?id=864611dd-38cd-493e
   - Whether that is enough to hold ASC on Solana is exactly the question the exemption should answer, and it does not say what would (A.3.3.2.2.3).
 - **Settlement context (Soter workbook, not atlas):** Keel's October 2026 cycle is "demand only": To Sky 0, supply kept 0, agent rate 34,033.81 USDS (MSC #14). The ASC incentive below would therefore pay Keel nothing even without the exemption.
 
-### 3. Incentive, not penalty
+#### Incentive, not penalty
 
 - **What is paid.** Incentive = Eligible ASC × (Base Rate − SOFR), per block, paid monthly through the Monthly Settlement Cycle (A.3.3.2.2.4.1, A.3.3.2.2.4.2).
 - **The cap.** Eligible ASC is the lesser of the Prime's ASC and its Minimum ASC (A.3.3.2.2.4.1.1).
@@ -898,7 +1022,7 @@ Near Term Exemption For Keel · A.3.3.2.2.3 ([link](/atlas?id=864611dd-38cd-493e
 - **The sign can flip.** SOFR is the NY Fed rate (A.3.3.2.2.4.1.3). Whenever Base Rate is below SOFR the formula yields a negative "incentive", and the atlas does not say whether that is floored at zero or charged.
 - **Not visible in settlement.** No ASC-incentive line was found in Soter's MSC workbooks. Whether it is paid, netted or not yet implemented is unknown.
 
-### 4. Is it time to re-evaluate?
+### Why it matters
 
 Arguments that it is:
 - The detection tool (A.3.3.2.2.2.1) should exist by now (13 months), so a compliance record should exist. If it does not, that is itself the finding.
@@ -906,7 +1030,8 @@ Arguments that it is:
 - The Low Yield ASC Penalty's lapse with Stage 1 removed the only consequence tied to ASC. It may have been unintended: nothing in Stage 2 replaces it.
 - It is the same open-ended "near term" pattern as the Risk Capital waiver below. Turning penalties on is easier before anyone is in breach.
 
-**A possible edit:**
+### Possible edit
+
 - "develop *and operate*" in A.3.3.2.2.2.1, with a date, and a published monthly summary of violations (counts per Prime are enough);
 - the Keel exemption limited to Keel's Solana holdings and tied to a named, testable condition;
 - an explicit zero floor (or not) on the incentive;
@@ -923,7 +1048,9 @@ Arguments that it is:
 
 ## Demand Absorption Buffer: a requirement with no monitor and no penalty
 
-### 1. What the atlas says
+**Evidence:** atlas text and history; Keel's on-chain rate limits (read 2026-12-04).
+
+### What the atlas says
 
 Minimum Demand Absorption Buffer · A.3.3.2.3 ([link](/atlas?id=1e129119-a2ce-4978-b235-c50f2a1c5e2e)) :
 
@@ -945,7 +1072,9 @@ Penalties For Failing To Satisfy Demand Absorption Buffer Requirement · A.3.3.2
 
 So the buffer cannot be a subset of ASC under the definition that opens the article (A.3.3.1.1), and the "subset" sentence and the "non-USDS" sentence cannot both be followed. So an ASC check is the wrong tool for a USDS balance, even before the point that a Prime can meet ASC without buffer assets.
 
-### 2. Is there a monitor? Not in the atlas
+### What we found
+
+#### Is there a monitor? Not in the atlas
 
 The Demand Absorption Buffer subtree is only these three documents (A.3.3.2.3, A.3.3.2.3.1, A.3.3.2.3.2). Unlike its two neighbours, nobody is assigned to check it:
 
@@ -958,7 +1087,7 @@ The Demand Absorption Buffer subtree is only these three documents (A.3.3.2.3, A
 - The ASC tool (A.3.3.2.2.2.1) detects failures to keep the *Minimum Actively Stabilizing Collateral*. Because the buffer is USDS and ASC is defined as non-USDS (A.3.3.1.1), that tool does not see the buffer. Even on the "subset" reading (A.3.3.2.3.1), a Prime can meet the ASC minimum entirely with non-buffer assets, so the tool would still not cover the buffer by its own terms.
 - Outside the atlas, no public DAB monitor was found: no line in Soter's MSC workbooks, nothing on the Sky forum MSC posts checked, nothing in this repo.
 
-### 3. Could one be built? Mostly from the chain
+#### Could one be built? Mostly from the chain
 
 - **USDS/DAI in PSMs** and **USDS held for sale** are on-chain balances of a Prime's ALM proxy.
 - **"Autonomous systems that generate USDS dynamically"** (A.3.3.2.3.1) best matches a Prime's live USDS mint rate limit. That is on-chain too (Redline already reads every PAU's limits).
@@ -967,7 +1096,7 @@ The Demand Absorption Buffer subtree is only these three documents (A.3.3.2.3, A
 - **The denominator** (Collateral Portfolio) is off-chain. Soter's settlement workbooks are the closest public source.
 - **Gap in the definition:** the atlas does not say whether unused mint headroom counts at its full value or needs some backing. That decides whether most Primes trivially comply.
 
-### 4. How would the ecosystem know a monitor exists?
+#### How would the ecosystem know a monitor exists?
 
 Today it would not:
 - **The ASC tool has no published output.** Its reports go to five named parties, with no public channel named (A.3.3.2.2.2.1), and the atlas has no Active Data, URL or registry entry for the tool.
@@ -975,7 +1104,7 @@ Today it would not:
 
 The pattern elsewhere in the atlas is an Active Data document that lists the live instance (address, URL, responsible party), so a monitor's existence becomes an atlas fact that can be audited.
 
-### 5. When to switch penalties on
+#### When to switch penalties on
 
 The usual sequence, and where each of the three stands:
 
@@ -989,7 +1118,12 @@ The usual sequence, and where each of the three stands:
 
 **A possible trigger for this and its neighbours:** penalties start after the monitor's output has been published for N consecutive Monthly Settlement Cycles with a stated compliance baseline. Grace periods and cure windows would be written in advance, before any Prime is in breach. This gives Primes notice, tests the monitor on real data, and keeps the decision away from any one named Prime (see the Risk Capital penalties entry).
 
-**A possible edit:**
+### Why it matters
+
+The buffer is the Prime-level tool for absorbing excess USDS supply at close to 1 USD (A.3.3.2.3.1). It has no monitor, no penalty (A.3.3.2.3.2), and a definition that contradicts the framework it sits in (A.3.3.1.1). So nothing in the atlas shows whether any Prime holds one, or what would count if it did.
+
+### Possible edit
+
 - delete "a subset of ASC" from A.3.3.2.3.1, and point the buffer at A.3.3.1.2, which already defines it as USDS;
 - a DAB monitoring clause, assigning someone to measure DAB each cycle (the Core Council Risk Advisor's ASC tool, A.3.3.2.2.2.1, is the natural home only after the definition is fixed; until then it is the wrong category);
 - a clarification of how mint headroom counts toward the DAB;
@@ -1005,7 +1139,9 @@ The usual sequence, and where each of the three stands:
 
 ## Temporary CRR dashboard: an off-atlas page replaces Atlas capital requirements, with no version in the Atlas
 
-No chain read.
+**Evidence:** atlas text only; no chain read.
+
+### What the atlas says
 
 Temporary Capital Ratio Requirements · A.3.2.2.1.4 ([link](/atlas?id=b73bfcda-8adc-40d0-b327-c90b3693798e)) :
 
@@ -1022,22 +1158,34 @@ How the dashboard figure applies (A.3.2.2.1.4):
 | Instance not listed | the Atlas CRR |
 | A 100% CRR the Atlas requires | not replaced (A.3.2.2.1.4) |
 
+### What we found
+
+#### No version or record in the atlas
+
 - **Nothing to find or recover it by.** The atlas does not name the dashboard's URL, a version, a published date for each figure, or a way to recover the value that was in force on a past settlement date (A.3.2.2.1.4).
 - **So the binding figure is off-atlas.** From 1 November 2026, the capital requirement for a listed instance is a page outside the Atlas (A.3.2.2.1.4).
-- **The figure matters most where the Atlas is broken.** The formula defects in the Risk Capital formulas entry are what this dashboard is allowed to replace. That is a reason to know which figure was in force, and the atlas does not record it.
 
-**A possible edit:**
+### Why it matters
+
+The formula defects in the Risk Capital formulas entry are what this dashboard is allowed to replace. That is a reason to know which figure was in force, and the atlas does not record it.
+
+### Possible edit
+
 - make the dashboard an Active Data document, with its URL, its responsible party and the date each figure took effect;
 - add the rule that a settlement uses the figure in force on the settlement date;
 - keep the sentence that a 100% Atlas CRR is not replaced (A.3.2.2.1.4).
+
+### Open follow-ups
+
+- [ ] Find the dashboard and check whether it records the date each figure took effect.
 
 ---
 
 ## Sky Core Vaults: closed to new debt, still holding ~$368M, "gradually being deprecated" with no end state
 
-On-chain reads at Ethereum block 26,556,421 (`MCD_VAT.ilks`, `MCD_JUG.ilks`, every type in `ILK_REGISTRY`).
+**Evidence:** atlas text and history; on-chain reads at Ethereum block 26,556,421 (`MCD_VAT.ilks`, `MCD_JUG.ilks`, every type in `ILK_REGISTRY`).
 
-### 1. What the atlas says
+### What the atlas says
 
 Native Vault Engine · A.3.7.1.1 ([link](/atlas?id=950c138e-c5f6-4ff9-92c0-35a3e1ef0ad3)) :
 
@@ -1053,7 +1201,9 @@ Native Vault Engine · A.3.7.1.1 ([link](/atlas?id=950c138e-c5f6-4ff9-92c0-35a3e
   - On 2025-10-02 its text changed from "will be upgraded to support Agent ownership and transferred to the first Agent incubated" to "gradually being deprecated" (history of A.3.7.1.1).
   - So the deprecation plan is about 14 months old. It has no end date, no end state (closed? migrated? forced?) and no debt target.
 
-### 2. What the chain shows
+### What we found
+
+#### What the chain shows
 
 | Vault type | Atlas | Debt (USDS/DAI) | Debt ceiling | Stability fee |
 |---|---|---:|---:|---:|
@@ -1071,7 +1221,7 @@ Native Vault Engine · A.3.7.1.1 ([link](/atlas?id=950c138e-c5f6-4ff9-92c0-35a3e
 - **Not closed.** About 368M of debt remains, 96% of it in ETH-A and ETH-C, paying 10–16%.
 - **Deprecated in the sense of "frozen and priced to leave".** Only WBTC shows a later offboarding step (`chop` 0%, section 3); the other types are not offboarded or wound down.
 
-### 3. Where it does not match its own rules
+#### Where it does not match its own rules
 
 - **Below the 20M offboarding line, but still listed.** Every type except ETH-A and ETH-C is below the threshold at which the Core Facilitator "must offboard" (A.3.7.1.1.3.1): ETH-B (1.75M), WSTETH-A (4.31M), WSTETH-B (5.11M) and the three WBTC types.
   - Their debt ceilings are zero. Liquidation ratios stay at 130–175% and they remain listed as Vault Types.
@@ -1081,14 +1231,7 @@ Native Vault Engine · A.3.7.1.1 ([link](/atlas?id=950c138e-c5f6-4ff9-92c0-35a3e
 - **A dated clause has expired.** The oracle rule fixes Chronicle v3 "until at least January 1st 2026" and considers other oracles "only … until January 1st, 2026" (A.3.7.1.1.4). Eleven months on, neither half has been updated, so it is unclear what oracle policy applies now.
 - **The fee duty has no target.** "Gradually increased" (A.3.7.1.1.2.3) has no rate, ceiling or cadence. Fees are set through SP-BEAM, and nothing says when the increases end.
 
-### 4. Context
-
-- **Revenue still flows.** Vault income is part of Sky's net revenue as "Sky Core Vault Income" (A.2.3.1.2.1.2.6.1). At ~10.4% on ~368M this is roughly 38M a year, so there is an economic reason not to force closure. The atlas does not say whether the intent is to wait for organic run-off or to close the vaults.
-- **SKY-backed borrowing is a separate vault.**
-  - Its definition sits next to the Native Vault Engine's in the same income clause (A.2.3.1.2.1.2.6.1).
-  - It is not part of this deprecation: its debt ceiling is dynamic (A.4.4.1.3.4).
-  - On-chain `LSEV2-SKY-A` holds 90.2M of debt with a current ceiling of 0 and a 41.67% borrow rate. That is a stress signal for a different entry.
-- **Legacy RWA vaults** (RWA009, RWA002, RWA005, RWA004; about 66.7M together) are governed separately (A.3.3.2.7.2.2), not by this Article.
+#### Text defects on the same pages
 
 Three text defects sit on the same pages:
 - **A cross-reference to a document that does not exist.** The Stability Fee line of all eight vault types (A.3.7.1.1.1.1 through A.3.7.1.1.1.8) says the fee is "set by the SP-BEAM specified in A.3.9". There is no A.3.9. The Stability Parameter Bounded External Access Module is A.3.7.1.3, and the parameter-definition document already cites it correctly (A.3.7.1.1.2.3).
@@ -1102,7 +1245,21 @@ Two further readings are easy to overstate, so they are recorded here as not bei
 - **The liquidation penalty is still 13%, which is not yet a breach.** The offboarding procedure sets the liquidation penalty to 0% after the second public announcement (A.3.7.1.5.2.1). ETH-A, ETH-B, ETH-C, WSTETH-A and WSTETH-B still list `chop` at 13% with a debt ceiling of 0, while WBTC-A/B/C already list 0%. That is the same open question as "what does offboard mean": a zero ceiling is not, by itself, the announcement step that zeroes the penalty.
 - **"Unlimited" and 0 are different parameters.** A.3.7.1.1.2.4.1 says the maximum debt ceiling (`line`) "is currently unlimited", while every vault type lists a current debt ceiling of 0. Both can be true. A frozen book only makes the "unlimited" sentence look stale.
 
-**A possible edit:**
+#### Context
+
+- **Revenue still flows.** Vault income is part of Sky's net revenue as "Sky Core Vault Income" (A.2.3.1.2.1.2.6.1). At ~10.4% on ~368M this is roughly 38M a year, so there is an economic reason not to force closure. The atlas does not say whether the intent is to wait for organic run-off or to close the vaults.
+- **SKY-backed borrowing is a separate vault.**
+  - Its definition sits next to the Native Vault Engine's in the same income clause (A.2.3.1.2.1.2.6.1).
+  - It is not part of this deprecation: its debt ceiling is dynamic (A.4.4.1.3.4).
+  - On-chain `LSEV2-SKY-A` holds 90.2M of debt with a current ceiling of 0 and a 41.67% borrow rate. That is a stress signal for a different entry.
+- **Legacy RWA vaults** (RWA009, RWA002, RWA005, RWA004; about 66.7M together) are governed separately (A.3.3.2.7.2.2), not by this Article.
+
+### Why it matters
+
+About 368M of debt sits in vaults the atlas says are being deprecated, with no end state (A.3.7.1.1). The offboarding rule is binding text (A.3.7.1.1.3.1), yet the listing does not show it applied to most of the types below 20M. The same pages carry a broken cross-reference and split authority over parameters. Vault income is still part of Sky's net revenue (A.2.3.1.2.1.2.6.1), so whether these vaults run off or close is a real decision, and the atlas leaves it unstated.
+
+### Possible edit
+
 - state the end state (organic run-off, or forced closure on a date) and a debt level at which the Article is removed;
 - define "offboard" in A.3.7.1.1.3.1, so a zero-ceiling type below 20M is either explicitly done or explicitly due;
 - give "gradually increased" (A.3.7.1.1.2.3) a schedule or a stop condition;
@@ -1120,13 +1277,9 @@ Two further readings are easy to overstate, so they are recorded here as not bei
 
 ## Genesis Capital Backstop automation: "must be developed", no owner, low priority
 
-On-chain read at Ethereum block 26,556,505.
+**Evidence:** atlas text and history; on-chain read at Ethereum block 26,556,505; GitHub search.
 
-**Priority: low.** Executive Votes handle the transfer today (A.3.7.1.6.1), so this is a missing optimisation, not a missing mechanism. That contrasts with the SKY Backstop and the keeper funding (see those entries), where what the atlas describes does not exist.
-
-The phase-out arithmetic, which is a different question from this automation gap, is in the entry "Genesis phase-out starts under the turbo-fill floor".
-
-### 1. What the atlas says
+### What the atlas says
 
 Implementation · A.3.7.1.6.1 ([link](/atlas?id=4381df75-0d4f-4f17-a263-f796cc33be27)) :
 
@@ -1137,7 +1290,9 @@ Implementation · A.3.7.1.6.1 ([link](/atlas?id=4381df75-0d4f-4f17-a263-f796cc33
 - **Age.** In the atlas since 2025-10-02. The only later edits re-pointed cross-references after renumbering (history of A.3.7.1.6.1). The duty is about 14 months old, with no owner, date or progress note.
 - **What would be transferred.** A pro-rata haircut on each Genesis Agent's Genesis Capital, up to the Aggregate Backstop Capital (A.3.7.1.6). Sky's contributions total 181.5M USDS across nine agents (A.3.7.1.6.6.1), and none has been phased out (A.3.7.1.6.6.2.3.0.6.1).
 
-### 2. How long a transfer takes today
+### What we found
+
+#### How long a transfer takes today
 
 - **The GSM Pause Delay is 48 hours** (`MCD_PAUSE.delay()` = 172,800 s), on top of the time to draft, review and pass the vote.
 - **Emergency Spells do not skip it for a transfer.**
@@ -1145,12 +1300,14 @@ Implementation · A.3.7.1.6.1 ([link](/atlas?id=4381df75-0d4f-4f17-a263-f796cc33
   - The listed Standby Spells stop oracles, wipe debt ceilings, disable D3Ms, halt liquidations, halt the Lite PSM, stop the splitter or halt SP-BEAM (A.1.10.5.2.2). None moves capital.
   - So "may be made through Emergency Spells" (A.3.7.1.6.1) still means at least 48 hours.
 
-### 3. Any sign of a solution?
+#### Any sign of a solution?
 
 - **Nothing specific.** No atlas document, deployed contract, chainlog entry or GitHub code mentions an automated Genesis Capital transfer.
 - **The general direction exists.** Sky's public design notes (`sky-ecosystem/laniakea-docs`, active files, GitHub search fragments) describe a target of "autonomous operation" by a sentinel network, "automated beacon-operated settlement" in a later phase, and a post-transition SpellCore/SpellGuard governance layer. That is where such a mechanism would live. But it is roadmap, with no deliverable tied to A.3.7.1.6.1.
 
-### 4. Why it is less urgent
+### Why it matters
+
+**Priority: low.** Executive Votes handle the transfer today (A.3.7.1.6.1), so this is a missing optimisation, not a missing mechanism. That contrasts with the SKY Backstop and the keeper funding (see those entries), where what the atlas describes does not exist.
 
 - **A loss sits as protocol debt until it is covered.** Nothing on-chain forces same-block recapitalisation; the waterfall order (A.3.7.1.6, A.3.7.1.6.2) says what pays, not how fast.
 - **Nothing automatic would act on it anyway.** USDS keeps redeeming through the Lite PSM, and the automatic SKY auction is disabled (see the SKY Backstop entry).
@@ -1160,15 +1317,23 @@ What the delay still risks:
 - **A visible deficit.** A loss that is public and on-chain for days before it is covered could itself trigger outflows. The November 2026 run (see the Peg Defense entry) shows how fast those move.
 - **Coupled timing.** If losses exceed Genesis Capital, the next layers, the SKY Backstop and a USDS haircut, would in practice also need votes while debt auctions are disabled (A.3.7.1.6.2). The whole waterfall then runs at governance speed.
 
-**A possible edit (low priority):** name an owner and say whether the solution is expected from the automation roadmap. Until then, write the step down honestly: "transfers are made through Executive Votes subject to the GSM Pause Delay", with an expected end-to-end time.
+The phase-out arithmetic, which is a different question from this automation gap, is in the entry "Genesis phase-out starts under the turbo-fill floor".
+
+### Possible edit
+
+Low priority: name an owner and say whether the solution is expected from the automation roadmap. Until then, write the step down honestly: "transfers are made through Executive Votes subject to the GSM Pause Delay", with an expected end-to-end time.
+
+### Open follow-ups
+
+None.
 
 ---
 
 ## "Near term" in Perpetual Positions, and whether the Ethena positions exist
 
-Chain read at Ethereum block 26,543,296 (public RPC) and via Blockscout transfer history.
+**Evidence:** atlas text and history; on-chain reads at Ethereum block 26,543,296 (public RPC) and Blockscout transfer history.
 
-### 1. "Near term" is undefined and has no end
+### What the atlas says
 
 The flagged document, [A.3.2.2.1.1.1.2.1 Near-Term Treatment](/atlas?id=92727d50-1ca0-48a9-93a0-0e504e845654):
 
@@ -1183,7 +1348,9 @@ The flagged document, [A.3.2.2.1.1.1.2.1 Near-Term Treatment](/atlas?id=92727d50
 
 The CRRs the near-term treatment applies, for reference: 3% for Direct Ethena Exposures (A.3.2.2.1.1.1.2.1.1.1.1); 3% for Ethena assets lent against Ethena collateral (A.3.2.2.1.1.1.2.1.1.1.2.1); 4% for non-Ethena assets lent against Ethena collateral (A.3.2.2.1.1.1.2.1.1.1.2.2); 100% Instance Total CRR for Pendle Ethena Exposures more than six months from maturity (A.3.2.2.1.1.1.2.1.1.1.3.1) and for Pendle Ethena investments above 20% of a Prime's Allocation System Investments (A.3.2.2.1.1.1.2.1.1.1.3.3).
 
-### 2. Do the Ethena positions exist on-chain?
+### What we found
+
+#### Do the Ethena positions exist on-chain?
 
 | Prime / instance | Atlas | On-chain now | History |
 |---|---|---|---|
@@ -1194,12 +1361,12 @@ The CRRs the near-term treatment applies, for reference: 3% for Direct Ethena Ex
 
 Not checked: Spark's Arkis margin collateral entry for USDe/sUSDe, $500M exposure limit (A.6.1.1.1.3.7.2.2.2.12) — that exposure sits inside Arkis, not in Spark's proxy.
 
-**Reading.** The only Ethena exposure that may still exist is Grove's roughly 50M of Pendle PTs, held by the broker if at all, and not visible from any address the atlas lists. Two atlas gaps make it unverifiable:
+**In short.** The only Ethena exposure that may still exist is Grove's roughly 50M of Pendle PTs, held by the broker if at all, and not visible from any address the atlas lists. Two atlas gaps make it unverifiable:
 
 - The PT instances' "Token Address" fields give the underlying assets, not a PT contract: USDe for PT-USDe (A.6.1.1.2.2.6.1.3.1.4.3.2.2.1) and USDC for PT-sUSDe (A.6.1.1.2.2.6.1.3.1.4.4.2.2.1).
 - No maturity is given, yet the CRR depends on it: the six-month rule (A.3.2.2.1.1.1.2.1.1.1.3.1) and the linear decay to the Direct Ethena CRR at maturity (A.3.2.2.1.1.1.2.1.1.1.3.2.4.1.1).
 
-### 3. Are they controlled by Sky Core?
+#### Are they controlled by Sky Core?
 
 Indirectly only.
 
@@ -1207,6 +1374,16 @@ Indirectly only.
 - Sky Core's hold is the Root Control clause, Root Control · A.1.14.1.6 : "Sky Core retains, at all times, ultimate 'root-level' authority over Agents via Executive Vote". Not yet verified on-chain: that the Sky pause proxy is the controlling ward of both SubProxies.
 - USDe, sUSDe, the minter and the cooldown are Ethena Labs contracts; Sky does not control them.
 - For the PT route, once USDC reaches the broker neither Grove's admin nor Sky Core has on-chain control of the asset; that rests on the broker arrangement.
+
+### Why it matters
+
+The near-term treatment sets capital ratios for Ethena positions (A.3.2.2.1.1.1.2.1), and most of those positions no longer exist. The one that may, Grove's Pendle PT exposure, cannot be checked from the atlas: its instance documents give the underlying assets rather than a PT contract, and no maturity (A.6.1.1.2.2.6.1.3.1.4.3.2.2.1), although the capital ratio depends on maturity (A.3.2.2.1.1.1.2.1.1.1.3.1). Because "near term" is undefined, none of this is scheduled for review.
+
+### Possible edit
+
+- give the near-term treatment (A.3.2.2.1.1.1.2.1) an end date or a named trigger;
+- record the PT contract address and maturity in each of Grove's PT instances (A.6.1.1.2.2.6.1.3.1.4.3, A.6.1.1.2.2.6.1.3.1.4.4);
+- mark Spark's closed Ethena instances as inactive, or remove them (A.6.1.1.1.2.6.1.4.1.4.1, A.6.1.1.1.2.6.1.4.1.4.2).
 
 ### Open follow-ups
 
@@ -1218,11 +1395,9 @@ Indirectly only.
 
 ## Non-circulating positions: the rule covers every ALM Proxy, and the table lists two
 
-No new chain read.
+**Evidence:** atlas text only; no new chain read.
 
-Whether each omitted proxy holds a balance is a chain question this entry does not answer. The gap is in the Active Data that the rule says is the list.
-
-### 1. The rule
+### What the atlas says
 
 Circulating USDS Supply · A.3.5.3.2.1.1 ([link](/atlas?id=1b21d050-e42d-4c93-925e-81f099d42028)) subtracts Non-Circulating Balances from total USDS and Dai. Item 3 of that list:
 
@@ -1231,9 +1406,12 @@ Circulating USDS Supply · A.3.5.3.2.1.1 ([link](/atlas?id=1b21d050-e42d-4c93-92
 - **The Active Data is the list.** The positions that actually count are Active Data, in A.3.5.3.2.1.1.1.0.6.1.
 - **The rule bounds what can be added.** A position may be added only if it falls inside one of the rule's categories (A.3.5.3.2.1.1).
 - **The supply is published.** The Core Council Risk Advisor publishes the supply and each balance at `financial.skyeco.com/usds/supply`.
-- **A missing position inflates the target.** The target backstop is 1.5% of the circulating supply this list produces (A.3.5.3.2.1). A missing position overstates circulating supply and so overstates the target.
 
-### 2. The table
+### What we found
+
+#### The table
+
+Whether each omitted proxy holds a balance is a chain question this entry does not answer. The gap is in the Active Data that the rule says is the list.
 
 Current Non-Circulating Balance Positions (A.3.5.3.2.1.1.1.0.6.1) lists SubProxies for:
 - the Primes: Spark, Grove, Keel, Skybase, Obex, Pattern, Osero and Launch Agent 7;
@@ -1252,18 +1430,33 @@ Its ALM Proxy rows are only:
 - **Missing Unichain PSM3.** There is no Spark Unichain PSM3 row, though the resting ASC calculation does name one: "USDC in the PSM3 on Base, Arbitrum, Unichain, Optimism" (A.3.3.2.2.1.1.1). That list is USDC, a different balance from the USDS and Dai this table tracks, but it is the atlas acknowledging a Unichain PSM3 that the non-circulating table has no row for.
 - **The pattern.** SubProxies are listed in full. ALM Proxies are the category the rule added (A.3.5.3.2.1.1), and the table only partly fills it.
 
-**A possible edit:**
+### Why it matters
+
+The target backstop is 1.5% of the circulating supply this list produces (A.3.5.3.2.1). A missing position overstates circulating supply and so overstates the target.
+
+### Possible edit
+
 - reconcile the table (A.3.5.3.2.1.1.1.0.6.1) to item 3, with a row, or an explicit zero, for each Prime ALM Proxy on each chain where one is deployed;
 - include PSM3 reserves on Unichain;
 - use the dashboard at `financial.skyeco.com` as the check that the Active Data and the published supply use the same rows.
+
+### Open follow-ups
+
+- [ ] Read each omitted ALM Proxy's USDS and Dai balance to size the overstatement.
 
 ---
 
 ## Stale names: empty Arrangers, Makerburn, "Stars", and "Sky Core Facilitator"
 
-No chain read. Small items, grouped so they are not lost. None of these is a broken mechanism.
+**Evidence:** atlas text only; no chain read.
 
-### Arrangers
+### What the atlas says
+
+Two kinds of stale text sit in the Stability Scope: the Arranger rules (A.3.4.3) with their reporting requirements, and role names that the rest of the scope has since replaced.
+
+### What we found
+
+#### Arrangers
 
 - **The list is empty.** A.3.4.3 requires every Arranged Structure to have a designated Arranger. A.3.4.3.2.1 lists the active Arrangers as "No current active Arrangers."
 - **That is not by itself a breach.** Andromeda is "not currently operational" and its debt ceiling is zero (A.3.3.2.7.2.1), so the empty list does not mean a live structure is in breach.
@@ -1271,7 +1464,7 @@ No chain read. Small items, grouped so they are not lost. None of these is a bro
 - **The rest of the legacy book needs checking.** Legacy RWA other than Andromeda "must stay for as long as necessary" (A.3.3.2.7.2.2). The requirement and the empty list should be read against whatever of that book is still an Arranged Structure. This log has not identified one that is operating without an Arranger.
 - **The reporting rule names old dashboards.** A.3.4.3.3.2 still requires Makerburn or Daistats, "or another dashboard", to summarize USDS inflows and outflows from the Sky vault.
 
-### Old role names
+#### Old role names
 
 | Atlas | Old text | Current term |
 |---|---|---|
@@ -1279,7 +1472,16 @@ No chain read. Small items, grouped so they are not lost. None of these is a bro
 | Conservatorship · A.3.2.2.7.2.1.4 | "the Sky Core Facilitator takes direct control" | Core Facilitator |
 | Sky Governance Process · A.3.2.2.7.2.3.2 | "the Sky Core Facilitator may request any information" | Core Facilitator |
 
-**A possible edit:**
+### Why it matters
+
+None of these is a broken mechanism. Stale names make the atlas harder to follow, and an empty Arranger list (A.3.4.3.2.1) is hard to check against what is actually operating.
+
+### Possible edit
+
 - replace Makerburn and Daistats (A.3.4.3.3.2) with the dashboard that actually publishes the flows, or delete the names and keep "or another dashboard";
 - replace "Stars" and "Sky Core Facilitator" (A.3.2.2.4.2.3.2, A.3.2.2.7.2.1.4, A.3.2.2.7.2.3.2);
 - keep the Arranger list empty (A.3.4.3.2.1) only with a sentence that no Arranged Structure currently requires one, or name the structures that still need an Arranger.
+
+### Open follow-ups
+
+None.
