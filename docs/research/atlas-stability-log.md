@@ -6,6 +6,93 @@ Newest entry first.
 
 ---
 
+## 2026-12-04 · Keepers: Chainlink's payment stream ended in May 2026, its upkeep went quiet in August, and the atlas lists no addresses
+
+Atlas commit `ff0f506`. On-chain reads at Ethereum block 26,556,505; recent transactions from the Blockscout API.
+
+### 1. What the atlas says
+
+Keepers · A.3.7.1.4 ([link](/atlas?id=f2bba617-0bc5-4983-8885-4ab686ae4fc7)) :
+
+> Keepers are a critical component of the Sky Protocol infrastructure. […] Due to their importance, it is essential that keepers operate continuously and reliably. They must also maintain sufficient funding to cover gas costs required for their execution. The subdocuments herein specify the current keeper providers and, where applicable, their associated payment streams.
+
+Chainlink Automation · A.3.7.1.4.1 ([link](/atlas?id=af29fc28-e4d4-4921-98e5-9468f06068ec)) :
+
+> Chainlink Automation
+>
+> Budget: 1,500 USDS per day
+> Stream Duration: 3 years (start date 29 May 2023).
+
+TechOps Services · A.3.7.1.4.2 ([link](/atlas?id=cc7914f8-61bd-4cc6-933c-715ceff3ea19)) :
+
+> TechOps Services operates the `SKY` lane in the dss-cron Sequencer, handling keeper creation, setup, and regularly scheduled automatic execution with 24/7 support services for the Sky Protocol.
+
+- **No addresses.**
+  - The atlas never names the dss-cron Sequencer contract, the jobs it runs, the Chainlink upkeep or the payment contracts (A.3.7.1.4, A.3.7.1.4.1, A.3.7.1.4.2).
+  - Nobody is assigned to check that keepers "operate continuously and reliably" or are funded (A.3.7.1.4).
+  - TechOps has no payment stream listed.
+- **Stale stream terms.** Three years from 29 May 2023 ended on 29 May 2026 (A.3.7.1.4.1), and the text still reads as current.
+
+### 2. Where to find them (Sky chainlog, not atlas)
+
+| What | Address |
+|---|---|
+| dss-cron Sequencer (`CRON_SEQUENCER`) | `0x238b4E35dAed6100C6162fAE4510261f88996EC9` |
+| Networks registered in it | `SKY`, `CHAINLINK` (on-chain `networkAt`) |
+| Jobs (9) | `CRON_AUTOLINE_JOB`, `CRON_LERP_JOB`, `CRON_REWARDS_DIST_JOB`, `CRON_CLIPPER_MOM_JOB`, `CRON_ORACLE_JOB`, `CRON_D3M_JOB`, `CRON_LITE_PSM_JOB`, `CRON_FLAP_JOB`, `CRON_STARGUARD_JOB` |
+| Chainlink payment adapter (stream recipient) | `0xfb5e1d841bda584af789bdfabe3c6419140ec065` |
+| Chainlink top-up contract (adapter's treasury) | `0xbe1ce564574377acb17c2b7628e4f6dd38067a55` |
+| Chainlink Automation registry / upkeep target | `0x6593c7de001fc8542bb1703532ee1e5aa0d458fd` / `0x2f9bc66c4d503fae9850502605ca8eaf9bb028a5` |
+
+The top-up contract's `linkToken()` is LINK and its `keeperRegistry()` is the registry above. That is how the stream is identified as Chainlink's.
+
+### 3. The payment stream
+
+`MCD_VEST_DAI` (`0xa4c22f0e25C6630B2017979AcF1f865e94695C4b`) holds three identical 1,500-a-day awards from the same 2023 batch, all paying `NetworkPaymentAdapter` contracts:
+
+| Vest id | Recipient | Start → end | Total | Claimed | Adapter's treasury |
+|---|---|---|---:|---:|---|
+| 30 | `0x0b5a34d0…41ed` | 2023-05-24 → 2026-05-23 | 1,644,000 DAI | 945,542 | unset (0x0) |
+| 31 | `0xaefed819…c444a` | 2023-05-24 → 2026-05-23 | 1,644,000 DAI | 1,243,292 | unset (0x0) |
+| 32 | `0xfb5e1d84…c065` (**Chainlink**) | 2023-05-24 → 2026-05-23 | 1,644,000 DAI | **1,644,000** | Chainlink top-up |
+
+- **The Chainlink stream finished on 2026-05-23** and was drawn in full. The on-chain start is 2023-05-24, not the atlas's 29 May (A.3.7.1.4.1). It paid DAI, not the "USDS" the atlas names.
+- **No replacement stream.** None of the DAI or USDS vest contracts holds a newer 1,500-a-day award or any award to the Chainlink adapter. The top-up contract holds 0 LINK, 0 DAI and 0 USDS.
+- **The two other 2023 networks are gone.**
+  - The sequencer now lists only `SKY` and `CHAINLINK`. Awards 30 and 31 point at adapters whose treasury is unset, and they stopped drawing with about 1.10M DAI unclaimed.
+  - Which providers they were is not established here. They were most likely the other keeper networks of 2023, since only Chainlink and TechOps remain in the atlas.
+
+### 4. Are they running?
+
+- **The jobs are.** `CRON_ORACLE_JOB` was worked on 2026-11-24, 26, 27 (twice) and 28, every time by one address, `0x39C9fb0257C054609DE6ea4f68391f072B860de3`.
+  - Whose address that is is not established on-chain here. The atlas gives TechOps the `SKY` lane (A.3.7.1.4.2), so it is likely TechOps.
+  - The atlas lists no addresses that would confirm it (A.3.7.1.4.2).
+- **Chainlink appears not to be.** The upkeep reads:
+  - balance 2,723.9 LINK, not paused;
+  - 19,613 LINK spent in total;
+  - last performed at block 25,690,080, about 120 days ago (around 2026-08-06).
+
+  So Chainlink kept working for about ten weeks after its stream ended, on its remaining LINK, then stopped performing on this registry with LINK still in it. Why is not visible here: the cause could be a registry migration, a change in the sequencer, or the `SKY` lane winning every window.
+- **So, in practice, one keeper.** If the reading above is right, Sky's scheduled protocol upkeep has a single operator (A.3.7.1.4.2) and a single address. That is the opposite of the redundancy the Article's "operate continuously and reliably" implies (A.3.7.1.4).
+
+### 5. Why it matters
+
+The nine jobs maintain debt ceilings (autoline), oracles, D3M and Lite PSM buffers, rewards distribution, the flapper, and the Clipper and Starguard emergency paths. A stale oracle or an un-poked emergency path during a stress event is a stability failure. The atlas promises funding (A.3.7.1.4), but the only funding it records ended six months ago (A.3.7.1.4.1).
+
+**A possible edit:**
+- list the sequencer, each job, each network's keeper or upkeep address and each payment stream as Active Data, so they can be checked;
+- update A.3.7.1.4.1 to say the stream ended on 2026-05-23, and either record a renewal or remove Chainlink as a provider;
+- record TechOps' funding source, or that it has none;
+- assign someone to monitor keeper liveness and funding, with a minimum of two independent networks.
+
+### Open follow-ups
+
+- [ ] Confirm whether the Chainlink upkeep migrated to a newer registry, or genuinely stopped, and whether any vote discussed renewing it.
+- [ ] Identify `0x39C9fb02…0de3` and check the other eight jobs for the same single-caller pattern.
+- [ ] Identify which providers vest awards 30 and 31 paid.
+
+---
+
 ## 2026-12-04 · Sky Core Vaults: closed to new debt, still holding ~$368M, "gradually being deprecated" with no end state
 
 Atlas commit `ff0f506`. On-chain reads at Ethereum block 26,556,421 (`MCD_VAT.ilks`, `MCD_JUG.ilks`, every type in `ILK_REGISTRY`).
