@@ -13926,13 +13926,12 @@ The co-curator Safe addresses are:
     "title": "Owner Role Address",
   },
   {
-    "content": "The Allocator role is held by the following entity at the corresponding address:
+    "content": "The Allocator role is held by the following entities at the corresponding addresses:
 
 | Entity | Address |
 | --- | --- |
 | Spark | \`0x8a25A24EDE9482C4Fc0738F99611BE58F1c839AB\` |
-
-Spark will also hold the Allocator role at \`0x79b4055Eda153f739B5EA63C9B647c1a095059f5\` after Spark Governance approves this addition and the Curator executes it.",
+| spUSDC PAU Administered Agent | \`0x79b4055Eda153f739B5EA63C9B647c1a095059f5\` |",
     "title": "Allocator Role Addresses",
   },
   {
@@ -16548,13 +16547,12 @@ The co-curator addresses are:
     "agent": "A.6.1.1.1",
     "name": "X Layer - Spark-curated Morpho USDC Vault",
     "params": {
-      "Allocator Role Addresses": "The Allocator role is held by the following entity at the corresponding address:
+      "Allocator Role Addresses": "The Allocator role is held by the following entities at the corresponding addresses:
 
 | Entity | Address |
 | --- | --- |
 | Spark | \`0x8a25A24EDE9482C4Fc0738F99611BE58F1c839AB\` |
-
-Spark will also hold the Allocator role at \`0x79b4055Eda153f739B5EA63C9B647c1a095059f5\` after Spark Governance approves this addition and the Curator executes it.",
+| spUSDC PAU Administered Agent | \`0x79b4055Eda153f739B5EA63C9B647c1a095059f5\` |",
       "Asset Supplied By Spark Savings USDC PAU": "USDC",
       "Curator Role Address": "The Curator role is held jointly by Soter Labs and Spark through the Curator Multisig at \`0x0f963A8A8c01042B69054e787E5763ABbB0646A3\`.
 
