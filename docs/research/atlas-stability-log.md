@@ -2,7 +2,63 @@
 
 A running log of things noticed while reading the Stability Scope (`A.3`). Each entry records what the atlas says, what the chain shows, and why it matters. Atlas references are `doc_no` plus `/atlas?id=<uuid>` links; on-chain readings cite the transaction or the block they were read at, never an atlas document.
 
-Newest entry first.
+The summary below indexes every entry; entries follow, newest first.
+
+---
+
+## Summary (reading of `A.3` completed 2026-12-04)
+
+Thirteen entries, grouped by how far the atlas text is from what exists. "Priority" is a reviewer's judgement of what to fix first, not an atlas category.
+
+### Priority 1: the atlas describes a mechanism that does not exist or has stopped
+
+| Finding | Atlas | Entry |
+|---|---|---|
+| The SKY Backstop "will automatically generate and sell SKY", but debt auctions are disabled on-chain and wired to MKR; "temporarily limitless" since at least 2024; no one assesses it | A.3.6, A.3.6.1, A.3.6.1.1 | SKY Backstop |
+| Keepers "must … maintain sufficient funding", but Chainlink's only stream ended 2026-05-23, its upkeep last ran around 2026-08-06, and recent jobs run from one address; no keeper addresses in the atlas | A.3.7.1.4, A.3.7.1.4.1 | Keepers |
+| The Peg Defense Event watches LayerZero DEXes (under 1% of bridged USDS), its alert tool is unbuilt, its penalties are deferred, and a bridge exploit could oblige Primes to buy unbacked USDS | A.3.3.2.4.1, A.3.3.2.4.1.1, A.3.3.2.4.3 | Peg Defense Event |
+| Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition, and even the shadow calculation is conditional | A.3.2.2.7.2.1.1.7 | Risk Capital penalties |
+
+### Priority 2: written as live or in progress, but not real
+
+| Finding | Atlas | Entry |
+|---|---|---|
+| The Lite PSM (~3.4B) "is being transitioned to Grove", but Sky still holds sole control; the accord's 2025/2026 dates are lapsing and the Base Rate obligation shows no sign of being charged | A.3.3.2.7.1.1, A.2.8.2.2.2.6 | Lite PSM |
+| srUSDS is written as a live External Senior Risk Capital token and is not deployed | A.3.2.2.4.2.1 | srUSDS |
+| No Senior Risk Capital of any kind is in use; Prime capital stacks are junior-only | A.3.2.1.2.2.2 | No Senior Risk Capital |
+| TEJRC is specified but has no contract and no known use | A.3.2.1.2.2.1.1.3 | TEJRC |
+| Minimum ASC: no penalty, a detection tool whose existence cannot be verified, a Keel exemption broader than its stated reason, and an incentive capped at the minimum | A.3.3.2.2.2, A.3.3.2.2.2.1, A.3.3.2.2.3, A.3.3.2.2.4 | Minimum ASC |
+| The Demand Absorption Buffer has no assigned monitor and no penalty | A.3.3.2.3, A.3.3.2.3.2 | Demand Absorption Buffer |
+
+### Priority 3: stale wording or missing housekeeping
+
+| Finding | Atlas | Entry |
+|---|---|---|
+| Sky Core Vaults are frozen to new debt but still hold ~368M at 10–16%; no end state; types under the 20M threshold still listed; oracle dates expired | A.3.7.1.1, A.3.7.1.1.3.1, A.3.7.1.1.4 | Sky Core Vaults |
+| Genesis Capital Backstop automation "must be developed", with no owner; Executive Votes (48h GSM delay) cover it today | A.3.7.1.6.1 | Genesis Capital Backstop |
+| "Near term" in Perpetual Positions is undefined; the Ethena positions it names are closed at Spark and never existed at Grove | A.3.2.2.1.1.1.2.1 | "Near term" / Ethena |
+
+### Patterns across the Scope
+
+1. **Open-ended temporal words.** "Near term", "temporarily", "future iteration", "being transitioned", "gradually" and "while … undergoes refinement" appear throughout. They carry no date, owner or exit test, and several are more than a year old (individual entries give ages from atlas history).
+2. **Every Prime-level penalty is deferred or waived.** That covers Risk Capital (A.3.2.2.7.2.1.1.7), Minimum ASC (A.3.3.2.2.2), the DAB (A.3.3.2.3.2) and Peg Defense (A.3.3.2.4.3). The only live consequences are non-monetary, such as exposure reductions for late data (A.3.2.2.5.2.3).
+3. **Tools the Scope calls for have no visible output** (A.3.3.2.2.2.1, A.3.3.2.4.1.1, A.3.7.1.6.1, A.3.2.2.7.2.1.1.7):
+   - the ASC detection tool (A.3.3.2.2.2.1);
+   - the Peg Defense alert tool (A.3.3.2.4.1.1);
+   - the Genesis Capital automation (A.3.7.1.6.1);
+   - the shadow Risk Capital penalty calculation (A.3.2.2.7.2.1.1.7).
+
+   None is recorded as built, and the atlas has no place (Active Data, URL, operator) where it would be.
+4. **Missing addresses.** Several mechanisms the Scope relies on are named only in prose and never located: keepers (A.3.7.1.4), alert tools (A.3.3.2.4.1.1), native rollup bridges (A.4.2.2). That makes them unverifiable from the atlas alone.
+5. **The loss waterfall runs at governance speed:**
+   1. Prime capital, with penalties waived (A.3.2.2.7.2.1.1.7);
+   2. Genesis Capital, transferred by Executive Vote (A.3.7.1.6.1);
+   3. SKY Backstop, disabled (A.3.6);
+   4. USDS haircut (A.3.7.1.6.2).
+
+   Each layer past the first needs a vote with a 48-hour delay.
+
+A natural next step is to turn the Priority 1 and 2 rows into atlas edit proposals, each carrying the "possible edit" from its entry.
 
 ---
 
