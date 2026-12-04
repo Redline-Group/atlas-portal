@@ -6,6 +6,90 @@ Newest entry first.
 
 ---
 
+## 2026-12-04 · SKY Backstop: "automatic" on paper, switched off on-chain, "temporarily limitless" since at least 2024
+
+Atlas commit `ff0f506`. On-chain reads at Ethereum block 26,556,386.
+
+### 1. What the atlas says
+
+SKY Backstop · A.3.6 ([link](/atlas?id=4d8b0d82-97da-4041-b185-4b98c2779cbe)) :
+
+> This Article governs the SKY Backstop. If the USDS Stablecoin becomes undercollateralized, the Sky Protocol will automatically generate and sell SKY to recapitalize the system. […]
+
+Emission Rate · A.3.6.1 ([link](/atlas?id=463b58c0-79fa-4e50-85e6-20560f3da9a3)) :
+
+> An emissions rate for the SKY backstop function that prevents risk of sudden failure must be defined. This must be continuously assessed and improved to maximize stability of the system in worst case scenarios.
+
+Limitless · A.3.6.1.1 ([link](/atlas?id=193d8b40-bb67-4f22-b452-845e63481737)) :
+
+> The SKY Backstop is temporarily limitless.
+
+The rest of the Article (A.3.6) has the same shape: each section says what must exist and none of them says what does.
+
+| Section | Atlas | Says | Specifies |
+|---|---|---|---|
+| Emission Rate | A.3.6.1 | a rate "must be defined" and "continuously assessed" | no rate, no assessor |
+| Limitless | A.3.6.1.1 | "temporarily limitless" | no end date or condition |
+| Maximum Level Of Emission | A.3.6.2 | a maximum per event "must be defined" and "continuously assessed" | no maximum, no assessor |
+| Override Mechanism | A.3.6.3 | "This Section must specify research processes and principles" | none specified |
+| Halt Mechanism | A.3.6.4 | the Protocol "must contain" a halt | no contract named |
+| Mitigate Worst Case Scenario | A.3.6.5 | a USDS haircut settles remaining bad debt; "This Section must define elements and infrastructure" | none defined |
+| Relation To Genesis Capital Backstop | A.3.6.6 | the Genesis Capital Backstop (A.3.7.1.6) goes first | the only operative rule |
+
+- **Age.**
+  - A.3.6.1 traces to MIP101 §5.11.1 (2023-03-27), and was present at Atlas v2 genesis (2024-09-02).
+  - "Temporarily limitless" was present at genesis too (history of A.3.6.1.1), so it has been temporary for at least 27 months.
+  - Neither has been edited since.
+- **Nobody is named.** A.3.6.1 and A.3.6.2 say the rate and maximum "must be continuously assessed" in the passive voice. No role is assigned (not the Core Council Risk Advisor, not Core GovOps, not a Facilitator), and there is no cadence and no output.
+
+### 2. Is it being assessed?
+
+Not visibly, and there is little to assess, because the mechanism is switched off.
+
+| Check (on-chain) | Value | Meaning |
+|---|---|---|
+| `MCD_VOW.sump` (debt-auction bid size) | 2²⁵⁶−1 | a debt auction can never start |
+| `MCD_VOW.dump` (tokens per auction) | 0 | no tokens would be offered |
+| `MCD_FLOP.gem` (token the auction mints) | MKR `0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2` | the auction is wired to MKR, not SKY |
+| `SKY.wards(MCD_FLOP)` | 0 | the debt auction has no SKY mint right |
+| `MCD_FLOP.kicks` | 0 | this auction contract has never run |
+| `MCD_FLOP` admin | Sky Pause Proxy and `MCD_VOW` | only an Executive Vote can change it |
+
+- The May 15, 2025 Executive Vote for MKR-to-SKY Upgrade Phase One disabled MKR debt ("flop") auctions ([vote.makerdao.com](https://vote.makerdao.com/executive/template-executive-vote-mkr-to-sky-upgrade-phase-one-adding-protego-to-the-chainlog-spark-proxy-spell-may-15-2025)). The values above are consistent with that and nothing has re-enabled them.
+- **So "will automatically generate and sell SKY" (A.3.6) does not match the deployed system.**
+  - There is no automatic path.
+  - A recapitalization today would need an Executive Vote to deploy or re-wire a SKY-minting auction and set its size. That is the very situation "the preparation time required for an Executive Vote" is used elsewhere to justify emergency multisigs for (e.g. A.4.2.2.1.4).
+- **"Temporarily limitless" is true only in a trivial sense.** There is no cap because there is no running mechanism, so the limit is whatever governance votes for in the moment.
+- **No assessment found.**
+  - No public document, forum post or code found assesses a SKY backstop emission rate or maximum. A GitHub code search for "SKY Backstop" finds only copies of the atlas.
+  - The atlas records no assessor and no result.
+
+### 3. Why it matters
+
+- **It is the last line of defence, and the order before it is now explicit.** The atlas orders it as:
+  1. Prime capital;
+  2. the Sky Surplus Buffer;
+  3. the Genesis Capital Backstop (A.3.7.1.6, A.3.6.6);
+  4. the SKY Backstop (A.3.6).
+
+  Earlier entries show the layers above it are thinner than written: no Senior Risk Capital, Risk Capital penalties waived. That makes the last layer more likely to be reached, not less.
+- **Token-supply promises lean on it.** "No new SKY tokens may be emitted except for (1) emissions required to recapitalize the protocol if it is at risk of insolvency (see A.3.6 - SKY Backstop) …" (A.4.1.2.2.2). Holders reading that would assume a defined, bounded backstop. Today the exception is unbounded and undefined.
+- **"Limitless" and the halt and worst-case sections are in tension.** A.3.6.5 assumes a limit that can be "reached and not overridden", which cannot happen while the backstop is limitless (A.3.6.1.1).
+
+**A possible edit:**
+- update A.3.6 to describe the deployed state: debt auctions are disabled, and recapitalization requires an Executive Vote;
+- or, if an automatic backstop is wanted, name the contract, the token (SKY, not MKR) and the parameters;
+- assign the "continuously assessed" duty (A.3.6.1, A.3.6.2) to a named role (the Core Council Risk Advisor is the obvious one), with a cadence and a published result;
+- replace "temporarily limitless" with either a maximum or an explicit, dated decision that none applies;
+- fill or delete the placeholder sections (A.3.6.3 to A.3.6.5), so the Article only promises what exists.
+
+### Open follow-ups
+
+- [ ] Find the Executive Vote text or spell code that set `sump`, and whether any later vote discussed a SKY-denominated replacement.
+- [ ] At block 26,556,386, `vat.sin(MCD_VOW)` (780.1M) exceeds `vat.dai(MCD_VOW)` (735.0M) by about 45M. This may be timing: the Savings Rate accrues on-chain every block, while Prime Base Rate payments arrive monthly by Executive Vote under the Stage 2 Virtual Base Rate (A.2.4.1.2.2.2.1). Check across a settlement date before reading anything into it.
+
+---
+
 ## 2026-12-04 · The Lite PSM "is being transitioned to Grove", and nothing on-chain has moved
 
 Atlas commit `ff0f506`. On-chain reads at Ethereum block 26,556,331.
