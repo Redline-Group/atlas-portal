@@ -6,7 +6,7 @@ Newest entry first.
 
 ---
 
-## 2026-12-04 · Peg Defense Event is defined over LayerZero DEXes, which carry about 1% of bridged USDS
+## 2026-12-04 · Peg Defense Event: defined over LayerZero DEXes (about 1% of bridged USDS), no public alert tool, penalties deferred
 
 Atlas commit `ff0f506`. On-chain balances read at Ethereum block 26,556,033.
 
@@ -74,22 +74,69 @@ LayerZero carries about 3.75M of roughly 480M bridged USDS/sUSDS/DAI, under 1%. 
 - **Native-bridge failure (the larger risk by value).** A failure on Arbitrum, where ~427M sUSDS sits, could depeg USDS there and trigger nothing, because those DEXes are outside the definition (A.3.3.2.4.1).
 - **In practice the trigger has no teeth either way.** Penalties are unwritten (A.3.3.2.4.3) and the alert tool's status is unknown (A.3.3.2.4.1.1).
 
-### 5. Reading
+### 5. Where is the alert tool?
 
-The definition looks written for a planned world where every SkyLink bridge would be LayerZero. It was never updated when the native rollup bridges ended up carrying almost everything. As written, it watches the smallest bridge, is unclear about Ethereum Mainnet, and could oblige Primes to buy tokens minted by a bridge exploit.
+Peg Defense Event Alert Tool · A.3.3.2.4.1.1 ([link](/atlas?id=f2c381b3-96db-4f04-9817-6b69cdca8622)) :
+
+> The Core Council Risk Advisor, in consultation with Core GovOps, will develop a tool that calculates the average price of USDS on DEXes that are connected via LayerZero in real time. This tool must be made available to all Prime Agents and functionality must be developed that notifies Sky and Prime Agents in real time when a Peg Defense Event has been triggered.
+
+- **Who.** The Core Council Risk Advisor is BA Labs (A.1.8.1.1.2). The clause named BA Labs directly until 2025-10-23, when the name was swapped for the role. The duty itself never changed.
+- **How old.** It predates the git history (before 2025-05-28) and was edited four times in 2025 (history of A.3.3.2.4.1.1):
+
+  | Date | Change |
+  |---|---|
+  | 2025-08-15 | "Star Agents" → "Prime Agents" |
+  | 2025-09-19 | "Stability Facilitators" → "Core GovOps" |
+  | 2025-10-02 | "the" dropped |
+  | 2025-10-23 | "BA Labs" → "The Core Council Risk Advisor" |
+
+  - Every edit was a rename. None set a date, said whether the tool exists, or revisited "connected via LayerZero".
+- **Unlike the ASC tool, this one is meant to be shared.** It "must be made available to all Prime Agents" and must notify "Sky and Prime Agents" (A.3.3.2.4.1.1). But no location is given: no URL, no Active Data entry, no named operator for the notifications.
+- **Nothing public found.**
+  - The atlas has no document recording the tool as built.
+  - A GitHub code search for "Peg Defense Event" finds only the atlas itself, Sky's archived design notes (`sky-ecosystem/laniakea-docs`, under `inactive/`, which repeat the LayerZero-DEX definition) and third-party copies.
+  - A web search found no tool or dashboard of that name.
+- **The July 2026 edit went around it.** Poll "Atlas edit weekly cycle proposal" (2026-07-06), merged as atlas PR #273, rewrote the obligation text (A.3.3.2.4.2) to add the six-hour periods and "Each Prime Agent is responsible for monitoring its Actively Stabilizing Collateral requirement and maintaining sufficient capacity". It did not touch the definition, the alert tool or the penalties. So Primes must monitor their own capacity, while the shared event alert remains "will develop" (A.3.3.2.4.1.1).
+- **A real stress test has already happened.**
+  - Press reports (web search snippets; the articles themselves could not be fetched from this environment) describe more than $2 billion of USDS converted through the PSM around 2026-11-19, with the peg held at the PSM.
+  - Whether USDS on any DEX traded below 0.999 then is unverified here: that needs archive price data.
+  - Either way, no public Peg Defense Event alert or Prime peg-defense purchase was reported. A shared real-time alert would be the record that answers this, and none was found.
+
+### 6. Penalties are also "a future iteration"
+
+Penalties For Failure To Satisfy Peg Defense Obligations · A.3.3.2.4.3 ([link](/atlas?id=438697e3-7c67-4fc4-b174-df4d2fee176f)) :
+
+> Penalties for failing to fulfill the Peg Defense Obligations will be specified in a future iteration of the Asset Liability Management framework.
+
+- **Age.** Present before 2025-05-28 and last edited 2025-10-31 (history of A.3.3.2.4.3), the same day the ASC tool and the Keel exemption were added. The deferral has been in place for at least 18 months.
+- **It is now a set.** With this clause, all three Prime duties in the Asset Liability Management implementation (A.3.3.2) have their penalties deferred or waived:
+  - Minimum ASC (A.3.3.2.2.2);
+  - Demand Absorption Buffer (A.3.3.2.3.2);
+  - Peg Defense Obligations (A.3.3.2.4.3).
+- **This is the one that matters in a crisis.**
+  - The ASC and DAB rules govern what Primes hold in normal times. Peg Defense is the only rule that makes a Prime *act* during a depeg, and the 6.25%-per-six-hours purchase is costly exactly when it applies (A.3.3.2.4.2).
+  - With no penalty, a Prime that judges the purchase unprofitable faces no stated consequence.
+  - With no public alert either (A.3.3.2.4.1.1), nobody outside could easily show that a Prime should have bought.
+- **Order matters.** A penalty needs an agreed trigger. Until the alert tool exists and its venue set is fixed (section 3), there is nothing objective to penalise against. So the tool is the prerequisite, and its absence is the real blocker.
+
+### 7. Reading
+
+The definition looks written for a planned world where every SkyLink bridge would be LayerZero. It was never updated when the native rollup bridges ended up carrying almost everything. As written, it watches the smallest bridge, is unclear about Ethereum Mainnet, and could oblige Primes to buy tokens minted by a bridge exploit. The tool that would detect it and the penalty that would enforce it are both still "future" (A.3.3.2.4.1.1, A.3.3.2.4.3).
 
 **A possible edit:**
 - define the event over a named, liquidity-weighted set of USDS venues on every chain where Sky-recognised USDS circulates, with Ethereum Mainnet named explicitly, whatever the bridge;
 - name a time window for the average;
 - exclude venues on a chain whose bridge is frozen or under a declared incident, so Primes are never obliged to buy unbacked tokens;
 - document the native rollup bridges in A.4.2 alongside the LayerZero ones, with their escrows, rate limits and freezer arrangements;
-- give the alert tool (A.3.3.2.4.1.1) a date and a public output.
+- give the alert tool (A.3.3.2.4.1.1) a deadline, a named operator and a public, Active Data-listed location, and record every event it fires;
+- once the tool has run for N Monthly Settlement Cycles, specify penalties (A.3.3.2.4.3), with an exemption for venues on a frozen bridge.
 
 ### Open follow-ups
 
 - [ ] Measure USDS DEX liquidity per chain (Ethereum, Solana, Base, Arbitrum, Optimism, Unichain) to show which venues the definition actually watches.
 - [ ] Check whether the native rollup bridges have freezer or rate-limit arrangements anywhere in the atlas.
-- [ ] Ask whether the Peg Defense alert tool exists and which venues it averages.
+- [ ] Ask BA Labs (forum) whether the Peg Defense alert tool exists, which venues it averages, and whether it fired during the November 2026 outflows.
+- [ ] Pull USDS DEX prices for 2026-11-18 to 2026-11-22 from an archive source to see whether a Peg Defense Event occurred.
 
 ---
 
