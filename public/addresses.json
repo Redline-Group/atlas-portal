@@ -886,7 +886,7 @@
       "ethereum"
     ]
   },
-  "0xdef461199cad81c65aba3ab406743fc40c68c5b6": {
+  "0x68a6f3b1d189d00a226a8c710b45a4bb93a74b79": {
     "chain": "ethereum",
     "chains": [
       "ethereum"
@@ -901,7 +901,7 @@
       "ethereum"
     ]
   },
-  "0x2abf3a4d45ad58c6e44897e117b4a173dfd76317": {
+  "0x6dde998f76ddbbb71ac0fb6232a31f857729081c": {
     "chain": "ethereum",
     "chains": [
       "ethereum"
@@ -916,7 +916,7 @@
       "ethereum"
     ]
   },
-  "0x73ee3d0398baf9ef5731eb35ea7bfa7b741067b4": {
+  "0x0a709f4cd17cb7786b4f715bdad2d6360ea31cea": {
     "chain": "ethereum",
     "chains": [
       "ethereum"
@@ -995,6 +995,81 @@
       "ethereum"
     ]
   },
+  "0x69a5d548830ac2a4ba90a44a2c75bda71f97fc66": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "PAUFactory",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x2abf3a4d45ad58c6e44897e117b4a173dfd76317": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "PAUFactory",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x2968c3b5478cf93b70ab1e24255d4edbbd27a089": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "AdministeredAgentFactory",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x73ee3d0398baf9ef5731eb35ea7bfa7b741067b4": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "AdministeredAgentFactory",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xc812aad3fae2d3511c664374b601a9bebfecca2e": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "DefaultPAUAssembler",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
   "0x86036ce5d2f792367c0aa43164e688d13c5a60a8": {
     "chain": "arbitrum",
     "chains": [
@@ -1044,7 +1119,7 @@
       "arbitrum"
     ]
   },
-  "0x3968a022d955bbb7927cc011a48601b65a33f346": {
+  "0x4ff22a2ccba1f0f3b982b839aa777f67c6c919f6": {
     "chain": "arbitrum",
     "chains": [
       "arbitrum"
@@ -1059,22 +1134,19 @@
       "arbitrum"
     ]
   },
-  "0xcba0c0a2a0b6bb11233ec4ea85c5bffea33e724d": {
+  "0xb6425948ad24da14edea099c9941ce79467a0893": {
     "chain": "arbitrum",
     "chains": [
-      "arbitrum",
-      "base"
+      "arbitrum"
     ],
     "etherscanName": "AdministeredAgentFactory",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
-      "arbitrum": true,
-      "base": true
+      "arbitrum": true
     },
     "presentOnChains": [
-      "arbitrum",
-      "base"
+      "arbitrum"
     ]
   },
   "0xd11dc57f3ef23bb7b3142588a461f68460a7c474": {
@@ -1120,6 +1192,39 @@
     },
     "presentOnChains": [
       "arbitrum"
+    ]
+  },
+  "0x3968a022d955bbb7927cc011a48601b65a33f346": {
+    "chain": "arbitrum",
+    "chains": [
+      "arbitrum"
+    ],
+    "etherscanName": "PAUFactory",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "arbitrum": true
+    },
+    "presentOnChains": [
+      "arbitrum"
+    ]
+  },
+  "0xcba0c0a2a0b6bb11233ec4ea85c5bffea33e724d": {
+    "chain": "arbitrum",
+    "chains": [
+      "arbitrum",
+      "base"
+    ],
+    "etherscanName": "AdministeredAgentFactory",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "arbitrum": true,
+      "base": true
+    },
+    "presentOnChains": [
+      "arbitrum",
+      "base"
     ]
   },
   "0x7ac96180c4d6b2a328d3a19ac059d0e7fc3c6d41": {
@@ -1182,7 +1287,7 @@
       "base"
     ]
   },
-  "0x011a115b5498b85b3d12245a3a7296f77325b5c3": {
+  "0x7706c5621d04ad50feab40349e6e75a6bf49f356": {
     "chain": "base",
     "chains": [
       "base"
@@ -1197,7 +1302,7 @@
       "base"
     ]
   },
-  "0xd711dbfd937a45e2c89ca0d4781cfa5bab32e752": {
+  "0x1ca3c439cc0a1b949e0756240dee80cebcd35571": {
     "chain": "base",
     "chains": [
       "base"
@@ -1248,6 +1353,36 @@
       "base"
     ],
     "etherscanName": "Timelock",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "base": true
+    },
+    "presentOnChains": [
+      "base"
+    ]
+  },
+  "0x011a115b5498b85b3d12245a3a7296f77325b5c3": {
+    "chain": "base",
+    "chains": [
+      "base"
+    ],
+    "etherscanName": "PAUFactory",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "base": true
+    },
+    "presentOnChains": [
+      "base"
+    ]
+  },
+  "0xd711dbfd937a45e2c89ca0d4781cfa5bab32e752": {
+    "chain": "base",
+    "chains": [
+      "base"
+    ],
+    "etherscanName": "AdministeredAgentFactory",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -1326,6 +1461,21 @@
       "ethereum"
     ],
     "etherscanName": "SafeProxy",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x27d6e586b81ec506b620d80dfd59eb810dc1e988": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "Controller",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -2790,21 +2940,6 @@
       "base"
     ]
   },
-  "0x27d6e586b81ec506b620d80dfd59eb810dc1e988": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "Controller",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0x113ccae7b41752a86247da68aa385d3c9e4b9bfc": {
     "chain": "ethereum",
     "chains": [
@@ -2841,21 +2976,6 @@
       "ethereum"
     ],
     "etherscanName": "AdministeredAgent",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x68a6f3b1d189d00a226a8c710b45a4bb93a74b79": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "SwapAssetFacet",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -2951,18 +3071,21 @@
     "chain": "arbitrum",
     "chains": [
       "arbitrum",
-      "base"
+      "base",
+      "xlayer"
     ],
     "etherscanName": "SafeProxy",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
       "arbitrum": true,
-      "base": true
+      "base": true,
+      "xlayer": true
     },
     "presentOnChains": [
       "arbitrum",
-      "base"
+      "base",
+      "xlayer"
     ]
   },
   "0x062ce42cae04c51d04e77e3d64cc8953a2296ffe": {
@@ -2970,19 +3093,22 @@
     "chains": [
       "arbitrum",
       "base",
-      "ethereum"
+      "ethereum",
+      "xlayer"
     ],
     "isContract": false,
     "isProxy": false,
     "codeByChain": {
       "ethereum": false,
       "arbitrum": false,
-      "base": false
+      "base": false,
+      "xlayer": false
     },
     "presentOnChains": [
       "arbitrum",
       "ethereum",
-      "base"
+      "base",
+      "xlayer"
     ]
   },
   "0xec7edcd85460018ba71823076343cd8d1721972b": {
@@ -4145,6 +4271,20 @@
       "xlayer"
     ]
   },
+  "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
   "0xdb6c283f8026a2d1d69b90464011bafb0a1090f4": {
     "chain": "xlayer",
     "chains": [
@@ -5022,6 +5162,50 @@
       "arbitrum"
     ]
   },
+  "0x5612697f3f8c393a860ac0c9cf5b315c248cb0a0": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x3a35ff0b4d6375f8f3692562d378c1e5ed482053": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "SparkVaultFacet",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0xf0830c3b800a36ff3f3e9229e0443cd5b7779e0d": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "TransferAssetFacet",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
   "0xd5ff8bdef23fc3c8ff6815c6b4051f9809c877a5": {
     "chain": "ethereum",
     "chains": [
@@ -5031,6 +5215,22 @@
     "isProxy": false,
     "codeByChain": {
       "ethereum": false
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x46dce51a3f4cbea91f3a1bbd48ca5079397d5847": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "SafeProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+    "codeByChain": {
+      "ethereum": true
     },
     "presentOnChains": [
       "ethereum"

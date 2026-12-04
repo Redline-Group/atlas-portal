@@ -13567,6 +13567,132 @@ exports[`allocation-system sub-doc content > Spark > X Layer - Spark Savings v2 
 ]
 `;
 
+exports[`allocation-system sub-doc content > Spark > X Layer - Spark Savings v2 USDG 1`] = `
+[
+  {
+    "content": "**\`Pending\`**",
+    "title": "RRC Framework Full Implementation",
+  },
+  {
+    "content": "The documents herein define the parameters of the Spark Savings v2 USDG Instance of the Allocation System Primitive.",
+    "title": "Parameters",
+  },
+  {
+    "content": "The documents herein define the Instance identifiers.",
+    "title": "Instance Identifiers",
+  },
+  {
+    "content": "X Layer",
+    "title": "Network",
+  },
+  {
+    "content": "Spark Savings Protocol",
+    "title": "Target Protocol",
+  },
+  {
+    "content": "USDG",
+    "title": "Asset Supplied By Users",
+  },
+  {
+    "content": "spUSDG",
+    "title": "Token",
+  },
+  {
+    "content": "The documents herein define the Instance contract addresses.",
+    "title": "Contract Addresses",
+  },
+  {
+    "content": "\`TBD\`",
+    "title": "Token Address",
+  },
+  {
+    "content": "\`0x4ae46a509F6b1D9056937BA4500cb143933D2dc8\`",
+    "title": "Underlying Asset Address",
+  },
+  {
+    "content": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
+    "title": "Rate Limit IDs",
+  },
+  {
+    "content": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+    "title": "Rate Limits",
+  },
+  {
+    "content": "The documents herein contain specific off-chain parameters for this Instance.",
+    "title": "Off-chain Operational Parameters",
+  },
+  {
+    "content": "The documents herein contain operational procedures or monitoring requirements unique to this Instance that deviate from or otherwise supplement the general Spark Liquidity Layer processes.",
+    "title": "Instance-specific Operational Processes",
+  },
+  {
+    "content": "The documents herein contain operational parameters or configuration details unique to this Instance that deviate from or otherwise supplement the general Spark Liquidity Layer parameters.",
+    "title": "Instance-specific Operational Parameters",
+  },
+  {
+    "content": "The documents herein define the Instance contract addresses.",
+    "title": "Contract Addresses",
+  },
+  {
+    "content": "\`0xdCe929A335C75a1676EF5957A4D7a3b928C48820\`",
+    "title": "Spark Vault v2 Implementation",
+  },
+  {
+    "content": "\`0xCF5af6F53ceC74B791cb4182aC778ca9CD323510\`",
+    "title": "Default admin",
+  },
+  {
+    "content": "\`0x79b4055Eda153f739B5EA63C9B647c1a095059f5\`",
+    "title": "Setter",
+  },
+  {
+    "content": "\`TBD\`",
+    "title": "Taker",
+  },
+  {
+    "content": "The subdocuments herein define the current configuration of the risk parameters.",
+    "title": "Risk Parameters Current Configuration",
+  },
+  {
+    "content": "The Risk parameters are:
+
+- Supply cap: 500,000,000 USDG
+- Min yield: 0%
+- Max yield: 6%
+- Current yield (at launch): 0%",
+    "title": "Spark Savings USDG Risk Parameters",
+  },
+  {
+    "content": "The specific RateLimitID(s) for this conduit's take and transfer operations are defined in the subdocuments herein.",
+    "title": "Rate Limit IDs",
+  },
+  {
+    "content": "The Take RateLimitID is: \`TBD\`",
+    "title": "Take Rate Limit ID",
+  },
+  {
+    "content": "The Transfer RateLimitID is: \`TBD\`",
+    "title": "Transfer Rate Limit ID",
+  },
+  {
+    "content": "The current \`maxAmount\` for this conduit's take and transfer operations are defined in the subdocuments herein.",
+    "title": "Rate Limits",
+  },
+  {
+    "content": "The take rate limit parameter is:
+
+- \`maxAmount\`: Unlimited",
+    "title": "Take Rate Limit",
+  },
+  {
+    "content": "The transfer rate limit parameter is:
+
+- \`maxAmount\`: Unlimited",
+    "title": "Transfer Rate Limit",
+  },
+]
+`;
+
 exports[`allocation-system sub-doc content > Spark > X Layer - Spark Savings v2 USDT 1`] = `
 [
   {
@@ -13800,6 +13926,16 @@ The co-curator Safe addresses are:
     "title": "Owner Role Address",
   },
   {
+    "content": "The Allocator role is held by the following entity at the corresponding address:
+
+| Entity | Address |
+| --- | --- |
+| Spark | \`0x8a25A24EDE9482C4Fc0738F99611BE58F1c839AB\` |
+
+Spark will also hold the Allocator role at \`0x79b4055Eda153f739B5EA63C9B647c1a095059f5\` after Spark Governance approves this addition and the Curator executes it.",
+    "title": "Allocator Role Addresses",
+  },
+  {
     "content": "The vault timelocks for this Instance are defined in the subdocuments herein, following [A.2.2.10.1.1.1.3.3.1 - Vault Timelock Requirements](14aba6cb-eb34-4780-84c1-908666835569).
 
 The following vault functions are intended to be permanently abdicated:
@@ -13854,27 +13990,27 @@ exports[`edge type counts > all edge types and their counts 1`] = `
   "aligned_delegate_for": 9,
   "annotates": 101,
   "can_modify_signers_of": 37,
-  "cites": 2840,
+  "cites": 2867,
   "comprises": 22,
   "core_facilitator_for": 1,
   "core_govops_for": 1,
-  "defines_entity": 455,
+  "defines_entity": 456,
   "duty_for": 836,
   "ecosystem_accord": 20,
   "emergency_response": 16,
   "erg_member_for": 9,
   "governance_channel": 10,
-  "has_address": 375,
+  "has_address": 376,
   "has_status": 136,
   "holds_role_for": 5,
   "implements": 188,
-  "instance_of": 234,
+  "instance_of": 235,
   "integration_partner_of": 10,
   "invocation_of": 5,
-  "invoked_by": 239,
+  "invoked_by": 240,
   "listed_in": 50,
-  "located_at": 233,
-  "mentions": 1016,
+  "located_at": 234,
+  "mentions": 1046,
   "operational_executor_agent_for": 9,
   "operational_facilitator_for": 2,
   "operational_govops_for": 2,
@@ -13882,7 +14018,7 @@ exports[`edge type counts > all edge types and their counts 1`] = `
   "prime_foundation_of": 5,
   "process_step_responsible_party_for": 32,
   "provides_services_to": 6,
-  "proxies_to": 103,
+  "proxies_to": 104,
   "ranked_delegate_for": 3,
   "responsible_party_for": 80,
   "signer_of": 75,
@@ -16348,6 +16484,36 @@ The co-curator addresses are:
   },
   {
     "agent": "A.6.1.1.1",
+    "name": "X Layer - Spark Savings v2 USDG",
+    "params": {
+      "Asset Supplied By Users": "USDG",
+      "Default admin": "0xCF5af6F53ceC74B791cb4182aC778ca9CD323510",
+      "Network": "X Layer",
+      "Rate Limit IDs": "The specific \`RateLimitID\`(s) for this conduit's inflow and outflow will be specified in a future iteration of the Spark Artifact.",
+      "Rate Limits": "The specific \`maxAmount\` and \`slope\` for this conduit's inflow/outflow are not defined for this Instance.",
+      "Setter": "0x79b4055Eda153f739B5EA63C9B647c1a095059f5",
+      "Spark Savings USDG Risk Parameters": "The Risk parameters are:
+
+- Supply cap: 500,000,000 USDG
+- Min yield: 0%
+- Max yield: 6%
+- Current yield (at launch): 0%",
+      "Spark Vault v2 Implementation": "0xdCe929A335C75a1676EF5957A4D7a3b928C48820",
+      "Take Rate Limit / maxAmount": "Unlimited",
+      "Take Rate Limit ID": "The Take RateLimitID is: \`TBD\`",
+      "Taker": "TBD",
+      "Target Protocol": "Spark Savings Protocol",
+      "Token": "spUSDG",
+      "Token Address": "\`TBD\`",
+      "Transfer Rate Limit / maxAmount": "Unlimited",
+      "Transfer Rate Limit ID": "The Transfer RateLimitID is: \`TBD\`",
+      "Underlying Asset Address": "0x4ae46a509F6b1D9056937BA4500cb143933D2dc8",
+    },
+    "slug": "spark-allocation-system-x-layer-spark-savings-v2-usdg",
+    "status": "Active",
+  },
+  {
+    "agent": "A.6.1.1.1",
     "name": "X Layer - Spark Savings v2 USDT",
     "params": {
       "Asset Supplied By Users": "USDT",
@@ -16382,6 +16548,13 @@ The co-curator addresses are:
     "agent": "A.6.1.1.1",
     "name": "X Layer - Spark-curated Morpho USDC Vault",
     "params": {
+      "Allocator Role Addresses": "The Allocator role is held by the following entity at the corresponding address:
+
+| Entity | Address |
+| --- | --- |
+| Spark | \`0x8a25A24EDE9482C4Fc0738F99611BE58F1c839AB\` |
+
+Spark will also hold the Allocator role at \`0x79b4055Eda153f739B5EA63C9B647c1a095059f5\` after Spark Governance approves this addition and the Curator executes it.",
       "Asset Supplied By Spark Savings USDC PAU": "USDC",
       "Curator Role Address": "The Curator role is held jointly by Soter Labs and Spark through the Curator Multisig at \`0x0f963A8A8c01042B69054e787E5763ABbB0646A3\`.
 
@@ -18511,7 +18684,7 @@ exports[`instances > instance counts by type 1`] = `
 {
   "agent-creation": 8,
   "agent-token": 8,
-  "allocation-system": 141,
+  "allocation-system": 142,
   "core-governance-reward": 1,
   "distribution-reward": 24,
   "ecosystem-upkeep-fee": 8,

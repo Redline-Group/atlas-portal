@@ -367,6 +367,12 @@
       "title": "Other Actions Specified In The Atlas"
     },
     {
+      "taskKey": "u:8203915d-2df1-4837-80ac-2ef88eddbb34",
+      "uuid": "8203915d-2df1-4837-80ac-2ef88eddbb34",
+      "docNo": "A.1.14.6.3.1.3.1.1.1.2.1.3",
+      "title": "Freezer"
+    },
+    {
       "taskKey": "u:6b0e4732-18d5-43ee-9de2-b1d7d77c4def",
       "uuid": "6b0e4732-18d5-43ee-9de2-b1d7d77c4def",
       "docNo": "A.1.14.6.3.1.3.1.1.1.2.2.5",
@@ -457,10 +463,40 @@
       "title": "Demand Side Buffer Auxiliary Accounts"
     },
     {
+      "taskKey": "u:a1b58d9d-7529-463e-af49-cbe9d07b7435",
+      "uuid": "a1b58d9d-7529-463e-af49-cbe9d07b7435",
+      "docNo": "A.2.2.10.1.1.1.2.1.7",
+      "title": "Maximum Exposure Tolerance"
+    },
+    {
       "taskKey": "u:b76195f2-7494-43a4-919e-fa823303ad06",
       "uuid": "b76195f2-7494-43a4-919e-fa823303ad06",
       "docNo": "A.2.2.10.1.1.1.2.2.1",
       "title": "Default Admin Role"
+    },
+    {
+      "taskKey": "u:636a39e4-5908-4fee-bae8-e0b11e0d9c55",
+      "uuid": "636a39e4-5908-4fee-bae8-e0b11e0d9c55",
+      "docNo": "A.2.2.10.1.1.1.2.2.4",
+      "title": "Actor"
+    },
+    {
+      "taskKey": "u:cc7cb4b7-981e-44f5-a0d5-62e5b47d112e",
+      "uuid": "cc7cb4b7-981e-44f5-a0d5-62e5b47d112e",
+      "docNo": "A.2.2.10.1.1.1.2.2.5",
+      "title": "Revoker"
+    },
+    {
+      "taskKey": "u:d823b872-fe99-4856-9096-55335357d55e",
+      "uuid": "d823b872-fe99-4856-9096-55335357d55e",
+      "docNo": "A.2.2.10.1.1.1.2.2.7",
+      "title": "Administered Agent Admin"
+    },
+    {
+      "taskKey": "u:a2677d19-1f2c-4361-bedc-34cb2e7eaab5",
+      "uuid": "a2677d19-1f2c-4361-bedc-34cb2e7eaab5",
+      "docNo": "A.2.2.10.1.1.1.2.3",
+      "title": "Liquidity Layer Shared Contracts"
     },
     {
       "taskKey": "u:b7c73a0c-456d-4e75-93ac-8eec185ece31",
@@ -523,6 +559,18 @@
       "title": "Administered Agent Factory"
     },
     {
+      "taskKey": "u:486b6175-b99b-4de2-b629-9b0787ab16c3",
+      "uuid": "486b6175-b99b-4de2-b629-9b0787ab16c3",
+      "docNo": "A.2.2.10.1.1.1.2.3.1.9",
+      "title": "Earlier Factory Deployments"
+    },
+    {
+      "taskKey": "u:b4e986f3-b3a7-4483-ac7a-17ea8f792220",
+      "uuid": "b4e986f3-b3a7-4483-ac7a-17ea8f792220",
+      "docNo": "A.2.2.10.1.1.1.2.3.2.3",
+      "title": "PAU Factory"
+    },
+    {
       "taskKey": "u:8db42e70-ed35-4628-94ec-614482582b2d",
       "uuid": "8db42e70-ed35-4628-94ec-614482582b2d",
       "docNo": "A.2.2.10.1.1.1.2.3.2.4",
@@ -547,6 +595,12 @@
       "title": "Timelock"
     },
     {
+      "taskKey": "u:9a31094c-0895-4b86-a3f1-d9a9fb8957cf",
+      "uuid": "9a31094c-0895-4b86-a3f1-d9a9fb8957cf",
+      "docNo": "A.2.2.10.1.1.1.2.3.2.8",
+      "title": "Earlier Factory Deployments"
+    },
+    {
       "taskKey": "u:eb4e8e2e-2a55-4c67-aa11-d26b07a481d9",
       "uuid": "eb4e8e2e-2a55-4c67-aa11-d26b07a481d9",
       "docNo": "A.2.2.10.1.1.1.2.3.3.1",
@@ -557,6 +611,12 @@
       "uuid": "7a8d1c7d-60cd-4126-853d-28f5e8433fb6",
       "docNo": "A.2.2.10.1.1.1.2.3.3.2.2",
       "title": "ERC-4626 Facet"
+    },
+    {
+      "taskKey": "u:5eaf6c6c-52c0-416d-94e7-b467fe533f73",
+      "uuid": "5eaf6c6c-52c0-416d-94e7-b467fe533f73",
+      "docNo": "A.2.2.10.1.1.1.2.3.3.3",
+      "title": "PAU Factory"
     },
     {
       "taskKey": "u:102b7264-c4ae-4f36-ad22-bbfc11707e92",
@@ -581,6 +641,24 @@
       "uuid": "72b0384e-0151-44f8-bd0f-c5d90d0fb037",
       "docNo": "A.2.2.10.1.1.1.2.3.3.7",
       "title": "Timelock"
+    },
+    {
+      "taskKey": "u:69c37373-15ba-452e-b753-2b0f96761daa",
+      "uuid": "69c37373-15ba-452e-b753-2b0f96761daa",
+      "docNo": "A.2.2.10.1.1.1.2.3.3.8",
+      "title": "Earlier Factory Deployments"
+    },
+    {
+      "taskKey": "u:e9b6e62c-a902-431d-8691-abf052919813",
+      "uuid": "e9b6e62c-a902-431d-8691-abf052919813",
+      "docNo": "A.2.2.10.1.1.1.2.4.1.2.1",
+      "title": "Grove Diamond PAU"
+    },
+    {
+      "taskKey": "u:9606346b-a7d3-4acf-93e3-c5f188504b83",
+      "uuid": "9606346b-a7d3-4acf-93e3-c5f188504b83",
+      "docNo": "A.2.2.10.1.1.1.2.4.1.2.2",
+      "title": "Osero Diamond PAU"
     },
     {
       "taskKey": "u:f61cfbba-2d0a-4c61-ae25-0bfc8ccd38da",
@@ -617,6 +695,12 @@
       "uuid": "45840a10-6c7c-453a-8218-4ab4d705012d",
       "docNo": "A.2.2.10.1.1.1.2.4.1.4",
       "title": "Configurator"
+    },
+    {
+      "taskKey": "u:e1a96b57-9c5e-469f-b7ac-5dac028eb726",
+      "uuid": "e1a96b57-9c5e-469f-b7ac-5dac028eb726",
+      "docNo": "A.2.2.10.1.1.1.2.4.1.4.2",
+      "title": "Public Communication"
     },
     {
       "taskKey": "u:86f5b102-1029-4980-91f2-dbfc5bf8d2ae",
@@ -701,6 +785,12 @@
       "uuid": "a5fc25de-7dca-4296-8afe-0db97d829ce0",
       "docNo": "A.2.2.10.1.1.1.2.4.1.4.4.4",
       "title": "Controller For The Spark Diamond PAU"
+    },
+    {
+      "taskKey": "u:735c6e3b-0828-40a9-84df-81d39bd137be",
+      "uuid": "735c6e3b-0828-40a9-84df-81d39bd137be",
+      "docNo": "A.2.2.10.1.1.1.2.4.2.2.1",
+      "title": "Spark Diamond PAU"
     },
     {
       "taskKey": "u:c8db987b-c15d-4374-8af1-dfc34624001a",
@@ -953,6 +1043,12 @@
       "uuid": "afd5b9e1-9a35-40bd-bb3d-e643165d5098",
       "docNo": "A.2.2.10.1.1.1.2.5.2.11.2.3",
       "title": "Complete Swap With Initiator"
+    },
+    {
+      "taskKey": "u:6f5bc654-a053-4b1f-9ada-6aa13d0a2109",
+      "uuid": "6f5bc654-a053-4b1f-9ada-6aa13d0a2109",
+      "docNo": "A.2.2.10.1.1.1.2.5.3",
+      "title": "Rate Limit Management"
     },
     {
       "taskKey": "u:1dd13ef2-ee4a-4487-8fc3-0e9d83a3bbd1",
@@ -1267,6 +1363,30 @@
       "title": "Grove Foundation Grant Authorization: November 2026"
     },
     {
+      "taskKey": "u:529ad9e9-5ab0-44a2-8026-8cb0fa17a179",
+      "uuid": "529ad9e9-5ab0-44a2-8026-8cb0fa17a179",
+      "docNo": "A.2.8.2.2.2.4.7.1",
+      "title": "Transfer Authorization"
+    },
+    {
+      "taskKey": "u:27ba788e-a24a-4b6c-9bbf-7480400f5129",
+      "uuid": "27ba788e-a24a-4b6c-9bbf-7480400f5129",
+      "docNo": "A.2.8.2.2.2.4.7.3",
+      "title": "End Of The Permission"
+    },
+    {
+      "taskKey": "u:803a75d5-1f4f-42f4-b79b-7bfcc67ed174",
+      "uuid": "803a75d5-1f4f-42f4-b79b-7bfcc67ed174",
+      "docNo": "A.2.8.2.7.2.2.3.2.1",
+      "title": "Transfer Of USDS To Skybase Foundation Operational Multisig"
+    },
+    {
+      "taskKey": "u:edbd7845-ac1e-4a48-a725-89632e225849",
+      "uuid": "edbd7845-ac1e-4a48-a725-89632e225849",
+      "docNo": "A.3.2.2.1.1.1.1.3.10",
+      "title": "Galaxy Warehouse"
+    },
+    {
       "taskKey": "u:0016d78c-66e7-447f-9691-eaff8ea68d6d",
       "uuid": "0016d78c-66e7-447f-9691-eaff8ea68d6d",
       "docNo": "A.3.2.2.1.2.2.5",
@@ -1307,6 +1427,30 @@
       "uuid": "ddb90fee-2851-4bf0-b924-f1d73e30ce7a",
       "docNo": "A.3.5.2",
       "title": "Smart Burn Engine Parameters"
+    },
+    {
+      "taskKey": "u:92e9ad85-2bbd-4c19-bfd2-87bd8bb740c6",
+      "uuid": "92e9ad85-2bbd-4c19-bfd2-87bd8bb740c6",
+      "docNo": "A.3.5.2.2",
+      "title": "Kicker Module"
+    },
+    {
+      "taskKey": "u:ec7a5067-db8f-421b-ba85-074a5fa9845b",
+      "uuid": "ec7a5067-db8f-421b-ba85-074a5fa9845b",
+      "docNo": "A.3.5.2.2.1.1",
+      "title": "Kicker Threshold Parameter"
+    },
+    {
+      "taskKey": "u:fc9cece1-84bf-4133-a2ef-ef2182a23a35",
+      "uuid": "fc9cece1-84bf-4133-a2ef-ef2182a23a35",
+      "docNo": "A.3.5.2.2.1.2",
+      "title": "Kicker Lot Size Parameter"
+    },
+    {
+      "taskKey": "u:443e0ae4-11d6-43f9-9988-f0e73926bf60",
+      "uuid": "443e0ae4-11d6-43f9-9988-f0e73926bf60",
+      "docNo": "A.3.5.2.2.1.2.1",
+      "title": "Kicker Lot Size Current Value"
     },
     {
       "taskKey": "u:f97321f8-c677-4a6c-aa87-8f9a93f8acd3",
@@ -1537,6 +1681,12 @@
       "title": "Spark Savings USDT Risk Parameters"
     },
     {
+      "taskKey": "u:fcb6d6c5-91f1-481d-b52c-44b1c224fd81",
+      "uuid": "fcb6d6c5-91f1-481d-b52c-44b1c224fd81",
+      "docNo": "A.6.1.1.1.2.6.1.3.5.1.3.4.2.1",
+      "title": "Spark Savings USDG Risk Parameters"
+    },
+    {
       "taskKey": "u:66799887-71fc-478f-b6a3-83df779bf405",
       "uuid": "66799887-71fc-478f-b6a3-83df779bf405",
       "docNo": "A.6.1.1.1.2.6.1.3.5.2.1.4.1.1",
@@ -1597,6 +1747,24 @@
       "title": "Spark Vaults Administered Agent Roles"
     },
     {
+      "taskKey": "u:7a76a0bf-7378-4d9b-b203-2a101467cf69",
+      "uuid": "7a76a0bf-7378-4d9b-b203-2a101467cf69",
+      "docNo": "A.6.1.1.1.3.5.4.3.1.2.2",
+      "title": "AdministeredAgent Roles"
+    },
+    {
+      "taskKey": "u:7c799f85-da7e-43c2-a82c-7dacd0b95b79",
+      "uuid": "7c799f85-da7e-43c2-a82c-7dacd0b95b79",
+      "docNo": "A.6.1.1.1.3.6.2.2.1",
+      "title": "Investment Terms"
+    },
+    {
+      "taskKey": "u:14608425-b88e-4938-b34c-8f0883205687",
+      "uuid": "14608425-b88e-4938-b34c-8f0883205687",
+      "docNo": "A.6.1.1.1.3.6.2.2.2",
+      "title": "Custody"
+    },
+    {
       "taskKey": "u:d79aed30-65e9-4eae-858c-1a1a63caa6d9",
       "uuid": "d79aed30-65e9-4eae-858c-1a1a63caa6d9",
       "docNo": "A.6.1.1.2.3.7.2",
@@ -1607,6 +1775,18 @@
       "uuid": "76612d55-7c9a-45d6-8fea-8a949d869102",
       "docNo": "A.6.1.1.2.3.7.4",
       "title": "Parameters"
+    },
+    {
+      "taskKey": "u:91591a06-4440-4275-8701-165e68d1e2d6",
+      "uuid": "91591a06-4440-4275-8701-165e68d1e2d6",
+      "docNo": "A.6.1.1.2.3.8.2.1.1",
+      "title": "Investment Terms"
+    },
+    {
+      "taskKey": "u:e8b65dd0-d74c-4988-9bf8-6ee125308b2c",
+      "uuid": "e8b65dd0-d74c-4988-9bf8-6ee125308b2c",
+      "docNo": "A.6.1.1.2.3.8.2.1.2",
+      "title": "Custody"
     },
     {
       "taskKey": "u:2e9207c7-4fae-4bd7-a0b2-83c14e62825a",
