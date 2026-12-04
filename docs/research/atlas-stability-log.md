@@ -6,6 +6,86 @@ Newest entry first.
 
 ---
 
+## 2026-12-04 · The Lite PSM "is being transitioned to Grove", and nothing on-chain has moved
+
+Atlas commit `ff0f506`. On-chain reads at Ethereum block 26,556,331.
+
+### 1. What the atlas says
+
+Peg Stability Module · A.3.3.2.7.1 ([link](/atlas?id=29de21b4-0603-435e-8149-170f0ae2866a)) :
+
+> The documents herein outline the legacy Peg Stability Module which supported Dai and USDS peg stability under Sky Core management. Going forward, the PSM will be transitioned to Grove.
+
+Lite Peg Stability Module · A.3.3.2.7.1.1 ([link](/atlas?id=39473e1a-63f8-433b-a850-08f53b2dcf02)) :
+
+> Control of the Lite PSM is being transitioned to Grove. Until this transition is complete, the Lite PSM continues to be controlled by Sky Core, subject to the requirements specified in A.3.3.2.6 - Sky Core Asset Liability Management Rules. Post-transition, Grove will manage the Lite PSM as an ASC asset pursuant to the rules defined in this Article.
+
+The same "being transitioned" line appears in four more places:
+- Grove's artifact: "Control of the Lite PSM is currently being transitioned to Grove" (A.6.1.1.2.3.4.2);
+- Grove's artifact on parameter changes: "This process is currently being transitioned over to Grove" (A.6.1.1.2.3.4.2.2.1);
+- the parent: legacy mechanisms "will be either offboarded entirely or transitioned to Prime Agents" (A.3.3.2.7);
+- Andromeda is "currently being transitioned to Grove", and is not operational with a zero debt ceiling (A.3.3.2.7.2.1).
+
+**Age.** "Grove" replaced "Launch Agent 1" in A.3.3.2.7.1.1 on 2025-07-04, and replaced "either offboarded or transitioned to Star Agents" in A.3.3.2.7.1 on 2025-07-11 (atlas history). The present-tense "is being transitioned" has stood for about 17 months.
+
+### 2. The accord has dates, and they are running out
+
+Sky's accord with Grove (Ecosystem Accord 2, A.2.8.2.2) is the only place that dates the transition:
+
+| Clause | Atlas | Text (abridged) |
+|---|---|---|
+| Current Control (Until 2026) | A.2.8.2.2.2.6.1.1 | Sky manages and controls the PSM "until the full deployment and operationalization of the Actively Stabilizing Collateral (ASC) system" |
+| Transition to Grove (2025) | A.2.8.2.2.2.6.1.2 | "Beginning in 2025, Grove shall assume operational and accounting ownership of the PSM, incorporating the PSM's assets into its total value locked (TVL)"; Sky keeps final control "until full ASC implementation" |
+| Base Rate Obligation | A.2.8.2.2.2.6.2.1 | "Grove will be required to pay the Base Rate on all assets within the PSM" |
+| Yield on USDC | A.2.8.2.2.2.6.2.2 | Grove earns custody yield on the PSM's USDC through Coinbase Custody |
+| Short Term (2025-2026) | A.2.8.2.2.2.6.3.1 | "Grove will manage the PSM, paying the Base Rate while earning USDC yield" |
+| Long Term (Post-2026) | A.2.8.2.2.2.6.3.2 | The PSM's role diminishes; Grove "can wind down the PSM entirely" if ASC is met elsewhere |
+
+- **It is December 2026.** The "Beginning in 2025" step has no visible effect (section 3), and "Until 2026" and "2025-2026" end in weeks.
+- **Both the Stability Scope and the accord hinge on an undefined event.** Final control moves only at "full ASC implementation" (A.2.8.2.2.2.6.1.2), which nothing defines. Meanwhile ASC penalties are off, the ASC detection tool is unverified, and the Peg Defense alert tool is unbuilt (entries below).
+
+### 3. What the chain shows
+
+The Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d0788e411b06CfAF16853042`):
+
+| Check | Result |
+|---|---|
+| Admin (`wards`) | Sky Pause Proxy and `LITE_PSM_MOM` (emergency halt) only |
+| Grove ALM proxies (monolithic and Diamond PAU) | **not** admin; fee-free swappers (`bud`) only, the same status as the Spark ALM proxy |
+| USDC held (pocket `0x37305B1cD40574E4C5Ce33f8e8306Be057fD7341`) | 2.65B USDC |
+| Pre-minted DAI held | 0.78B DAI |
+| Debt (`Art`) / current ceiling (`line`) | 3.43B / 4.44B DAI |
+
+- **Grove's only on-chain relationship to the PSM is fee-free use.** That is the "Authorized Parties" list (A.3.3.2.7.1.1.2), which also names Spark, Keel, Obex, Pattern and Osero. Operational control has not moved; the atlas confirms the Core Facilitator still owns parameter changes (A.3.3.2.7.1.1.3, A.6.1.1.2.3.4.2.2.1).
+- **Grove's settlement does not look like it carries the PSM.**
+  - Grove's whole October 2026 cost of funds was 4.44M USD (MSC #14, Soter workbook; not atlas).
+  - The Base Rate is to be "aligned with the SSR" (A.2.8.2.2.2.2.3), and the SSR reads 3.80% today. On ~3.4B of PSM debt that would be about 10.9M a month.
+  - Even at 1.6% the PSM alone would exceed Grove's whole cost of funds. So the Base Rate obligation (A.2.8.2.2.2.6.2.1) is evidently not being charged.
+  - This is an inference from the totals: the workbook has no PSM line to confirm it either way.
+- **The PSM is still Sky Core's main policy input.** The Base Rate guidelines key off "PSM ASC", the Lite PSM's share of the Sky Collateral Portfolio (A.3.1.1.1.1.1). A PSM run by Grove for Grove's ASC would also have to change that rule, and nothing says how.
+
+### 4. Why it matters
+
+- **The largest stabilizing asset sits outside the Prime framework.** About 3.4B USD backs the Lite PSM (section 3), held directly by Sky Core. The Prime-based ASC system is meant to replace this (A.3.3.2.7), yet its penalties are off (A.3.3.2.2.2, A.3.3.2.3.2, A.3.3.2.4.3).
+- **It is what actually held the peg.** Press reports of the November 2026 outflows credit the PSM, not Prime peg-defense purchases (Peg Defense entry below).
+- **Indefinite "is being transitioned" text misleads.** A reader of A.3.3.2.7.1.1 or Grove's artifact would assume a live hand-over. A reader of the accord would assume Grove already has operational and accounting ownership and pays the Base Rate on the PSM. Neither shows on-chain or in settlement.
+- **The economics may have changed the plan.** The accord itself says Grove "should empty the PSM" if better ASC options exist (A.2.8.2.2.2.6.2.3). If the hand-over was quietly abandoned, the atlas should say so rather than keep describing it as underway.
+
+**A possible edit:**
+- replace "is being transitioned" with a status (planned / in progress / paused / abandoned), an owner and either a date or a named trigger;
+- define "full ASC implementation" (A.2.8.2.2.2.6.1.2) concretely, or replace it with a vote-gated step;
+- update the dated accord clauses (A.2.8.2.2.2.6.1.1, A.2.8.2.2.2.6.1.2, A.2.8.2.2.2.6.3.1) before they lapse, and say whether the Base Rate obligation on PSM assets (A.2.8.2.2.2.6.2.1) is in force;
+- state how the Base Rate guidelines (A.3.1.1.1.1.1) would work once the PSM belongs to a Prime;
+- apply the same treatment to Andromeda (A.3.3.2.7.2.1), which is inactive but still "being transitioned".
+
+### Open follow-ups
+
+- [ ] Find a forum post or poll on the PSM hand-over to Grove (status, blockers, whether Grove still wants it).
+- [ ] Confirm from Soter's workbook detail whether any PSM Base Rate is charged to Grove, and whether PSM assets count toward Grove's ASC.
+- [ ] Check whether the PSM's USDC actually sits at Coinbase Custody (A.2.8.2.2.2.6.2.2) or on-chain in the pocket (2.65B on-chain today).
+
+---
+
 ## 2026-12-04 · Peg Defense Event: defined over LayerZero DEXes (about 1% of bridged USDS), no public alert tool, penalties deferred
 
 Atlas commit `ff0f506`. On-chain balances read at Ethereum block 26,556,033.
