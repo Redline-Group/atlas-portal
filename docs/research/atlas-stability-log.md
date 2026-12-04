@@ -6,6 +6,50 @@ Newest entry first.
 
 ---
 
+## 2026-12-04 · Genesis Capital Backstop automation: "must be developed", no owner, low priority
+
+Atlas commit `ff0f506`. On-chain read at Ethereum block 26,556,505.
+
+**Priority: low.** Executive Votes handle the transfer today (A.3.7.1.6.1), so this is a missing optimisation, not a missing mechanism. That contrasts with the SKY Backstop and the keeper funding (entries below), where what the atlas describes does not exist.
+
+### 1. What the atlas says
+
+Implementation · A.3.7.1.6.1 ([link](/atlas?id=4381df75-0d4f-4f17-a263-f796cc33be27)) :
+
+> In the near term, transfers are made through Executive Votes and may be made through Emergency Spells (see A.1.10.5 - Emergency Spells) as part of the Emergency Response System (see A.1.9.1 - Emergency Response).
+>
+> A solution must be developed to allow these transfers to be accomplished on an automated basis without waiting for the GSM Pause Delay (see A.1.10.3 - Governance Security Delay Requirements).
+
+- **Age.** Added 2025-10-02. The only later edits re-pointed cross-references after renumbering (history of A.3.7.1.6.1). The duty is about 14 months old, with no owner, date or progress note.
+- **What would be transferred.** A pro-rata haircut on each Genesis Agent's Genesis Capital, up to the Aggregate Backstop Capital (A.3.7.1.6). Sky's contributions total 181.5M USDS across nine agents (A.3.7.1.6.6.1), and none has been phased out (A.3.7.1.6.6.2.3.0.6.1).
+
+### 2. How long a transfer takes today
+
+- **The GSM Pause Delay is 48 hours** (`MCD_PAUSE.delay()` = 172,800 s), on top of the time to draft, review and pass the vote.
+- **Emergency Spells do not skip it for a transfer.**
+  - Only Standby Spells bypass the delay, and only by triggering a MOM circuit-breaker (A.1.10.5.2.1).
+  - The listed Standby Spells stop oracles, wipe debt ceilings, disable D3Ms, halt liquidations, halt the Lite PSM, stop the splitter or halt SP-BEAM (A.1.10.5.2.2). None moves capital.
+  - So "may be made through Emergency Spells" (A.3.7.1.6.1) still means at least 48 hours.
+
+### 3. Any sign of a solution?
+
+- **Nothing specific.** No atlas document, deployed contract, chainlog entry or GitHub code mentions an automated Genesis Capital transfer.
+- **The general direction exists.** Sky's public design notes (`sky-ecosystem/laniakea-docs`, active files, GitHub search fragments) describe a target of "autonomous operation" by a sentinel network, "automated beacon-operated settlement" in a later phase, and a post-transition SpellCore/SpellGuard governance layer. That is where such a mechanism would live. But it is roadmap, with no deliverable tied to A.3.7.1.6.1.
+
+### 4. Why it is less urgent
+
+- **A loss sits as protocol debt until it is covered.** Nothing on-chain forces same-block recapitalisation; the waterfall order (A.3.7.1.6, A.3.7.1.6.2) says what pays, not how fast.
+- **Nothing automatic would act on it anyway.** USDS keeps redeeming through the Lite PSM, and the automatic SKY auction is disabled (SKY Backstop entry below).
+- **A 2–3 day gap is tolerable in most scenarios.**
+
+What the delay still risks:
+- **A visible deficit.** A loss that is public and on-chain for days before it is covered could itself trigger outflows. The November 2026 run (Peg Defense entry below) shows how fast those move.
+- **Coupled timing.** If losses exceed Genesis Capital, the next layers, the SKY Backstop and a USDS haircut, also need votes (A.3.7.1.6.2). The whole waterfall then runs at governance speed.
+
+**A possible edit (low priority):** name an owner and say whether the solution is expected from the automation roadmap. Until then, write the step down honestly: "transfers are made through Executive Votes subject to the GSM Pause Delay", with an expected end-to-end time.
+
+---
+
 ## 2026-12-04 · Keepers: Chainlink's payment stream ended in May 2026, its upkeep went quiet in August, and the atlas lists no addresses
 
 Atlas commit `ff0f506`. On-chain reads at Ethereum block 26,556,505; recent transactions from the Blockscout API.
