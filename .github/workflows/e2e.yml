@@ -253,6 +253,7 @@ jobs:
         run: pnpm test:e2e
         env:
           BASE_URL: ${{ steps.target.outputs.url }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
           EXPECTED_APP_COMMIT: ${{ github.event.deployment.sha }}
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/core
           PLAYWRIGHT_OUTPUT_DIR: test-results/core
@@ -279,6 +280,7 @@ jobs:
         run: pnpm test:e2e:canary
         env:
           BASE_URL: ${{ steps.target.outputs.url }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/canary
           PLAYWRIGHT_OUTPUT_DIR: test-results/canary
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/canary-report.json

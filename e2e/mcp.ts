@@ -52,6 +52,7 @@ export async function callTool<T extends Record<string, unknown>>(
     try {
       response = await request.post("/mcp", {
         headers: {
+          ...(process.env.MCP_AUTH_TOKEN ? { Authorization: `Bearer ${process.env.MCP_AUTH_TOKEN}` } : {}),
           Accept: "application/json, text/event-stream",
           "Content-Type": "application/json",
         },

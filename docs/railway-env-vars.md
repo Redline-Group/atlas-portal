@@ -7,6 +7,7 @@ Quick reference — variable names and which service they go on. For the full st
 | Variable | Value | Required |
 |----------|-------|----------|
 | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` | Yes |
+| `MCP_AUTH_TOKENS` | comma-separated tokens, each from `openssl rand -hex 32` | Yes — `/mcp` answers 503 without it |
 | `OPENROUTER_API_KEY` | your key from openrouter.ai | For semantic search |
 | `USERS_ENABLED` | `1` | For logins (profile, saved Collections) |
 | `CHAT_ENABLED` | `1` | For chat (also needs `USERS_ENABLED=1`) |

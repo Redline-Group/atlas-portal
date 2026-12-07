@@ -22,14 +22,15 @@ export function ConnectPage() {
           Connect to the Atlas MCP server
         </h1>
         <p className="text-sm mb-6" style={{ color: "var(--tan-2)" }}>
-          Redline hosts a public{" "}
+          Redline hosts a{" "}
           <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" className="link-accent">
             Model Context Protocol
           </a>{" "}
           server that exposes the entire Sky Atlas — every document, the typed relationship graph, named
           entities, on-chain addresses, and change history — as structured tools any MCP client can call.
           Point an AI assistant at it and it can search, traverse, and cite the atlas directly. The transport
-          is streamable HTTP; the server is read-only and needs <strong>no API key or auth</strong>.
+          is streamable HTTP; the server is read-only and needs an <strong>access token</strong>, sent as{" "}
+          <span className="mono">Authorization: Bearer &lt;token&gt;</span>. Ask the Redline team for one.
         </p>
 
         <p className="mono text-xs text-tan-3 uppercase tracking-wider mb-2">endpoint</p>

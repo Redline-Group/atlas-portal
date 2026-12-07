@@ -33,6 +33,10 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-12-07
+
+- Required an access token for the MCP server.
+
 ## 2026-12-01
 
 - Limited cousin instances at the same venue to the same chain and status, and stopped pairing instances whose names share only one word.

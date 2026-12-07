@@ -34,6 +34,11 @@ export const server: EnvGroup = {
     },
     { name: "MCP_PATH", doc: "Mount path of the MCP transport.", default: "/mcp" },
     {
+      name: "MCP_AUTH_TOKENS",
+      doc: "Comma-separated bearer tokens the MCP transport accepts (`Authorization: Bearer <token>`); two at once lets a token rotate without cutting clients off. Unset: /mcp answers 503 to everyone. Generate with: openssl rand -hex 32",
+      default: "",
+    },
+    {
       name: "MCP_MAX_RESULT_CHARS",
       doc: "Character budget for one MCP tool response, so a single response cannot overflow the calling assistant's context.",
       default: "200000",

@@ -20,6 +20,7 @@ export function ConnectVerify({ tools }: ConnectVerifyProps) {
       </p>
       <ConnectCodeBlock
         code={`curl -s ${ENDPOINT} \\
+  -H 'Authorization: Bearer <your-token>' \\
   -H 'Content-Type: application/json' \\
   -H 'Accept: application/json, text/event-stream' \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'`}

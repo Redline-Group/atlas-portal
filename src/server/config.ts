@@ -729,8 +729,9 @@ export const config = {
   // a real number exists.
   sseMaxClients: Number(process.env.SSE_MAX_CLIENTS ?? 500),
 
-  // MCP transport mount path (streamable HTTP, no auth this phase).
+  // MCP transport mount path (streamable HTTP, bearer-token gated; see mcp-auth.ts).
   mcpPath: process.env.MCP_PATH ?? "/mcp",
+  mcpAuthTokens: (process.env.MCP_AUTH_TOKENS ?? "").split(",").map((t) => t.trim()).filter(Boolean),
   // Per-tool-response byte budget (chat/output-budget.ts fitToBudget). MCP
   // clients have a bounded context window, so a single 300-600KB tool response
   // overflows the very assistant that called it (observed on atlas_entity /

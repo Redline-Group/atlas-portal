@@ -8,11 +8,11 @@ export const CLIENTS: { name: string; note: string; code: string }[] = [
   {
     name: "Claude Code (CLI)",
     note: "One command adds it as an HTTP server. Check it with `claude mcp list`.",
-    code: `claude mcp add --transport http redline-atlas ${ENDPOINT}`,
+    code: `claude mcp add --transport http redline-atlas ${ENDPOINT} --header "Authorization: Bearer <your-token>"`,
   },
   {
     name: "Claude Desktop / claude.ai",
-    note: "Settings → Connectors → Add custom connector. Paste the endpoint URL; leave auth blank — the server is public and read-only.",
+    note: "Settings → Connectors → Add custom connector with the endpoint URL. The server needs the header `Authorization: Bearer <your-token>`; if the connector form has no field for it, bridge through a local stdio proxy such as mcp-remote that sends the header.",
     code: ENDPOINT,
   },
   {
@@ -22,7 +22,8 @@ export const CLIENTS: { name: string; note: string; code: string }[] = [
   "mcpServers": {
     "redline-atlas": {
       "type": "http",
-      "url": "${ENDPOINT}"
+      "url": "${ENDPOINT}",
+      "headers": { "Authorization": "Bearer <your-token>" }
     }
   }
 }`,
