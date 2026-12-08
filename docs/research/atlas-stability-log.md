@@ -606,7 +606,7 @@ Neither removes the text. If either ends, the formulas apply as written, includi
 
 [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) replaces the lending-market Instance Financial RRC method with BA Labs' CORE model. If it passes:
 - **To re-check:** the exposure-at-default point, because the lending reference implementation (A.3.2.2.1.1.1.1.5) is rewritten.
-- **Unchanged** (draft issue B): the rating cap and bands (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the frozen rating in the smart-contract reference code (A.3.2.2.1.2.3.4), and Effective Age, which is only renumbered (A.3.2.2.1.2.4.2.2.2 becomes A.3.2.2.1.2.4.1.2.2).
+- **Unchanged** (draft issue C): the rating cap and bands (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the frozen rating in the smart-contract reference code (A.3.2.2.1.2.3.4), and Effective Age, which is only renumbered (A.3.2.2.1.2.4.2.2.2 becomes A.3.2.2.1.2.4.1.2.2).
 - **Not binding for now:** while the Phase-In Plan is in force, its CRR replaces any CRR under A.3.2.2.1, "whether that CRR is higher or lower", except where a 100% CRR is required (proposed A.3.2.2.1.4.1). The formulas that remain stop binding for listed allocations until Phase 7, which is based on the CORE CRR (proposed A.3.2.2.1.4.8).
 
 ### Open follow-ups
@@ -1491,7 +1491,7 @@ Not a broken mechanism. It is the formula that will set srUSDS yield once srUSDS
 
 ### Related work
 
-- **Not tracked.** [public #280](https://github.com/sky-ecosystem/next-gen-atlas/pull/280) (merged) edited this document and left "Stars" in place. Drafted as issue E.
+- **Not tracked.** [public #280](https://github.com/sky-ecosystem/next-gen-atlas/pull/280) (merged) edited this document and left "Stars" in place. Drafted as issue F.
 
 ### Open follow-ups
 

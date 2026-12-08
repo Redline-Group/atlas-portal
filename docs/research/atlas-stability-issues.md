@@ -4,36 +4,30 @@ Points from the [Atlas Stability Scope review](atlas-stability-log.md) that rela
 
 ---
 
-## A. Risk Capital penalties: a gap at exactly 103%, an unclear calculating actor, and two vote routes for conservatorship
-
-Three points in the Risk Capital penalty documents (A.3.2.2.7). Private PR #883 builds on these documents but does not edit them.
-
-**1. An Encumbrance Ratio of exactly 103% is in neither breach band.**
+## A. Risk Capital penalties: an Encumbrance Ratio of exactly 103% is in neither breach band
 
 - Low Severity Breach Definition (A.3.2.2.7.2.1.1.2.1): "greater than or equal to 100% but **less than 103%**"
 - High Severity Breach Definition (A.3.2.2.7.2.1.1.2.2): "**greater than 103%**"
 
-At exactly 103% neither applies, so no penalty schedule covers it. Flag 6 of #883 notes the agreed text was "at or above 103%"; that wording would close the gap.
+At exactly 103% neither definition applies, so no penalty schedule covers it (A.3.2.2.7.2.1.1.2.1, A.3.2.2.7.2.1.1.2.2). Flag 6 of private PR #883 notes that the agreed text was "at or above 103%", and leaves the Atlas wording unchanged.
 
-**2. Who calculates penalties is unclear.**
-
-- Collection Of Penalties (A.3.2.2.7.2.1.1.6): "Penalties are calculated by the **Core Executor Agents** as part of the Monthly Settlement Cycle."
-- Short-Term Exemption (A.3.2.2.7.2.1.1.7): "penalties … will be calculated by **Core GovOps** once the infrastructure is in place to do so"
-- Monitoring As Part Of Settlement Cycle (A.3.2.2.7.1): if Core GovOps "detects that Risk Capital requirements were violated, it applies the penalty mechanisms"
-
-These may be consistent: Core GovOps during the exemption, the Core Executor Agents afterwards, and Core GovOps applying rather than calculating. But the atlas does not say so. When the exemption ends (A.3.2.2.7.2.1.1.7), it should be clear who produces the number (A.3.2.2.7.2.1.1.6).
-
-**3. Conservatorship goes to an Executive Vote in two documents and to a Governance Poll in a third.**
-
-- Conservatorship (A.3.2.2.7.2.1.4): "requires an expedited **Executive Vote**"
-- Triggers For Escalation (A.3.2.2.7.2.3.1): conservatorship and Executor Accord termination "must always be escalated to a Sky Governance **Executive Vote**"
-- Sky Governance Process (A.3.2.2.7.2.3.2): "Once a matter has been escalated to Sky Governance … Sky Governance then acts through a **Governance Poll** to determine its resolution of the matter."
-
-**Possible edit:** make the High Severity band "at or above 103%" (A.3.2.2.7.2.1.1.2.2). Name the calculating actor once, in A.3.2.2.7.2.1.1.6, and say whether A.3.2.2.7.2.1.1.7 is a temporary exception to it. Say in A.3.2.2.7.2.3.2 that the two extraordinary remedies are decided by Executive Vote, not by Governance Poll.
+**Possible edit:** make the High Severity band "greater than or equal to 103%" (A.3.2.2.7.2.1.1.2.2).
 
 ---
 
-## B. Risk Capital formula defects that public PR #403 leaves in place
+## B. Conservatorship: two documents require an Executive Vote, a third resolves it by Governance Poll
+
+- Conservatorship For Breach Of Capital Requirements (A.3.2.2.7.2.1.4): seeking conservatorship "requires an expedited **Executive Vote**"
+- Triggers For Escalation (A.3.2.2.7.2.3.1): conservatorship and Executor Accord termination "must always be escalated to a Sky Governance **Executive Vote**"
+- Sky Governance Process (A.3.2.2.7.2.3.2): "Once a matter has been escalated to Sky Governance … Sky Governance then acts through a **Governance Poll** to determine its resolution of the matter."
+
+The third document applies to every escalated matter, so as written the two extraordinary remedies are escalated to an Executive Vote and then resolved by a Governance Poll (A.3.2.2.7.2.3.1, A.3.2.2.7.2.3.2).
+
+**Possible edit:** say in A.3.2.2.7.2.3.2 that conservatorship and Executor Accord termination are decided by Executive Vote, and that the Governance Poll applies to other escalated matters.
+
+---
+
+## C. Risk Capital formula defects that public PR #403 leaves in place
 
 Public PR [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) replaces the lending-market financial model. It leaves the smart-contract and administrative methodology untouched, and only renumbers the Legal Recourse Asset documents. Those CRRs bind again once the Phase-In Plan ends.
 
@@ -57,7 +51,7 @@ Left in months, a 3-month-old contract at the TVL threshold gives 3 × ln 2 ≈ 
 
 ---
 
-## C. Keepers: record keeper addresses and payment streams as Active Data
+## D. Keepers: record keeper addresses and payment streams as Active Data
 
 Private issue #154 covers the Chainlink stream document (A.3.7.1.4.1). This is the wider gap in the Keepers Article.
 
@@ -76,7 +70,7 @@ Keepers (A.3.7.1.4) says keepers must "operate continuously and reliably" and "m
 
 ---
 
-## D. Genesis Capital phase-out: one month can take the backstop below 125 million
+## E. Genesis Capital phase-out: one month can take the backstop below 125 million
 
 The monthly phase-out, per eligible Genesis Agent (A.3.7.1.6.6.2.2):
 
@@ -93,7 +87,7 @@ Private PR #1079 renames Aggregate Backstop Capital to Sky Reserves and leaves t
 
 ---
 
-## E. "Stars" in the srUSDS yield formula
+## F. "Stars" in the srUSDS yield formula
 
 Monthly srUSDS Yield (A.3.2.2.4.2.3.2) still uses "Total Interest Paid by **Stars** on ESRC Portion". The rest of the Stability Scope says Prime Agents. Public PR #280 edited this document and left the term in place.
 
