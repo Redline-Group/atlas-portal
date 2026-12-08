@@ -35,7 +35,7 @@ On-chain detail for A.3.7.1.4.1 and the open questions above. Everything was rea
 - According to the adapter's `treasury()` ([Etherscan](https://etherscan.io/address/0xfb5e1d841bda584af789bdfabe3c6419140ec065#readContract)), it pays a top-up contract whose `keeperRegistry()` is the Chainlink Automation registry. That is how this award is identified as Chainlink's.
 - According to a read of every award in `MCD_VEST_DAI` (41) and `MCD_VEST_USDS` (3), no other award pays this adapter.
 
-**On "the Chainlink lane remains active onchain": the lane is still registered, but its upkeep has been idle since early August.**
+**@Coolcatcatio, on "the Chainlink lane remains active onchain": the lane is still registered, but its upkeep has been idle since early August.**
 - According to `numNetworks()` and `networkAt()` on `CRON_SEQUENCER` ([Etherscan](https://etherscan.io/address/0x238b4E35dAed6100C6162fAE4510261f88996EC9#readContract)), the sequencer still lists two networks, `SKY` and `CHAINLINK`.
 - According to `getUpkeep` on the Chainlink Automation registry ([Etherscan](https://etherscan.io/address/0x6593c7de001fc8542bb1703532ee1e5aa0d458fd#readContract); [upkeep page](https://automation.chain.link/mainnet/54617870736745152906494510799239970615562458165653206109311709851388548258865)), the upkeep last performed at block 25,690,080, around 6 August 2026. It still holds 2,723.9 LINK and is not paused.
 
@@ -43,7 +43,7 @@ On-chain detail for A.3.7.1.4.1 and the open questions above. Everything was rea
 - According to Blockscout ([`CRON_ORACLE_JOB` transactions](https://eth.blockscout.com/address/0xe717Ec34b2707fc8c226b34be5eae8482d06ED03?tab=txs)), the last 50 `work` calls to the oracle job, from 17 October to 4 December 2026, all came from one address, `0x39C9fb0257C054609DE6ea4f68391f072B860de3`.
 - That address is probably TechOps' `SKY` lane (A.3.7.1.4.2). Neither the chain nor the atlas confirms whose it is, and the other eight jobs were not checked.
 
-**For the check-in with Vamsi**, three questions the chain does not answer:
+**@aa-lex, for the check-in with Vamsi**, three questions the chain does not answer:
 1. Has Chainlink's work moved to the Chainlink Runtime Environment, and if so, does it still call the sequencer's jobs from a different address?
 2. What happens to the 2,723.9 LINK left in the old upkeep?
 3. Is a new payment arrangement coming, or has the Chainlink lane ended? A.3.7.1.4.1 should then either record the new terms or be removed.
