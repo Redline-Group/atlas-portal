@@ -1,6 +1,6 @@
 # Draft comments for related PRs and issues
 
-Short notes to post on work that already covers part of a finding in the [Atlas Stability Scope review](atlas-stability-log.md). Each point is about a line or document that PR or issue edits. Related points that it does not edit are drafted as separate issues in [atlas-stability-issues.md](atlas-stability-issues.md). Atlas text is as of public commit `3258eea`. Nothing here has been posted.
+Short notes to post on work that already covers part of a finding in the [Atlas Stability Scope review](atlas-stability-log.md). Each point is about a line or document that PR or issue edits. Related points that it does not edit are drafted as separate issues in [atlas-stability-issues.md](atlas-stability-issues.md). Atlas text is as of public commit `3258eea`. Comments for the public repository never mention the private repository.
 
 ---
 
@@ -25,7 +25,7 @@ If both merge, a Phase-In breach is both penalised (A.3.2.2.6.2.2) and exempt fr
 - New sentence in the body: Phase-In breaches "are subject to the penalties specified in A.3.2.2.7.2"
 - Short-Term Exemption (A.3.2.2.7.2.1.1.7), unchanged: calculated penalties "will not be formally assessed against Prime Agents, and consequently, Prime Agents will not be required to make payment for these penalties"
 
-As written, it is unclear whether a Phase-In breach is penalised (A.3.2.2.6.2.2, A.3.2.2.7.2.1.1.7). Private PR #883, which narrows the exemption to "financial penalties only", makes the overlap direct.
+As written, it is unclear whether a Phase-In breach is penalised (A.3.2.2.6.2.2, A.3.2.2.7.2.1.1.7).
 
 **2. The edited Perpetual Positions text keeps an open-ended "near term", and its Pendle rule cannot be applied to Grove's PTs (A.3.2.2.1.1.1.2.1).**
 
