@@ -51,7 +51,7 @@ These might present an opportunity to develop and maintain the missing monitorin
 | The SKY Backstop "will automatically generate and sell SKY", but debt auctions are disabled on-chain and wired to MKR; "temporarily limitless" since at least 2024; no one assesses it; the post-backstop clause distributes 24 billion SKY, about the original supply | A.3.6, A.3.6.1, A.3.6.1.1, A.3.7.1.6.2 | [SKY Backstop](#sky-backstop-automatic-on-paper-switched-off-on-chain-temporarily-limitless-since-at-least-2024) |
 | Keepers "must … maintain sufficient funding", but Chainlink's upkeep last ran around 2026-08-06 and the one job checked runs from a single address; no keeper addresses in the atlas | A.3.7.1.4, A.3.7.1.4.1 | [Keepers](#keepers-chainlinks-upkeep-went-quiet-in-august-one-address-runs-the-job-checked-and-the-atlas-lists-no-addresses) |
 | The Peg Defense Event watches LayerZero DEXes (the bridge carries under 1% of bridged USDS, sUSDS and DAI combined), its alert tool is not recorded as built, its penalties are deferred, and a bridge exploit could oblige Primes to buy unbacked USDS; at 6.25% of the ASC requirement every 6 hours, cumulative purchases equal the whole requirement in 4 days, and no maximum spend is stated | A.3.3.2.4.1, A.3.3.2.4.1.1, A.3.3.2.4.2, A.3.3.2.4.3 | [Peg Defense Event](#peg-defense-event-defined-over-layerzero-dexes-under-1-of-bridged-usds-susds-and-dai-no-public-alert-tool-penalties-deferred) |
-| Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition, and even the shadow calculation is conditional; exactly 103% is in neither breach band; two actors (Core GovOps and the Core Executor Agents) are named across three documents for the same penalty; extraordinary remedies go to an Executive Vote and the next document resolves every escalated matter by a Governance Poll. Pending PR #403 would make Phase-In breaches penalisable while the waiver stays | A.3.2.2.7.2.1.1.2, A.3.2.2.7.2.1.1.6, A.3.2.2.7.2.1.1.7, A.3.2.2.7.2.3 | [Risk Capital penalties](#risk-capital-penalties-are-switched-off-with-no-end-condition) |
+| Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition, and even the shadow calculation is conditional; exactly 103% is in neither breach band; the documents name Core GovOps and the Core Executor Agents for calculating penalties without saying how the two roles fit; extraordinary remedies go to an Executive Vote and the next document resolves every escalated matter by a Governance Poll. Pending PR #403 would make Phase-In breaches penalisable while the waiver stays | A.3.2.2.7.2.1.1.2, A.3.2.2.7.2.1.1.6, A.3.2.2.7.2.1.1.7, A.3.2.2.7.2.3 | [Risk Capital penalties](#risk-capital-penalties-are-switched-off-with-no-end-condition) |
 
 ### Priority 2: the text contradicts itself
 
@@ -86,7 +86,7 @@ These are wrong or empty if someone follows the page. The chain was not read for
 
 ## Already being addressed elsewhere
 
-These findings, or parts of findings, are covered by an open PR or issue, so the entries leave them out. Where we have something to add, a short comment is drafted in [atlas-stability-comments.md](atlas-stability-comments.md).
+These findings, or parts of findings, are covered by an open PR or issue, so the entries leave them out. Where we have something to add about a line that work edits, a short comment is drafted in [atlas-stability-comments.md](atlas-stability-comments.md). Related points it does not edit are drafted as separate issues in [atlas-stability-issues.md](atlas-stability-issues.md).
 
 | Finding (part) | Atlas | Addressed by | Comment |
 |---|---|---|---|
@@ -199,7 +199,7 @@ Post Backstop Settlement · A.3.7.1.6.2 ([link](/atlas?id=1edfed11-0234-4d15-b52
 ### Related work
 
 - **Not tracked.** Nothing covers the disabled debt auctions, "temporarily limitless" or who assesses the backstop.
-- **Adjacent, on the waterfall order:** [public #224](https://github.com/sky-ecosystem/next-gen-atlas/pull/224) (merged) put the Genesis Capital Backstop before the SKY Backstop. [public #227](https://github.com/sky-ecosystem/next-gen-atlas/pull/227) (merged) removed a 24 billion SKY distribution to Genesis Agents from A.3.7.1.6.2, and kept the 24 billion airdrop to USDS holders. [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) (draft) sets an explicit loss order in A.3.7.1.6.
+- **Adjacent, on the waterfall order:** [public #224](https://github.com/sky-ecosystem/next-gen-atlas/pull/224) (merged) put the Genesis Capital Backstop before the SKY Backstop. [public #227](https://github.com/sky-ecosystem/next-gen-atlas/pull/227) (merged) removed a 24 billion SKY distribution to Genesis Agents from A.3.7.1.6.2, and kept the 24 billion airdrop to USDS holders. [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) (draft) sets an explicit loss order in A.3.7.1.6 and rewrites A.3.7.1.6.2, keeping the SKY Backstop activation and the 24 billion airdrop (draft comment 4).
 
 ### Open follow-ups
 
@@ -461,10 +461,12 @@ The definition looks written for a planned world where every SkyLink bridge woul
 
 Three defects in that "fully built" machinery are independent of the waiver. They matter on the day the waiver ends.
 - **Exactly 103% is in neither band.** A Low Severity Breach is an Encumbrance Ratio "greater than or equal to 100% but less than 103%" (A.3.2.2.7.2.1.1.2.1). A High Severity Breach is "greater than 103%" (A.3.2.2.7.2.1.1.2.2). A ratio of exactly 103% is neither, so it has no schedule.
-- **Two actors are named across three documents for the same penalty:**
+- **It is unclear who calculates the penalty.** Three documents name two actors:
   - Core GovOps reviews each Prime's calculation in the Settlement Cycle and, on a violation, applies the penalty mechanisms (A.3.2.2.7.1), though it does not say "calculates";
   - "Penalties are calculated by the Core Executor Agents" as part of the Monthly Settlement Cycle, then transferred by Sky Governance (A.3.2.2.7.2.1.1.6);
   - during the exemption, Core GovOps calculates them, once the infrastructure exists (A.3.2.2.7.2.1.1.7).
+
+  These may be consistent, with Core GovOps calculating during the exemption, the Core Executor Agents afterwards, and Core GovOps applying rather than calculating. The atlas does not say so (A.3.2.2.7.1, A.3.2.2.7.2.1.1.6, A.3.2.2.7.2.1.1.7).
 - **The extraordinary remedies and the resolution step name different votes.**
   - Conservatorship and Executor Accord termination "must always be escalated to a Sky Governance Executive Vote" (A.3.2.2.7.2.3.1).
   - The next document says that once a matter has been escalated, "Sky Governance then acts through a Governance Poll" (A.3.2.2.7.2.3.2).
@@ -515,7 +517,7 @@ replace the open-ended clause with
 
 ### Related work
 
-- **The 90% consequence is in progress.** [private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883) and [private #893](https://github.com/soterlabs/next-gen-atlas-private/pull/893) (open) add Operating Restrictions above 90% and Fortification Foundation action above 100% (proposed A.3.2.2.7.2.1.1.8, A.3.2.2.7.2.1.1.9). They leave the open end, the 103% gap, the two actors and the vote clash unchanged; #883's own flag 6 notes the agreed text said "at or above 103%".
+- **The 90% consequence is in progress.** [private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883) and [private #893](https://github.com/soterlabs/next-gen-atlas-private/pull/893) (open) add Operating Restrictions above 90% and Fortification Foundation action above 100% (proposed A.3.2.2.7.2.1.1.8, A.3.2.2.7.2.1.1.9). They leave the open end, the 103% gap, the calculating actor and the vote clash unchanged; #883's own flag 6 notes the agreed text said "at or above 103%".
 - **The pending proposal adds a contradiction.** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) adds to A.3.2.2.6.2.2 that breaches caused by the start of a CRR Phase-In phase "are subject to the penalties specified in A.3.2.2.7.2 - Penalty Mechanisms". It leaves the Short-Term Exemption (A.3.2.2.7.2.1.1.7) unchanged, and under that exemption those penalties are calculated but not assessed. If it passes, one document says Phase-In breaches are penalised and another says no penalty is assessed. The amended A.3.2.2.6.2.2 also keeps its title, "No Penalties … In Near Term".
 - **Adjacent:** #404 (open question) on financial penalties for process exceptions.
 
@@ -604,7 +606,7 @@ Neither removes the text. If either ends, the formulas apply as written, includi
 
 [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) replaces the lending-market Instance Financial RRC method with BA Labs' CORE model. If it passes:
 - **To re-check:** the exposure-at-default point, because the lending reference implementation (A.3.2.2.1.1.1.1.5) is rewritten.
-- **Unchanged** (draft comment 2): the rating cap and bands (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the frozen rating in the smart-contract reference code (A.3.2.2.1.2.3.4), and Effective Age, which is only renumbered (A.3.2.2.1.2.4.2.2.2 becomes A.3.2.2.1.2.4.1.2.2).
+- **Unchanged** (draft issue B): the rating cap and bands (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the frozen rating in the smart-contract reference code (A.3.2.2.1.2.3.4), and Effective Age, which is only renumbered (A.3.2.2.1.2.4.2.2.2 becomes A.3.2.2.1.2.4.1.2.2).
 - **Not binding for now:** while the Phase-In Plan is in force, its CRR replaces any CRR under A.3.2.2.1, "whether that CRR is higher or lower", except where a 100% CRR is required (proposed A.3.2.2.1.4.1). The formulas that remain stop binding for listed allocations until Phase 7, which is based on the CORE CRR (proposed A.3.2.2.1.4.8).
 
 ### Open follow-ups
@@ -1489,7 +1491,7 @@ Not a broken mechanism. It is the formula that will set srUSDS yield once srUSDS
 
 ### Related work
 
-- **Not tracked.** [public #280](https://github.com/sky-ecosystem/next-gen-atlas/pull/280) (merged) edited this document and left "Stars" in place. Draft comment 5 suggests fixing it with [private #341](https://github.com/soterlabs/next-gen-atlas-private/issues/341).
+- **Not tracked.** [public #280](https://github.com/sky-ecosystem/next-gen-atlas/pull/280) (merged) edited this document and left "Stars" in place. Drafted as issue E.
 
 ### Open follow-ups
 
