@@ -56,17 +56,18 @@ Two points on the two documents this PR rewrites.
 
 **1. Step 3 will often be zero.** The new order counts "The Sky Surplus Buffer, to the extent it is positive" (A.3.7.1.6). By design, the Kicker keeps transferring until the buffer reaches about −200 million: khump is −200 million and kbump is 6,000 (A.3.5.2). So in ordinary operation the buffer is often negative, and the haircut on other Genesis Agents follows straight after the failing Prime's own Genesis Capital. It may be worth saying so, so that readers do not count the buffer as a layer.
 
-**2. The rewritten A.3.7.1.6.2 keeps two statements that do not match the deployed system.**
+**2. The rewritten A.3.7.1.6.2 keeps two statements that do not match the deployed system.** Read at Ethereum block 26,586,551 (8 December 2026).
 
-- "the SKY Backstop … is activated. The SKY mint must be sized to cover the remaining loss." (A.3.7.1.6.2) On-chain (Ethereum block 26,556,386), debt auctions are switched off:
-  - `MCD_VOW.sump` is 2²⁵⁶−1 and `dump` is 0, so no auction can start;
-  - `MCD_FLOP.gem` is MKR, not SKY;
-  - `SKY.wards(MCD_FLOP)` is 0, so the auction cannot mint SKY (contrast A.3.6, "will automatically generate and sell SKY").
+**"the SKY Backstop … is activated. The SKY mint must be sized to cover the remaining loss."** (A.3.7.1.6.2) On-chain, debt auctions are switched off:
+- According to `sump()` and `dump()` on `MCD_VOW` ([Etherscan](https://etherscan.io/address/0xA950524441892A31ebddF91d3cEEFa04Bf454466#readContract)), `sump` is 2²⁵⁶−1 and `dump` is 0, so no debt auction can start.
+- According to `gem()` on `MCD_FLOP` ([Etherscan](https://etherscan.io/address/0xA41B6EF151E06da0e34B009B86E828308986736D#readContract)), the debt auction mints MKR, not SKY.
+- According to `wards()` on `SKY` ([Etherscan](https://etherscan.io/address/0x56072C95FAA701256059aa122697B133aDEd9279#readContract)), `MCD_FLOP` has no right to mint SKY.
 
-  Activating the SKY Backstop would need an Executive Vote first because the above parameters prevent a debt auction from starting.
-- "Sky will then distribute 24 billion SKY". The figure has no stated basis. It matches the original supply: legacy MKR times the 24,000 conversion ratio (A.4.1.2.2.1). It is not tied to today's supply, which has been burned down since (A.4.1.2.2.3).
+Activating the SKY Backstop would need an Executive Vote first because the above parameters prevent a debt auction from starting.
 
-Since this PR is rewriting that document, it could say that activation needs a vote, and either derive the airdrop figure or drop it.
+**"Sky will then distribute 24 billion SKY"** (A.3.7.1.6.2). The figure has no stated basis. It matches the original supply, legacy MKR times the 24,000 conversion ratio (A.4.1.2.2.1), and is about the whole of today's supply: 23.44 billion, according to `totalSupply()` on `SKY`.
+
+Since this PR is rewriting this paragraph, it could say that activation needs a vote, and either derive the airdrop figure or drop it.
 
 ---
 
