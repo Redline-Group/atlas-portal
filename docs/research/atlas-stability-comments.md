@@ -27,15 +27,26 @@ Dropped: no point was strong enough to post.
 
 ## 3. soterlabs/next-gen-atlas-private#154: Chainlink Automation stream
 
-On-chain detail for A.3.7.1.4.1, read at Ethereum block 26,556,505:
+On-chain detail for A.3.7.1.4.1 and the open questions above. Everything was read at Ethereum block 26,586,438 (8 December 2026).
 
-- **The stream has ended.** It is `MCD_VEST_DAI` award 32, paying the Chainlink `NetworkPaymentAdapter` `0xfb5e1d841bda584af789bdfabe3c6419140ec065`.
-  - It ran 2023-05-24 to 2026-05-23, not from 29 May as the document says.
-  - It paid DAI, not USDS.
-  - It was drawn in full: 1,644,000.
-  - Neither vest contract holds a newer award, and the top-up contract `0xbe1ce564574377acb17c2b7628e4f6dd38067a55` holds 0 LINK, DAI and USDS.
-- **The upkeep stopped in August.** It is on registry `0x6593c7de001fc8542bb1703532ee1e5aa0d458fd`, still holds 2,723.9 LINK and is not paused. It last performed at block 25,690,080, around 2026-08-06. That fits the move to the Chainlink Runtime Environment described above. If so, A.3.7.1.4.1 should name the new product and how it is paid.
-- **Removing Chainlink would leave one keeper.** `CRON_ORACLE_JOB` was worked five times between 2026-11-24 and 2026-11-28, each time by the same address, `0x39C9fb0257C054609DE6ea4f68391f072B860de3`, probably TechOps' `SKY` lane (A.3.7.1.4.2). If the fix removes the Chainlink document, A.3.7.1.4.2 becomes the only provider listed. It would also be the only one running, if the other eight jobs match (not checked).
+**The stream ended on 23 May 2026, not 29 May.**
+- According to `awards(32)` on `MCD_VEST_DAI` ([Etherscan](https://etherscan.io/address/0xa4c22f0e25C6630B2017979AcF1f865e94695C4b#readContract)), the award to Chainlink's payment adapter ran from 2023-05-24 to 2026-05-23.
+- According to the same read, it paid DAI, not the USDS that A.3.7.1.4.1 names, and it was drawn in full: 1,644,000 of 1,644,000.
+- According to the adapter's `treasury()` ([Etherscan](https://etherscan.io/address/0xfb5e1d841bda584af789bdfabe3c6419140ec065#readContract)), it pays a top-up contract whose `keeperRegistry()` is the Chainlink Automation registry. That is how this award is identified as Chainlink's.
+- According to a read of every award in `MCD_VEST_DAI` (41) and `MCD_VEST_USDS` (3), no other award pays this adapter.
+
+**On "the Chainlink lane remains active onchain": the lane is still registered, but its upkeep has been idle since early August.**
+- According to `numNetworks()` and `networkAt()` on `CRON_SEQUENCER` ([Etherscan](https://etherscan.io/address/0x238b4E35dAed6100C6162fAE4510261f88996EC9#readContract)), the sequencer still lists two networks, `SKY` and `CHAINLINK`.
+- According to `getUpkeep` on the Chainlink Automation registry ([Etherscan](https://etherscan.io/address/0x6593c7de001fc8542bb1703532ee1e5aa0d458fd#readContract); [upkeep page](https://automation.chain.link/mainnet/54617870736745152906494510799239970615562458165653206109311709851388548258865)), the upkeep last performed at block 25,690,080, around 6 August 2026. It still holds 2,723.9 LINK and is not paused.
+
+**The chain fits Dumitru's expectation that TechOps replaces Chainlink.**
+- According to Blockscout ([`CRON_ORACLE_JOB` transactions](https://eth.blockscout.com/address/0xe717Ec34b2707fc8c226b34be5eae8482d06ED03?tab=txs)), the last 50 `work` calls to the oracle job, from 17 October to 4 December 2026, all came from one address, `0x39C9fb0257C054609DE6ea4f68391f072B860de3`.
+- That address is probably TechOps' `SKY` lane (A.3.7.1.4.2). Neither the chain nor the atlas confirms whose it is, and the other eight jobs were not checked.
+
+**For the check-in with Vamsi**, three questions the chain does not answer:
+1. Has Chainlink's work moved to the Chainlink Runtime Environment, and if so, does it still call the sequencer's jobs from a different address?
+2. What happens to the 2,723.9 LINK left in the old upkeep?
+3. Is a new payment arrangement coming, or has the Chainlink lane ended? A.3.7.1.4.1 should then either record the new terms or be removed.
 
 ---
 
