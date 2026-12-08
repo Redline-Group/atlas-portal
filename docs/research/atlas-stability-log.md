@@ -2,7 +2,7 @@
 
 The following are issues found by Ansharo while reading each doc in the Stability Scope, as of commit `3258eea`. While AI was used to cross-check the findings and create the tables, they were of human origin.
 
-This doc has two sections. The first, "Patterns across the Scope", shows general issues not limited to one doc or family of docs. The second covers about 20 issues, ranked by four levels of priority. Each issue affects between one and six docs. Tables list the issue summaries and link to a section for each that explains the issue in detail.
+This doc has two sections. The first, "Patterns across the Scope", shows general issues not limited to one doc or family of docs. The second covers 18 issues, ranked by four levels of priority. Each issue affects between one and six docs. Tables list the issue summaries and link to a section for each that explains the issue in detail. Findings, or parts of findings, that other work already addresses are listed once, after the tables, and left out of the entries.
 
 ---
 
@@ -29,7 +29,6 @@ This doc has two sections. The first, "Patterns across the Scope", shows general
 
    Layer 3 needs an Executive Vote with a 48-hour delay (A.3.7.1.6.1). With debt auctions disabled, layers 4 and 5 would most likely need votes as well (inference).
 6. **Defects that a chain read does not show.** They sit in the formulas and the cross-references:
-   - the lending-market loss formula cannot produce a positive capital charge (A.3.2.2.1.1.1.1.1.2);
    - the smart-contract and administrative ratings are capped below the bands the methodology then defines (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1);
    - the document that sets the Base Rate and the document that moves it name different actors (A.3.1.1.1, A.3.7.1.3.6);
    - the buffer that is supposed to be USDS is called a subset of a category defined as non-USDS (A.3.3.2.3.1, A.3.3.1.1);
@@ -41,7 +40,7 @@ The board tracks the same patterns elsewhere in the atlas. #879 asks whether the
 
 ## Summary
 
-Nineteen findings. Grouped by type and priority.
+Eighteen findings. Grouped by type and priority.
 
 ### Priority 1: the atlas describes a mechanism that does not exist or has stopped
 
@@ -50,7 +49,7 @@ These might present an opportunity to develop and maintain the missing monitorin
 | Finding | Atlas | Entry |
 |---|---|---|
 | The SKY Backstop "will automatically generate and sell SKY", but debt auctions are disabled on-chain and wired to MKR; "temporarily limitless" since at least 2024; no one assesses it; the post-backstop clause distributes 24 billion SKY, about the original supply | A.3.6, A.3.6.1, A.3.6.1.1, A.3.7.1.6.2 | [SKY Backstop](#sky-backstop-automatic-on-paper-switched-off-on-chain-temporarily-limitless-since-at-least-2024) |
-| Keepers "must … maintain sufficient funding", but Chainlink's only stream ended 2026-05-23, its upkeep last ran around 2026-08-06, and the one job checked runs from a single address; no keeper addresses in the atlas | A.3.7.1.4, A.3.7.1.4.1 | [Keepers](#keepers-chainlinks-payment-stream-ended-in-may-2026-its-upkeep-went-quiet-in-august-and-the-atlas-lists-no-addresses) |
+| Keepers "must … maintain sufficient funding", but Chainlink's upkeep last ran around 2026-08-06 and the one job checked runs from a single address; no keeper addresses in the atlas | A.3.7.1.4, A.3.7.1.4.1 | [Keepers](#keepers-chainlinks-upkeep-went-quiet-in-august-one-address-runs-the-job-checked-and-the-atlas-lists-no-addresses) |
 | The Peg Defense Event watches LayerZero DEXes (the bridge carries under 1% of bridged USDS, sUSDS and DAI combined), its alert tool is not recorded as built, its penalties are deferred, and a bridge exploit could oblige Primes to buy unbacked USDS; at 6.25% of the ASC requirement every 6 hours, cumulative purchases equal the whole requirement in 4 days, and no maximum spend is stated | A.3.3.2.4.1, A.3.3.2.4.1.1, A.3.3.2.4.2, A.3.3.2.4.3 | [Peg Defense Event](#peg-defense-event-defined-over-layerzero-dexes-under-1-of-bridged-usds-susds-and-dai-no-public-alert-tool-penalties-deferred) |
 | Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition, and even the shadow calculation is conditional; exactly 103% is in neither breach band; two actors (Core GovOps and the Core Executor Agents) are named across three documents for the same penalty; extraordinary remedies go to an Executive Vote and the next document resolves every escalated matter by a Governance Poll. Pending PR #403 would make Phase-In breaches penalisable while the waiver stays | A.3.2.2.7.2.1.1.2, A.3.2.2.7.2.1.1.6, A.3.2.2.7.2.1.1.7, A.3.2.2.7.2.3 | [Risk Capital penalties](#risk-capital-penalties-are-switched-off-with-no-end-condition) |
 
@@ -60,21 +59,20 @@ These are wrong or empty if someone follows the page. The chain was not read for
 
 | Finding | Atlas | Entry |
 |---|---|---|
-| Loss given default is `min(…, 0)` in the prose and `max(0, …)` in the reference code, so the prose capital charge cannot be positive. Effective Age is a 0–1 weight imported from a quantity in months, with no stated conversion. Both risk ratings cap at 30, so High and Extreme never run. Idle USDC is both 25% and 0%. The medium-risk code freezes the rating; exposure at default differs between prose and code. Pending PR #403 removes the loss-given-default and idle-USDC points | A.3.2.2.1.1.1.1.1.2, A.3.2.2.1.2.4.2.2, A.3.2.2.1.2.2.1, A.3.2.2.1.1.1.3.1, A.3.2.2.1.1.1.6.1, A.3.2.2.1.2.3.4 | [Risk Capital formulas](#risk-capital-formulas-the-prose-loss-cannot-be-positive-the-rating-cap-empties-the-top-bands-and-the-reference-code-disagrees-with-the-prose-in-two-further-places) |
+| Both risk ratings cap at 30, so High and Extreme never run. Effective Age is a 0–1 weight imported from a quantity in months, with no stated conversion. The medium-risk code freezes the rating; exposure at default differs between prose and code | A.3.2.2.1.2.2.1, A.3.2.2.1.2.4.2.2, A.3.2.2.1.2.3.4, A.3.2.2.1.1.1.1.5 | [Risk Capital formulas](#risk-capital-formulas-the-rating-cap-empties-the-top-bands-effective-age-mixes-units-and-the-reference-code-disagrees-with-the-prose) |
 | Core Executor Agents set the Base Rate and own the module's parameters. The module's operator, which moves the rate day to day, is a Core GovOps multisig that follows the Core Council Risk Advisor; the Executor Agents are not in that execution chain | A.3.1.1.1, A.3.1.1.3, A.3.7.1.3.4, A.3.7.1.3.5.1, A.3.7.1.3.6 | [Base Rate authority](#base-rate-authority-the-executor-agents-set-it-and-a-govops-multisig-moves-it-on-the-risk-advisors-instruction) |
-| Phase-out can start at 125 million USDS, under the 150 million turbo-fill floor, and, if all nine agents were eligible, the extra amount could retire about 90% of the excess in a month. Phase-out is an accounting write-down, not a transfer. A negative Surplus Buffer is both a normal input and the crisis test | A.3.7.1.6.6.2, A.3.5.3.2.2, A.2.3.1.2.3, A.3.5.3.1.3 | [Genesis phase-out and the floor](#genesis-phase-out-starts-under-the-turbo-fill-floor-and-a-negative-surplus-buffer-is-both-normal-and-the-crisis-test) |
+| Phase-out can start at 125 million USDS, under the 150 million turbo-fill floor, so the fastest retention and phase-out run together. If all nine agents were eligible, one month's phase-out could take the backstop below 125 million. Phase-out is an accounting write-down, not a transfer | A.3.7.1.6.6.2, A.3.5.3.2.2, A.2.3.1.2.3 | [Genesis phase-out and the floor](#genesis-phase-out-starts-under-the-turbo-fill-floor-and-one-month-of-it-can-overshoot-the-threshold) |
 
 ### Priority 3: written as live or in progress, but not real
 
 | Finding | Atlas | Entry |
 |---|---|---|
-| The Lite PSM (2.65B USDC, plus 0.78B of pre-minted DAI) "is being transitioned to Grove", but Sky still holds sole control; the accord's 2025/2026 dates are lapsing and the Base Rate obligation shows no sign of being charged | A.3.3.2.7.1.1, A.2.8.2.2.2.6 | [Lite PSM](#the-lite-psm-is-being-transitioned-to-grove-and-nothing-on-chain-has-moved) |
+| The Lite PSM (2.65B USDC, plus 0.78B of pre-minted DAI) "is being transitioned to Grove", but Sky still holds sole control; the accord's 2025/2026 dates are lapsing, and the Base Rate obligation shows no sign of being charged and has no settlement rule that would charge it | A.3.3.2.7.1.1, A.2.8.2.2.2.6 | [Lite PSM](#the-lite-psm-is-being-transitioned-to-grove-and-nothing-on-chain-has-moved) |
 | srUSDS is written as a live External Senior Risk Capital token and is not deployed | A.3.2.2.4.2.1 | [srUSDS](#srusds-external-senior-risk-capital-is-written-as-live-but-not-deployed) |
 | No Senior Risk Capital of any kind is in use; Prime capital stacks are junior-only | A.3.2.1.2.2.2 | [No Senior Risk Capital](#no-senior-risk-capital-of-any-kind-is-in-use) |
 | TEJRC is specified but has no contract and no known use | A.3.2.1.2.2.1.1.3 | [TEJRC](#tokenized-external-junior-risk-capital-tejrc-has-no-contract-and-no-known-use) |
 | Minimum ASC: no penalty, a detection tool whose existence cannot be verified, a Keel exemption broader than its stated reason, and an incentive capped at the minimum | A.3.3.2.2.2, A.3.3.2.2.2.1, A.3.3.2.2.3, A.3.3.2.2.4 | [Minimum ASC](#minimum-actively-stabilizing-collateral-no-penalty-an-unverifiable-detection-tool-an-untested-keel-exemption) |
 | The Demand Absorption Buffer has no assigned monitor and no penalty; its definition contradicts itself: A.3.3.2.3.1 calls it a subset of ASC consisting of USDS, and A.3.3.1.1 defines ASC as non-USDS assets | A.3.3.1.1, A.3.3.2.3, A.3.3.2.3.1, A.3.3.2.3.2 | [Demand Absorption Buffer](#demand-absorption-buffer-a-requirement-with-no-monitor-and-no-penalty) |
-| An off-atlas dashboard has replaced Atlas capital requirements since 1 November 2026. The atlas gives it no version and no audit trail | A.3.2.2.1.4 | [Temporary CRR dashboard](#temporary-crr-dashboard-an-off-atlas-page-replaces-atlas-capital-requirements-with-no-version-in-the-atlas) (superseded if PR #403 passes) |
 
 ### Priority 4: stale wording or missing housekeeping
 
@@ -84,13 +82,26 @@ These are wrong or empty if someone follows the page. The chain was not read for
 | Genesis Capital Backstop automation "must be developed", with no owner; Executive Votes (48h GSM delay) cover it today | A.3.7.1.6.1 | [Genesis Capital Backstop](#genesis-capital-backstop-automation-must-be-developed-no-owner-low-priority) |
 | "Near term" in Perpetual Positions is undefined; the Ethena positions it names are closed at Spark; Grove never held USDe or sUSDe directly, and its ~50M of Pendle PT exposure through a broker is unverified | A.3.2.2.1.1.1.2.1 | ["Near term" / Ethena](#near-term-in-perpetual-positions-and-whether-the-ethena-positions-exist) |
 | The non-circulating supply rule covers every Agent ALM Proxy on any chain. The table lists Spark and Osero only | A.3.5.3.2.1.1, A.3.5.3.2.1.1.1.0.6.1 | [Non-circulating positions](#non-circulating-positions-the-rule-covers-every-alm-proxy-and-the-table-lists-two) |
-| Arranger reports still name Makerburn and Daistats. The srUSDS yield formula still says "Stars". Conservatorship still says "Sky Core Facilitator". The active Arranger list is empty | A.3.4.3.2.1, A.3.4.3.3.2, A.3.2.2.4.2.3.2, A.3.2.2.7.2.1.4 | [Stale names](#stale-names-empty-arrangers-makerburn-stars-and-sky-core-facilitator) |
+| The srUSDS yield formula still says "Stars" | A.3.2.2.4.2.3.2 | [Stale name](#stale-name-stars-in-the-srusds-yield-formula) |
 
-Each finding below has the same layout: an **Evidence** line naming what was checked, then *What the atlas says*, *What we found*, *Why it matters*, *Possible edit*, *Related work* and *Open follow-ups*. Related work lists matching items on the Redline backlog page, the Projects: Atlas board and the pending public proposal [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403), as read on 8 December 2026.
+## Already being addressed elsewhere
+
+These findings, or parts of findings, are covered by an open PR or issue, so the entries leave them out. Where we have something to add, a short comment is drafted in [atlas-stability-comments.md](atlas-stability-comments.md).
+
+| Finding (part) | Atlas | Addressed by | Comment |
+|---|---|---|---|
+| Temporary CRR dashboard: an off-atlas page replaces Atlas capital requirements, with no version | A.3.2.2.1.4 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) replaces it with the CRR Phase-In Plan, written into the atlas. The provision came from public #369 and [private #1075](https://github.com/soterlabs/next-gen-atlas-private/issues/1075) | none needed |
+| Risk Capital penalties: the 90% Encumbrance Ratio is an expectation with no consequence | A.3.2.2.7.2.1.1.7 | [private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883) and [private #893](https://github.com/soterlabs/next-gen-atlas-private/pull/893) (open, competing) add automatic Operating Restrictions above 90% and Fortification Foundation action above 100% | 1 |
+| Risk Capital formulas: loss given default cannot be positive; idle USDC is both 25% and 0% | A.3.2.2.1.1.1.1.1.2, A.3.2.2.1.1.1.3.1, A.3.2.2.1.1.1.6.1 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) removes all three documents | 2 |
+| "Near term" / Ethena: the Ethena short-term/long-term clause | A.3.2.2.1.2.4.3 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) removes it and its pointer | 2 |
+| Keepers: Chainlink's payment stream ended on 2026-05-23 | A.3.7.1.4.1 | [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154) (open) | 3 |
+| Genesis phase-out: a negative Surplus Buffer is both a normal input and the crisis test | A.3.5.3.1.3, A.3.7.1.6 | [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) counts the buffer "to the extent it is positive"; [private #1079](https://github.com/soterlabs/next-gen-atlas-private/pull/1079) deletes Allocated Genesis Capital (both drafts) | 4 |
+| Stale names: the empty Arranger list and the Makerburn/Daistats rule | A.3.4.3.2.1, A.3.4.3.3.2 | [private #341](https://github.com/soterlabs/next-gen-atlas-private/issues/341) (open) proposes removing A.3.4.3 | 5 |
+| Stale names: "Sky Core Facilitator" | A.3.2.2.7.2.1.4, A.3.2.2.7.2.3.2 | Not a defect: it is the same role, and [public #242](https://github.com/sky-ecosystem/next-gen-atlas/pull/242) removed "Sky" only "where the context is unambiguous" | none |
+
+Each finding below has the same layout: an **Evidence** line naming what was checked, then *What the atlas says*, *What we found*, *Why it matters*, *Possible edit*, *Related work* and *Open follow-ups*. Related work lists matching items on the Redline backlog page, the Projects: Atlas board, and open or recent PRs and issues in the public atlas repository ("public #") and Soter Labs' private working repository ("private #"; bare numbers are its board issues), as read on 8 December 2026. If private PR #1282 merges, A.1 document numbers from A.1.4 on shift down by one.
 
 A natural next step is to turn the Priority 1 to 3 rows into atlas edit proposals, each carrying the "possible edit" from its entry.
-
----
 
 ---
 
@@ -187,16 +198,17 @@ Post Backstop Settlement · A.3.7.1.6.2 ([link](/atlas?id=1edfed11-0234-4d15-b52
 
 ### Related work
 
-None found on the backlog page or the Projects: Atlas board.
+- **Not tracked.** Nothing covers the disabled debt auctions, "temporarily limitless" or who assesses the backstop.
+- **Adjacent, on the waterfall order:** [public #224](https://github.com/sky-ecosystem/next-gen-atlas/pull/224) (merged) put the Genesis Capital Backstop before the SKY Backstop. [public #227](https://github.com/sky-ecosystem/next-gen-atlas/pull/227) (merged) removed a 24 billion SKY distribution to Genesis Agents from A.3.7.1.6.2, and kept the 24 billion airdrop to USDS holders. [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) (draft) sets an explicit loss order in A.3.7.1.6.
 
 ### Open follow-ups
 
 - [ ] Find the Executive Vote text or spell code that set `sump`, and whether any later vote discussed a SKY-denominated replacement.
-- [ ] At block 26,556,386, `vat.sin(MCD_VOW)` (780.1M) exceeds `vat.dai(MCD_VOW)` (735.0M) by about 45M. This may be timing: the Savings Rate accrues on-chain every block, while Prime Base Rate payments arrive monthly by Executive Vote under the Stage 2 Virtual Base Rate (A.2.4.1.2.2.2.1). Check across a settlement date before reading anything into it. The Genesis phase-out entry is where a negative Surplus Buffer is also an ordinary input to Aggregate Backstop Capital.
+- [ ] At block 26,556,386, `vat.sin(MCD_VOW)` (780.1M) exceeds `vat.dai(MCD_VOW)` (735.0M) by about 45M. This may be timing: the Savings Rate accrues on-chain every block, while Prime Base Rate payments arrive monthly by Executive Vote under the Stage 2 Virtual Base Rate (A.2.4.1.2.2.2.1). Check across a settlement date before reading anything into it. [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) would count the Surplus Buffer in the loss order only to the extent it is positive.
 
 ---
 
-## Keepers: Chainlink's payment stream ended in May 2026, its upkeep went quiet in August, and the atlas lists no addresses
+## Keepers: Chainlink's upkeep went quiet in August, one address runs the job checked, and the atlas lists no addresses
 
 **Evidence:** atlas text; on-chain reads at Ethereum block 26,556,505; recent transactions from the Blockscout API.
 
@@ -221,7 +233,6 @@ TechOps Services · A.3.7.1.4.2 ([link](/atlas?id=cc7914f8-61bd-4cc6-933c-715cef
   - The atlas never names the dss-cron Sequencer contract, the jobs it runs, the Chainlink upkeep or the payment contracts (A.3.7.1.4, A.3.7.1.4.1, A.3.7.1.4.2).
   - Nobody is assigned to check that keepers "operate continuously and reliably" or are funded (A.3.7.1.4).
   - TechOps has no payment stream listed.
-- **Stale stream terms.** Three years from 29 May 2023 ended on 29 May 2026 (A.3.7.1.4.1), and the text still reads as current.
 
 ### What we found
 
@@ -240,19 +251,7 @@ The top-up contract's `linkToken()` is LINK and its `keeperRegistry()` is the re
 
 #### The payment stream
 
-`MCD_VEST_DAI` (`0xa4c22f0e25C6630B2017979AcF1f865e94695C4b`) holds three identical 1,500-a-day awards from the same 2023 batch, all paying `NetworkPaymentAdapter` contracts:
-
-| Vest id | Recipient | Start → end | Total | Claimed | Adapter's treasury |
-|---|---|---|---:|---:|---|
-| 30 | `0x0b5a34d0…41ed` | 2023-05-24 → 2026-05-23 | 1,644,000 DAI | 945,542 | unset (0x0) |
-| 31 | `0xaefed819…c444a` | 2023-05-24 → 2026-05-23 | 1,644,000 DAI | 1,243,292 | unset (0x0) |
-| 32 | `0xfb5e1d84…c065` (**Chainlink**) | 2023-05-24 → 2026-05-23 | 1,644,000 DAI | **1,644,000** | Chainlink top-up |
-
-- **The Chainlink stream finished on 2026-05-23** and was drawn in full. The on-chain start is 2023-05-24, not the atlas's 29 May (A.3.7.1.4.1). It paid DAI, not the "USDS" the atlas names.
-- **No replacement stream.** None of the DAI or USDS vest contracts holds a newer 1,500-a-day award or any award to the Chainlink adapter. The top-up contract holds 0 LINK, 0 DAI and 0 USDS.
-- **The two other 2023 networks are gone.**
-  - The sequencer now lists only `SKY` and `CHAINLINK`. Awards 30 and 31 point at adapters whose treasury is unset, and they stopped drawing with about 1.10M DAI unclaimed.
-  - Which providers they were is not established here. They were most likely the other keeper networks of 2023, since only Chainlink and TechOps remain in the atlas.
+Chainlink's three-year stream (A.3.7.1.4.1) ended on 2026-05-23, drawn in full, with no replacement. That is tracked in [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154), and the on-chain detail is in draft comment 3.
 
 #### Are they running?
 
@@ -264,7 +263,7 @@ The top-up contract's `linkToken()` is LINK and its `keeperRegistry()` is the re
   - 19,613 LINK spent in total;
   - last performed at block 25,690,080, about 120 days ago (around 2026-08-06).
 
-  So Chainlink kept working for about ten weeks after its stream ended, on its remaining LINK, then stopped performing on this registry with LINK still in it. Why is not visible here: the cause could be a registry migration, a change in the sequencer, or the `SKY` lane winning every window.
+  So Chainlink kept working for about ten weeks after its stream ended, on its remaining LINK, then stopped performing on this registry with LINK still in it. #154 records a planned move from Chainlink Automation to the Chainlink Runtime Environment, which may explain it; a change in the sequencer, or the `SKY` lane winning every window, would look the same from here.
 - **So, in practice, one keeper.** If the reading above is right, and the other eight jobs follow the oracle job (not checked), Sky's scheduled protocol upkeep has a single operator (A.3.7.1.4.2) and a single address. That is the opposite of the redundancy the Article's "operate continuously and reliably" implies (A.3.7.1.4).
 
 ### Why it matters
@@ -274,7 +273,6 @@ The nine jobs maintain debt ceilings (autoline), oracles, D3M and Lite PSM buffe
 ### Possible edit
 
 - list the sequencer, each job, each network's keeper or upkeep address and each payment stream as Active Data, so they can be checked;
-- update A.3.7.1.4.1 to say the stream ended on 2026-05-23, and either record a renewal or remove Chainlink as a provider;
 - record TechOps' funding source, or that it has none;
 - assign someone to monitor keeper liveness and funding, with a minimum of two independent networks.
 
@@ -282,13 +280,14 @@ The nine jobs maintain debt ceilings (autoline), oracles, D3M and Lite PSM buffe
 
 - **TechOps Services** (soterlabs/next-gen-atlas-private#1131, Backlog): asks whether TechOps Services still exists, as it is reported to have merged with the Sky Frontier Foundation. It counts 15 atlas references, 4 of them on the emergency path.
 - **Emergency Response Overhaul** (Projects: Atlas, Formulating): covers who replaces TechOps Services on the emergency path.
-- **The gap:** neither covers the Chainlink stream, its upkeep or the single job caller. Since TechOps runs the `SKY` lane (A.3.7.1.4.2), the answer to #1131 also decides who runs the keeper lane.
+- **The stream:** [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154) (open) covers the Chainlink stream's expiry and the move to the Chainlink Runtime Environment, deferred since July. It does not cover the quiet upkeep, the single caller or the missing addresses.
+- **The other 2023 networks:** [public #217](https://github.com/sky-ecosystem/next-gen-atlas/pull/217) (merged) removed the deactivated Gelato and Keep3r networks, which are probably vest awards 30 and 31.
+- **The gap:** nothing covers the upkeep or the single job caller. Since TechOps runs the `SKY` lane (A.3.7.1.4.2), the answer to #1131 also decides who runs the keeper lane.
 
 ### Open follow-ups
 
 - [ ] Confirm whether the Chainlink upkeep migrated to a newer registry, or genuinely stopped, and whether any vote discussed renewing it.
 - [ ] Identify `0x39C9fb02…0de3` and check the other eight jobs for the same single-caller pattern.
-- [ ] Identify which providers vest awards 30 and 31 paid.
 
 ---
 
@@ -433,7 +432,8 @@ The definition looks written for a planned world where every SkyLink bridge woul
 
 - **Avalanche USDS limit** (#760, Backlog): the flat "0 USDS per day" for the Avalanche SkyLink Bridge (A.4.2.2.3.3.2.2) is incomplete. The OFT adapter has separate inbound and outbound limits, and only the outbound one was zeroed. The bridge table in this entry quotes that statement, so read its Avalanche row with #760 in mind.
 - **Avalanche sUSDS limit** (#761, Backlog): A.4.2.2.3.3.2.3 says sUSDS has no rate limit, which on the contract means sUSDS cannot be bridged at all.
-- **The gap:** nothing on the board covers the LayerZero scope, the alert tool or the purchase duty.
+- **Adjacent:** [private #400](https://github.com/soterlabs/next-gen-atlas-private/issues/400) (closed) led to the July 2026 rewrite of how the obligation is calculated (A.3.3.2.4.2). It did not cover the LayerZero scope, the alert tool, the penalties or a spending cap.
+- **The gap:** nothing covers the LayerZero scope, the alert tool or the purchase duty.
 
 ### Open follow-ups
 
@@ -457,7 +457,6 @@ The definition looks written for a planned world where every SkyLink bridge woul
 - **No end condition.** It lasts "while the Risk Framework undergoes refinement" (A.3.2.2.7.2.1.1.7) — no date, no owner, no test for when refinement is done. A framework is always being refined, so as written it never ends on its own.
 - **Age.** In the atlas since 2025-06-07, last edited 2025-11-07 (history of A.3.2.2.7.2.1.1.7): "short-term" has lasted about 18 months.
 - **Even the shadow calculation is conditional.** Core GovOps calculates penalties only "once the infrastructure is in place to do so" (A.3.2.2.7.2.1.1.7), and nothing says whether it is. No published penalty ledger was found; the October 2026 settlement (MSC #14, Soter workbook — not atlas) has no penalty line.
-- **The 90% Encumbrance Ratio is an expectation with no consequence.** Primes "are expected to" stay at or below it (A.3.2.2.7.2.1.1.7), and nothing happens if they do not.
 - **What is suspended is fully built.** Breach severity, length, separate Low and High Severity penalty schedules, and collection from the Prime's SubProxy by Sky Governance are all specified (A.3.2.2.7.2.1.1.2 to A.3.2.2.7.2.1.1.6).
 
 Three defects in that "fully built" machinery are independent of the waiver. They matter on the day the waiver ends.
@@ -501,7 +500,7 @@ So Prime-level monetary penalties inside the Stability Scope are waived or unwri
 
 - Once a real breach happens, turning penalties on becomes a decision about one named Prime, so it is much harder to make neutrally.
 - Prime capital stacks are junior-only (see the Senior Risk Capital, TEJRC and srUSDS entries), so the loss layer the penalties protect is thinner than the framework assumes.
-- The formula those penalties would apply to has its own defects, in the Risk Capital formulas entry. Switching the waiver off without fixing the loss-given-default sign (A.3.2.2.1.1.1.1.1.2) would assess a charge the prose cannot compute as a positive number.
+- The formula those penalties would apply to has its own defects, in the Risk Capital formulas entry. Switching the waiver off before they are fixed would assess penalties against requirements whose top risk bands cannot be reached (A.3.2.2.1.2.2.1).
 
 ### Possible edit
 
@@ -516,8 +515,8 @@ replace the open-ended clause with
 
 ### Related work
 
-- **Not tracked as such.**
-- **The pending proposal adds a contradiction.** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) adds to A.3.2.2.6.2.2 that breaches caused by the start of a CRR Phase-In phase "are subject to the penalties specified in A.3.2.2.7.2 - Penalty Mechanisms". It leaves the Short-Term Exemption (A.3.2.2.7.2.1.1.7) unchanged, and under that exemption those penalties are calculated but not assessed. If it passes, one document says Phase-In breaches are penalised and another says no penalty is assessed.
+- **The 90% consequence is in progress.** [private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883) and [private #893](https://github.com/soterlabs/next-gen-atlas-private/pull/893) (open) add Operating Restrictions above 90% and Fortification Foundation action above 100% (proposed A.3.2.2.7.2.1.1.8, A.3.2.2.7.2.1.1.9). They leave the open end, the 103% gap, the two actors and the vote clash unchanged; #883's own flag 6 notes the agreed text said "at or above 103%".
+- **The pending proposal adds a contradiction.** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) adds to A.3.2.2.6.2.2 that breaches caused by the start of a CRR Phase-In phase "are subject to the penalties specified in A.3.2.2.7.2 - Penalty Mechanisms". It leaves the Short-Term Exemption (A.3.2.2.7.2.1.1.7) unchanged, and under that exemption those penalties are calculated but not assessed. If it passes, one document says Phase-In breaches are penalised and another says no penalty is assessed. The amended A.3.2.2.6.2.2 also keeps its title, "No Penalties … In Near Term".
 - **Adjacent:** #404 (open question) on financial penalties for process exceptions.
 
 ### Open follow-ups
@@ -527,7 +526,7 @@ replace the open-ended clause with
 
 ---
 
-## Risk Capital formulas: the prose loss cannot be positive, the rating cap empties the top bands, and the reference code disagrees with the prose in two further places
+## Risk Capital formulas: the rating cap empties the top bands, Effective Age mixes units, and the reference code disagrees with the prose
 
 **Evidence:** atlas text only; no chain read.
 
@@ -536,20 +535,6 @@ replace the open-ended clause with
 The Instance RRC methodology (A.3.2.2.1) sets each Prime's capital requirement in three parts: financial (A.3.2.2.1.1), smart contract (A.3.2.2.1.2) and administrative (A.3.2.2.1.3). Each part is given as prose formulas, and two have Python reference implementations (A.3.2.2.1.1.1.1.5, A.3.2.2.1.2.3.4). The findings below are places where the prose contradicts itself or its own reference code; each quotes the formula it concerns.
 
 ### What we found
-
-#### Loss given default cannot be positive
-
-Calculate Loss Given Default · A.3.2.2.1.1.1.1.1.2 ([link](/atlas?id=c9bd4928-d054-4e89-9a98-720c439b0db3)) :
-
-```
-LGD = min(1 - ((1 - LP) * (1 - S)) / LT, 0)
-```
-
-- **The prose formula is never positive.** The same document says `min` returns the lower of the two arguments. The result is 0 when the recovery term is below 1, and negative when recovery exceeds the liquidation threshold.
-- **So the charge is never positive either.** Required capital is K × (1/CR) × EAD × ECR, and K is LGD times a positive confidence term minus PD × LGD. With LGD at or below 0, K is at or below 0, and so is the capital charge (LGD from A.3.2.2.1.1.1.1.1.2).
-- **The reference implementation does the opposite** (A.3.2.2.1.1.1.1.5): `lgd = max(0.0, min(1 - recovery, 1.0))`. That floors the loss at 0 and caps it at 1.
-- **The prose almost certainly meant `max`, not `min`.** As written, a position with a real loss given default is charged nothing, and a position whose recovery fraction exceeds one is charged a negative amount.
-- **The code's omissions happen to fit today.** CR and ECR are both 8.75% (A.3.2.2.1.1.1.1.1.5.1, A.3.2.2.1.1.1.1.1.5.3), so 1/CR × ECR equals 1 at the current parameters. The code's omission of those two factors matches the current numbers. It would not match if a buffer made ECR differ from CR.
 
 #### Effective Age is a weight, and it is measured in months
 
@@ -591,15 +576,6 @@ The capital methodology that consumes the rating defines four bands (reference i
   - The cap at 30 (A.3.2.2.1.2.2.1) means a rating of 50 cannot occur, so the jump cannot occur either.
 - **The dead branches and the jump are one problem:** the top of the scale is specified and then cut off.
 
-#### Idle USDC is 25% and 0%
-
-| Rule | Atlas | Says |
-|---|---|---|
-| Direct exposures, near-term | A.3.2.2.1.1.1.3.1 ([link](/atlas?id=f4d20c04-8a62-43b1-b806-7559e8182bfb)) | a 25% Instance Financial CRR on "any assets held idle in a wallet controlled by a Prime Agent" |
-| Cash stablecoins, near-term | A.3.2.2.1.1.1.6.1 ([link](/atlas?id=8aee612b-fe36-4c6b-adee-2e0762579a40)) | a 0% Instance Financial CRR on USDS, sUSDS, Dai, sDai, USDC, USDT and pyUSD "either held directly or through decentralized exchanges such as Curve" |
-
-USDC sitting idle in a Prime wallet meets both near-term rules. Nothing says which one wins.
-
 #### The reference code freezes the rating, and defines exposure differently
 
 - **The code fixes the rating that the prose varies.**
@@ -615,23 +591,20 @@ These formulas are the atlas's definition of how much capital a Prime needs (A.3
 - penalties for falling short are waived (A.3.2.2.7.2.1.1.7);
 - a temporary dashboard can replace the atlas figures for listed instances (A.3.2.2.1.4).
 
-Neither removes the text. If either ends, the formulas apply as written, including a loss formula that cannot charge a positive amount (A.3.2.2.1.1.1.1.1.2) and rating bands that can never be reached (A.3.2.2.1.2.2.1).
+Neither removes the text. If either ends, the formulas apply as written, including rating bands that can never be reached (A.3.2.2.1.2.2.1).
 
 ### Possible edit
 
-- replace `min` with `max` in the loss-given-default formula (A.3.2.2.1.1.1.1.1.2), and floor the result at 0, matching the reference code;
 - state Effective Age for Legal Recourse Assets as a fraction from 0 to 1, and show the conversion from the month-based definition;
 - either raise the rating cap or delete the High and Extreme branches until a rating can reach them, and until then say that a root backdoor is capped at 30;
-- say which near-term rule wins when an asset is both idle and a listed cash stablecoin;
 - make the reference code take the actual rating in the medium branch;
 - make exposure at default the amount deployed, or change the prose if the gross-up is the intended definition.
 
 ### Related work
 
 [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) replaces the lending-market Instance Financial RRC method with BA Labs' CORE model. If it passes:
-- **Superseded:** the loss-given-default point (it removes A.3.2.2.1.1.1.1.1.2) and the idle-USDC point (it removes both near-term rules, A.3.2.2.1.1.1.3.1 and A.3.2.2.1.1.1.6.1, and makes Idle Stablecoins a Phase-In allocation category).
 - **To re-check:** the exposure-at-default point, because the lending reference implementation (A.3.2.2.1.1.1.1.5) is rewritten.
-- **Unchanged:** the rating cap and bands (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the frozen rating in the smart-contract reference code (A.3.2.2.1.2.3.4), and Effective Age, which is only renumbered (A.3.2.2.1.2.4.2.2.2 becomes A.3.2.2.1.2.4.1.2.2).
+- **Unchanged** (draft comment 2): the rating cap and bands (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the frozen rating in the smart-contract reference code (A.3.2.2.1.2.3.4), and Effective Age, which is only renumbered (A.3.2.2.1.2.4.2.2.2 becomes A.3.2.2.1.2.4.1.2.2).
 - **Not binding for now:** while the Phase-In Plan is in force, its CRR replaces any CRR under A.3.2.2.1, "whether that CRR is higher or lower", except where a 100% CRR is required (proposed A.3.2.2.1.4.1). The formulas that remain stop binding for listed allocations until Phase 7, which is based on the CORE CRR (proposed A.3.2.2.1.4.8).
 
 ### Open follow-ups
@@ -699,7 +672,7 @@ None found on the backlog page or the Projects: Atlas board.
 
 ---
 
-## Genesis phase-out starts under the turbo-fill floor, and a negative Surplus Buffer is both normal and the crisis test
+## Genesis phase-out starts under the turbo-fill floor, and one month of it can overshoot the threshold
 
 **Evidence:** atlas text only; amounts are the atlas figures; no new chain read.
 
@@ -722,6 +695,7 @@ None found on the backlog page or the Projects: Atlas board.
 
 - **The retention branch ignores the target.** The first branch of A.2.3.1.2.3 does not ask whether the 1.5% target has already been met.
 - **So the two overlap.** Between 125 million and 150 million, retention is in its fastest gear and phase-out is already on.
+- **The overlap was intended.** The edit that introduced both explains: "The $25M gap between phase-out floor ($125M) and ABC target ($150M) ensures the buffer is never depleted by phase-out activity" ([private #94](https://github.com/soterlabs/next-gen-atlas-private/issues/94)). The pause at 125 million (A.3.7.1.6.6.2.1.1) is what protects the floor; the next section is about how fast phase-out can reach it.
 - **Not all nine agents qualify.** An agent also needs its own eligibility: a liquid token with at least 10 million USDS of average daily trading volume over thirty days (A.3.7.1.6.6.2.1.2). Nine is the count of Genesis Agents, not the count of agents that qualify today.
 
 #### The extra amount can retire most of the excess in one month
@@ -732,24 +706,13 @@ Per eligible agent, per month (A.3.7.1.6.6.2.2):
 
 If all nine were eligible, the additional amounts alone would be 9/10 of the excess over 125 million, about 90% of it, plus 9 million of base. An agent's phased-out total cannot exceed the capital Sky contributed to that agent (A.3.7.1.6.6.2.2).
 
+- **One month can overshoot.** With the base included, a month with an excess under about 90 million would take Aggregate Backstop Capital below 125 million, if each agent's Genesis Capital falls by the full amount. Phase-out then pauses (A.3.7.1.6.6.2.1.1), but only after the floor has been crossed.
+
 #### The target and the floor answer different questions
 
 - **One scales, one is fixed.** Target Aggregate Backstop Capital is 1.5% of circulating USDS supply (A.3.5.3.2.1). The floor is a fixed 150 million (A.3.5.3.2.2).
 - **They meet at 10 billion.** The two are equal when circulating supply is 10 billion, because 150 million / 0.015 = 10 billion.
 - **Below that, retention outlasts the target.** The target is then under 150 million, so Aggregate Backstop Capital can sit above the target and still be under the floor. A.2.3.1.2.3 keeps 50% in that region anyway, because the 50% branch is "below the floor" and does not mention the target.
-
-#### A negative Surplus Buffer is an input, and it is also the trigger
-
-Allocated Genesis Capital "is the negative of the Surplus Buffer" (A.3.5.3.1.3). The sign matters:
-
-| Surplus Buffer | Allocated Genesis Capital | Effect on Aggregate Backstop Capital |
-|---|---|---|
-| positive | negative | increases it |
-| negative | positive | reduces it |
-
-- **A negative buffer is ordinary.** The Kicker keeps transferring down to about −200 million: khump is −200 million and kbump is 6,000 (A.3.5.2).
-- **It is also the crisis trigger.** The Genesis Capital Backstop is triggered by losses that "cannot be absorbed by the Sky Surplus Buffer" (A.3.7.1.6). Neither document says what absorption capacity a buffer that is already negative still has.
-- **The two documents assume different things.** The definition of Allocated Genesis Capital assumes the buffer's sign is informative in ordinary times. The backstop assumes a negative buffer is the point at which ordinary absorption has failed.
 
 ### Why it matters
 
@@ -757,16 +720,13 @@ Aggregate Backstop Capital is the loss layer behind Prime capital and the Surplu
 - retention grows it below 150 million (A.2.3.1.2.3);
 - phase-out shrinks it from 125 million (A.3.7.1.6.6.2.1.1).
 
-The rule that draws on it in a crisis also depends on a Surplus Buffer whose sign means different things in two documents (A.3.5.3.1.3, A.3.7.1.6). How much loss capacity exists when it is needed follows from how these are read.
-
 This is separate from the Genesis Capital Backstop automation entry. That entry is about how a haircut is transferred; this one is about how large the backstop is when it happens.
 
 ### Possible edit
 
 - put the phase-out threshold (A.3.7.1.6.6.2.1.1) and the turbo-fill floor (A.3.5.3.2.2) in one order, or say explicitly that retention and phase-out are meant to run together between 125 million and 150 million;
 - apply the 50% retention (A.2.3.1.2.3) only when Aggregate Backstop Capital is also below the 1.5% target;
-- state the sign of Allocated Genesis Capital when the Surplus Buffer is positive (A.3.5.3.1.3);
-- state what "cannot be absorbed" means when the buffer is already negative (A.3.7.1.6).
+- size the monthly phase-out so that it cannot take Aggregate Backstop Capital below 125 million in one step (A.3.7.1.6.6.2.2).
 
 ### Related work
 
@@ -774,6 +734,8 @@ This is separate from the Genesis Capital Backstop automation entry. That entry 
   - #901: the phase-out cap reads the contributed-capital table (A.3.7.1.6.6.1) with no correction for pass-through funding, so Core Council Executor Agent 1's ceiling may be 500,000 USDS too high;
   - #885: whether Grove's withheld Token Launch Penalty counts as capital contributed by Sky.
 - **A new floor that phase-out would loosen.** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) adds A.3.7.1.6.7, which bars a Genesis Agent from moving its SubProxy balance below its Eligible Genesis Capital. Phase-out reduces Eligible Genesis Capital (A.3.7.1.6.6), so it would loosen that floor as well.
+- **Draft redefinition:** [private #1079](https://github.com/soterlabs/next-gen-atlas-private/pull/1079) (draft) renames Aggregate Backstop Capital to Sky Reserves (Sky Capital Buffer plus an Operating Cash Balance). The 125 million and 150 million thresholds and the phase-out arithmetic are unchanged.
+- **A current figure:** [private #1077](https://github.com/soterlabs/next-gen-atlas-private/issues/1077) (open) asks for a published Genesis Capital figure, about 141 million held against 181.5 million contributed; and [public #399](https://github.com/sky-ecosystem/next-gen-atlas/pull/399) (merged) lets Grove temporarily use Genesis Capital from its SubProxy.
 - **Consistent with recent fixes:** SL#1231 (published) corrected the Kicker transfer condition to khump plus kbump (A.3.5.2.2), which matches the figures here.
 
 ### Open follow-ups
@@ -841,6 +803,7 @@ The Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d0788e411b06CfAF16853042
   - The Base Rate is to be "aligned with the SSR" (A.2.8.2.2.2.2.3), and the SSR reads 3.80% today. On 2.65B that would be about 8.4M a month.
   - At any Base Rate above about 2.0%, the PSM alone would exceed Grove's whole cost of funds. So the Base Rate obligation (A.2.8.2.2.2.6.2.1) is evidently not being charged.
   - This is an inference from the totals: the workbook has no PSM line to confirm it either way.
+  - **The settlement method has no rule that would charge it.** A Prime's interest is calculated on utilized USDS, "the liquidity a Prime Agent has borrowed from Sky", less "USDS held idle in a Peg Stability Module" (A.2.4.2.1.2). Grove did not borrow the PSM's USDC, so the accord's obligation (A.2.8.2.2.2.6.2.1) has no line in the method.
 - **The PSM is still Sky Core's main policy input.** The Base Rate guidelines key off "PSM ASC", the Lite PSM's share of the Sky Collateral Portfolio (A.3.1.1.1.1.1). A PSM run by Grove for Grove's ASC would also have to change that rule, and nothing says how. Who is supposed to act on that guideline is a separate contradiction, in the Base Rate authority entry.
 
 ### Why it matters
@@ -864,7 +827,7 @@ The Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d0788e411b06CfAF16853042
 - **Adjacent open items:**
   - #412: a process for whitelisting fee-free swappers on the Lite PSM;
   - #420: updating the Liquidity Layer process for the PSM;
-  - #218 / PR #221: a $4 billion minimum PSM target, blocked;
+  - #218 / [private #221](https://github.com/soterlabs/next-gen-atlas-private/pull/221): a 4 billion USDC minimum balance in the Lite PSM (proposed A.3.3.2.7.1.1.4), held "until Sky's public communication". The 2.65B read here would be under it;
   - #890: the Lite PSM is spelled three ways.
 
 ### Open follow-ups
@@ -885,7 +848,7 @@ The Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d0788e411b06CfAF16853042
 - [A.3.2.2.4.2.2 Deposit And Redemption Queues](/atlas?id=38a99586-4a13-4ce3-8b2f-cee025e0c390): the contract "utilizes distinct queues", processed at each Monthly Settlement Cycle (A.3.2.2.4.2.2).
 - The Monthly Settlement Cycle lists "Queued conversions between USDS and srUSDS within the SRC system are processed" as step 3 of every cycle (A.2.4.1.1).
 - TSRC is ISRC plus "available External Senior Risk Capital (ESRC) from the srUSDS contract", with "Additional operational details … defined in a future iteration of the Atlas" (A.3.2.2.4.3.2).
-- Conversion rate, monthly yield, ESRC earnings fee and an srUSDS Distribution Reward are all specified (A.3.2.2.4.2.3, A.3.2.2.4.2.3.2, A.3.2.2.4.2.3.3.2, A.3.2.2.4.2.4). The yield formula still says "Stars"; that rename is in the stale-names entry.
+- Conversion rate, monthly yield, ESRC earnings fee and an srUSDS Distribution Reward are all specified (A.3.2.2.4.2.3, A.3.2.2.4.2.3.2, A.3.2.2.4.2.3.3.2, A.3.2.2.4.2.4). The yield formula still says "Stars"; that rename is in the stale-name entry.
 
 Unlike TEJRC (see the TEJRC entry), srUSDS reads as an operating system, not a placeholder.
 
@@ -912,7 +875,8 @@ srUSDS is in development with formal verification under way, but it is not deplo
 
 ### Related work
 
-None found on the backlog page or the Projects: Atlas board.
+- **Not tracked.**
+- **Confirms it is not live:** [private #1192](https://github.com/soterlabs/next-gen-atlas-private/issues/1192) (closed) lists "Backstop Rental Cover (once srUSDS has launched)" as a Treasury Management Function step.
 
 ### Open follow-ups
 
@@ -960,7 +924,8 @@ SRC is fully specified as a loss layer, with an SPJ ratio for each JRC type (A.3
 
 ### Related work
 
-None found on the backlog page or the Projects: Atlas board.
+- **Not tracked.**
+- **Confirms it:** [private #242](https://github.com/soterlabs/next-gen-atlas-private/issues/242) (open) asks to confirm the ISRC sourcing rules "in advance of implementing the ISRC system".
 
 ### Open follow-ups
 
@@ -1111,7 +1076,8 @@ Arguments that it is:
 
 ### Related work
 
-None found on the backlog page or the Projects: Atlas board.
+- **Not tracked.**
+- **Adjacent:** [private #507](https://github.com/soterlabs/next-gen-atlas-private/issues/507) (open) lists atlas gaps found in an asset audit run "to facilitate ASC calculation", so ASC is being computed somewhere. Whether that is the detection tool (A.3.3.2.2.2.1) is not stated.
 
 ### Open follow-ups
 
@@ -1216,55 +1182,6 @@ None found on the backlog page or the Projects: Atlas board.
 
 ---
 
-## Temporary CRR dashboard: an off-atlas page replaces Atlas capital requirements, with no version in the Atlas
-
-**Evidence:** atlas text only; no chain read.
-
-### What the atlas says
-
-Temporary Capital Ratio Requirements · A.3.2.2.1.4 ([link](/atlas?id=b73bfcda-8adc-40d0-b327-c90b3693798e)) :
-
-> The Core Council has approved temporary Instance Total CRRs for Instances of the Allocation System Primitive. These apply from November 1, 2026, until a future iteration of the Atlas specifies otherwise.
->
-> The Core Council Risk Advisor publishes these in a dashboard made available to Prime Agents and Core GovOps. […]
-
-How the dashboard figure applies (A.3.2.2.1.4):
-
-| Case | CRR that applies |
-|---|---|
-| Listed instance | the dashboard figure, replacing the Instance Financial, Smart Contract and Administrative CRRs the Atlas would otherwise apply |
-| Listed instance whose Prime artifact also specifies a CRR | the higher of the two |
-| Instance not listed | the Atlas CRR |
-| A 100% CRR the Atlas requires | not replaced (A.3.2.2.1.4) |
-
-### What we found
-
-#### No version or record in the atlas
-
-- **Nothing to find or recover it by.** The atlas does not name the dashboard's URL, a version, a published date for each figure, or a way to recover the value that was in force on a past settlement date (A.3.2.2.1.4).
-- **So the binding figure is off-atlas.** From 1 November 2026, the capital requirement for a listed instance is a page outside the Atlas (A.3.2.2.1.4).
-
-### Why it matters
-
-The formula defects in the Risk Capital formulas entry are what this dashboard is allowed to replace. That is a reason to know which figure was in force, and the atlas does not record it.
-
-### Possible edit
-
-- make the dashboard an Active Data document, with its URL, its responsible party and the date each figure took effect;
-- add the rule that a settlement uses the figure in force on the settlement date;
-- keep the sentence that a 100% Atlas CRR is not replaced (A.3.2.2.1.4).
-
-### Related work
-
-- **Superseded if [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) passes.** It replaces A.3.2.2.1.4 with the CRR Phase-In Plan (SL#1105). Its CRRs are written into the atlas as an Allocation Schedule with a Current CRR as of 1 November 2026 (proposed A.3.2.2.1.4.4, A.3.2.2.1.4.11), and there is no dashboard.
-- **That covers the possible edit here.**
-
-### Open follow-ups
-
-- [ ] Find the dashboard and check whether it records the date each figure took effect.
-
----
-
 ## Sky Core Vaults: closed to new debt, still holding ~$368M, "gradually being deprecated" with no end state
 
 **Evidence:** atlas text and history; on-chain reads at Ethereum block 26,556,421 (`MCD_VAT.ilks`, `MCD_JUG.ilks`, every type in `ILK_REGISTRY`).
@@ -1354,7 +1271,8 @@ About 368M of debt sits in vaults the atlas says are being deprecated, with no e
 
 ### Related work
 
-None found on the backlog page or the Projects: Atlas board.
+- **Not tracked.**
+- **Adjacent, open:** [public #401](https://github.com/sky-ecosystem/next-gen-atlas/pull/401) sets WBTC-A, B and C `chip` to 0% and `tip` to 0. It records no end state and keeps "set by the SP-BEAM specified in A.3.9" in every vault type (A.3.7.1.1.1).
 
 ### Open follow-ups
 
@@ -1414,6 +1332,7 @@ Low priority: name an owner and say whether the solution is expected from the au
 ### Related work
 
 - **None found for the automation itself.**
+- **Adjacent:** [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) (draft) aligns the backstop's loss order with the waterfall (A.3.7.1.6).
 - **Adjacent:** #397, "Emergency Spells should be fleshed out", the Emergency Spell route this entry describes (A.1.10.5, A.3.7.1.6.1).
 
 ### Open follow-ups
@@ -1436,7 +1355,6 @@ The flagged document, [A.3.2.2.1.1.1.2.1 Near-Term Treatment](/atlas?id=92727d50
 
 - "Near term" is not defined anywhere and has no date, owner or trigger attached (A.3.2.2.1.1.1.2.1). Every reader takes it to mean "about now, but not forever"; in practice it lasts until someone writes the replacement, so it reads as standing permission for a future editor to change the section, not as a commitment.
 - The document was added on 2025-06-07 (history of A.3.2.2.1.1.1.2.1). Its parent, [A.3.2.2.1.1.1.2 Perpetual Positions](/atlas?id=69fac7fa-6168-4b74-99cc-28b557826556), has said the model "will be specified in a future iteration of the Atlas" since 2025-08-22. As of 2026-12-02 "near term" has lasted about 18 months.
-- The same pattern appears next door in [A.3.2.2.1.2.4.3 Ethena](/atlas?id=4d4f4c60-4941-41c8-8164-c1f35c4574c8): "In the short term" Direct Ethena Exposures get zero Smart Contract and Administrative CRR, and "In the long term … adapted frameworks … must be developed" — a requirement with no owner and no deadline (A.3.2.2.1.2.4.3).
 - Grove's two Pendle PT instances carry "RRC Framework Full Implementation Coverage: **Pending**" (A.6.1.1.2.2.6.1.3.1.4.3.1, A.6.1.1.2.2.6.1.3.1.4.4.1).
 
 The CRRs the near-term treatment applies, for reference: 3% for Direct Ethena Exposures (A.3.2.2.1.1.1.2.1.1.1.1); 3% for Ethena assets lent against Ethena collateral (A.3.2.2.1.1.1.2.1.1.1.2.1); 4% for non-Ethena assets lent against Ethena collateral (A.3.2.2.1.1.1.2.1.1.1.2.2); 100% Instance Total CRR for Pendle Ethena Exposures more than six months from maturity (A.3.2.2.1.1.1.2.1.1.1.3.1) and for Pendle Ethena investments above 20% of a Prime's Allocation System Investments (A.3.2.2.1.1.1.2.1.1.1.3.3).
@@ -1481,7 +1399,7 @@ The near-term treatment sets capital ratios for Ethena positions (A.3.2.2.1.1.1.
 ### Related work
 
 - **Grove's PT rate limits:** RL#25 (Drafting) corrects Grove's Ethena PT-USDe and PT-sUSDe outflow Rate Limit IDs, and #1222 (Backlog) notes that the PT-sUSDe outflow limit is not configured on chain.
-- **The pending proposal keeps "near term".** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) rewrites the Ethena treatment: it removes the maturity-decay documents, and the Pendle documents now only define when a 100% CRR applies. But it keeps "In the near term" (proposed A.3.2.2.1.1.1.2.1).
+- **The pending proposal keeps "near term".** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) rewrites the Ethena treatment: it removes the maturity-decay documents, and the Pendle documents now only define when a 100% CRR applies. It also removes the neighbouring Ethena short-term/long-term clause (A.3.2.2.1.2.4.3). But it keeps "In the near term" (proposed A.3.2.2.1.1.1.2.1).
 
 ### Open follow-ups
 
@@ -1540,7 +1458,8 @@ The target backstop is 1.5% of the circulating supply this list produces (A.3.5.
 
 ### Related work
 
-None found on the backlog page or the Projects: Atlas board.
+- **The two-row table was a scoping choice.** [private #868](https://github.com/soterlabs/next-gen-atlas-private/issues/868) (closed) asked how ALM Proxies count. Its fix created this rule and table, and listed only the Spark and Osero deployments the Core Council Risk Advisor tracked at the time (A.3.5.3.2.1.1.1.0.6.1).
+- **New proxies without rows:** [public #407](https://github.com/sky-ecosystem/next-gen-atlas/pull/407) and [public #410](https://github.com/sky-ecosystem/next-gen-atlas/pull/410) (open) add Spark Savings ALM Proxies on Ethereum and X Layer, with no row here.
 
 ### Open follow-ups
 
@@ -1548,46 +1467,29 @@ None found on the backlog page or the Projects: Atlas board.
 
 ---
 
-## Stale names: empty Arrangers, Makerburn, "Stars", and "Sky Core Facilitator"
+## Stale name: "Stars" in the srUSDS yield formula
 
 **Evidence:** atlas text only; no chain read.
 
 ### What the atlas says
 
-Two kinds of stale text sit in the Stability Scope: the Arranger rules (A.3.4.3) with their reporting requirements, and role names that the rest of the scope has since replaced.
+Monthly srUSDS yield formula · A.3.2.2.4.2.3.2 ([link](/atlas?id=cb9bb5b1-50a7-49d8-8ff6-27269061f87e)) uses "Total Interest Paid by Stars on ESRC Portion". The rest of the Scope says Prime Agent.
 
 ### What we found
 
-#### Arrangers
-
-- **The list is empty.** A.3.4.3 requires every Arranged Structure to have a designated Arranger. A.3.4.3.2.1 lists the active Arrangers as "No current active Arrangers."
-- **That is not by itself a breach.** Andromeda is "not currently operational" and its debt ceiling is zero (A.3.3.2.7.2.1), so the empty list does not mean a live structure is in breach.
-- **But Andromeda is still described as moving.** The same document says control of it "is currently being transitioned to Grove" (A.3.3.2.7.2.1).
-- **The rest of the legacy book needs checking.** Legacy RWA other than Andromeda "must stay for as long as necessary" (A.3.3.2.7.2.2). The requirement and the empty list should be read against whatever of that book is still an Arranged Structure. This log has not identified one that is operating without an Arranger.
-- **The reporting rule names old dashboards.** A.3.4.3.3.2 still requires Makerburn or Daistats, "or another dashboard", to summarize USDS inflows and outflows from the Sky vault.
-
-#### Old role names
-
-| Atlas | Old text | Current term |
-|---|---|---|
-| Monthly srUSDS yield formula · A.3.2.2.4.2.3.2 | "Total Interest Paid by Stars on ESRC Portion" | Prime Agent |
-| Conservatorship · A.3.2.2.7.2.1.4 | "the Sky Core Facilitator takes direct control" | Core Facilitator |
-| Sky Governance Process · A.3.2.2.7.2.3.2 | "the Sky Core Facilitator may request any information" | Core Facilitator |
+The term is left over from before the rename to Prime Agents. srUSDS is not deployed (see the srUSDS entry), so the formula is not in use yet.
 
 ### Why it matters
 
-None of these is a broken mechanism. Stale names make the atlas harder to follow, and an empty Arranger list (A.3.4.3.2.1) is hard to check against what is actually operating.
+Not a broken mechanism. It is the formula that will set srUSDS yield once srUSDS launches (A.3.2.2.4.2.3.2), and it should use the current term.
 
 ### Possible edit
 
-- replace Makerburn and Daistats (A.3.4.3.3.2) with the dashboard that actually publishes the flows, or delete the names and keep "or another dashboard";
-- replace "Stars" and "Sky Core Facilitator" (A.3.2.2.4.2.3.2, A.3.2.2.7.2.1.4, A.3.2.2.7.2.3.2);
-- keep the Arranger list empty (A.3.4.3.2.1) only with a sentence that no Arranged Structure currently requires one, or name the structures that still need an Arranger.
+- replace "Stars" with "Prime Agents" in A.3.2.2.4.2.3.2.
 
 ### Related work
 
-- **TechOps only:** #1131 covers TechOps Services, not the names here.
-- **Not tracked:** Makerburn and Daistats, "Stars", "Sky Core Facilitator" and the empty Arranger list. [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) leaves A.3.2.2.7.2.1.4 and A.3.2.2.7.2.3.2 unchanged.
+- **Not tracked.** [public #280](https://github.com/sky-ecosystem/next-gen-atlas/pull/280) (merged) edited this document and left "Stars" in place. Draft comment 5 suggests fixing it with [private #341](https://github.com/soterlabs/next-gen-atlas-private/issues/341).
 
 ### Open follow-ups
 
