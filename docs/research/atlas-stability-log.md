@@ -2,7 +2,7 @@
 
 The following are issues found by Ansharo while reading each doc in the Stability Scope, as of commit `3258eea`. While AI was used to cross-check the findings and create the tables, they were of human origin.
 
-This doc has two sections. The first, "Patterns across the Scope", shows general issues not limited to one doc or family of docs. The second covers 18 issues, ranked by four levels of priority. Each issue affects between one and six docs. Tables list the issue summaries and link to a section for each that explains the issue in detail. Findings, or parts of findings, that other work already addresses are listed once, after the tables, and left out of the entries.
+This doc has two sections. The first, "Patterns across the Scope", shows general issues not limited to one doc or family of docs. The second covers about 20 issues, ranked by four levels of priority. Each issue affects between one and six docs. Tables list the issue summaries and link to a section for each that explains the issue in detail.
 
 ---
 
