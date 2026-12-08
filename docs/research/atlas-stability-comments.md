@@ -27,6 +27,8 @@ Dropped: no point was strong enough to post.
 
 ## 3. soterlabs/next-gen-atlas-private#154: Chainlink Automation stream
 
+*Posted 2026-12-08: [comment on #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154#issuecomment-7522393419).*
+
 On-chain detail for A.3.7.1.4.1 and the open questions above. Everything was read at Ethereum block 26,586,438 (8 December 2026).
 
 **The stream ended on 23 May 2026, not 29 May.**
@@ -51,6 +53,8 @@ On-chain detail for A.3.7.1.4.1 and the open questions above. Everything was rea
 ---
 
 ## 4. soterlabs/next-gen-atlas-private#1091: loss absorption order
+
+*Posted 2026-12-08 as inline comments: [4.1](https://github.com/soterlabs/next-gen-atlas-private/pull/1091#discussion_r4843674158), [4.2](https://github.com/soterlabs/next-gen-atlas-private/pull/1091#discussion_r4843804583).*
 
 Two points on the two documents this PR rewrites.
 
