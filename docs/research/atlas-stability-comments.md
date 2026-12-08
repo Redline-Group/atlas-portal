@@ -77,6 +77,8 @@ Since this PR is rewriting this paragraph, it could say that activation needs a 
 
 ## 5. soterlabs/next-gen-atlas-private#341: obsolete A.3.4 subsections
 
+*Posted 2026-12-08: [comment on #341](https://github.com/soterlabs/next-gen-atlas-private/issues/341#issuecomment-7523563722).*
+
 Noticed this because after reading thru Stability Scope and doing further research with Claude there may be leftover work for closing up some Arranged Strucutres. 
 
  I'm currently unsure what happened to the funds remaining the the Andromeda and Clydesdale Arranged structures. Best I can tell is there is potentially still a few million in each? Or am I missing something. My thought now is I might be wrong but in that case a forum post explaining where funds went might be pertinent.
