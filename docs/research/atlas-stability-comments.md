@@ -63,7 +63,7 @@ Two points on the two documents this PR rewrites.
   - `MCD_FLOP.gem` is MKR, not SKY;
   - `SKY.wards(MCD_FLOP)` is 0, so the auction cannot mint SKY (contrast A.3.6, "will automatically generate and sell SKY").
 
-  Activating the SKY Backstop would need an Executive Vote first.
+  Activating the SKY Backstop would need an Executive Vote first because the above parameters prevent a debt auction from starting.
 - "Sky will then distribute 24 billion SKY". The figure has no stated basis. It matches the original supply: legacy MKR times the 24,000 conversion ratio (A.4.1.2.2.1). It is not tied to today's supply, which has been burned down since (A.4.1.2.2.3).
 
 Since this PR is rewriting that document, it could say that activation needs a vote, and either derive the airdrop figure or drop it.
