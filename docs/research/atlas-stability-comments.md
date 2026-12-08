@@ -77,6 +77,10 @@ Since this PR is rewriting this paragraph, it could say that activation needs a 
 
 ## 5. soterlabs/next-gen-atlas-private#341: obsolete A.3.4 subsections
 
+Noticed this because after reading thru Stability Scope and doing further research with Claude there may be leftover work for closing up some Arranged Strucutres. 
+
+ I'm currently unsure what happened to the funds remaining the the Andromeda and Clydesdale Arranged structures. Best I can tell is there is potentially still a few million in each? Or am I missing something. My thought now is I might be wrong but in that case a forum post explaining where funds went might be pertinent.
+
 **Two Arranged Structures still hold Sky's money and have no Arranger, so A.3.4.1 to A.3.4.3 are not obsolete for them yet.**
 
 "Arrangers are obsolete" holds for new allocations, which now go through Primes. It does not yet hold for two legacy structures whose Arrangers left while money remained off-chain.
