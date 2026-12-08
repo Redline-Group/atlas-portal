@@ -15,17 +15,18 @@ Short notes to post on work that already covers part of a finding in the [Atlas 
 
 If both merge, a Phase-In breach is both penalised (A.3.2.2.6.2.2) and exempt from financial penalties (A.3.2.2.7.2.1.1.7). Since this PR is already redefining what the exemption covers, it could say whether Phase-In breaches are carved out of it.
 
+**Follow-up reply (not posted):** On a closer read this is less a conflict than a question of intent. #403's sentence points to the penalties "specified in A.3.2.2.7.2", and A.3.2.2.7.2 includes the Short-Term Exemption (A.3.2.2.7.2.1.1.7). With this PR, a Phase-In breach would therefore have its financial penalty calculated but not paid, while the Operating Restrictions (A.3.2.2.7.2.1.1.8) apply in full. That reads consistently. The open question is only whether #403 meant Phase-In penalties to be payable.
+
 ---
 
 ## 2. sky-ecosystem/next-gen-atlas#403: CRR Phase-In Plan and CORE
 
-**1. The amended A.3.2.2.6.2.2 contradicts its own title, and the Short-Term Exemption.**
+**1. While the Short-Term Exemption stands, the new Phase-In exception may change little.**
 
-- Title, unchanged: "No Penalties For Changes In Methodology Or Governance Parameters In Near Term"
-- New sentence in the body: Phase-In breaches "are subject to the penalties specified in A.3.2.2.7.2"
-- Short-Term Exemption (A.3.2.2.7.2.1.1.7), unchanged: calculated penalties "will not be formally assessed against Prime Agents, and consequently, Prime Agents will not be required to make payment for these penalties"
+- This PR adds to A.3.2.2.6.2.2: "This does not apply to changes in CRR made by A.3.2.2.1.4 - CRR Phase-In Plan. Breaches of Risk Capital requirements caused by the start of a phase of the CRR Phase-In Plan are subject to the penalties specified in A.3.2.2.7.2".
+- A.3.2.2.7.2 includes the Short-Term Exemption (A.3.2.2.7.2.1.1.7), which this PR leaves unchanged: calculated penalties "will not be formally assessed against Prime Agents, and consequently, Prime Agents will not be required to make payment for these penalties".
 
-As written, it is unclear whether a Phase-In breach is penalised (A.3.2.2.6.2.2, A.3.2.2.7.2.1.1.7).
+So a Phase-In breach's financial penalty would be calculated and not paid, as for any other breach (A.3.2.2.7.2.1.1.7). And if "This does not apply" covers the whole of A.3.2.2.6.2.2, Phase-In breaches also lose the sentence that Operational GovOps "must reduce the exposure" when a Prime does not supply capital in good faith (A.3.2.2.6.2.2). If the intent is for Phase-In breaches to carry a real consequence, it may be worth saying how the exception interacts with the exemption.
 
 **2. The edited Perpetual Positions text keeps an open-ended "near term", and its Pendle rule cannot be applied to Grove's PTs (A.3.2.2.1.1.1.2.1).**
 
