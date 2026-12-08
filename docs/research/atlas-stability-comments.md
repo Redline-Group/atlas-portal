@@ -6,6 +6,8 @@ Short notes to post on work that already covers part of a finding in the [Atlas 
 
 ## 1. soterlabs/next-gen-atlas-private#883 (also #893): Encumbrance Ratio breach consequences
 
+*Posted 2026-12-08: [comment on #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883#issuecomment-7521618831).*
+
 **The sentence this PR appends to the Short-Term Exemption conflicts with public #403.**
 
 - This PR adds to Short-Term Exemption (A.3.2.2.7.2.1.1.7): "This exemption covers **financial penalties only**." The exemption's existing text says calculated penalties "will not be formally assessed against Prime Agents".
