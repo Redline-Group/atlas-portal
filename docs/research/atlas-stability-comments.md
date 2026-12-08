@@ -6,12 +6,37 @@ Short notes to post on work that already covers part of a finding in the [Atlas 
 
 ## 1. soterlabs/next-gen-atlas-private#883 (also applies to #893): Encumbrance Ratio breach consequences
 
-From a read of the Stability Scope, four points sit in the same penalty documents. None of them blocks this PR.
+Four points from a read of the Stability Scope. They sit in the documents this PR builds on, and none of them blocks it.
 
-- **Exactly 103% is in no band.** Low Severity is "greater than or equal to 100% but less than 103%" (A.3.2.2.7.2.1.1.2.1) and High Severity is "greater than 103%" (A.3.2.2.7.2.1.1.2.2). Flag 6 notes the agreed text said "at or above 103%"; adopting it would close the gap.
-- **Two actors calculate the same penalty.** The Core Executor Agents (A.3.2.2.7.2.1.1.6) and Core GovOps (A.3.2.2.7.2.1.1.7, and A.3.2.2.7.1 for applying it). A.3.2.2.7.2.1.1.9 adds the Fortification Foundation as a third decision-maker in the same chain.
-- **Step-in rights overlap with conservatorship, which has its own vote rule.** Conservatorship and accord termination are escalated to an Executive Vote (A.3.2.2.7.2.3.1), and the next document resolves escalated matters by a Governance Poll (A.3.2.2.7.2.3.2). It would help to say which route the Foundation's step-in rights follow.
-- **Public PR #403 adds a conflicting sentence.** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) makes CRR Phase-In breaches "subject to the penalties specified in A.3.2.2.7.2" inside A.3.2.2.6.2.2, while the Short-Term Exemption (A.3.2.2.7.2.1.1.7) still waives payment. Since this PR already amends the exemption, it may be the place to say which one wins.
+**1. An Encumbrance Ratio of exactly 103% is in neither breach band.**
+
+- Low Severity Breach Definition (A.3.2.2.7.2.1.1.2.1): "greater than or equal to 100% but **less than 103%**"
+- High Severity Breach Definition (A.3.2.2.7.2.1.1.2.2): "**greater than 103%**"
+
+At exactly 103% neither definition applies, so no penalty schedule covers it. Flag 6 says the agreed text was "at or above 103%"; using that wording would close the gap.
+
+**2. Three documents disagree on who calculates and applies penalties.**
+
+- Collection Of Penalties (A.3.2.2.7.2.1.1.6): "Penalties are calculated by the **Core Executor Agents** as part of the Monthly Settlement Cycle."
+- Short-Term Exemption (A.3.2.2.7.2.1.1.7): "penalties … will be calculated by **Core GovOps** once the infrastructure is in place to do so"
+- Monitoring As Part Of Settlement Cycle (A.3.2.2.7.1): if **Core GovOps** "detects that Risk Capital requirements were violated, it applies the penalty mechanisms"
+
+In #883's version, the new A.3.2.2.7.2.1.1.9 says financial penalties "are calculated as specified in" A.3.2.2.7.2.1.1.4 and A.3.2.2.7.2.1.1.5, which name no actor, so it inherits the question. Once the exemption ends, it matters who produces the number.
+
+**3. Conservatorship goes to an Executive Vote in two documents and a Governance Poll in a third.**
+
+- Conservatorship (A.3.2.2.7.2.1.4): "requires an expedited **Executive Vote**"
+- Triggers For Escalation (A.3.2.2.7.2.3.1): conservatorship and Executor Accord termination "must always be escalated to a Sky Governance **Executive Vote**"
+- Sky Governance Process (A.3.2.2.7.2.3.2): "Once a matter has been escalated to Sky Governance … Sky Governance then acts through a **Governance Poll** to determine its resolution of the matter."
+
+This touches the PR because A.3.2.2.7.2.1.1.9 lets the Fortification Foundation exercise "step-in rights over the Prime Agent's SubProxy Account", which is close to conservatorship. Nothing says whether step-in needs either vote.
+
+**4. Public PR #403 would penalise Phase-In breaches, while the exemption this PR amends still waives payment.**
+
+- [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) adds to A.3.2.2.6.2.2: "Breaches of Risk Capital requirements caused by the start of a phase of the CRR Phase-In Plan are subject to the penalties specified in A.3.2.2.7.2". That document keeps its title, "No Penalties For Changes In Methodology Or Governance Parameters In Near Term".
+- Short-Term Exemption (A.3.2.2.7.2.1.1.7): calculated penalties "will not be formally assessed against Prime Agents, and consequently, Prime Agents will not be required to make payment for these penalties"
+
+The two contradict each other for the same breach (A.3.2.2.6.2.2, A.3.2.2.7.2.1.1.7). Since this PR already appends to the exemption, it is a natural place to say whether Phase-In breaches are carved out of it.
 
 ---
 
