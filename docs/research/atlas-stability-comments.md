@@ -77,9 +77,22 @@ Since this PR is rewriting this paragraph, it could say that activation needs a 
 
 ## 5. soterlabs/next-gen-atlas-private#341: obsolete A.3.4 subsections
 
-**Before removing A.3.4.1 and A.3.4.2, check whether any legacy structure is still an Arranged Structure.**
+**Two Arranged Structures still hold Sky's money and have no Arranger, so A.3.4.1 to A.3.4.3 are not obsolete for them yet.**
 
-- Andromeda is "not currently operational" with a zero debt ceiling, yet the atlas says it is "currently being transitioned to Grove" (A.3.3.2.7.2.1).
-- Other legacy RWA "must stay for as long as necessary" (A.3.3.2.7.2.2).
+"Arrangers are obsolete" holds for new allocations, which now go through Primes. It does not yet hold for two legacy structures whose Arrangers left while money remained off-chain.
 
-If any of these is still an Arranged Structure, removing A.3.4.1 and A.3.4.2 would leave it without a definition. If none is, the Andromeda sentence could be settled in the same edit.
+- **Andromeda (RWA015-A).** The atlas itself calls it "the Andromeda RWA Arranged Structure" (A.3.3.2.7.2.1).
+  - According to Steakhouse's Andromeda ledger ([dashboard](https://docs.google.com/spreadsheets/d/1DUpAMtRf4iZqgIPQfgyK8Mm0zyFo-tO_4JddCowRGnI)), TACO Foundation held $2,999,304 at 2025-06-30. Most of it is a reserve for an indemnity that runs to about June 2027.
+  - No statement of accounts has been published since. According to the Q4 2025 to Q2 2026 RWA reports ([Q2 2026](https://forum.skyeco.com/t/real-world-asset-report-2026-q2/28127)), roughly $3M "will be held in the structure", with no new figure.
+  - Its Arranger, BlockTower (now Arca), terminated its agreement as of 2025-03-31, according to the [Andromeda forum thread](https://forum.skyeco.com/t/project-andromeda-risk-legal-assessment/20969/16).
+- **Clydesdale (RWA007-A), with Coinbase Custody (RWA014-A).**
+  - According to Monetalis's final consolidated report ([IPFS](https://gateway.pinata.cloud/ipfs/QmV3j1qsKyWoKY7qXpVh65ZfR97ig8vxr7D1X3niZKv8yA)), the two held $6,448,800.25 at 2024-09-30.
+  - The trustee, James Asset (PTC) Limited, went into voluntary liquidation on 2024-10-25, according to the [Clydesdale Vault HQ thread](https://forum.skyeco.com/t/clydesdale-vault-hq/17923/99). According to [OffshoreAlert](https://www.offshorealert.com/james-asset-ptc-ltd-v-rwa-foundation-et-al-fixed-date-claim-form-voluntary-liquidation-court-sanction/), the joint liquidators filed in the BVI High Court on 2026-09-30, concerning James Asset Trusts 1 to 3.
+  - According to our scan of transfers from 2024-10-01 to block 26,549,691, nothing has come back to either vault's urn, conduits or jar, which is the route the 2024 Wind-down Resolution named.
+
+**Why this matters for the removal.**
+
+- A.3.4.2 ("Arranged Structures must have an Agent owner") and A.3.4.3 ("Every Arranged Structure must have a designated Arranger responsible for conducting ongoing reporting") are the only atlas text that makes anyone responsible for these structures. Neither structure meets them today (A.3.4.2, A.3.4.3).
+- This has happened once before. Until [next-gen-atlas#30](https://github.com/sky-ecosystem/next-gen-atlas/pull/30) (merged 2025-07-18), the Arranger list (A.3.4.3.2.1) said that "the Clydesdale RWA Arranged Structure must be wound down by the Stability Facilitator". Replacing the list with "No current active Arrangers." deleted that rule, and nothing replaced it.
+
+**Suggestion.** Before A.3.4.1 to A.3.4.4 are removed, assign reporting and wind-down for any Arranged Structure that still holds assets. For example, the Core Facilitator could report on them quarterly and wind them down, with residual assets returning to Sky Core, as A.1.14.5.3 provides for terminated Prime Agents. The Arranger sections can then go.
