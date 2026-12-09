@@ -1026,7 +1026,7 @@ Reporting Of Failures To Satisfy Actively Stabilizing Collateral Requirement · 
   - The duty is to "develop" the tool (A.3.3.2.2.2.1). It has no deadline and no clause saying it must run.
   - All five recipients are insiders, and nothing is published.
   - The forum has BA Labs listing an "Actively Stabilizing Collateral monitor based on new Atlas language" as work in progress in its monthly reviews from October 2025 ([forum](https://forum.skyeco.com/t/27388/1)) to June 2026 ([forum](https://forum.skyeco.com/t/27738/1) carries the same line). The July to November 2026 reviews drop it.
-  - BA Labs' public Star Monitoring page measures ASC for the whole ecosystem, not per Prime Agent ([forum](https://forum.skyeco.com/t/26631/15)). No violation report has been posted on the forum.
+  - BA Labs' Star Monitoring page measured ASC for the whole ecosystem, not per Prime Agent ([forum](https://forum.skyeco.com/t/26631/15)). That page now redirects to its RRC page ([info.skyeco.com](https://info.skyeco.com/required-risk-capital)), which shows no ASC, and neither BA Labs dashboard has an ASC page. No violation report has been posted on the forum.
   - Searched: Soter's settlement-cycle code and MSC workbooks (no stabilizing-collateral check), the msc-dashboard, the Sky forum MSC posts and this repo. Nothing found.
 - **The intent to run it is clear from the text.** A "24 hours" reporting window (A.3.3.2.2.2.1) only makes sense for a tool that is running. Reading "develop" as "develop and operate" is reasonable, but the atlas should say so.
 - **Age.** A.3.3.2.2.2.1 was added 2025-10-31, about 13 months ago, the same day as the Keel exemption below.
