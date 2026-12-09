@@ -47,7 +47,7 @@ The three tools the Atlas does name are the RRC dashboard (A.2.2.10.1.1.3.2.1.1)
 
 ### 2. One decision-ready write-up per Stability Scope finding
 
-18 write-ups, one per `## ` entry in the log, in `docs/research/stability-edits/NN-slug.md`. Each lets a reader answer quickly: **Yes, make this edit / Not now / No, this is wrong.** This was started with four subagents and stopped before any file was written.
+16 write-ups, one per finding entry in the log, in `docs/research/stability-edits/NN-slug.md`. Each lets a reader answer quickly: **Yes, make this edit / Not now / No, this is wrong.** This was started with four subagents and stopped before any file was written.
 
 The planned files:
 1. `01-sky-backstop`
@@ -58,16 +58,16 @@ The planned files:
 6. `06-base-rate-authority`
 7. `07-genesis-phase-out`: leave out the sign problem, which #1091 and #1079 handle. Note that the 125M/150M overlap was intended (private issue #94).
 8. `08-lite-psm`
-9. `09-srusds`
-10. `10-no-senior-risk-capital`
-11. `11-tejrc`
-12. `12-minimum-asc`
-13. `13-demand-absorption-buffer`
-14. `14-sky-core-vaults`
-15. `15-genesis-backstop-automation`
-16. `16-near-term-ethena`: leave out the Ethena clause, which #403 removes.
-17. `17-non-circulating-positions`: note that the two-row scope was deliberate (private issue #868).
-18. `18-stars`
+9. `09-risk-capital-paths`: srUSDS, Senior Risk Capital and TEJRC, merged into one finding.
+10. `10-minimum-asc`
+11. `11-demand-absorption-buffer`
+12. `12-sky-core-vaults`
+13. `13-genesis-backstop-automation`
+14. `14-near-term-ethena`: leave out the Ethena clause, which #403 removes.
+15. `15-non-circulating-positions`: note that the two-row scope was deliberate (private issue #868).
+16. `16-stars`
+
+Every finding was re-checked against the Atlas at `3258eea` and against both Notion databases and recent soterlabs issues. All hold, none is fully tracked elsewhere, and the log carries the wording corrections. Findings 7 (Genesis phase-out) and 15 (non-circulating positions) are the weakest, so "Not now" is a fair outcome for both.
 
 Template for each, aiming at 250 to 450 words:
 
