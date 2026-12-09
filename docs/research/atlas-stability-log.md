@@ -49,7 +49,7 @@ These might present an opportunity to develop and maintain the missing monitorin
 | Finding | Atlas | Entry |
 |---|---|---|
 | The SKY Backstop "will automatically generate and sell SKY", but debt auctions are disabled on-chain and wired to MKR; "temporarily limitless" since at least 2024; no one assesses it; the post-backstop clause distributes 24 billion SKY, about the original supply | A.3.6, A.3.6.1, A.3.6.1.1, A.3.7.1.6.2 | [SKY Backstop](#sky-backstop-automatic-on-paper-switched-off-on-chain-temporarily-limitless-since-at-least-2024) |
-| Keepers "must … maintain sufficient funding", but Chainlink's upkeep last ran around 2026-08-06 and the one job checked runs from a single address; no keeper addresses in the atlas | A.3.7.1.4, A.3.7.1.4.1 | [Keepers](#keepers-chainlinks-upkeep-went-quiet-in-august-one-address-runs-the-job-checked-and-the-atlas-lists-no-addresses) |
+| Keepers "must … maintain sufficient funding", but of the named providers Gelato and Keep3r are deactivated and Chainlink's upkeep last ran around 2026-08-06; the jobs still run, and all three checked are called by one address the atlas doesn't name | A.3.7.1.4, A.3.7.1.4.1 | [Keepers](#keepers-still-running-but-on-one-unnamed-address-while-the-named-providers-have-dropped-away) |
 | The Peg Defense Event watches LayerZero DEXes (by bridge-escrow balance, a proxy for where USDS trades, the LayerZero bridge carries under 1% of bridged USDS, sUSDS and DAI combined), its alert tool is not recorded as built, its penalties are deferred, and a bridge exploit could oblige Primes to buy unbacked USDS; at 6.25% of the ASC requirement every 6 hours, cumulative purchases equal the whole requirement in 4 days, and no maximum spend is stated | A.3.3.2.4.1, A.3.3.2.4.1.1, A.3.3.2.4.2, A.3.3.2.4.3 | [Peg Defense Event](#peg-defense-event-defined-over-layerzero-dexes-under-1-of-bridged-usds-susds-and-dai-no-public-alert-tool-penalties-deferred) |
 | Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition, and even the shadow calculation is conditional; exactly 103% is in neither breach band; extraordinary remedies go to an Executive Vote and the next document resolves every escalated matter by a Governance Poll. Pending PR #403 points Phase-In breaches at these penalties, which the waiver still covers | A.3.2.2.7.2.1.1.2, A.3.2.2.7.2.1.1.7, A.3.2.2.7.2.3 | [Risk Capital penalties](#risk-capital-penalties-are-switched-off-with-no-end-condition) |
 
@@ -207,7 +207,7 @@ Post Backstop Settlement · A.3.7.1.6.2 ([link](/atlas?id=1edfed11-0234-4d15-b52
 
 ---
 
-## Keepers: Chainlink's upkeep went quiet in August, one address runs the job checked, and the atlas lists no addresses
+## Keepers: still running, but on one unnamed address, while the named providers have dropped away
 
 **Evidence:** atlas text; on-chain reads at Ethereum block 26,556,505; recent transactions from the Blockscout API.
 
@@ -254,7 +254,10 @@ Chainlink's three-year stream (A.3.7.1.4.1) ended on 2026-05-23, drawn in full, 
 
 #### Are they running?
 
-- **The jobs are.** `CRON_ORACLE_JOB` was worked on 2026-11-24, 26, 27 (twice) and 28, every time by one address, `0x39C9fb0257C054609DE6ea4f68391f072B860de3`.
+- **The jobs are.** According to Blockscout, the last 50 calls to each of three jobs all came from one address, `0x39C9fb0257C054609DE6ea4f68391f072B860de3`:
+  - [`CRON_AUTOLINE_JOB`](https://eth.blockscout.com/address/0x67AD4000e73579B9725eE3A149F85C4Af0A61361?tab=txs) (debt ceilings): 16 September to 9 December 2026;
+  - [`CRON_LITE_PSM_JOB`](https://eth.blockscout.com/address/0x0C86162ba3E507592fC8282b07cF18c7F902C401?tab=txs) (Lite PSM buffer): 20 November to 5 December 2026;
+  - [`CRON_ORACLE_JOB`](https://eth.blockscout.com/address/0xe717Ec34b2707fc8c226b34be5eae8482d06ED03?tab=txs) (price feeds): 17 October to 4 December 2026.
   - Whose address that is is not established on-chain here. The atlas gives TechOps the `SKY` lane (A.3.7.1.4.2), so it is likely TechOps.
   - The atlas lists no addresses that would confirm it (A.3.7.1.4.2).
 - **Chainlink appears not to be.** The upkeep reads:
@@ -263,7 +266,8 @@ Chainlink's three-year stream (A.3.7.1.4.1) ended on 2026-05-23, drawn in full, 
   - last performed at block 25,690,080, about 120 days ago (around 2026-08-06).
 
   So Chainlink kept working for about ten weeks after its stream ended, on its remaining LINK, then stopped performing on this registry with LINK still in it. #154 records a planned move from Chainlink Automation to the Chainlink Runtime Environment, which may explain it; a change in the sequencer, or the `SKY` lane winning every window, would look the same from here.
-- **So, in practice, one keeper.** If the reading above is right, and the other eight jobs follow the oracle job (not checked), Sky's scheduled protocol upkeep has a single operator (A.3.7.1.4.2) and a single address. The Article asks that keepers "operate continuously and reliably" and does not require redundancy (A.3.7.1.4); a minimum number of independent networks is a proposal (see Possible edit), not a gap in the text.
+- **The named providers have dropped away.** Gelato and Keep3r were deactivated in May 2026 (public #217), Chainlink's stream ended and its upkeep is idle, and TechOps Services' own status is in question (#1131). The keeper function itself is live.
+- **So, in practice, one keeper.** The three jobs checked have a single caller; the other six were not checked. Sky's scheduled protocol upkeep runs on one address, probably TechOps' `SKY` lane (A.3.7.1.4.2), which the atlas does not name. The Article asks that keepers "operate continuously and reliably" and does not require redundancy (A.3.7.1.4); a minimum number of independent networks is a proposal (see Possible edit), not a gap in the text.
 
 ### Why it matters
 
@@ -286,7 +290,7 @@ The nine jobs maintain debt ceilings (autoline), oracles, D3M and Lite PSM buffe
 ### Open follow-ups
 
 - [ ] Confirm whether the Chainlink upkeep migrated to a newer registry, or genuinely stopped, and whether any vote discussed renewing it.
-- [ ] Identify `0x39C9fb02…0de3` and check the other eight jobs for the same single-caller pattern.
+- [ ] Identify `0x39C9fb02…0de3` and check the remaining six jobs for the same single-caller pattern.
 
 ---
 
