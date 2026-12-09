@@ -1,0 +1,135 @@
+# Monitoring tools: who has the strongest claim to build and run them
+
+Three briefs, one for each team with the strongest claim to a tool the Atlas calls for and that we could not find (each brief quotes its documents) (see [atlas-monitoring-gaps.md](atlas-monitoring-gaps.md)). Atlas text is as of commit `3258eea`. On-chain figures are from Ethereum mainnet, read 2–9 December 2026. Costs are our rough estimates, not quotes.
+
+| | Team | Tool | Why them |
+|---|---|---|---|
+| A | Redline | Keeper liveness and funding monitor | No one is assigned. It can be built from public data, and Redline runs no keeper, so its check is independent |
+| B | Soter Labs | On-chain risk-capital (OVRC) monitor and interim penalty ledger | The Atlas already makes Core GovOps, which is Soter, the one who calculates and finalizes the penalties it feeds |
+| C | Ozone | Instance conformance monitor and automated Sentinel for Ozone's Primes | The Atlas gives this job to the Prime or its Operational Executor, and Ozone carries the Operational Collateral |
+
+---
+
+## A. Redline: keeper liveness and funding monitor
+
+**1. The requirement.** Keepers · A.3.7.1.4:
+> Due to their importance, it is essential that keepers operate continuously and reliably. They must also maintain sufficient funding to cover gas costs required for their execution.
+
+The Atlas assigns no one to check this (A.3.7.1.4) and lists no keeper, job or upkeep address.
+
+**2. What is at stake.** The dss-cron Sequencer runs nine jobs. Among them:
+- **Autoline** keeps vault debt ceilings current, including the Prime allocator vaults: 4.15B USDS drawn at block 26,591,703.
+- **Oracle** pokes the price feeds for the Sky Core Vaults, which hold about 368M of debt.
+- **Lite PSM** keeps the PSM's swap buffer full: 2.65B USDC and 0.78B of pre-minted DAI.
+- **Clipper Mom** and **Starguard** cover the emergency breakers and Prime spell execution.
+
+**Worst case:** the oracle job stops during a price crash. Liquidations run on stale prices, and the bad debt lands on the Surplus Buffer. A stalled Lite PSM job stops USDC-to-DAI swaps once the buffer is drained.
+
+**Today:**
+- One address, `0x39C9…0de3`, made all of the last 50 calls to the oracle job (17 October to 4 December).
+- Chainlink's upkeep has been idle since about 6 August, and its payment stream ended on 23 May.
+- If that one operator stops, nothing named in the Atlas would notice.
+
+**3. Cost** (estimate):
+- **Reads:** sequencer state, each job's last `work`, upkeep balances and payment streams, every few minutes. That is a few thousand RPC calls a day, which fits a free or low-cost RPC plan.
+- **Hosting:** one small always-on worker, about $5 to $20 a month. This repo already runs one on Railway.
+- **Alerts:** Discord or Telegram. PagerDuty is optional.
+- **Build:** about 1 to 2 engineer-weeks, then a few hours a month.
+
+**4. Also relevant:**
+- **What already exists.** This repo already reads chain state (`src/server/onchain/`) and runs scheduled worker steps.
+- **What the forum shows.** The only keeper monitor on the forum is TechOps' 2023 Grafana latency board. TechOps Services' own future is an open question (private issue #1131).
+- **Chainlink's move.** Chainlink is moving to its Runtime Environment, so the addresses to watch may change.
+- **The Atlas edit.** Pair the tool with an edit that lists the keepers, jobs and upkeep as Active Data and names Redline as the monitor.
+
+**5. Sources:**
+- Atlas: [A.3.7.1.4](/atlas?id=f2bba617-0bc5-4983-8885-4ab686ae4fc7), A.3.7.1.4.1, A.3.7.1.4.2.
+- Chain:
+  - [CRON_SEQUENCER](https://etherscan.io/address/0x238b4E35dAed6100C6162fAE4510261f88996EC9#readContract);
+  - [oracle job transactions](https://eth.blockscout.com/address/0xe717Ec34b2707fc8c226b34be5eae8482d06ED03?tab=txs);
+  - [Chainlink registry](https://etherscan.io/address/0x6593c7de001fc8542bb1703532ee1e5aa0d458fd#readContract), where the upkeep last performed at block 25,690,080;
+  - [MCD_VEST_DAI](https://etherscan.io/address/0xa4c22f0e25C6630B2017979AcF1f865e94695C4b#readContract) `awards(32)`.
+- Forum:
+  - [keeper network adjustments](https://forum.skyeco.com/t/technical-scope-of-keeper-network-adjustments/27947);
+  - [2023 Grafana board](https://forum.skyeco.com/t/20203);
+  - [our #154 comment](https://github.com/soterlabs/next-gen-atlas-private/issues/154#issuecomment-7522393419).
+- Detail: the Keepers entry in [atlas-stability-log.md](atlas-stability-log.md).
+
+---
+
+## B. Soter Labs: on-chain risk-capital (OVRC) monitor and interim penalty ledger
+
+**1. The requirement** (A.2.2.10.1.1.3.2.1.3.1, A.2.2.10.1.1.3.2.1.3.3, A.3.2.2.7.2.1.1.7):
+- Continuous Monitoring Of On-chain Verifiable Risk Capital · A.2.2.10.1.1.3.2.1.3.1:
+  > An autonomous monitoring system must be designed and implemented to enable continuous tracking of Prime Agents' on-chain verifiable risk-capital components in near real-time. […] this on-chain monitoring system serves as an interim penalty ledger.
+- Finalized Determination Of TRC Position And Penalties · A.2.2.10.1.1.3.2.1.3.3:
+  > penalties are finalized by Core GovOps. This involves reconciling the interim penalty ledger (derived from the OVRC system) with the definitive TRC history
+- Short-Term Exemption · A.3.2.2.7.2.1.1.7:
+  > penalties for any Prime Agent breaches of Required Risk Capital will be calculated by Core GovOps once the infrastructure is in place to do so.
+
+Soter Labs is Core GovOps (A.6.1.2.3.2), and Primes submit their TRC Reports to Core GovOps (A.2.2.10.1.1.3.2.1.3.2).
+
+**2. What is at stake:**
+- **Size.** Primes have drawn 4.15B USDS from their allocator vaults: Spark 2.55B, Grove 1.35B, Obex 227M and Osero 25M, at block 26,591,703.
+- **Prime capital is the first-loss layer.** Losses beyond it fall through the waterfall: the Surplus Buffer, then Genesis Capital, then the SKY Backstop (switched off on-chain), then a USDS haircut (A.3.7.1.6, A.3.7.1.6.2).
+- **Penalties are waived for now** (A.3.2.2.7.2.1.1.7). Without the ledger, a Prime whose capital falls below its requirement goes unseen until its next TRC Report, or until a loss.
+- **#883 would add automatic triggers.** If private PR #883 merges, Operating Restrictions apply automatically above a 90% Encumbrance Ratio (proposed A.3.2.2.7.2.1.1.8). Something has to see that crossing.
+
+**3. Cost** (estimate):
+- **What it needs:** each Prime's on-chain capital across chains, priced and compared against the RRC dashboard's figures, with shortfalls logged per second (A.2.2.10.1.1.3.2.1.3.1).
+- **What Soter already has:** its open-source settlement-cycle code already reads Prime positions every month. The new work is running it continuously and adding the ledger.
+- **Build:** about 3 to 6 engineer-weeks.
+- **Running cost:** tens to low hundreds of dollars a month, mostly RPC across several chains.
+
+**4. Also relevant:**
+- **What already exists.** The requirement side is live: the RRC dashboard (A.2.2.10.1.1.3.2.1.1). BA Labs also runs a Risk Capital Coverage page that flags positions over their cap, and quotes Encumbrance Ratios in its monthly posts. Neither is a penalty ledger.
+- **What's missing.** No OVRC, ledger or shadow penalty figure has ever been posted.
+- **A possible overlap.** A "Sentinel" verify dashboard was announced in November 2025, with no follow-up. Worth asking about first.
+- **Limits.** OVRC is not the same as TRC: off-chain capital is reconciled later from the TRC Reports.
+- **Independence.** Soter co-curates Prime vaults, so publish the ledger openly.
+
+**5. Sources:**
+- Atlas: [A.2.2.10.1.1.3.2.1.3.1](/atlas?id=8048bdf0-84b7-4546-8f1a-98b62d073c84), [A.2.2.10.1.1.3.2.1.3.3](/atlas?id=36f3e675-d372-4d25-a50f-f0ba84a36273), [A.3.2.2.7.2.1.1.7](/atlas?id=829e886b-0d00-488a-bb27-27f12dae9b3b), A.6.1.2.3.2.
+- Chain: `MCD_VAT.ilks` for each `ALLOCATOR-*-A`.
+- Forum:
+  - [Risk Capital Coverage page](https://forum.skyeco.com/t/26631/29);
+  - [November review with Encumbrance Ratios](https://forum.skyeco.com/t/28557/1);
+  - [settlement repo and dashboard](https://forum.skyeco.com/t/28037/1);
+  - [Sentinel plan](https://forum.skyeco.com/t/27473/1).
+- PR: [private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883).
+- Detail: the Risk Capital penalties entry in [atlas-stability-log.md](atlas-stability-log.md).
+
+---
+
+## C. Ozone: Instance conformance monitor and automated Sentinel
+
+**1. The requirement** (A.2.2.10.1.1.3.2.1.5, A.2.2.10.1.1.1.3.1):
+- Instance Operational Conformance · A.2.2.10.1.1.3.2.1.5:
+  > Operational deviation from Artifact specifications can render an Instance's RRC, and thus the Prime's Aggregate RRC, invalid. […] Whether a Prime self-operationalizes its Allocation System or contracts with an Operational Executor Agent, its Agent Artifact must define processes for monitoring for, and addressing deviations of, Instance operational conformance.
+- Role Configuration, for Morpho vaults · A.2.2.10.1.1.1.3.1:
+  > The Sentinel role must be held by at least one (1) address controlled by the Operational Executor Agent […] Any automated monitoring solution serving as a Sentinel must be capable of automatically revoking pending actions when it detects a threat.
+
+Operational Executors are "tasked with implementing and verifying" Prime strategy. They must also hold Operational Collateral against losses from Facilitator or GovOps negligence (A.0.1.1.45).
+
+**2. What is at stake:**
+- **Size.** Ozone has Executor Accords with five Primes: Skybase, Obex, Pattern, Osero and Launch Agent 7. Their allocator vaults hold about 252M USDS of debt (Obex 227M, Osero 25M), against about 377M of ceilings. Public PR #401 would raise Osero's ceiling to 500M.
+- **Worst case:** a rate limit, role or allocation drifts from its Instance Configuration Document unseen. The Prime's capital requirement is then wrong (A.2.2.10.1.1.3.2.1.5), and any loss from it can fall on Ozone's Operational Collateral (A.0.1.1.45).
+- **Ozone's exposure will grow.** The Atlas plans to make Operational Executors "insurers" of their Primes, whose collateral Core GovOps can seize (A.3.2.2.7.2.2.1).
+
+**3. Cost** (estimate):
+- **What it does:** compare on-chain configuration (rate limits, roles, PAU contracts, Morpho pending actions) against each Prime's Atlas configuration. Alert on drift, and auto-revoke where a Sentinel is automated (A.2.2.10.1.1.1.3.1).
+- **What already exists:** this repo already parses the Atlas into structured data, and it keeps a PAU registry with live snapshots (`src/server/pau/`).
+- **Build:** about 2 to 4 engineer-weeks.
+- **Running cost:** low. One worker plus RPC on the chains Ozone's Primes use.
+
+**4. Also relevant:**
+- **Today's Sentinels are human.** Soter runs a 2-of-3 multisig as Osero's Morpho Sentinel. No automated Sentinel or conformance monitor was found.
+- **The Atlas text isn't finished.** It says the conformance document "will be developed further in a future iteration of the Atlas" (A.2.2.10.1.1.3.2.1.5), so Ozone could help write it.
+- **Ozone already receives the ASC alerts.** ASC failure reports already go to each Prime's Operational Facilitator and Operational GovOps (A.3.3.2.2.2.1): Redline and Soter, for Ozone's Primes.
+- **Who does what.** Soter is GovOps and Redline is Facilitator; together they are Ozone. Soter would run it and Redline would interpret the Atlas side.
+
+**5. Sources:**
+- Atlas: [A.2.2.10.1.1.3.2.1.5](/atlas?id=1ec5f16f-194d-4163-b1ba-5c196ffa554b), [A.2.2.10.1.1.1.3.1](/atlas?id=686b81a9-450d-4340-a25a-5a069cbe8788), [A.0.1.1.45](/atlas?id=23253343-23e3-440f-90c0-43d3437c2098), [A.3.2.2.7.2.2.1](/atlas?id=134f7d3e-fee1-4d9d-aef8-1e5a9b390d21), A.6.1.2.2, A.6.1.1.4 to A.6.1.1.8 (Ozone Instance Configuration Documents).
+- Chain: `MCD_VAT.ilks` for ALLOCATOR-OBEX-A, PATTERN-A, PRYSM-A (Osero) and INTERVAL-A (Launch Agent 7). Skybase has no allocator vault.
+- Forum: [Osero Sentinel multisig](https://forum.skyeco.com/t/28253/1).
+- PR: [public #401](https://github.com/sky-ecosystem/next-gen-atlas/pull/401).
