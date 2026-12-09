@@ -53,15 +53,14 @@ These might present an opportunity to develop and maintain the missing monitorin
 | The Peg Defense Event watches LayerZero DEXes (by bridge-escrow balance, a proxy for where USDS trades, the LayerZero bridge carries under 1% of bridged USDS, sUSDS and DAI combined), its alert tool is not recorded as built, its penalties are deferred, and a bridge exploit could oblige Primes to buy unbacked USDS; at 6.25% of the ASC requirement every 6 hours, cumulative purchases equal the whole requirement in 4 days, and no maximum spend is stated | A.3.3.2.4.1, A.3.3.2.4.1.1, A.3.3.2.4.2, A.3.3.2.4.3 | [Peg Defense Event](#peg-defense-event-defined-over-layerzero-dexes-under-1-of-bridged-usds-susds-and-dai-no-public-alert-tool-penalties-deferred) |
 | Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition, and even the shadow calculation is conditional; exactly 103% is in neither breach band; extraordinary remedies go to an Executive Vote and the next document resolves every escalated matter by a Governance Poll. Pending PR #403 points Phase-In breaches at these penalties, which the waiver still covers | A.3.2.2.7.2.1.1.2, A.3.2.2.7.2.1.1.7, A.3.2.2.7.2.3 | [Risk Capital penalties](#risk-capital-penalties-are-switched-off-with-no-end-condition) |
 
-### Priority 2: the text contradicts itself
+### Priority 2: the rules conflict or leave a decision open
 
-These are wrong or empty if someone follows the page. The chain was not read for them. They sit here, rather than in Priority 1, because the deployed system can differ from a formula nobody is running while penalties are waived.
+Following the text as written gives conflicting answers, or leaves open who decides. Neither finding depends on chain state.
 
 | Finding | Atlas | Entry |
 |---|---|---|
 | Both risk ratings carry "a temporary cap" of 30, so High and Extreme cannot run, and nothing says when the cap ends. Effective Age is a 0–1 weight imported from a quantity in months, with no stated conversion. The medium-risk code freezes the rating; exposure at default differs between prose and code | A.3.2.2.1.2.2.1, A.3.2.2.1.2.4.2.2, A.3.2.2.1.2.3.4, A.3.2.2.1.1.1.1.5 | [Risk Capital formulas](#risk-capital-formulas-the-rating-cap-empties-the-top-bands-effective-age-mixes-units-and-the-reference-code-disagrees-with-the-prose) |
 | The Core Executor Agents set the Base Rate "in consultation with" the Core Council Risk Advisor; the SP-BEAM operators, a Core GovOps multisig (Core GovOps operates within the Core Executor Agents, A.0.1.1.50), "must wholly adhere to instructions" from the Risk Advisor. Two decision rules for the same daily act, and nothing says who decides when they disagree | A.3.1.1.1, A.3.7.1.3.6, A.0.1.1.50 | [Base Rate authority](#base-rate-authority-consult-in-one-article-follow-instructions-in-the-other) |
-| Phase-out can run from 125 million USDS, under the 150 million turbo-fill floor; the overlap is intended, and phase-out pauses below 125 million (A.3.7.1.6.6.2.1.1). A hardening point: if several agents were eligible and each one's Genesis Capital fell by the full amount, one month's phase-out could cross 125 million before the pause. Phase-out is an accounting write-down, not a transfer | A.3.7.1.6.6.2, A.3.5.3.2.2, A.2.3.1.2.3 | [Genesis phase-out and the floor](#genesis-phase-out-starts-under-the-turbo-fill-floor-and-one-month-of-it-can-overshoot-the-threshold) |
 
 ### Priority 3: written as live or in progress, but not real
 
@@ -72,11 +71,12 @@ These are wrong or empty if someone follows the page. The chain was not read for
 | Minimum ASC: no penalty, a detection tool whose existence cannot be verified, a Keel exemption broader than its stated reason, and an incentive capped at the minimum | A.3.3.2.2.2, A.3.3.2.2.2.1, A.3.3.2.2.3, A.3.3.2.2.4 | [Minimum ASC](#minimum-actively-stabilizing-collateral-no-penalty-an-unverifiable-detection-tool-an-untested-keel-exemption) |
 | The Demand Absorption Buffer has no assigned monitor and no penalty; its definition contradicts itself: A.3.3.2.3.1 calls it a subset of ASC consisting of USDS, and A.3.3.1.1 defines ASC as non-USDS assets | A.3.3.1.1, A.3.3.2.3, A.3.3.2.3.1, A.3.3.2.3.2 | [Demand Absorption Buffer](#demand-absorption-buffer-a-requirement-with-no-monitor-and-no-penalty) |
 
-### Priority 4: stale wording or missing housekeeping
+### Priority 4: stale wording, housekeeping or hardening
 
 | Finding | Atlas | Entry |
 |---|---|---|
 | Sky Core Vaults are frozen to new debt but still hold ~368M at 10–16%; no end state; types under the 20M threshold still listed; oracle dates expired; every vault type cites A.3.9 for the SP-BEAM, which does not exist; "20 million" has no unit; nothing links the offboarding procedure to the 20M rule | A.3.7.1.1, A.3.7.1.1.3.1, A.3.7.1.5.2.1, A.3.7.1.1.4, A.3.7.1.1.1 | [Sky Core Vaults](#sky-core-vaults-closed-to-new-debt-still-holding-368m-gradually-being-deprecated-with-no-end-state) |
+| Phase-out can run from 125 million USDS, under the 150 million turbo-fill floor; the overlap is intended, and phase-out pauses below 125 million (A.3.7.1.6.6.2.1.1). A hardening point: if several agents were eligible and each one's Genesis Capital fell by the full amount, one month's phase-out could cross 125 million before the pause. Phase-out is an accounting write-down, not a transfer | A.3.7.1.6.6.2, A.3.5.3.2.2, A.2.3.1.2.3 | [Genesis phase-out and the floor](#genesis-phase-out-starts-under-the-turbo-fill-floor-and-one-month-of-it-can-overshoot-the-threshold) |
 | Genesis Capital Backstop automation "must be developed", with no owner; Executive Votes (48h GSM delay) cover it today | A.3.7.1.6.1 | [Genesis Capital Backstop](#genesis-capital-backstop-automation-must-be-developed-no-owner-low-priority) |
 | "Near term" in Perpetual Positions waits on a model with no owner, date or deliverable; the Ethena positions it names are closed at Spark; Grove never held USDe or sUSDe directly, and its ~50M of Pendle PT exposure through a broker is unverified | A.3.2.2.1.1.1.2.1 | ["Near term" / Ethena](#near-term-in-perpetual-positions-and-whether-the-ethena-positions-exist) |
 | The non-circulating supply rule covers every Agent ALM Proxy on any chain; the table lists Spark and Osero only. It overstates circulating supply only if the omitted proxies hold USDS or Dai, which was not checked | A.3.5.3.2.1.1, A.3.5.3.2.1.1.1.0.6.1 | [Non-circulating positions](#non-circulating-positions-the-rule-covers-every-alm-proxy-and-the-table-lists-two) |
@@ -665,81 +665,6 @@ None found on the backlog page or the Projects: Atlas board.
 
 ---
 
-## Genesis phase-out starts under the turbo-fill floor, and one month of it can overshoot the threshold
-
-**Evidence:** atlas text only; amounts are the atlas figures; no new chain read.
-
-### What the atlas says
-
-- **The definitions.**
-  - An agent's Genesis Capital is the lesser of its eligible amount and its total capital. The eligible amount is capital contributed by Sky minus phased-out capital (A.3.7.1.6.6).
-  - Aggregate Backstop Capital is the sum of that Genesis Capital minus Allocated Genesis Capital (A.3.5.3.1.2).
-- **No money moves.** Phase-out increases Phased-Out Genesis Capital and so reduces the Genesis Capital subject to the backstop. It "does not involve any repayment or transfer of capital from the Genesis Agents to Sky" (A.3.7.1.6.6.2). The shrink is in the measure, not in a cash movement.
-- **Nothing is phased out yet.** Sky's contributions are 181.5 million USDS across the nine agents (A.3.7.1.6.6.1), and none of it is phased out (A.3.7.1.6.6.2.3.0.6.1).
-
-### What we found
-
-#### The floor that grows the backstop sits above the threshold that shrinks it
-
-| Threshold | Level | Atlas | Effect |
-|---|---|---|---|
-| Phase-out threshold | 125 million USDS | A.3.7.1.6.6.2.1.1 | phase-out is active at or above it, and pauses for every agent below it |
-| Turbo-fill floor | 150 million USDS | A.3.5.3.2.2 | below it, 50% of Step 2 Capital is retained to grow the backstop (A.2.3.1.2.3) |
-
-- **The retention branch ignores the target.** The first branch of A.2.3.1.2.3 does not ask whether the 1.5% target has already been met.
-- **So the two overlap.** Between 125 million and 150 million, retention is in its fastest gear and phase-out is already on.
-- **The overlap was intended.** The edit that introduced both explains: "The $25M gap between phase-out floor ($125M) and ABC target ($150M) ensures the buffer is never depleted by phase-out activity" ([private #94](https://github.com/soterlabs/next-gen-atlas-private/issues/94)). The pause at 125 million (A.3.7.1.6.6.2.1.1) is what protects the floor; the next section is about how fast phase-out can reach it.
-- **Not all nine agents qualify.** An agent also needs its own eligibility: a liquid token with at least 10 million USDS of average daily trading volume over thirty days (A.3.7.1.6.6.2.1.2). Nine is the count of Genesis Agents, not the count of agents that qualify today.
-
-#### The extra amount can retire most of the excess in one month
-
-Per eligible agent, per month (A.3.7.1.6.6.2.2):
-- base: 1 million USDS (A.3.7.1.6.6.2.2.1);
-- additional: (Aggregate Backstop Capital − 125 million) / 10 (A.3.7.1.6.6.2.2.2).
-
-If all nine were eligible, the additional amounts alone would be 9/10 of the excess over 125 million, about 90% of it, plus 9 million of base. An agent's phased-out total cannot exceed the capital Sky contributed to that agent (A.3.7.1.6.6.2.2).
-
-- **A hardening point: one month could overshoot.** With the base included, a month with an excess under about 90 million would take Aggregate Backstop Capital below 125 million. That needs several agents to meet the 10 million USDS trading-volume condition (A.3.7.1.6.6.2.1.2), and assumes each agent's Genesis Capital falls by the full amount; Genesis Capital is the lesser of the eligible amount and the agent's total capital (A.3.7.1.6.6), so it falls one-for-one only where total capital exceeds the eligible amount.
-- **The crossing is handled by design.** Phase-out pauses below 125 million (A.3.7.1.6.6.2.1.1). The overshoot is how far one month's step can pass the threshold before that pause takes effect. Nothing is phased out today (A.3.7.1.6.6.2.3.0.6.1), so it is hypothetical.
-
-#### The target and the floor answer different questions
-
-- **One scales, one is fixed.** Target Aggregate Backstop Capital is 1.5% of circulating USDS supply (A.3.5.3.2.1). The floor is a fixed 150 million (A.3.5.3.2.2).
-- **They meet at 10 billion.** The two are equal when circulating supply is 10 billion, because 150 million / 0.015 = 10 billion.
-- **Below that, retention outlasts the target.** The target is then under 150 million, so Aggregate Backstop Capital can sit above the target and still be under the floor. A.2.3.1.2.3 keeps 50% in that region anyway, because the 50% branch is "below the floor" and does not mention the target.
-
-### Why it matters
-
-Aggregate Backstop Capital is the loss layer behind Prime capital and the Surplus Buffer (A.3.7.1.6). Two rules move it in opposite directions over the same range:
-- retention grows it below 150 million (A.2.3.1.2.3);
-- phase-out shrinks it from 125 million (A.3.7.1.6.6.2.1.1).
-
-The overlap is intended ([private #94](https://github.com/soterlabs/next-gen-atlas-private/issues/94)), and the pause at 125 million protects the threshold (A.3.7.1.6.6.2.1.1). What is left is hardening: the atlas does not state the intent, and one month's step is not sized against the threshold.
-
-This is separate from the Genesis Capital Backstop automation entry. That entry is about how a haircut is transferred; this one is about how large the backstop is when it happens.
-
-### Possible edit
-
-- say in the atlas that retention and phase-out are meant to run together between 125 million and 150 million (A.3.7.1.6.6.2.1.1, A.3.5.3.2.2); today the intent is recorded only in private #94;
-- apply the 50% retention (A.2.3.1.2.3) only when Aggregate Backstop Capital is also below the 1.5% target;
-- as hardening, cap each month's total phase-out at the excess over 125 million, so one step cannot cross the threshold (A.3.7.1.6.6.2.2).
-
-### Related work
-
-- **The contributed-capital figure is in question.** Two Backlog open questions bear on the 181.5 million used here:
-  - #901: the phase-out cap reads the contributed-capital table (A.3.7.1.6.6.1) with no correction for pass-through funding, so Core Council Executor Agent 1's ceiling may be 500,000 USDS too high;
-  - #885: whether Grove's withheld Token Launch Penalty counts as capital contributed by Sky.
-- **A new floor that phase-out would loosen.** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) adds A.3.7.1.6.7, which bars a Genesis Agent from moving its SubProxy balance below its Eligible Genesis Capital. Phase-out reduces Eligible Genesis Capital (A.3.7.1.6.6), so it would loosen that floor as well.
-- **Draft redefinition:** [private #1079](https://github.com/soterlabs/next-gen-atlas-private/pull/1079) (draft) renames Aggregate Backstop Capital to Sky Reserves (Sky Capital Buffer plus an Operating Cash Balance). The 125 million and 150 million thresholds and the phase-out arithmetic are unchanged.
-- **A current figure:** [private #1077](https://github.com/soterlabs/next-gen-atlas-private/issues/1077) (open) asks for a published Genesis Capital figure, about 141 million held against 181.5 million contributed; and [public #399](https://github.com/sky-ecosystem/next-gen-atlas/pull/399) (merged) lets Grove temporarily use Genesis Capital from its SubProxy.
-- **Consistent with recent fixes:** SL#1231 (published) corrected the Kicker transfer condition to khump plus kbump (A.3.5.2.2), which matches the figures here.
-
-### Open follow-ups
-
-- [ ] Check current Aggregate Backstop Capital against the 125 million and 150 million thresholds.
-
----
-
 ## The Lite PSM "is being transitioned to Grove", and nothing on-chain has moved
 
 **Evidence:** atlas text and history; on-chain reads at Ethereum block 26,556,331; Grove's October 2026 settlement workbook (Soter Labs, not atlas).
@@ -1215,6 +1140,81 @@ About 368M of debt sits in vaults the atlas says are being deprecated, with no e
 
 - [ ] Pull the stability-fee history (SP-BEAM changes) to see whether fees are still being raised.
 - [ ] Check the trend of Core Vault debt over 2025–2026 to estimate organic run-off.
+
+---
+
+## Genesis phase-out starts under the turbo-fill floor, and one month of it can overshoot the threshold
+
+**Evidence:** atlas text only; amounts are the atlas figures; no new chain read.
+
+### What the atlas says
+
+- **The definitions.**
+  - An agent's Genesis Capital is the lesser of its eligible amount and its total capital. The eligible amount is capital contributed by Sky minus phased-out capital (A.3.7.1.6.6).
+  - Aggregate Backstop Capital is the sum of that Genesis Capital minus Allocated Genesis Capital (A.3.5.3.1.2).
+- **No money moves.** Phase-out increases Phased-Out Genesis Capital and so reduces the Genesis Capital subject to the backstop. It "does not involve any repayment or transfer of capital from the Genesis Agents to Sky" (A.3.7.1.6.6.2). The shrink is in the measure, not in a cash movement.
+- **Nothing is phased out yet.** Sky's contributions are 181.5 million USDS across the nine agents (A.3.7.1.6.6.1), and none of it is phased out (A.3.7.1.6.6.2.3.0.6.1).
+
+### What we found
+
+#### The floor that grows the backstop sits above the threshold that shrinks it
+
+| Threshold | Level | Atlas | Effect |
+|---|---|---|---|
+| Phase-out threshold | 125 million USDS | A.3.7.1.6.6.2.1.1 | phase-out is active at or above it, and pauses for every agent below it |
+| Turbo-fill floor | 150 million USDS | A.3.5.3.2.2 | below it, 50% of Step 2 Capital is retained to grow the backstop (A.2.3.1.2.3) |
+
+- **The retention branch ignores the target.** The first branch of A.2.3.1.2.3 does not ask whether the 1.5% target has already been met.
+- **So the two overlap.** Between 125 million and 150 million, retention is in its fastest gear and phase-out is already on.
+- **The overlap was intended.** The edit that introduced both explains: "The $25M gap between phase-out floor ($125M) and ABC target ($150M) ensures the buffer is never depleted by phase-out activity" ([private #94](https://github.com/soterlabs/next-gen-atlas-private/issues/94)). The pause at 125 million (A.3.7.1.6.6.2.1.1) is what protects the floor; the next section is about how fast phase-out can reach it.
+- **Not all nine agents qualify.** An agent also needs its own eligibility: a liquid token with at least 10 million USDS of average daily trading volume over thirty days (A.3.7.1.6.6.2.1.2). Nine is the count of Genesis Agents, not the count of agents that qualify today.
+
+#### The extra amount can retire most of the excess in one month
+
+Per eligible agent, per month (A.3.7.1.6.6.2.2):
+- base: 1 million USDS (A.3.7.1.6.6.2.2.1);
+- additional: (Aggregate Backstop Capital − 125 million) / 10 (A.3.7.1.6.6.2.2.2).
+
+If all nine were eligible, the additional amounts alone would be 9/10 of the excess over 125 million, about 90% of it, plus 9 million of base. An agent's phased-out total cannot exceed the capital Sky contributed to that agent (A.3.7.1.6.6.2.2).
+
+- **A hardening point: one month could overshoot.** With the base included, a month with an excess under about 90 million would take Aggregate Backstop Capital below 125 million. That needs several agents to meet the 10 million USDS trading-volume condition (A.3.7.1.6.6.2.1.2), and assumes each agent's Genesis Capital falls by the full amount; Genesis Capital is the lesser of the eligible amount and the agent's total capital (A.3.7.1.6.6), so it falls one-for-one only where total capital exceeds the eligible amount.
+- **The crossing is handled by design.** Phase-out pauses below 125 million (A.3.7.1.6.6.2.1.1). The overshoot is how far one month's step can pass the threshold before that pause takes effect. Nothing is phased out today (A.3.7.1.6.6.2.3.0.6.1), so it is hypothetical.
+
+#### The target and the floor answer different questions
+
+- **One scales, one is fixed.** Target Aggregate Backstop Capital is 1.5% of circulating USDS supply (A.3.5.3.2.1). The floor is a fixed 150 million (A.3.5.3.2.2).
+- **They meet at 10 billion.** The two are equal when circulating supply is 10 billion, because 150 million / 0.015 = 10 billion.
+- **Below that, retention outlasts the target.** The target is then under 150 million, so Aggregate Backstop Capital can sit above the target and still be under the floor. A.2.3.1.2.3 keeps 50% in that region anyway, because the 50% branch is "below the floor" and does not mention the target.
+
+### Why it matters
+
+Aggregate Backstop Capital is the loss layer behind Prime capital and the Surplus Buffer (A.3.7.1.6). Two rules move it in opposite directions over the same range:
+- retention grows it below 150 million (A.2.3.1.2.3);
+- phase-out shrinks it from 125 million (A.3.7.1.6.6.2.1.1).
+
+The overlap is intended ([private #94](https://github.com/soterlabs/next-gen-atlas-private/issues/94)), and the pause at 125 million protects the threshold (A.3.7.1.6.6.2.1.1). What is left is hardening: the atlas does not state the intent, and one month's step is not sized against the threshold.
+
+This is separate from the Genesis Capital Backstop automation entry. That entry is about how a haircut is transferred; this one is about how large the backstop is when it happens.
+
+### Possible edit
+
+- say in the atlas that retention and phase-out are meant to run together between 125 million and 150 million (A.3.7.1.6.6.2.1.1, A.3.5.3.2.2); today the intent is recorded only in private #94;
+- apply the 50% retention (A.2.3.1.2.3) only when Aggregate Backstop Capital is also below the 1.5% target;
+- as hardening, cap each month's total phase-out at the excess over 125 million, so one step cannot cross the threshold (A.3.7.1.6.6.2.2).
+
+### Related work
+
+- **The contributed-capital figure is in question.** Two Backlog open questions bear on the 181.5 million used here:
+  - #901: the phase-out cap reads the contributed-capital table (A.3.7.1.6.6.1) with no correction for pass-through funding, so Core Council Executor Agent 1's ceiling may be 500,000 USDS too high;
+  - #885: whether Grove's withheld Token Launch Penalty counts as capital contributed by Sky.
+- **A new floor that phase-out would loosen.** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) adds A.3.7.1.6.7, which bars a Genesis Agent from moving its SubProxy balance below its Eligible Genesis Capital. Phase-out reduces Eligible Genesis Capital (A.3.7.1.6.6), so it would loosen that floor as well.
+- **Draft redefinition:** [private #1079](https://github.com/soterlabs/next-gen-atlas-private/pull/1079) (draft) renames Aggregate Backstop Capital to Sky Reserves (Sky Capital Buffer plus an Operating Cash Balance). The 125 million and 150 million thresholds and the phase-out arithmetic are unchanged.
+- **A current figure:** [private #1077](https://github.com/soterlabs/next-gen-atlas-private/issues/1077) (open) asks for a published Genesis Capital figure, about 141 million held against 181.5 million contributed; and [public #399](https://github.com/sky-ecosystem/next-gen-atlas/pull/399) (merged) lets Grove temporarily use Genesis Capital from its SubProxy.
+- **Consistent with recent fixes:** SL#1231 (published) corrected the Kicker transfer condition to khump plus kbump (A.3.5.2.2), which matches the figures here.
+
+### Open follow-ups
+
+- [ ] Check current Aggregate Backstop Capital against the 125 million and 150 million thresholds.
 
 ---
 

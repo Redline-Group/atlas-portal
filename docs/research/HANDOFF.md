@@ -56,18 +56,18 @@ The planned files:
 4. `04-risk-capital-penalties`: keep the 103% gap and the vote route as short bullets inside the edit. The 90% consequence is handled by #883.
 5. `05-risk-capital-formulas`: leave out the loss-given-default and idle-USDC points, which #403 removes.
 6. `06-base-rate-authority`
-7. `07-genesis-phase-out`: leave out the sign problem, which #1091 and #1079 handle. Note that the 125M/150M overlap was intended (private issue #94).
-8. `08-lite-psm`
-9. `09-risk-capital-paths`: srUSDS, Senior Risk Capital and TEJRC, merged into one finding.
-10. `10-minimum-asc`
-11. `11-demand-absorption-buffer`
-12. `12-sky-core-vaults`
+7. `07-lite-psm`
+8. `08-risk-capital-paths`: srUSDS, Senior Risk Capital and TEJRC, merged into one finding.
+9. `09-minimum-asc`
+10. `10-demand-absorption-buffer`
+11. `11-sky-core-vaults`
+12. `12-genesis-phase-out`: leave out the sign problem, which #1091 and #1079 handle. Note that the 125M/150M overlap was intended (private issue #94).
 13. `13-genesis-backstop-automation`
 14. `14-near-term-ethena`: leave out the Ethena clause, which #403 removes.
 15. `15-non-circulating-positions`: note that the two-row scope was deliberate (private issue #868).
 16. `16-stars`
 
-Every finding was re-checked against the Atlas at `3258eea` and against both Notion databases and recent soterlabs issues. All hold, none is fully tracked elsewhere, and the log carries the wording corrections. Findings 7 (Genesis phase-out) and 15 (non-circulating positions) are the weakest, so "Not now" is a fair outcome for both.
+Every finding was re-checked against the Atlas at `3258eea` and against both Notion databases and recent soterlabs issues. All hold, none is fully tracked elsewhere, and the log carries the wording corrections. Findings 12 (Genesis phase-out) and 15 (non-circulating positions) are the weakest, so "Not now" is a fair outcome for both.
 
 Template for each, aiming at 250 to 450 words:
 
