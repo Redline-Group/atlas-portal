@@ -15,20 +15,20 @@ Missing from the forum and dashboards does not prove a tool doesn't exist: priva
 | Status | Count |
 |---|---:|
 | Found | 6 |
-| Private | 2 |
+| Private | 3 |
 | Partial | 3 |
-| Missing | 14 |
+| Missing | 13 |
 | **Total** | **25** |
 
 ## Stability Scope
 
 | Tool | Atlas | Owner named | Status | Covered by | Evidence |
 |---|---|---|---|---|---|
-| Peg Defense Event alert tool: real-time USDS price on LayerZero-connected DEXes, notifying Sky and Primes | A.3.3.2.4.1.1 | Core Council Risk Advisor, with Core GovOps | **Missing** | none | The July 2026 edit made monitoring each Prime's own duty ([t/28028/1](https://forum.skyeco.com/t/28028/1)). No Peg Defense Event has ever been declared. BA Labs' [PSM page](https://financial.skyeco.com/capital/psm) gives context only |
+| Peg Defense Event alert tool: real-time USDS price on LayerZero-connected DEXes, notifying Sky and Primes | A.3.3.2.4.1.1 | Core Council Risk Advisor, with Core GovOps | **Missing** | none | The July 2026 edit made monitoring each Prime's own duty ([t/28028/1](https://forum.skyeco.com/t/28028/1)). No Peg Defense Event has ever been declared. BA Labs' [PSM page](https://financial.skyeco.com/capital/psm) and Soter's live PSM-balance monitor (psm.soterlabs.com) watch the PSM, not the LayerZero DEX price |
 | ASC failure detection, each violation reported within 24 hours | A.3.3.2.2.2.1 | Core Council Risk Advisor | **Missing** | none | BA Labs' old Star Monitoring page, which measured ecosystem-wide ASC ([t/26631/15](https://forum.skyeco.com/t/26631/15)), now redirects to its RRC page, which shows no ASC. Neither info.skyeco.com nor financial.skyeco.com has an ASC page. An "ASC monitor based on new Atlas language" was listed as work in progress from October 2025 to June 2026, then dropped ([t/27388/1](https://forum.skyeco.com/t/27388/1), [t/27738/1](https://forum.skyeco.com/t/27738/1)). No violation report has ever been posted |
 | Shadow penalty calculation for Risk Capital breaches | A.3.2.2.7.2.1.1.7 | Core GovOps | **Missing** | none | Its inputs are public on [Required Risk Capital](https://financial.skyeco.com/primes/required-risk-capital), but no penalty figure has ever been published |
 | Temporary CRR dashboard | A.3.2.2.1.4 | Core Council Risk Advisor | **Private** | none public | In use, but a delegate reviewer could not read it ([t/28389/2](https://forum.skyeco.com/t/28389/2)). The CRR Phase-In Plan would replace it ([t/28578/1](https://forum.skyeco.com/t/28578/1)) |
-| Keeper continuity and funding | A.3.7.1.4 | None | **Missing** | none | The only keeper monitor found is TechOps' 2023 Grafana latency board ([t/20203](https://forum.skyeco.com/t/20203)). Chainlink's upkeep has been idle since about August (on-chain) |
+| Keeper continuity and funding | A.3.7.1.4 | None | **Private** | none public | Soter Labs is building it: its ["Gas and Sky keepers monitoring"](https://app.notion.com/p/430d79b5de38807b9d8ae5e323d3589c) task is in progress, in development only, after a keeper ran out of gas on 2026-12-04 ([postmortem](https://app.notion.com/p/42fd79b5de3880009360d2ee1bfec122)). Before that, the only keeper monitor found was TechOps' 2023 Grafana latency board ([t/20203](https://forum.skyeco.com/t/20203)) |
 | Genesis Capital Backstop automated transfers, without the GSM delay | A.3.7.1.6.1 | None | **Missing** | none | Transfers still go through governance or an emergency path ([t/27345/1](https://forum.skyeco.com/t/27345/1)). BA Labs' [Loss Waterfall](https://financial.skyeco.com/risk/loss-waterfall) only simulates it |
 | SKY Backstop emission rate and maximum, "continuously assessed" | A.3.6.1, A.3.6.2 | None | **Missing** | none | Debt auctions were disabled in May 2025 ([t/20451/173](https://forum.skyeco.com/t/20451/173)). The [Loss Waterfall](https://financial.skyeco.com/risk/loss-waterfall) treats the backstop as a working layer anyway |
 | SKY Backstop halt mechanism | A.3.6.4 | None | **Missing** | none | Nothing found |

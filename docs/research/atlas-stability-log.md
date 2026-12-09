@@ -154,7 +154,7 @@ Post Backstop Settlement · A.3.7.1.6.2 ([link](/atlas?id=1edfed11-0234-4d15-b52
 
 ### Related work
 
-- **Not tracked.** Nothing covers the disabled debt auctions, "temporarily limitless" or who assesses the backstop.
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags the same core defect: debt auctions are disabled, so "temporarily limitless" (A.3.6.1.1) is inaccurate. It has no PR and does not cover the 24 billion airdrop.
 - **The airdrop clause:** [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) (draft) rewrites A.3.7.1.6.2 and keeps the SKY Backstop activation and the 24 billion airdrop, so an edit to the figure has to coordinate with it (A.3.7.1.6.2; draft comment 4).
 
 ### Open follow-ups
@@ -206,6 +206,7 @@ Chainlink's three-year stream (A.3.7.1.4.1) ended on 2026-05-23 with no replacem
   - The atlas gives TechOps the `SKY` lane (A.3.7.1.4.2), so the address is likely TechOps', but the atlas lists none that would confirm it.
 - **Chainlink appears not to be.** The upkeep still holds LINK and is not paused, but last performed at block 25,690,080, around 2026-08-06, about ten weeks after its stream ended. #154 records a planned move to the Chainlink Runtime Environment, which may explain it; a change in the sequencer, or the `SKY` lane winning every window, would look the same from here.
 - **The named providers have dropped away.** Gelato and Keep3r were deactivated in May 2026 (public #217), Chainlink is idle, and TechOps Services' own status is in question (#1131).
+- **It has already failed once.** USDS staking rewards stopped on 2026-12-04 because a keeper ran out of gas ([Soter postmortem](https://app.notion.com/p/42fd79b5de3880009360d2ee1bfec122)).
 - **So, in practice, one keeper.** The three jobs checked have a single caller (the other six were not checked), probably TechOps' `SKY` lane (A.3.7.1.4.2). The Article asks that keepers "operate continuously and reliably" and does not require redundancy (A.3.7.1.4); a minimum number of independent networks is a proposal (see Possible edit), not a gap in the text.
 
 ### Why it matters
@@ -221,6 +222,8 @@ The nine jobs maintain debt ceilings, oracles, D3M and Lite PSM buffers, rewards
 ### Related work
 
 - **TechOps Services** (soterlabs/next-gen-atlas-private#1131, Backlog): asks whether TechOps Services still exists, as it is reported to have merged with the Sky Frontier Foundation. Since TechOps runs the `SKY` lane (A.3.7.1.4.2), the answer also decides who runs the keeper lane.
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) covers the Chainlink stream ending (#154), not the single caller or the missing addresses.
+- **Soter's keeper monitoring:** after USDS staking rewards stopped on 2026-12-04 because a keeper ran out of gas, Soter's [postmortem](https://app.notion.com/p/42fd79b5de3880009360d2ee1bfec122) names "No low-balance alert", "No funding buffer" and "Single point of failure". Its ["Gas and Sky keepers monitoring"](https://app.notion.com/p/430d79b5de38807b9d8ae5e323d3589c) task, in progress, cites the A.3.7.1.4 funding clause.
 - **The stream:** [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154) (open) covers the Chainlink stream's expiry and the move to the Chainlink Runtime Environment. It does not cover the quiet upkeep, the single caller or the missing addresses.
 
 ### Open follow-ups
@@ -305,7 +308,8 @@ The definition looks written for a world where every SkyLink bridge would be Lay
 
 ### Related work
 
-None found. Nothing covers the LayerZero scope, the alert tool or the purchase duty.
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) asks whether the alert tool has been built and notes the penalty is an empty placeholder (A.3.3.2.4.1.1, A.3.3.2.4.3). Nothing covers the LayerZero scope or the purchase duty.
+- **PSM monitoring:** Soter runs a live PSM-balance monitor (psm.soterlabs.com). It watches the PSM, not the LayerZero DEX price the definition uses (A.3.3.2.4.1).
 
 ### Open follow-ups
 
@@ -454,6 +458,7 @@ These formulas are the atlas's definition of how much capital a Prime needs (A.3
 ### Related work
 
 [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) replaces the lending-market Instance Financial RRC method with BA Labs' CORE model. If it passes:
+- **Potential Mistakes tracker:** two unfiled rows cover the cap of 30 and the Effective Age units ([CAP](https://app.notion.com/p/41dd79b5de3881a0983cc938af6a0b37), [Effective Age](https://app.notion.com/p/41dd79b5de388196a94dd60864e88ebc)).
 - **To re-check:** the exposure-at-default point, because the lending reference implementation (A.3.2.2.1.1.1.1.5) is rewritten.
 - **Unchanged** (draft issue C): the rating cap and bands (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the frozen rating in the smart-contract reference code (A.3.2.2.1.2.3.4), and Effective Age, which is only renumbered (A.3.2.2.1.2.4.2.2.2 becomes A.3.2.2.1.2.4.1.2.2).
 - **Not binding for now:** while the Phase-In Plan is in force, its CRR replaces any CRR under A.3.2.2.1 except where a 100% CRR is required (proposed A.3.2.2.1.4.1), until Phase 7 (proposed A.3.2.2.1.4.8).
@@ -503,7 +508,7 @@ pick one decision rule and write it in both articles (A.3.1.1.1, A.3.7.1.3.6). E
 
 ### Related work
 
-None found on the backlog page or the Projects: Atlas board.
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags the same pair of documents (A.3.1.1.1, A.3.7.1.3.6) as giving "the rate decision to different parties"; it has no PR. Since Core GovOps operates within the Core Executor Agents (A.0.1.1.50), the narrower issue is whose instructions win.
 
 ### Open follow-ups
 
@@ -564,7 +569,7 @@ At block 26,556,331 the Lite PSM (`MCD_LITE_PSM_USDC_A`, `0xf6e72Db5454dd049d078
 
 ### Related work
 
-None found. Nothing covers the hand-over to Grove or the Base Rate obligation (A.3.3.2.7.1.1, A.2.8.2.2.2.6.2.1).
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) asks to confirm the "being transitioned to Grove" status and flags the stale accord dates (A.3.3.2.7.1.1, A.2.8.2.2.2.6). It has no PR.
 
 ### Open follow-ups
 
@@ -633,7 +638,7 @@ TEJRC feeds the EPI ratio cap (A.3.2.1.2.3.1.1, A.3.2.2.2.2.1), a 0.50 SPJ value
 
 ### Related work
 
-None found.
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags the same gap: "srUSDS is not in the Chainlog, and OSRC bidding does not occur", and suggests a "not yet implemented" status (A.3.2.2.4.3). It calls TEJRC "a body with no rules". It has no PR.
 
 ### Open follow-ups
 
@@ -703,7 +708,7 @@ Arguments that it is:
 
 ### Related work
 
-None found.
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) asks whether the detection tool has been built and whether the Keel exemption still applies (A.3.3.2.2.2.1, A.3.3.2.2.3). It does not cover the missing penalty or the capped incentive.
 
 ### Open follow-ups
 
@@ -788,7 +793,7 @@ The buffer is the Prime-level tool for absorbing excess USDS supply at close to 
 
 ### Related work
 
-None found on the backlog page or the Projects: Atlas board.
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) and an unfiled [Potential Mistakes row](https://app.notion.com/p/41dd79b5de388185ab0ff2afabca94c4) flag the same "subset of ASC" contradiction (A.3.3.2.3.1). Neither covers the missing monitor or penalty.
 
 ### Open follow-ups
 
@@ -857,6 +862,7 @@ About 368M of debt sits in vaults the atlas says are being deprecated, with no e
 
 ### Related work
 
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags the missing A.3.9 reference, the 20 million rule not applied and the expired oracle dates (A.3.7.1.1.1, A.3.7.1.1.3.1, A.3.7.1.1.4). It has no PR.
 - **Edits the same vault types:** [public #401](https://github.com/sky-ecosystem/next-gen-atlas/pull/401) (open) sets WBTC-A, B and C `chip` to 0% and `tip` to 0. It records no end state and keeps "set by the SP-BEAM specified in A.3.9" in every vault type (A.3.7.1.1.1).
 
 ### Open follow-ups
@@ -1023,6 +1029,7 @@ The near-term treatment sets capital ratios for Ethena positions (A.3.2.2.1.1.1.
 
 ### Related work
 
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) names the same document and the same open-ended "near term" label (A.3.2.2.1.1.1.2.1). It does not cover the positions.
 - **The pending proposal keeps "near term".** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) rewrites the Ethena treatment: it removes the maturity-decay documents, and the Pendle documents now only define when a 100% CRR applies. It also removes the neighbouring Ethena short-term/long-term clause (A.3.2.2.1.2.4.3). But it keeps "In the near term" (proposed A.3.2.2.1.1.1.2.1).
 
 ### Open follow-ups
@@ -1078,6 +1085,7 @@ The target backstop is 1.5% of circulating supply (A.3.5.3.2.1). If the publishe
 
 ### Related work
 
+- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) asks why only the Spark and Osero ALM Proxies are listed, and notes the missing Unichain PSM3 row (A.3.5.3.2.1.1.1.0.6.1). It has no PR.
 - **The two-row table was a scoping choice.** [private #868](https://github.com/soterlabs/next-gen-atlas-private/issues/868) (closed) asked how ALM Proxies count. Its fix created this rule and table, and listed only the Spark and Osero deployments the Core Council Risk Advisor tracked at the time (A.3.5.3.2.1.1.1.0.6.1).
 - **New proxies without rows:** [public #407](https://github.com/sky-ecosystem/next-gen-atlas/pull/407) and [public #410](https://github.com/sky-ecosystem/next-gen-atlas/pull/410) (open) add Spark Savings ALM Proxies on Ethereum and X Layer, with no row here.
 

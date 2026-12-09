@@ -1,60 +1,13 @@
 # Monitoring tools: who has the strongest claim to build and run them
 
-Three briefs, one for each team with the strongest claim to a tool the Atlas calls for and that we could not find (each brief quotes its documents) (see [atlas-monitoring-gaps.md](atlas-monitoring-gaps.md)). Atlas text is as of commit `3258eea`. On-chain figures are from Ethereum mainnet, read 2–9 December 2026.
+Two briefs, one for each team with the strongest claim to a tool the Atlas calls for and that we could not find (each brief quotes its documents) (see [atlas-monitoring-gaps.md](atlas-monitoring-gaps.md)). Atlas text is as of commit `3258eea`. On-chain figures are from Ethereum mainnet, read 2–9 December 2026.
 
 | | Team | Tool | Why them |
 |---|---|---|---|
-| A | Redline | Keeper liveness and funding monitor | No one is assigned. It can be built from public data, and Redline runs no keeper, so its check is independent |
 | B | Soter Labs | Interim penalty ledger and breach alerts, on top of BA Labs' public risk-capital tracking | The Atlas already makes Core GovOps, which is Soter, the one who calculates and finalizes the penalties |
 | C | Ozone | Instance conformance monitor and automated Sentinel for Ozone's Primes | The Atlas gives this job to the Prime or its Operational Executor, and Ozone carries the Operational Collateral |
 
----
-
-## A. Redline: keeper liveness and funding monitor
-
-**1. The requirement.** Keepers · A.3.7.1.4:
-> Due to their importance, it is essential that keepers operate continuously and reliably. They must also maintain sufficient funding to cover gas costs required for their execution.
-
-The Atlas assigns no one to check this (A.3.7.1.4) and lists no keeper, job or upkeep address.
-
-**2. What is at stake.** The dss-cron Sequencer runs nine jobs. Among them:
-- **Autoline** keeps vault debt ceilings current, including the Prime allocator vaults: 4.15B USDS drawn at block 26,591,703.
-- **Oracle** pokes the price feeds for the Sky Core Vaults, which hold about 368M of debt.
-- **Lite PSM** keeps the PSM's swap buffer full: 2.65B USDC and 0.78B of pre-minted DAI.
-- **Clipper Mom** and **Starguard** cover the emergency breakers and Prime spell execution.
-
-**Worst case:** the oracle job stops during a price crash. Liquidations run on stale prices, and the bad debt lands on the Surplus Buffer. A stalled Lite PSM job stops USDC-to-DAI swaps once the buffer is drained.
-
-**Today:**
-- One address, `0x39C9…0de3`, made all of the last 50 calls to the oracle job (17 October to 4 December).
-- Chainlink's upkeep has been idle since about 6 August, and its payment stream ended on 23 May.
-- If that one operator stops, nothing named in the Atlas would notice.
-
-**3. Infrastructure needed:**
-- Ethereum RPC access (read-only calls and event logs)
-- an always-on scheduled worker
-- a small database for each job's run history
-- alerting channels (Discord or Telegram, optionally a paging service)
-- a public status page
-
-**4. Also relevant:**
-- **What already exists.** This repo already reads chain state (`src/server/onchain/`) and runs scheduled worker steps.
-- **What the forum shows.** The only keeper monitor on the forum is TechOps' 2023 Grafana latency board. TechOps Services' own future is an open question (private issue #1131).
-- **Chainlink's move.** Chainlink is moving to its Runtime Environment, so the addresses to watch may change.
-- **The Atlas edit.** Pair the tool with an edit that lists the keepers, jobs and upkeep as Active Data and names Redline as the monitor.
-
-**5. Sources:**
-- Atlas: [A.3.7.1.4](/atlas?id=f2bba617-0bc5-4983-8885-4ab686ae4fc7), A.3.7.1.4.1, A.3.7.1.4.2.
-- Chain:
-  - [CRON_SEQUENCER](https://etherscan.io/address/0x238b4E35dAed6100C6162fAE4510261f88996EC9#readContract);
-  - [oracle job transactions](https://eth.blockscout.com/address/0xe717Ec34b2707fc8c226b34be5eae8482d06ED03?tab=txs);
-  - [Chainlink registry](https://etherscan.io/address/0x6593c7de001fc8542bb1703532ee1e5aa0d458fd#readContract), where the upkeep last performed at block 25,690,080;
-  - [MCD_VEST_DAI](https://etherscan.io/address/0xa4c22f0e25C6630B2017979AcF1f865e94695C4b#readContract) `awards(32)`.
-- Forum:
-  - [keeper network adjustments](https://forum.skyeco.com/t/technical-scope-of-keeper-network-adjustments/27947);
-  - [2023 Grafana board](https://forum.skyeco.com/t/20203);
-  - [our #154 comment](https://github.com/soterlabs/next-gen-atlas-private/issues/154#issuecomment-7522393419).
-- Detail: the Keepers entry in [atlas-stability-log.md](atlas-stability-log.md).
+Keeper monitoring is not proposed: Soter Labs is already building it ("Gas and Sky keepers monitoring", [task](https://app.notion.com/p/430d79b5de38807b9d8ae5e323d3589c), A.3.7.1.4).
 
 ---
 
