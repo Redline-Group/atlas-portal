@@ -18,7 +18,7 @@ This doc has two sections. The first, "Patterns across the Scope", shows general
    - the Genesis Capital automation (A.3.7.1.6.1);
    - the shadow Risk Capital penalty calculation (A.3.2.2.7.2.1.1.7).
 
-   None is recorded as built, and the atlas has no place (Active Data, URL, operator) where it would be.
+   None is recorded as built, and the atlas has no place (Active Data, URL, operator) where it would be. A fuller list of these tools, with what covers each, can be found in the [monitoring tools table](https://app.notion.com/library/recents?spaceId=ecaf5aece0514834b581da0b3720e613&p=431d79b5de388116ad82e8314802bdcb&pm=s&pvs=140).
 4. **Missing addresses.** Several mechanisms the Scope relies on are named only in prose and never located: keepers (A.3.7.1.4), alert tools (A.3.3.2.4.1.1), native rollup bridges (A.4.2.2). That makes them unverifiable from the atlas alone.
 5. **Most of the loss waterfall runs at governance speed:**
    1. Prime capital, with penalties waived (A.3.2.2.7.2.1.1.7);
