@@ -16,8 +16,8 @@ Missing from the forum and dashboards does not prove a tool doesn't exist: priva
 |---|---:|
 | Found | 6 |
 | Private | 2 |
-| Partial | 5 |
-| Missing | 12 |
+| Partial | 4 |
+| Missing | 13 |
 | **Total** | **25** |
 
 ## Stability Scope
@@ -25,7 +25,7 @@ Missing from the forum and dashboards does not prove a tool doesn't exist: priva
 | Tool | Atlas | Owner named | Status | Covered by | Evidence |
 |---|---|---|---|---|---|
 | Peg Defense Event alert tool: real-time USDS price on LayerZero-connected DEXes, notifying Sky and Primes | A.3.3.2.4.1.1 | Core Council Risk Advisor, with Core GovOps | **Missing** | none | The July 2026 edit made monitoring each Prime's own duty ([t/28028/1](https://forum.skyeco.com/t/28028/1)). No Peg Defense Event has ever been declared. BA Labs' [PSM page](https://financial.skyeco.com/capital/psm) gives context only |
-| ASC failure detection, each violation reported within 24 hours | A.3.3.2.2.2.1 | Core Council Risk Advisor | **Partial** | [Star Monitoring](https://info.sky.money/star-monitoring): ecosystem-wide ASC only | An "ASC monitor based on new Atlas language" was listed as work in progress from October 2025 to June 2026, then dropped ([t/27388/1](https://forum.skyeco.com/t/27388/1), [t/27738/1](https://forum.skyeco.com/t/27738/1)). No violation report has ever been posted |
+| ASC failure detection, each violation reported within 24 hours | A.3.3.2.2.2.1 | Core Council Risk Advisor | **Missing** | none | BA Labs' old Star Monitoring page, which measured ecosystem-wide ASC ([t/26631/15](https://forum.skyeco.com/t/26631/15)), now redirects to its RRC page, which shows no ASC. Neither info.skyeco.com nor financial.skyeco.com has an ASC page. An "ASC monitor based on new Atlas language" was listed as work in progress from October 2025 to June 2026, then dropped ([t/27388/1](https://forum.skyeco.com/t/27388/1), [t/27738/1](https://forum.skyeco.com/t/27738/1)). No violation report has ever been posted |
 | Shadow penalty calculation for Risk Capital breaches | A.3.2.2.7.2.1.1.7 | Core GovOps | **Missing** | none | Its inputs are public on [Required Risk Capital](https://financial.skyeco.com/primes/required-risk-capital), but no penalty figure has ever been published |
 | Temporary CRR dashboard | A.3.2.2.1.4 | Core Council Risk Advisor | **Private** | none public | In use, but a delegate reviewer could not read it ([t/28389/2](https://forum.skyeco.com/t/28389/2)). The CRR Phase-In Plan would replace it ([t/28578/1](https://forum.skyeco.com/t/28578/1)) |
 | Keeper continuity and funding | A.3.7.1.4 | None | **Missing** | none | The only keeper monitor found is TechOps' 2023 Grafana latency board ([t/20203](https://forum.skyeco.com/t/20203)). Chainlink's upkeep has been idle since about August (on-chain) |
@@ -43,12 +43,12 @@ Missing from the forum and dashboards does not prove a tool doesn't exist: priva
 | Tool | Atlas | Owner named | Status | Covered by | Evidence |
 |---|---|---|---|---|---|
 | On-chain risk-capital (OVRC) monitoring system, the "interim penalty ledger" | A.2.2.10.1.1.3.2.1.3.1 | None; Core GovOps finalizes penalties from it (A.2.2.10.1.1.3.2.1.3.3) | **Partial** | [Required Risk Capital](https://financial.skyeco.com/primes/required-risk-capital) and [Risk Capital Coverage](https://financial.skyeco.com/risk/capital-coverage): tracking only | Each Prime's Total Risk Capital, RRC and Encumbrance Ratio are tracked daily against a 90% line. No penalty accrual, ledger or alert |
-| Sky Core RRC dashboard | A.2.2.10.1.1.3.2.1.1 | Sky Core | **Found** | [RRC dashboard](https://info.skyeco.com/required-risk-capital) | Named in the Atlas |
+| Sky Core RRC dashboard | A.2.2.10.1.1.3.2.1.1 | Sky Core | **Found** | [RRC dashboard](https://info.skyeco.com/required-risk-capital) | Named in the Atlas. Shows each Prime's exposure, RRC, Total Risk Capital and Encumbrance Ratio, with per-asset Financial RRC on each Prime's page |
 | Prime TRC management systems, with near real-time comparison against RRC | A.2.2.10.1.1.3.2.1.2.2 | Each Prime | **Missing** | none public | Only the Sky-side RRC figures are public ([t/27750/1](https://forum.skyeco.com/t/27750/1)) |
 | Instance operational conformance monitoring | A.2.2.10.1.1.3.2.1.5 | Primes or their Operational Executor | **Missing** | none | The on-chain side is public on [Rate Limits](https://financial.skyeco.com/primes/rate-limits), but nothing compares it against each Prime's Atlas configuration. A "Sentinel" verify dashboard was announced in November 2025, with no follow-up ([t/27473/1](https://forum.skyeco.com/t/27473/1)) |
 | Morpho vault Sentinel: if automated, it must revoke pending actions itself | A.2.2.10.1.1.1.3.1 | Operational Executor | **Found** | Human multisigs, for example Soter Labs' 2-of-3 for Osero ([t/28253/1](https://forum.skyeco.com/t/28253/1)) | The automation clause applies only to an automated Sentinel, and none is in use |
 | Settlement Stage 1 automated P&L | A.2.4.1.2.2.1.3.2 | Core Council | **Found** | Superseded by the Stage 2 tooling | MSC #1 was a spreadsheet ([t/27173/1](https://forum.skyeco.com/t/27173/1)) |
-| Settlement Stage 2 automated tooling | A.2.4.1.2.2.2.3.1 | Core Council | **Found** | [settlement-cycle repo](https://github.com/soterlabs/settlement-cycle) and [settle.soterlabs.com](https://settle.soterlabs.com/) | Soter Labs, with BA Labs and Stablewatch ([t/28037/1](https://forum.skyeco.com/t/28037/1)). Two demand-side primitives are not yet included |
+| Settlement Stage 2 automated tooling | A.2.4.1.2.2.2.3.1 | Core Council | **Found** | [settle.soterlabs.com](https://settle.soterlabs.com/prime-agent-revenues) and the [settlement-cycle repo](https://github.com/soterlabs/settlement-cycle) | Soter Labs, with BA Labs and Stablewatch ([t/28037/1](https://forum.skyeco.com/t/28037/1)). The site publishes per-Prime settlement revenue for January to October 2026 and daily revenue per allocation. Two demand-side primitives are not yet included |
 | Settlement Stage 3 tooling update for on-chain Base Rate accrual | A.2.4.1.2.2.3.3.2 | Core Council | **Missing** | none | Settlement posts still use the full-PnL method ([t/28038/1](https://forum.skyeco.com/t/28038/1)) |
 
 ## Governance and Agent Scopes
@@ -70,4 +70,4 @@ Missing from the forum and dashboards does not prove a tool doesn't exist: priva
 
 - **The Atlas sweep** ran 26 searches across A.0 to A.6. The Agent Artifacts (A.6) got a lighter pass and may hold more Prime-level monitors.
 - **The forum search** ran over 200 queries across four batches. The raw notes are in the session scratchpad and are not committed.
-- **Dashboards:** BA Labs' financial.skyeco.com was rendered page by page. The older info.sky.money pages did not render. Soter's site and GitHub could not be fetched from here, so those links are taken from the forum.
+- **Dashboards:** BA Labs' financial.skyeco.com and info.skyeco.com (formerly info.sky.money), and Soter's settle.soterlabs.com, were rendered page by page. Several info.skyeco.com pages (collateral, parameters and others) load data from a host blocked here and did not render. The settlement-cycle GitHub repo could not be opened from this session; its link is from the forum.
