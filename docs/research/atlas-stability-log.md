@@ -48,10 +48,10 @@ These might present an opportunity to develop and maintain the missing monitorin
 
 | Finding | Atlas | Entry |
 |---|---|---|
-| The SKY Backstop "will automatically generate and sell SKY", but debt auctions are disabled on-chain and wired to MKR; "temporarily limitless" since at least 2024; no one assesses it; the post-backstop clause distributes 24 billion SKY, about the original supply | A.3.6, A.3.6.1, A.3.6.1.1, A.3.7.1.6.2 | [SKY Backstop](#sky-backstop-automatic-on-paper-switched-off-on-chain-temporarily-limitless-since-at-least-2024) |
+| The SKY Backstop "will automatically generate and sell SKY", but debt auctions are disabled on-chain and wired to MKR; "temporarily limitless" since at least 2024; the post-backstop clause distributes 24 billion SKY, about the original supply | A.3.6, A.3.6.1, A.3.6.1.1, A.3.7.1.6.2 | [SKY Backstop](#sky-backstop-automatic-on-paper-switched-off-on-chain-temporarily-limitless-since-at-least-2024) |
 | Keepers "must … maintain sufficient funding", but of the named providers Gelato and Keep3r are deactivated and Chainlink's upkeep last ran around 2026-08-06; the jobs still run, and all three checked are called by one address the atlas doesn't name | A.3.7.1.4, A.3.7.1.4.1 | [Keepers](#keepers-still-running-but-on-one-unnamed-address-while-the-named-providers-have-dropped-away) |
-| The Peg Defense Event watches LayerZero DEXes (by bridge-escrow balance, a proxy for where USDS trades, the LayerZero bridge carries under 1% of bridged USDS, sUSDS and DAI combined), its alert tool is not recorded as built, its penalties are deferred, and a bridge exploit could oblige Primes to buy unbacked USDS; at 6.25% of the ASC requirement every 6 hours, cumulative purchases equal the whole requirement in 4 days, and no maximum spend is stated | A.3.3.2.4.1, A.3.3.2.4.1.1, A.3.3.2.4.2, A.3.3.2.4.3 | [Peg Defense Event](#peg-defense-event-defined-over-layerzero-dexes-under-1-of-bridged-usds-susds-and-dai-no-public-alert-tool-penalties-deferred) |
-| Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition, and even the shadow calculation is conditional; exactly 103% is in neither breach band; extraordinary remedies go to an Executive Vote and the next document resolves every escalated matter by a Governance Poll. Pending PR #403 points Phase-In breaches at these penalties, which the waiver still covers | A.3.2.2.7.2.1.1.2, A.3.2.2.7.2.1.1.7, A.3.2.2.7.2.3 | [Risk Capital penalties](#risk-capital-penalties-are-switched-off-with-no-end-condition) |
+| The Peg Defense Event watches LayerZero DEXes (by bridge-escrow balance, a proxy for where USDS trades, the LayerZero bridge carries under 1% of bridged USDS, sUSDS and DAI combined), its penalties are deferred, and a bridge exploit could oblige Primes to buy unbacked USDS; at 6.25% of the ASC requirement every 6 hours, cumulative purchases equal the whole requirement in 4 days, and no maximum spend is stated | A.3.3.2.4.1, A.3.3.2.4.1.1, A.3.3.2.4.2, A.3.3.2.4.3 | [Peg Defense Event](#peg-defense-event-defined-over-layerzero-dexes-under-1-of-bridged-usds-susds-and-dai-no-public-alert-tool-penalties-deferred) |
+| Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition; exactly 103% is in neither breach band; extraordinary remedies go to an Executive Vote and the next document resolves every escalated matter by a Governance Poll. Pending PR #403 points Phase-In breaches at these penalties, which the waiver still covers | A.3.2.2.7.2.1.1.2, A.3.2.2.7.2.1.1.7, A.3.2.2.7.2.3 | [Risk Capital penalties](#risk-capital-penalties-are-switched-off-with-no-end-condition) |
 
 ### Priority 2: the rules conflict or leave a decision open
 
@@ -138,7 +138,7 @@ The rest of the Article (A.3.6) has the same shape: each section says what must 
   - A.3.6.1 traces to MIP101 §5.11.1 (2023-03-27), and was present at Atlas v2 genesis (2024-09-02).
   - "Temporarily limitless" was present at genesis too (history of A.3.6.1.1), so it has been temporary for at least 27 months.
   - Neither has been edited since.
-- **Nobody is named.** A.3.6.1 and A.3.6.2 say the rate and maximum "must be continuously assessed" in the passive voice. No role is assigned (not the Core Council Risk Advisor, not Core GovOps, not a Facilitator), and there is no cadence and no output.
+- **No assessor.** The rate and maximum "must be continuously assessed" (A.3.6.1, A.3.6.2), with no role named; this and the missing halt mechanism (A.3.6.4) are in the [monitoring tools table](https://app.notion.com/p/Tools-and-monitors-the-Atlas-requires-and-what-covers-them-431d79b5de388116ad82e8314802bdcb).
 
 ### What we found
 
@@ -160,9 +160,6 @@ Not visibly, and there is little to assess, because the mechanism is switched of
   - There is no automatic path.
   - A recapitalization today would need an Executive Vote to deploy or re-wire a SKY-minting auction and set its size. That is the very situation "the preparation time required for an Executive Vote" is used elsewhere to justify emergency multisigs for (e.g. A.4.2.2.1.4).
 - **"Temporarily limitless" is true only in a trivial sense.** There is no cap because there is no running mechanism, so the limit is whatever governance votes for in the moment.
-- **No assessment found.**
-  - No public document, forum post or code found assesses a SKY backstop emission rate or maximum. A GitHub code search for "SKY Backstop" finds only copies of the atlas.
-  - The atlas records no assessor and no result.
 
 #### The 24 billion SKY airdrop
 
@@ -230,7 +227,7 @@ TechOps Services · A.3.7.1.4.2 ([link](/atlas?id=cc7914f8-61bd-4cc6-933c-715cef
 
 - **No addresses.**
   - The atlas never names the dss-cron Sequencer contract, the jobs it runs, the Chainlink upkeep or the payment contracts (A.3.7.1.4, A.3.7.1.4.1, A.3.7.1.4.2).
-  - Nobody is assigned to check that keepers "operate continuously and reliably" or are funded (A.3.7.1.4).
+  - Nobody is assigned to check that keepers "operate continuously and reliably" or are funded (A.3.7.1.4); see the [monitoring tools table](https://app.notion.com/p/Tools-and-monitors-the-Atlas-requires-and-what-covers-them-431d79b5de388116ad82e8314802bdcb).
   - TechOps has no payment stream listed.
 
 ### What we found
@@ -318,7 +315,7 @@ Peg Defense Obligations · A.3.3.2.4.2 ([link](/atlas?id=816e01d2-76a7-45ea-a770
   - That is before any LayerZero bridge existed: the Solana SkyLink Bridge was deployed in November 2025 (A.4.2.2.2.2), the Avalanche one in April 2026 (A.4.2.2.3.2).
   - So, by the atlas's own deployment dates, no SkyLink LayerZero bridge existed when the definition was written.
 - **Penalties for not defending the peg** are a placeholder, "a future iteration" (A.3.3.2.4.3).
-- **The alert tool** that computes the average is "will develop" (A.3.3.2.4.1.1), with no date and no published status. It is the same pattern as the ASC tool below.
+- **The alert tool** that computes the average is "will develop" (A.3.3.2.4.1.1) and is not built; see the [monitoring tools table](https://app.notion.com/p/Tools-and-monitors-the-Atlas-requires-and-what-covers-them-431d79b5de388116ad82e8314802bdcb).
 - **Keel's exemption is silent on peg defense.** Keel's exemption from the Minimum ASC requirement (A.3.3.2.2.3) does not say whether its peg-defense duty, which is a share of that requirement, is zero as well. The exemption names the minimum-ASC requirement only.
 
 ### What we found
@@ -371,31 +368,11 @@ These are bridge-escrow balances. They are a proxy for where bridged USDS can tr
   - The atlas has no carve-out for a bridge exploit, and nothing says a frozen bridge's tokens stop counting.
   - Exposure is bounded by the 5M/day net rate limit (A.4.2.2.2.3.2.1, A.4.2.2.2.3.2.2) and the 2/2 validator quorum (A.4.2.2.2.3.3.1.2).
 - **Native-bridge failure (the larger risk by value).** A failure on Arbitrum, where ~427M sUSDS sits, could depeg USDS there and trigger nothing, because those DEXes are outside the definition (A.3.3.2.4.1).
-- **In practice the trigger has no teeth either way.** Penalties are unwritten (A.3.3.2.4.3) and the alert tool's status is unknown (A.3.3.2.4.1.1).
+- **In practice the trigger has no teeth either way.** Penalties are unwritten (A.3.3.2.4.3) and the alert tool is not built (A.3.3.2.4.1.1).
 
-#### Where is the alert tool?
+#### Who watches for the event?
 
-Peg Defense Event Alert Tool · A.3.3.2.4.1.1 ([link](/atlas?id=f2c381b3-96db-4f04-9817-6b69cdca8622)) :
-
-> The Core Council Risk Advisor, in consultation with Core GovOps, will develop a tool that calculates the average price of USDS on DEXes that are connected via LayerZero in real time. This tool must be made available to all Prime Agents and functionality must be developed that notifies Sky and Prime Agents in real time when a Peg Defense Event has been triggered.
-
-- **Who.** The Core Council Risk Advisor is BA Labs (A.1.8.1.1.2). The clause named BA Labs directly until 2025-10-23, when the name was swapped for the role. The duty itself never changed.
-- **How old.** It predates the git history (before 2025-05-28) and was edited four times in 2025 (history of A.3.3.2.4.1.1):
-
-  | Date | Change |
-  |---|---|
-  | 2025-08-15 | "Star Agents" → "Prime Agents" |
-  | 2025-09-19 | "Stability Facilitators" → "Core GovOps" |
-  | 2025-10-02 | "the" dropped |
-  | 2025-10-23 | "BA Labs" → "The Core Council Risk Advisor" |
-
-  - Every edit was a rename. None set a date, said whether the tool exists, or revisited "connected via LayerZero".
-- **Unlike the ASC tool, this one is meant to be shared.** It "must be made available to all Prime Agents" and must notify "Sky and Prime Agents" (A.3.3.2.4.1.1). But no location is given: no URL, no Active Data entry, no named operator for the notifications.
-- **Nothing public found.**
-  - The atlas has no document recording the tool as built.
-  - A GitHub code search for "Peg Defense Event" finds only the atlas itself, Sky's archived design notes (`sky-ecosystem/laniakea-docs`, under `inactive/`, which repeat the LayerZero-DEX definition) and third-party copies.
-  - A web search found no tool or dashboard of that name.
-  - The Sky forum has no post about an alert tool. The Atlas edit text says "each Prime Agent must monitor and maintain sufficient capacity during a Peg Defense Event" ([forum](https://forum.skyeco.com/t/28028/1), A.3.3.2.4.2), so monitoring is each Prime's own duty. No Peg Defense Event declaration appears on the forum either, and BA Labs' monthly reviews for August to November 2026 do not mention one.
+- **Not a shared tool.** The alert tool the Core Council Risk Advisor "will develop" (A.3.3.2.4.1.1) is not built; details are in the [monitoring tools table](https://app.notion.com/p/Tools-and-monitors-the-Atlas-requires-and-what-covers-them-431d79b5de388116ad82e8314802bdcb).
 - **The July 2026 edit went around it.** Poll "Atlas edit weekly cycle proposal" (2026-07-06), merged as atlas PR #273, rewrote the obligation text (A.3.3.2.4.2) to add the six-hour periods and "Each Prime Agent is responsible for monitoring its Actively Stabilizing Collateral requirement and maintaining sufficient capacity". It did not touch the definition, the alert tool or the penalties. So Primes must monitor their own capacity, while the shared event alert remains "will develop" (A.3.3.2.4.1.1).
 - **A real stress test has already happened.**
   - Press reports (web search snippets; the articles themselves could not be fetched from this environment) describe more than $2 billion of USDS converted through the PSM around 2026-11-19, with the peg held at the PSM.
@@ -445,7 +422,6 @@ The definition looks written for a planned world where every SkyLink bridge woul
 
 - [ ] Measure USDS DEX liquidity per chain (Ethereum, Solana, Base, Arbitrum, Optimism, Unichain) to show which venues the definition actually watches.
 - [ ] Check whether the native rollup bridges have freezer or rate-limit arrangements anywhere in the atlas.
-- [ ] Ask BA Labs (forum) whether the Peg Defense alert tool exists and which venues it averages. The forum shows no Peg Defense Event declared during the November 2026 outflows.
 - [ ] Pull USDS DEX prices for 2026-11-18 to 2026-11-22 from an archive source to see whether a Peg Defense Event occurred.
 
 ---
@@ -462,7 +438,7 @@ The definition looks written for a planned world where every SkyLink bridge woul
 
 - **No end condition.** It lasts "while the Risk Framework undergoes refinement" (A.3.2.2.7.2.1.1.7) — no date, no owner, no test for when refinement is done. A framework is always being refined, so as written it never ends on its own.
 - **Age.** In the atlas since 2025-06-07, last edited 2025-11-07 (history of A.3.2.2.7.2.1.1.7): "short-term" has lasted about 18 months.
-- **Even the shadow calculation is conditional.** Core GovOps calculates penalties only "once the infrastructure is in place to do so" (A.3.2.2.7.2.1.1.7), and nothing says whether it is. No published penalty ledger was found; the October 2026 settlement (MSC #14, Soter workbook — not atlas) has no penalty line.
+- **Even the shadow calculation is conditional.** Core GovOps calculates penalties only "once the infrastructure is in place to do so" (A.3.2.2.7.2.1.1.7), and that infrastructure is not built; see the [monitoring tools table](https://app.notion.com/p/Tools-and-monitors-the-Atlas-requires-and-what-covers-them-431d79b5de388116ad82e8314802bdcb).
 - **What is suspended is fully built.** Breach severity, length, separate Low and High Severity penalty schedules, and collection from the Prime's SubProxy by Sky Governance are all specified (A.3.2.2.7.2.1.1.2 to A.3.2.2.7.2.1.1.6).
 
 Two defects in that "fully built" machinery are independent of the waiver. They matter on the day the waiver ends.
@@ -522,7 +498,6 @@ replace the open-ended clause with
 
 ### Open follow-ups
 
-- [ ] Find out whether Core GovOps has the infrastructure in place and publishes shadow penalties anywhere (forum MSC posts).
 - [ ] Check whether any Prime has run above the 90% Encumbrance Ratio.
 
 ---
