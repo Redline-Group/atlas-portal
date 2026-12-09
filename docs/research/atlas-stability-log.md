@@ -34,7 +34,7 @@ This doc has two sections. The first, "Patterns across the Scope", shows general
    - the buffer that is supposed to be USDS is called a subset of a category defined as non-USDS (A.3.3.2.3.1, A.3.3.1.1);
    - vault parameters cite a document number that does not exist (A.3.7.1.1.1).
 
-The board tracks the same patterns elsewhere in the atlas. #879 asks whether the Monthly Settlement Cycle automation tooling was ever delivered, and #784 flags the MKR to SKY Delayed Upgrade Penalty for having no ceiling, sunset or review trigger.
+The board tracks the same patterns elsewhere in the atlas. #879 asks whether the Monthly Settlement Cycle automation tooling was ever delivered. The Stage 2 tooling exists: Soter Labs' open-source [settlement-cycle repo](https://github.com/soterlabs/settlement-cycle) and the settle.soterlabs.com dashboard ([forum](https://forum.skyeco.com/t/28037/1), A.2.4.1.2.2.2.3.1). Two demand-side primitives, Core Governance Rewards and the Chronicle Points accord, are not yet in the repo, and no post shows the Stage 3 update for on-chain Base Rate accrual (A.2.4.1.2.2.3.3.2). #784 flags the MKR to SKY Delayed Upgrade Penalty for having no ceiling, sunset or review trigger.
 
 ---
 
@@ -90,7 +90,7 @@ These findings, or parts of findings, are covered by an open PR or issue, so the
 
 | Finding (part) | Atlas | Addressed by | Comment |
 |---|---|---|---|
-| Temporary CRR dashboard: an off-atlas page replaces Atlas capital requirements, with no version | A.3.2.2.1.4 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) replaces it with the CRR Phase-In Plan, written into the atlas. The provision came from public #369 and [private #1075](https://github.com/soterlabs/next-gen-atlas-private/issues/1075) | none needed |
+| Temporary CRR dashboard: an off-atlas page replaces Atlas capital requirements, with no version; the dashboard is in use but private: a delegate reviewer could not read it and the Atlas records no URL or values ([forum](https://forum.skyeco.com/t/28389/2)) | A.3.2.2.1.4 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) replaces it with the CRR Phase-In Plan, written into the atlas. The provision came from public #369 and [private #1075](https://github.com/soterlabs/next-gen-atlas-private/issues/1075) | none needed |
 | Risk Capital penalties: the 90% Encumbrance Ratio is an expectation with no consequence | A.3.2.2.7.2.1.1.7 | [private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883) and [private #893](https://github.com/soterlabs/next-gen-atlas-private/pull/893) (open, competing) add automatic Operating Restrictions above 90% and Fortification Foundation action above 100% | 1 |
 | Risk Capital formulas: loss given default cannot be positive; idle USDC is both 25% and 0% | A.3.2.2.1.1.1.1.1.2, A.3.2.2.1.1.1.3.1, A.3.2.2.1.1.1.6.1 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) removes all three documents | none |
 | "Near term" / Ethena: the Ethena short-term/long-term clause | A.3.2.2.1.2.4.3 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) removes it and its pointer | none |
@@ -390,6 +390,7 @@ Peg Defense Event Alert Tool · A.3.3.2.4.1.1 ([link](/atlas?id=f2c381b3-96db-4f
   - The atlas has no document recording the tool as built.
   - A GitHub code search for "Peg Defense Event" finds only the atlas itself, Sky's archived design notes (`sky-ecosystem/laniakea-docs`, under `inactive/`, which repeat the LayerZero-DEX definition) and third-party copies.
   - A web search found no tool or dashboard of that name.
+  - The Sky forum has no post about an alert tool. The Atlas edit text says "each Prime Agent must monitor and maintain sufficient capacity during a Peg Defense Event" ([forum](https://forum.skyeco.com/t/28028/1), A.3.3.2.4.2), so monitoring is each Prime's own duty. No Peg Defense Event declaration appears on the forum either, and BA Labs' monthly reviews for August to November 2026 do not mention one.
 - **The July 2026 edit went around it.** Poll "Atlas edit weekly cycle proposal" (2026-07-06), merged as atlas PR #273, rewrote the obligation text (A.3.3.2.4.2) to add the six-hour periods and "Each Prime Agent is responsible for monitoring its Actively Stabilizing Collateral requirement and maintaining sufficient capacity". It did not touch the definition, the alert tool or the penalties. So Primes must monitor their own capacity, while the shared event alert remains "will develop" (A.3.3.2.4.1.1).
 - **A real stress test has already happened.**
   - Press reports (web search snippets; the articles themselves could not be fetched from this environment) describe more than $2 billion of USDS converted through the PSM around 2026-11-19, with the peg held at the PSM.
@@ -439,7 +440,7 @@ The definition looks written for a planned world where every SkyLink bridge woul
 
 - [ ] Measure USDS DEX liquidity per chain (Ethereum, Solana, Base, Arbitrum, Optimism, Unichain) to show which venues the definition actually watches.
 - [ ] Check whether the native rollup bridges have freezer or rate-limit arrangements anywhere in the atlas.
-- [ ] Ask BA Labs (forum) whether the Peg Defense alert tool exists, which venues it averages, and whether it fired during the November 2026 outflows.
+- [ ] Ask BA Labs (forum) whether the Peg Defense alert tool exists and which venues it averages. The forum shows no Peg Defense Event declared during the November 2026 outflows.
 - [ ] Pull USDS DEX prices for 2026-11-18 to 2026-11-22 from an archive source to see whether a Peg Defense Event occurred.
 
 ---
@@ -591,7 +592,7 @@ The capital methodology that consumes the rating defines four bands (reference i
 
 These formulas are the atlas's definition of how much capital a Prime needs (A.3.2.2.1). Two things soften their effect today:
 - penalties for falling short are waived (A.3.2.2.7.2.1.1.7);
-- a temporary dashboard can replace the atlas figures for listed instances (A.3.2.2.1.4).
+- a temporary dashboard, which a delegate reviewer could not read, can replace the atlas figures for listed instances (A.3.2.2.1.4).
 
 Neither removes the text. If either ends, the formulas apply as written, including rating bands that can never be reached (A.3.2.2.1.2.2.1).
 
@@ -1024,6 +1025,8 @@ Reporting Of Failures To Satisfy Actively Stabilizing Collateral Requirement · 
 - **Has it been built? Unknown, and not checkable from outside.**
   - The duty is to "develop" the tool (A.3.3.2.2.2.1). It has no deadline and no clause saying it must run.
   - All five recipients are insiders, and nothing is published.
+  - The forum has BA Labs listing an "Actively Stabilizing Collateral monitor based on new Atlas language" as work in progress in its monthly reviews from October 2025 ([forum](https://forum.skyeco.com/t/27388/1)) to June 2026 ([forum](https://forum.skyeco.com/t/27738/1) carries the same line). The July to November 2026 reviews drop it.
+  - BA Labs' public Star Monitoring page measures ASC for the whole ecosystem, not per Prime Agent ([forum](https://forum.skyeco.com/t/26631/15)). No violation report has been posted on the forum.
   - Searched: Soter's settlement-cycle code and MSC workbooks (no stabilizing-collateral check), the msc-dashboard, the Sky forum MSC posts and this repo. Nothing found.
 - **The intent to run it is clear from the text.** A "24 hours" reporting window (A.3.3.2.2.2.1) only makes sense for a tool that is running. Reading "develop" as "develop and operate" is reasonable, but the atlas should say so.
 - **Age.** A.3.3.2.2.2.1 was added 2025-10-31, about 13 months ago, the same day as the Keel exemption below.
@@ -1083,7 +1086,7 @@ Arguments that it is:
 
 ### Open follow-ups
 
-- [ ] Ask the Core Council Risk Advisor (forum) whether the ASC tool exists and has ever reported a violation.
+- [ ] Ask the Core Council Risk Advisor (forum) whether the ASC monitor listed as work in progress until June 2026 was delivered, and whether it has ever reported a violation.
 - [ ] Find where, if anywhere, the ASC incentive appears in MSC settlement (Soter workbooks or the Executive Vote payment lines).
 - [ ] Check Keel's Solana ALM holdings to see whether ASC-eligible assets are already held there.
 
