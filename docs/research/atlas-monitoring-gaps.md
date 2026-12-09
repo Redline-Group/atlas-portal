@@ -16,8 +16,8 @@ Missing from the forum and dashboards does not prove a tool doesn't exist: priva
 |---|---:|
 | Found | 6 |
 | Private | 2 |
-| Partial | 4 |
-| Missing | 13 |
+| Partial | 3 |
+| Missing | 14 |
 | **Total** | **25** |
 
 ## Stability Scope
@@ -55,7 +55,7 @@ Missing from the forum and dashboards does not prove a tool doesn't exist: priva
 
 | Tool | Atlas | Owner named | Status | Covered by | Evidence |
 |---|---|---|---|---|---|
-| Public dashboard for an Interim Deployment | A.1.10.2.3.2.2.2.1.6 | The Prime, waived if the Risk Advisor's dashboard covers it | **Partial** | [info.skyeco.com](https://info.skyeco.com/) (the waiver route) | Whether each Interim Deployment is shown there was not checked ([t/27404/2](https://forum.skyeco.com/t/27404/2)) |
+| Public dashboard for an Interim Deployment | A.1.10.2.3.2.2.2.1.6 | The Prime, waived if the Risk Advisor's dashboard covers it | **Missing** | none | Four Instances are Interim Deployments: Spark's Uniswap v4 OUSD/USDS pool and two USDC/OUSD bridge Instances (A.6.1.1.1.2.6.1.3.1.6.5, A.6.1.1.1.2.6.1.3.1.10.1, A.6.1.1.1.2.6.1.3.1.10.2), and Grove's Tokenized Treasury BUIDL Instance (A.6.1.1.2.2.6.1.3.1.14.2). The [RRC dashboard](https://info.skyeco.com/required-risk-capital) shows none of them, so the waiver does not apply, and no Prime-run dashboard was found ([t/27404/2](https://forum.skyeco.com/t/27404/2)) |
 | Obex dashboard of allocations, projects, utilization, default rates and yields | A.6.1.1.5.3.2.5 | Obex | **Partial** | [Primes](https://financial.skyeco.com/primes): debt, collateral and capital only | No Obex-run dashboard was found |
 | Spark Savings Diamond PAU monitoring | A.6.1.1.1.3.5.4.1.1.6.5 | Phoenix Labs | **Private** | none public | Live in Phoenix Labs' internal systems ([t/28283/1](https://forum.skyeco.com/t/28283/1)) |
 | stUSDS dashboard | A.4.4.1.3.8.5.2.1 | None named | **Found** | [stusds.herddefi.com](https://stusds.herddefi.com) | Named in the Atlas |
@@ -70,4 +70,4 @@ Missing from the forum and dashboards does not prove a tool doesn't exist: priva
 
 - **The Atlas sweep** ran 26 searches across A.0 to A.6. The Agent Artifacts (A.6) got a lighter pass and may hold more Prime-level monitors.
 - **The forum search** ran over 200 queries across four batches. The raw notes are in the session scratchpad and are not committed.
-- **Dashboards:** BA Labs' financial.skyeco.com and info.skyeco.com (formerly info.sky.money), and Soter's settle.soterlabs.com, were rendered page by page. Several info.skyeco.com pages (collateral, parameters and others) load data from a host blocked here and did not render. The settlement-cycle GitHub repo could not be opened from this session; its link is from the forum.
+- **Dashboards:** BA Labs' financial.skyeco.com and info.skyeco.com (formerly info.sky.money), and Soter's settle.soterlabs.com, were rendered page by page. Every info.skyeco.com page in its menu rendered; none shows ASC or the Interim Deployments. The settlement-cycle GitHub repo could not be opened from this session; its link is from the forum.
