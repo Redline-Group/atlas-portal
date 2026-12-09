@@ -1,6 +1,6 @@
 # Monitoring tools: who has the strongest claim to build and run them
 
-Three briefs, one for each team with the strongest claim to a tool the Atlas calls for and that we could not find (each brief quotes its documents) (see [atlas-monitoring-gaps.md](atlas-monitoring-gaps.md)). Atlas text is as of commit `3258eea`. On-chain figures are from Ethereum mainnet, read 2–9 December 2026. Costs are our rough estimates, not quotes.
+Three briefs, one for each team with the strongest claim to a tool the Atlas calls for and that we could not find (each brief quotes its documents) (see [atlas-monitoring-gaps.md](atlas-monitoring-gaps.md)). Atlas text is as of commit `3258eea`. On-chain figures are from Ethereum mainnet, read 2–9 December 2026.
 
 | | Team | Tool | Why them |
 |---|---|---|---|
@@ -30,11 +30,12 @@ The Atlas assigns no one to check this (A.3.7.1.4) and lists no keeper, job or u
 - Chainlink's upkeep has been idle since about 6 August, and its payment stream ended on 23 May.
 - If that one operator stops, nothing named in the Atlas would notice.
 
-**3. Cost** (estimate):
-- **Reads:** sequencer state, each job's last `work`, upkeep balances and payment streams, every few minutes. That is a few thousand RPC calls a day, which fits a free or low-cost RPC plan.
-- **Hosting:** one small always-on worker, about $5 to $20 a month. This repo already runs one on Railway.
-- **Alerts:** Discord or Telegram. PagerDuty is optional.
-- **Build:** about 1 to 2 engineer-weeks, then a few hours a month.
+**3. Infrastructure needed:**
+- Ethereum RPC access (read-only calls and event logs)
+- an always-on scheduled worker
+- a small database for each job's run history
+- alerting channels (Discord or Telegram, optionally a paging service)
+- a public status page
 
 **4. Also relevant:**
 - **What already exists.** This repo already reads chain state (`src/server/onchain/`) and runs scheduled worker steps.
@@ -75,13 +76,18 @@ Soter Labs is Core GovOps (A.6.1.2.3.2), and Primes submit their TRC Reports to 
 - **Penalties are waived for now** (A.3.2.2.7.2.1.1.7). Without the ledger, a Prime whose capital falls below its requirement goes unseen until its next TRC Report, or until a loss.
 - **#883 would add automatic triggers.** If private PR #883 merges, Operating Restrictions apply automatically above a 90% Encumbrance Ratio (proposed A.3.2.2.7.2.1.1.8). Something has to see that crossing.
 
-**3. Cost** (estimate):
-- **What it needs:** each Prime's on-chain capital across chains, priced and compared against the RRC dashboard's figures, with shortfalls logged per second (A.2.2.10.1.1.3.2.1.3.1).
-- **What Soter already has:** its open-source settlement-cycle code already reads Prime positions every month. The new work is running it continuously and adding the ledger.
-- **Build:** about 3 to 6 engineer-weeks.
-- **Running cost:** tens to low hundreds of dollars a month, mostly RPC across several chains.
+**3. Infrastructure needed:**
+- RPC access on every chain where Primes hold capital, including event logs
+- price feeds for the assets counted as capital
+- an always-on worker
+- a database for the shortfall ledger, kept as an append-only history
+- a feed of RRC figures from the RRC dashboard
+- intake for the Primes' off-chain TRC Reports
+- a public ledger page or API
+- alerting channels
 
 **4. Also relevant:**
+- **Soter has a head start.** Its open-source settlement-cycle code already reads Prime positions every month.
 - **What already exists.** The requirement side is live: the RRC dashboard (A.2.2.10.1.1.3.2.1.1). BA Labs also runs a Risk Capital Coverage page that flags positions over their cap, and quotes Encumbrance Ratios in its monthly posts. Neither is a penalty ledger.
 - **What's missing.** No OVRC, ledger or shadow penalty figure has ever been posted.
 - **A possible overlap.** A "Sentinel" verify dashboard was announced in November 2025, with no follow-up. Worth asking about first.
@@ -116,13 +122,17 @@ Operational Executors are "tasked with implementing and verifying" Prime strateg
 - **Worst case:** a rate limit, role or allocation drifts from its Instance Configuration Document unseen. The Prime's capital requirement is then wrong (A.2.2.10.1.1.3.2.1.5), and any loss from it can fall on Ozone's Operational Collateral (A.0.1.1.45).
 - **Ozone's exposure will grow.** The Atlas plans to make Operational Executors "insurers" of their Primes, whose collateral Core GovOps can seize (A.3.2.2.7.2.2.1).
 
-**3. Cost** (estimate):
-- **What it does:** compare on-chain configuration (rate limits, roles, PAU contracts, Morpho pending actions) against each Prime's Atlas configuration. Alert on drift, and auto-revoke where a Sentinel is automated (A.2.2.10.1.1.1.3.1).
-- **What already exists:** this repo already parses the Atlas into structured data, and it keeps a PAU registry with live snapshots (`src/server/pau/`).
-- **Build:** about 2 to 4 engineer-weeks.
-- **Running cost:** low. One worker plus RPC on the chains Ozone's Primes use.
+**3. Infrastructure needed:**
+- RPC access on every chain Ozone's Primes use, including event logs
+- a parsed copy of each Prime's Atlas configuration (this repo already builds one)
+- an always-on worker
+- a database for snapshots and drift history
+- alerting channels
+- for an automated Sentinel: a signing key or Safe module able to revoke pending Morpho actions, kept in secure key management
+- a public status page
 
 **4. Also relevant:**
+- **This repo has a head start.** It already parses the Atlas into structured data and keeps a PAU registry with live snapshots (`src/server/pau/`).
 - **Today's Sentinels are human.** Soter runs a 2-of-3 multisig as Osero's Morpho Sentinel. No automated Sentinel or conformance monitor was found.
 - **The Atlas text isn't finished.** It says the conformance document "will be developed further in a future iteration of the Atlas" (A.2.2.10.1.1.3.2.1.5), so Ozone could help write it.
 - **Ozone already receives the ASC alerts.** ASC failure reports already go to each Prime's Operational Facilitator and Operational GovOps (A.3.3.2.2.2.1): Redline and Soter, for Ozone's Primes.
