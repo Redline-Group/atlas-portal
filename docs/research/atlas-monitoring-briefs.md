@@ -5,7 +5,7 @@ Three briefs, one for each team with the strongest claim to a tool the Atlas cal
 | | Team | Tool | Why them |
 |---|---|---|---|
 | A | Redline | Keeper liveness and funding monitor | No one is assigned. It can be built from public data, and Redline runs no keeper, so its check is independent |
-| B | Soter Labs | On-chain risk-capital (OVRC) monitor and interim penalty ledger | The Atlas already makes Core GovOps, which is Soter, the one who calculates and finalizes the penalties it feeds |
+| B | Soter Labs | Interim penalty ledger and breach alerts, on top of BA Labs' public risk-capital tracking | The Atlas already makes Core GovOps, which is Soter, the one who calculates and finalizes the penalties |
 | C | Ozone | Instance conformance monitor and automated Sentinel for Ozone's Primes | The Atlas gives this job to the Prime or its Operational Executor, and Ozone carries the Operational Collateral |
 
 ---
@@ -58,7 +58,7 @@ The Atlas assigns no one to check this (A.3.7.1.4) and lists no keeper, job or u
 
 ---
 
-## B. Soter Labs: on-chain risk-capital (OVRC) monitor and interim penalty ledger
+## B. Soter Labs: interim penalty ledger and breach alerts
 
 **1. The requirement** (A.2.2.10.1.1.3.2.1.3.1, A.2.2.10.1.1.3.2.1.3.3, A.3.2.2.7.2.1.1.7):
 - Continuous Monitoring Of On-chain Verifiable Risk Capital · A.2.2.10.1.1.3.2.1.3.1:
@@ -73,23 +73,22 @@ Soter Labs is Core GovOps (A.6.1.2.3.2), and Primes submit their TRC Reports to 
 **2. What is at stake:**
 - **Size.** Primes have drawn 4.15B USDS from their allocator vaults: Spark 2.55B, Grove 1.35B, Obex 227M and Osero 25M, at block 26,591,703.
 - **Prime capital is the first-loss layer.** Losses beyond it fall through the waterfall: the Surplus Buffer, then Genesis Capital, then the SKY Backstop (switched off on-chain), then a USDS haircut (A.3.7.1.6, A.3.7.1.6.2).
-- **Penalties are waived for now** (A.3.2.2.7.2.1.1.7). Without the ledger, a Prime whose capital falls below its requirement goes unseen until its next TRC Report, or until a loss.
+- **Penalties are waived for now** (A.3.2.2.7.2.1.1.7). BA Labs publishes each Prime's Encumbrance Ratio daily ([Required Risk Capital](https://financial.skyeco.com/primes/required-risk-capital): Grove 70.0%, Spark 39.6%), but nobody accrues the shortfall or alerts anyone. A breach would show on a chart and nowhere else.
 - **#883 would add automatic triggers.** If private PR #883 merges, Operating Restrictions apply automatically above a 90% Encumbrance Ratio (proposed A.3.2.2.7.2.1.1.8). Something has to see that crossing.
 
 **3. Infrastructure needed:**
-- RPC access on every chain where Primes hold capital, including event logs
-- price feeds for the assets counted as capital
+- read access to BA Labs' public, keyless API (`sky.data.blockanalitica.com`) for daily Total Risk Capital, RRC and Encumbrance Ratio, with RPC access on each chain for an independent check
 - an always-on worker
 - a database for the shortfall ledger, kept as an append-only history
-- a feed of RRC figures from the RRC dashboard
 - intake for the Primes' off-chain TRC Reports
 - a public ledger page or API
 - alerting channels
 
 **4. Also relevant:**
 - **Soter has a head start.** Its open-source settlement-cycle code already reads Prime positions every month.
-- **What already exists.** The requirement side is live: the RRC dashboard (A.2.2.10.1.1.3.2.1.1). BA Labs also runs a Risk Capital Coverage page that flags positions over their cap, and quotes Encumbrance Ratios in its monthly posts. Neither is a penalty ledger.
-- **What's missing.** No OVRC, ledger or shadow penalty figure has ever been posted.
+- **What already exists.** The tracking half is live. BA Labs' [Required Risk Capital](https://financial.skyeco.com/primes/required-risk-capital) page shows each Prime's Total Risk Capital, RRC and Encumbrance Ratio daily, against a 90% line. Its [Risk Capital Coverage](https://financial.skyeco.com/risk/capital-coverage) page flags exposure caps exceeded. The RRC dashboard is named in the Atlas (A.2.2.10.1.1.3.2.1.1).
+- **What's missing.** The ledger half: per-second shortfall accrual, alerts at 90% and 100%, and reconciliation against the TRC Reports, which Core GovOps finalizes (A.2.2.10.1.1.3.2.1.3.3). No penalty figure has ever been posted.
+- **A choice to make.** Either build on BA Labs' figures, which is quicker but depends on an outside publisher, or compute capital independently, which is the point of an on-chain verifiable figure (A.2.2.10.1.1.3.2.1.3.1).
 - **A possible overlap.** A "Sentinel" verify dashboard was announced in November 2025, with no follow-up. Worth asking about first.
 - **Limits.** OVRC is not the same as TRC: off-chain capital is reconciled later from the TRC Reports.
 - **Independence.** Soter co-curates Prime vaults, so publish the ledger openly.
@@ -97,6 +96,7 @@ Soter Labs is Core GovOps (A.6.1.2.3.2), and Primes submit their TRC Reports to 
 **5. Sources:**
 - Atlas: [A.2.2.10.1.1.3.2.1.3.1](/atlas?id=8048bdf0-84b7-4546-8f1a-98b62d073c84), [A.2.2.10.1.1.3.2.1.3.3](/atlas?id=36f3e675-d372-4d25-a50f-f0ba84a36273), [A.3.2.2.7.2.1.1.7](/atlas?id=829e886b-0d00-488a-bb27-27f12dae9b3b), A.6.1.2.3.2.
 - Chain: `MCD_VAT.ilks` for each `ALLOCATOR-*-A`.
+- Dashboards (BA Labs; the RRC dashboard is named in A.2.2.10.1.1.3.2.1.1): [Required Risk Capital](https://financial.skyeco.com/primes/required-risk-capital), [Risk Capital Coverage](https://financial.skyeco.com/risk/capital-coverage), [API docs](https://financial.skyeco.com/docs/api).
 - Forum:
   - [Risk Capital Coverage page](https://forum.skyeco.com/t/26631/29);
   - [November review with Encumbrance Ratios](https://forum.skyeco.com/t/28557/1);
@@ -133,6 +133,7 @@ Operational Executors are "tasked with implementing and verifying" Prime strateg
 
 **4. Also relevant:**
 - **This repo has a head start.** It already parses the Atlas into structured data and keeps a PAU registry with live snapshots (`src/server/pau/`).
+- **The on-chain side is public.** BA Labs' [Rate Limits](https://financial.skyeco.com/primes/rate-limits) page lists every Prime rate limit on every network, with headroom. The missing piece is comparing it against each Prime's Atlas configuration.
 - **Today's Sentinels are human.** Soter runs a 2-of-3 multisig as Osero's Morpho Sentinel. No automated Sentinel or conformance monitor was found.
 - **The Atlas text isn't finished.** It says the conformance document "will be developed further in a future iteration of the Atlas" (A.2.2.10.1.1.3.2.1.5), so Ozone could help write it.
 - **Ozone already receives the ASC alerts.** ASC failure reports already go to each Prime's Operational Facilitator and Operational GovOps (A.3.3.2.2.2.1): Redline and Soter, for Ozone's Primes.
