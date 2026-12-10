@@ -25,7 +25,7 @@ This doc has two sections. The first, "Patterns across the Scope", shows general
    - the buffer that is supposed to be USDS is called a subset of a category defined as non-USDS (A.3.3.2.3.1, A.3.3.1.1);
    - vault parameters cite a document number that does not exist (A.3.7.1.1.1).
 
-The board tracks the same patterns elsewhere in the atlas. #879 asks whether the Monthly Settlement Cycle automation tooling was delivered: the Stage 2 tooling exists (Soter Labs' [settlement-cycle repo](https://github.com/soterlabs/settlement-cycle), A.2.4.1.2.2.2.3.1), but no post shows the Stage 3 update (A.2.4.1.2.2.3.3.2). #784 flags the MKR to SKY Delayed Upgrade Penalty for having no ceiling, sunset or review trigger.
+The [board](https://app.notion.com/p/2f5d79b5de3880b2bfd7d8b31a211ba1?v=2f5d79b5de388069a543000ce2b87c66) tracks the same patterns elsewhere in the atlas. #879 asks whether the Monthly Settlement Cycle automation tooling was delivered: the Stage 2 tooling exists (Soter Labs' [settlement-cycle repo](https://github.com/soterlabs/settlement-cycle), A.2.4.1.2.2.2.3.1), but no post shows the Stage 3 update (A.2.4.1.2.2.3.3.2). #784 flags the MKR to SKY Delayed Upgrade Penalty for having no ceiling, sunset or review trigger.
 
 ---
 
