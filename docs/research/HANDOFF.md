@@ -45,27 +45,22 @@ Keeper monitoring is not proposed: Soter Labs is already building it, after a ke
 
 ### 2. One decision-ready write-up per Stability Scope finding
 
-16 write-ups, one per finding entry in the log, in `docs/research/stability-edits/NN-slug.md`. Each lets a reader answer quickly: **Yes, make this edit / Not now / No, this is wrong.** This was started with four subagents and stopped before any file was written.
+9 write-ups, one per finding entry in the log, in `docs/research/stability-edits/NN-slug.md`. Each lets a reader answer quickly: **Yes, make this edit / Not now / No, this is wrong.** This was started with four subagents and stopped before any file was written.
 
 The planned files:
-1. `01-sky-backstop`
-2. `02-keepers`
-3. `03-peg-defense`
-4. `04-risk-capital-penalties`: keep the 103% gap and the vote route as short bullets inside the edit. The 90% consequence is handled by #883.
-5. `05-risk-capital-formulas`: leave out the loss-given-default and idle-USDC points, which #403 removes.
-6. `06-base-rate-authority`
-7. `07-lite-psm`
-8. `08-risk-capital-paths`: srUSDS, Senior Risk Capital and TEJRC, merged into one finding.
-9. `09-minimum-asc`
-10. `10-demand-absorption-buffer`
-11. `11-sky-core-vaults`
-12. `12-genesis-phase-out`: leave out the sign problem, which #1091 and #1079 handle. Note that the 125M/150M overlap was intended (private issue #94).
-13. `13-genesis-backstop-automation`
-14. `14-near-term-ethena`: leave out the Ethena clause, which #403 removes.
-15. `15-non-circulating-positions`: note that the two-row scope was deliberate (private issue #868).
-16. `16-stars`
+1. `01-keepers`
+2. `02-peg-defense`
+3. `03-risk-capital-penalties`: keep the 103% gap and the vote route as short bullets inside the edit. The 90% consequence is handled by #883.
+4. `04-risk-capital-formulas`: leave out the loss-given-default and idle-USDC points, which #403 removes.
+5. `05-minimum-asc`
+6. `06-genesis-phase-out`: leave out the sign problem, which #1091 and #1079 handle. Note that the 125M/150M overlap was intended (private issue #94).
+7. `07-genesis-backstop-automation`
+8. `08-near-term-ethena`: leave out the Ethena clause, which #403 removes.
+9. `09-stars`
 
-Every finding was re-checked against the Atlas at `3258eea` and against both Notion databases and recent soterlabs issues. All hold, none is fully tracked elsewhere, and the log carries the wording corrections. Findings 12 (Genesis phase-out) and 15 (non-circulating positions) are the weakest, so "Not now" is a fair outcome for both.
+Seven findings already covered by the Atlas Health Check (SKY Backstop, Base Rate authority, Lite PSM, risk capital paths, Demand Absorption Buffer, Sky Core Vaults, Non-circulating positions) moved to the log's *Already being addressed elsewhere* table.
+
+Every finding was re-checked against the Atlas at `3258eea` and against both Notion databases and recent soterlabs issues. All hold, none is fully tracked elsewhere, and the log carries the wording corrections. Finding 6 (Genesis phase-out) is the weakest, so "Not now" is a fair outcome for both.
 
 Template for each, aiming at 250 to 450 words:
 
