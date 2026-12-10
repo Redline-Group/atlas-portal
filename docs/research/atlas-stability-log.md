@@ -31,7 +31,7 @@ The [board](https://app.notion.com/p/2f5d79b5de3880b2bfd7d8b31a211ba1?v=2f5d79b5
 
 ## Summary
 
-Fifteen findings. Grouped by type and priority.
+Fourteen findings. Grouped by type and priority.
 
 ### Priority 1: the atlas describes a mechanism that does not exist or has stopped
 
@@ -46,11 +46,10 @@ These might present an opportunity to develop and maintain the missing monitorin
 
 ### Priority 2: the rules conflict or leave a decision open
 
-Following the text as written gives conflicting answers, or leaves open who decides. Neither finding depends on chain state.
+Following the text as written gives conflicting answers, or leaves open who decides. It does not depend on chain state.
 
 | Finding | Atlas | Entry |
 |---|---|---|
-| The lending-market reference code grows exposure at default by a year of interest, where the prose uses the amount deployed | A.3.2.2.1.1.1.1.1.5.2, A.3.2.2.1.1.1.1.5 | [Risk Capital formulas](#risk-capital-formulas-the-lending-reference-code-defines-exposure-differently-from-the-prose) |
 | One article has the Core Executor Agents set the Base Rate "in consultation with" the Core Council Risk Advisor, the other has the SP-BEAM operators follow the Risk Advisor's instructions, and nothing says who decides when they disagree | A.3.1.1.1, A.3.7.1.3.6, A.0.1.1.50 | [Base Rate authority](#base-rate-authority-consult-in-one-article-follow-instructions-in-the-other) |
 
 ### Priority 3: written as live or in progress, but not real
@@ -81,6 +80,7 @@ These findings, or parts of findings, are covered by an open PR, issue or Potent
 | Temporary CRR dashboard: an off-atlas page replaces Atlas capital requirements, with no version; the dashboard is in use but private: a delegate reviewer could not read it and the Atlas records no URL or values ([forum](https://forum.skyeco.com/t/28389/2)) | A.3.2.2.1.4 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) replaces it with the CRR Phase-In Plan, written into the atlas. The provision came from public #369 and [private #1075](https://github.com/soterlabs/next-gen-atlas-private/issues/1075) | none needed |
 | Risk Capital penalties: the 90% Encumbrance Ratio is an expectation with no consequence | A.3.2.2.7.2.1.1.7 | [private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883) and [private #893](https://github.com/soterlabs/next-gen-atlas-private/pull/893) (open, competing) add automatic Operating Restrictions above 90% and Fortification Foundation action above 100% | 1 |
 | Risk Capital formulas: loss given default cannot be positive; idle USDC is both 25% and 0% | A.3.2.2.1.1.1.1.1.2, A.3.2.2.1.1.1.3.1, A.3.2.2.1.1.1.6.1 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) removes all three documents | none |
+| Risk Capital formulas: the lending reference code grows exposure at default by a year of interest, where the prose uses the amount deployed | A.3.2.2.1.1.1.1.1.5.2, A.3.2.2.1.1.1.1.5 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) rewrites this reference implementation; re-check if it does not pass | none |
 | "Near term" / Ethena: the Ethena short-term/long-term clause | A.3.2.2.1.2.4.3 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) removes it and its pointer | none |
 | Keepers: Chainlink's payment stream ended on 2026-05-23 | A.3.7.1.4.1 | [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154) (open) | 3 |
 | Genesis phase-out: a negative Surplus Buffer is both a normal input and the crisis test | A.3.5.3.1.3, A.3.7.1.6 | [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) counts the buffer "to the extent it is positive"; [private #1079](https://github.com/soterlabs/next-gen-atlas-private/pull/1079) deletes Allocated Genesis Capital (both drafts) | 4 |
@@ -384,40 +384,6 @@ replace the open-ended clause with
 
 - **The 90% consequence is in progress.** [private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883) and [private #893](https://github.com/soterlabs/next-gen-atlas-private/pull/893) (open) add Operating Restrictions above 90% and Fortification Foundation action above 100% (proposed A.3.2.2.7.2.1.1.8, A.3.2.2.7.2.1.1.9). They leave the open end, the 103% gap and the vote clash unchanged; #883's own flag 6 notes the agreed text said "at or above 103%".
 - **The pending proposal adds an exception the waiver may cancel.** [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, in the 2026-12-07 proposal) makes Phase-In breaches "subject to the penalties specified in A.3.2.2.7.2 - Penalty Mechanisms" (A.3.2.2.6.2.2), but A.3.2.2.7.2 includes the unchanged Short-Term Exemption (A.3.2.2.7.2.1.1.7), so those penalties would be calculated and not paid. Whether that was intended is not stated.
-
-### Open follow-ups
-
-None.
-
----
-
-## Risk Capital formulas: the lending reference code defines exposure differently from the prose
-
-**Evidence:** atlas text only; no chain read.
-
-### What the atlas says
-
-The Instance RRC methodology (A.3.2.2.1) gives the lending-market Financial RRC as prose formulas with a Python reference implementation (A.3.2.2.1.1.1.1.5). The two disagree on what exposure at default is.
-
-### What we found
-
-- **Exposure at default differs.** The prose defines it as "the total amount of funds from the Allocation System that have been deployed into the decentralized lending protocol" (A.3.2.2.1.1.1.1.1.5.2). The code grosses each debt up by `exp((0.04 + borrow APY) × 1 year)` (A.3.2.2.1.1.1.1.5).
-- **One smaller mismatch.** The prose distance-to-default subtracts the debt's own yield r_s as well as its interest. The code subtracts borrow APY and does not subtract a yield on the debt.
-
-### Why it matters
-
-These formulas are the atlas's definition of how much capital a Prime needs (A.3.2.2.1). Following the prose and running the reference code give different requirements for the same position.
-
-### Possible edit
-
-- make exposure at default the amount deployed, or change the prose if the gross-up is the intended definition (A.3.2.2.1.1.1.1.1.5.2, A.3.2.2.1.1.1.1.5);
-- align the distance-to-default yield term the same way.
-
-### Related work
-
-- [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) replaces the lending-market method with BA Labs' CORE model and rewrites this reference implementation (A.3.2.2.1.1.1.1.5). If it passes, re-check both points.
-- While the Phase-In Plan is in force, its CRR replaces any CRR under A.3.2.2.1 except where a 100% CRR is required (proposed A.3.2.2.1.4.1), until Phase 7 (proposed A.3.2.2.1.4.8).
-- The rating cap, the jump at 50, the frozen rating and Effective Age are on the Potential Mistakes tracker ([CAP](https://app.notion.com/p/41dd79b5de3881a0983cc938af6a0b37), [Effective Age](https://app.notion.com/p/41dd79b5de388196a94dd60864e88ebc)); see *Already being addressed elsewhere*.
 
 ### Open follow-ups
 
