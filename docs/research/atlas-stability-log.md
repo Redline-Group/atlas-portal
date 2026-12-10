@@ -631,7 +631,7 @@ About 368M of debt sits in vaults the atlas says are being deprecated, with no e
 ### Related work
 
 - **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags the missing A.3.9 reference, the 20 million rule not applied and the expired oracle dates (A.3.7.1.1.1, A.3.7.1.1.3.1, A.3.7.1.1.4). It has no PR.
-- **Edits the same vault types:** [public #401](https://github.com/sky-ecosystem/next-gen-atlas/pull/401) (open) sets WBTC-A, B and C `chip` to 0% and `tip` to 0. It records no end state and keeps "set by the SP-BEAM specified in A.3.9" in every vault type (A.3.7.1.1.1).
+- **Edits the same vault types:** [public #401](https://github.com/sky-ecosystem/next-gen-atlas/pull/401) (merged at atlas commit `1d3c32f`) sets WBTC-A, B and C `chip` to 0% and `tip` to 0. It records no end state and keeps "set by the SP-BEAM specified in A.3.9" in every vault type (A.3.7.1.1.1).
 
 ### Open follow-ups
 
