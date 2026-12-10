@@ -816,7 +816,7 @@ Circulating USDS Supply · A.3.5.3.2.1.1 ([link](/atlas?id=1b21d050-e42d-4c93-92
 
 > 3. USDS and Dai held by an Agent in its ALM Proxy on any blockchain, or deployed by an Agent from its ALM Proxy into Peg Stability Modules, Basins, lending protocols, or liquidity pools;
 
-The positions that actually count are Active Data (A.3.5.3.2.1.1.1.0.6.1), limited to the rule's categories (A.3.5.3.2.1.1), and the Core Council Risk Advisor publishes the supply and each balance at `financial.skyeco.com/usds/supply`.
+The positions that actually count are Active Data (A.3.5.3.2.1.1.1.0.6.1), limited to the rule's categories (A.3.5.3.2.1.1.1, pointing to A.3.5.3.2.1.1), and the Core Council Risk Advisor publishes the supply and each balance at `financial.skyeco.com/usds/supply` (A.3.5.3.2.1.1.1).
 
 ### What we found
 

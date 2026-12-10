@@ -45,7 +45,7 @@ Keeper monitoring is not proposed: Soter Labs is already building it, after a ke
 
 ### 2. One decision-ready write-up per Stability Scope finding
 
-13 write-ups, one per finding entry in the log, in `docs/research/stability-edits/NN-slug.md`. Each lets a reader answer quickly: **Yes, make this edit / Not now / No, this is wrong.** This was started with four subagents and stopped before any file was written.
+13 write-ups, one per finding entry in the log, in `docs/research/stability-edits/NN-slug.md`. Each lets a reader answer quickly: **Yes, make this edit / Not now / No, this is wrong.** All 13 are written and pass `cite:check`; the fresh-reviewer pass below has not been run.
 
 The planned files:
 1. `01-sky-backstop`
