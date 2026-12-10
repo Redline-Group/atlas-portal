@@ -1,6 +1,7 @@
 // Template divergences that are the Prime Agent artifacts legitimately
 // differing, not the template drifting: each rule is one kind of veto, stated
 // once so the detector never produces the row.
+import { REFERENCE_RE } from "./mistakes-corpus.mjs";
 import { samePassage } from "./mistakes-passage.ts";
 
 interface DocNode {
@@ -8,14 +9,14 @@ interface DocNode {
   doc_no: string;
   title: string;
 }
-export interface Member {
+interface Member {
   node: DocNode;
   raw: string;
 }
 /** One reading of a sentence: its normalized text and the artifacts that say it. */
-export type Variant = [string, Member[]];
+type Variant = [string, Member[]];
 
-export interface Divergence {
+interface Divergence {
   major: Variant;
   minor: Variant;
   majorOnly: string[];
@@ -23,20 +24,19 @@ export interface Divergence {
   severity: string;
 }
 
-export interface LegitContext {
+interface LegitContext {
   childTitles: (docNo: string) => string;
   findingsOf: (uuid: string) => ReadonlyArray<{ quote: string }>;
 }
 
+const SLOT_REF = /a\.[0-9.]+\*[0-9.*]*/;
 const STOP = new Set(["a", "and", "or", "the", "of", "to", "in", "for", "on", "by", "is", "are"]);
 // Only words that reordering or number change: and/or and the prepositions carry meaning.
 const BAG_STOP = new Set(["a", "an", "the", "of", "is", "are"]);
-const SLOT_REF = /a\.[0-9.]+\*[0-9.*]*/;
-const REF = /a\.[0-9]+(?:\.(?:\*|[0-9]+|var[0-9]+))*/g;
 
 /** The content words of normalized text: no references, no stop words, no possessive. */
 const contentWords = (text: string): string[] =>
-  (text.replace(REF, " ").replace(/'s\b/g, "").match(/<agent>|[a-z][a-z0-9]*/g) ?? []).filter((w) => !STOP.has(w));
+  (text.replace(REFERENCE_RE, " ").replace(/'s\b/g, "").match(/<agent>|[a-z][a-z0-9]*/g) ?? []).filter((w) => !STOP.has(w));
 
 const stem = (w: string): string => w.replace(/^sub(?=[a-z]{4})/, "").replace(/(?<=[a-z]{3})s$/, "");
 
@@ -63,11 +63,12 @@ const allNames = (words: string[], side: Variant): boolean =>
 /**
  * Each artifact names its own thing: Amatsu against Ozone, a Liquidity Layer
  * against the Allocation System Primitive. Both sides differ only by proper
- * names: no number, and no link into the artifacts' own slots, moved.
+ * names: no number, and no link into the artifacts' own slots, moved. A link to
+ * each artifact's own named document (its executor agent's) may differ.
  */
 function ownNames(d: Divergence): boolean {
   const changed = [...d.majorOnly, ...d.minorOnly];
-  if (changed.some((w) => SLOT_REF.test(w)) || /[0-9]/.test(changed.join(" ").replace(REF, ""))) return false;
+  if (changed.some((w) => SLOT_REF.test(w)) || /[0-9]/.test(changed.join(" ").replace(REFERENCE_RE, ""))) return false;
   const [a, b] = [contentWords(d.majorOnly.join(" ")), contentWords(d.minorOnly.join(" "))];
   // Different names on each side: the same word on both is a spacing slip, not a name.
   return !a.some((w) => b.includes(w)) && allNames(a, d.major) && allNames(b, d.minor);
@@ -94,24 +95,22 @@ function ownChildren(d: Divergence, ctx: LegitContext): boolean {
 const repeatsDocumentFinding = (d: Divergence, ctx: LegitContext): boolean =>
   d.minor[1].every((m) => ctx.findingsOf(m.node.id).some((f) => samePassage(f.quote, m.raw)));
 
-/** The reason a divergence is not drift, or null when it is. */
-export function legitimateDivergence(d: Divergence, ctx: LegitContext): string | null {
-  if (wordingOnly(d)) return "wording";
-  if (ownNames(d)) return "own-names";
-  if (ownChildren(d, ctx)) return "own-children";
-  if (repeatsDocumentFinding(d, ctx)) return "repeats-document-finding";
-  return null;
+/** Whether a divergence is the artifacts legitimately differing rather than drift. */
+export const legitimateDivergence = (d: Divergence, ctx: LegitContext): boolean =>
+  wordingOnly(d) || ownNames(d) || ownChildren(d, ctx) || repeatsDocumentFinding(d, ctx);
+
+function push<T>(map: Map<string, T[]>, key: string, value: T): void {
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
 }
 
 /** Child titles by parent doc_no, and document findings by uuid, built once per run. */
 export function legitContext(nodes: readonly DocNode[], findings: ReadonlyArray<{ uuid: string | null; quote: string }> = []): LegitContext {
   const titles = new Map<string, string[]>();
-  for (const n of nodes) {
-    const parent = n.doc_no.slice(0, Math.max(n.doc_no.lastIndexOf("."), 0));
-    titles.set(parent, [...(titles.get(parent) ?? []), n.title]);
-  }
+  for (const n of nodes) push(titles, n.doc_no.slice(0, Math.max(n.doc_no.lastIndexOf("."), 0)), n.title);
   const byDoc = new Map<string, Array<{ quote: string }>>();
-  for (const f of findings) if (f.uuid) byDoc.set(f.uuid, [...(byDoc.get(f.uuid) ?? []), f]);
+  for (const f of findings) if (f.uuid) push(byDoc, f.uuid, f);
   return {
     childTitles: (docNo) => (titles.get(docNo) ?? []).join(" ").toLowerCase(),
     findingsOf: (uuid) => byDoc.get(uuid) ?? [],

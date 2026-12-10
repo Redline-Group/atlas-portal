@@ -4,11 +4,11 @@ import path from "node:path";
 
 import { CORPUS_DETECTORS, runCorpusDetectors } from "../../lib/mistakes-corpus.mjs";
 import { stampFirstSeen } from "../../lib/mistakes-first-seen.ts";
+import { onePerPassage } from "../../lib/mistakes-passage.ts";
 import { advanceState, mergeFindings, suppressRejected, type Mistake, type MistakeSweepNode } from "../../lib/mistakes-sweep.mjs";
 import { ROOT, atlasSha, flag, readJson } from "../atlas-cli-common.ts";
 import { ARTIFACT, STATE, WORK, load, type Artifact } from "./context.ts";
 import { readChunks, type ChunkResults, type PlanChunk } from "./merge-read.ts";
-import { onePerPassage } from "../../lib/mistakes-passage.ts";
 
 interface PlanFile {
   atlasSha: string | null;
@@ -19,15 +19,12 @@ interface PlanFile {
 
 type Merged = ReturnType<typeof mergeFindings>;
 
-const findingKey = (f: Mistake): string => `${f.uuid ?? ""}\u0000${f.category}\u0000${f.quote}`;
-
 // A full run re-derives everything, corpus-wide findings included: the
 // detectors compare across documents, which is the one thing the chunked
 // document sweep structurally cannot do. Their previous rows are retired and
 // rebuilt, so --full genuinely means "re-derive", not "re-read the documents".
-// `documents` are the document findings, which a detector row must not repeat.
-function corpusFindings(full: boolean, nodes: MistakeSweepNode[], documents: Mistake[]): { corpus: Mistake[]; ran: string[] } {
-  const corpus = full ? runCorpusDetectors(nodes, { findings: documents }) : [];
+function corpusFindings(full: boolean, nodes: MistakeSweepNode[], documents: () => Mistake[]): { corpus: Mistake[]; ran: string[] } {
+  const corpus = full ? runCorpusDetectors(nodes, { findings: documents() }) : [];
   const ran = full ? Object.keys(CORPUS_DETECTORS) : [];
   if (full) console.log(`corpus detectors: ${ran.join(", ")} → ${corpus.length} findings`);
   return { corpus, ran };
@@ -53,16 +50,14 @@ function mergeInto(artifact: Artifact, plan: PlanFile, read: ChunkResults, nodes
   const evaluated = new Set(read.evaluated);
   // A finding a human already ruled out must not come back on the next sweep of
   // its document — otherwise the review has to be re-applied by hand each time.
-  // A key the artifact's own findings accept stays, as in the worker's veto pass.
-  const accepted = new Set(artifact.findings.map(findingKey));
-  const rejected = (artifact.rejected ?? []).filter((r) => !accepted.has(findingKey(r)));
-  const kept = suppressRejected(read.incoming, rejected);
+  const veto = (rows: Mistake[]) => suppressRejected(rows, artifact.rejected ?? [], artifact.findings);
+  const kept = veto(read.incoming);
   // Both passes read the same chunks, so both can file one defect. Deduped after
   // the veto, so a vetoed twin cannot take the real one with it.
   const incoming = onePerPassage(kept.findings);
-  const documents = [...artifact.findings.filter((f) => f.uuid != null && !evaluated.has(f.uuid)), ...incoming];
+  const documents = () => [...artifact.findings.filter((f) => f.uuid != null && !evaluated.has(f.uuid)), ...incoming];
   const { corpus, ran } = corpusFindings(plan.full || flag("full"), nodes, documents);
-  const corpusKept = suppressRejected(corpus, rejected);
+  const corpusKept = veto(corpus);
   const merged = mergeFindings(artifact.findings, [...incoming, ...corpusKept.findings], evaluated, plan.removed ?? [], {
     dropCorpus: flag("drop-corpus"),
     corpusDetectors: ran,

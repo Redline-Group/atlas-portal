@@ -91,7 +91,7 @@ export function uniqueWords(a, b) {
  * or a doc_no it could not place in the slot space. Both are MADE of digits, so
  * anything that asks "did a number move here" has to strip them first.
  */
-const REFERENCE_RE = /a\.[0-9]+(?:\.(?:\*|[0-9]+|var[0-9]+))*/g;
+export const REFERENCE_RE = /a\.[0-9]+(?:\.(?:\*|[0-9]+|var[0-9]+))*/g;
 
 /** The distinct references inside a set of words, in order, for comparison. */
 const referencesIn = (words) => (words.join(" ").match(REFERENCE_RE) ?? []).sort().join("|");
@@ -166,8 +166,8 @@ function divergenceRow(slot, major, minor, majorOnly, minorOnly, severity) {
  * defect; a one-word difference in a sentence eight artifacts otherwise share is
  * the template drifting.
  */
-export function templateDivergence(nodes, { findings: documentFindings = [] } = {}) {
-  const legit = legitContext(nodes, documentFindings);
+export function templateDivergence(nodes, options = {}) {
+  const legit = legitContext(nodes, options.findings);
   const names = new Map(
     nodes.filter((n) => ARTIFACT_ROOT.test(n.doc_no)).map((n) => [n.doc_no, n.title]),
   );
@@ -256,8 +256,7 @@ export function templateDivergence(nodes, { findings: documentFindings = [] } = 
 export const CORPUS_DETECTORS = { "template-divergence": templateDivergence };
 
 /** Run them all. Findings carry `detector`, which is what makes them
- *  re-derivable and therefore safe for `--full` to retire and rebuild.
- *  `findings` are the document findings, which a detector row must not repeat. */
-export function runCorpusDetectors(nodes, { findings = [] } = {}) {
-  return Object.values(CORPUS_DETECTORS).flatMap((d) => d(nodes, { findings }));
+ *  re-derivable and therefore safe for `--full` to retire and rebuild. */
+export function runCorpusDetectors(nodes, options = {}) {
+  return Object.values(CORPUS_DETECTORS).flatMap((d) => d(nodes, options));
 }

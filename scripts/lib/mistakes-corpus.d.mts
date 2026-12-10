@@ -20,6 +20,7 @@ export function normalizeForCompare(
 ): string;
 export function uniqueWords(a: string, b: string): string[];
 export function wordDistance(a: string, b: string): number;
+export const REFERENCE_RE: RegExp;
 /** The document findings a detector row must not repeat (see mistakes-corpus-legit.ts). */
 export interface DetectorOptions {
   findings?: ReadonlyArray<{ uuid: string | null; quote: string }>;
