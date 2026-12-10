@@ -449,6 +449,8 @@ jobs:
         # background poll/rebuild races the short-lived health/MCP checks.
         env:
           ATLAS_UPDATE_ENABLED: "0"
+          MCP_AUTH_TOKENS: ci-smoke-token
+          MCP_AUTH_TOKEN: ci-smoke-token
         run: |
           bun src/server/index.ts &
           SRV=$!

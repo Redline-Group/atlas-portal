@@ -639,12 +639,51 @@ describe("handleRequest — direct handleOgImage/handleOgCard exports", () => {
 });
 
 describe("handleRequest — /mcp", () => {
+  const TOKEN = "test-mcp-token";
+  const AUTH = { authorization: `Bearer ${TOKEN}` };
+  const origTokens = config.mcpAuthTokens;
+  beforeEach(() => {
+    config.mcpAuthTokens = ["previous-token", TOKEN];
+  });
   afterEach(() => {
     fakeMcpHandleRequest = null;
+    config.mcpAuthTokens = origTokens;
+  });
+
+  it("answers 503 to everyone when no token is configured, before any MCP machinery", async () => {
+    config.mcpAuthTokens = [];
+    let reached = false;
+    fakeMcpHandleRequest = async () => ((reached = true), new Response("{}"));
+    const res = await handleRequest(new Request("http://localhost/mcp", { method: "POST", headers: AUTH, body: "{}" }), stubServer);
+    expect(res.status).toBe(503);
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    expect(reached).toBe(false);
+  });
+
+  it("answers 401 without a valid bearer token and never lists tools", async () => {
+    let reached = false;
+    fakeMcpHandleRequest = async () => ((reached = true), new Response("{}"));
+    const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
+    const attempts: Record<string, string>[] = [{}, { authorization: "Bearer wrong" }, { authorization: TOKEN }, { authorization: `Basic ${TOKEN}` }];
+    for (const headers of attempts) {
+      const res = await handleRequest(new Request("http://localhost/mcp", { method: "POST", headers, body }), stubServer);
+      expect(res.status).toBe(401);
+      expect(res.headers.get("www-authenticate")).toBe('Bearer realm="mcp"');
+      expect(await res.text()).not.toContain("atlas_");
+    }
+    expect(reached).toBe(false);
+  });
+
+  it("accepts every configured token", async () => {
+    fakeMcpHandleRequest = async () => new Response('{"jsonrpc":"2.0","id":1,"result":{}}', { status: 200 });
+    for (const t of config.mcpAuthTokens) {
+      const req = new Request("http://localhost/mcp", { method: "POST", headers: { authorization: `Bearer ${t}` }, body: "{}" });
+      expect((await handleRequest(req, stubServer)).status).toBe(200);
+    }
   });
 
   it("rejects non-POST with 405 + CORS headers, without touching any MCP machinery", async () => {
-    const req = new Request("http://localhost/mcp", { method: "GET" });
+    const req = new Request("http://localhost/mcp", { method: "GET", headers: AUTH });
     const res = await handleRequest(req, stubServer);
     expect(res.status).toBe(405);
     expect(await res.text()).toBe("Method Not Allowed");
@@ -655,7 +694,7 @@ describe("handleRequest — /mcp", () => {
     fakeMcpHandleRequest = async () => new Response('{"jsonrpc":"2.0","id":1,"result":{}}', { status: 200 });
     const req = new Request("http://localhost/mcp", {
       method: "POST",
-      headers: { "content-type": "application/json", "mcp-session-id": "client-supplied-id" },
+      headers: { ...AUTH, "content-type": "application/json", "mcp-session-id": "client-supplied-id" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }),
     });
     const res = await handleRequest(req, stubServer);
@@ -665,7 +704,7 @@ describe("handleRequest — /mcp", () => {
   });
 
   it("mints a fresh mcp-session-id when the client sends none", async () => {
-    const req = new Request("http://localhost/mcp", { method: "POST", body: "{}" });
+    const req = new Request("http://localhost/mcp", { method: "POST", headers: AUTH, body: "{}" });
     const res = await handleRequest(req, stubServer);
     const sid = res.headers.get("mcp-session-id");
     expect(sid).toBeTruthy();
