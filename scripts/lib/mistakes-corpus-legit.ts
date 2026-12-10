@@ -29,6 +29,8 @@ export interface LegitContext {
 }
 
 const STOP = new Set(["a", "and", "or", "the", "of", "to", "in", "for", "on", "by", "is", "are"]);
+// Only words that reordering or number change: and/or and the prepositions carry meaning.
+const BAG_STOP = new Set(["a", "an", "the", "of", "is", "are"]);
 const SLOT_REF = /a\.[0-9.]+\*[0-9.*]*/;
 const REF = /a\.[0-9]+(?:\.(?:\*|[0-9]+|var[0-9]+))*/g;
 
@@ -40,7 +42,7 @@ const stem = (w: string): string => w.replace(/^sub(?=[a-z]{4})/, "").replace(/(
 
 /** The sentence's words as written, split where uniqueWords splits it: numbers, references and spacing all count. */
 const bag = (text: string): string =>
-  text.split(" ").map((t) => t.replace(/'s$/, "").replace(/^[^a-z0-9<]+|[^a-z0-9>]+$/g, "")).filter((t) => t && !STOP.has(t)).map(stem).sort().join(" ");
+  text.split(" ").map((t) => t.replace(/'s$/, "").replace(/^[^a-z0-9<]+|[^a-z0-9>]+$/g, "")).filter((t) => t && !BAG_STOP.has(t)).map(stem).sort().join(" ");
 
 /** "Instances of the Primitive" against "Primitive Instances", "subdocuments" against "documents": the same words. */
 const wordingOnly = (d: Divergence): boolean => bag(d.major[0]) === bag(d.minor[0]);

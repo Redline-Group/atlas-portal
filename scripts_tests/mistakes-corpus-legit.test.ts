@@ -23,6 +23,11 @@ describe("template divergence: what the artifacts may legitimately differ in", (
     expect(rows).toHaveLength(1);
   });
 
+  it("still reports and against or", () => {
+    const rows = templateDivergence(artifacts((a, i) => `The ${a} Facilitator ${split(i, "and", "or")} the Operational Executor Agent must approve each change to this Instance.`) as never);
+    expect(rows).toHaveLength(1);
+  });
+
   it("ignores each artifact naming its own executor agent", () => {
     const rows = templateDivergence(artifacts((a, i) => `The ${a} Agent Artifact names ${split(i, "Amatsu", "Ozone")} as the Operational Executor Agent for this Instance.`) as never);
     expect(rows).toHaveLength(0);

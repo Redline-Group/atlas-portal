@@ -8,6 +8,7 @@ import { advanceState, mergeFindings, suppressRejected, type Mistake, type Mista
 import { ROOT, atlasSha, flag, readJson } from "../atlas-cli-common.ts";
 import { ARTIFACT, STATE, WORK, load, type Artifact } from "./context.ts";
 import { readChunks, type ChunkResults, type PlanChunk } from "./merge-read.ts";
+import { onePerPassage } from "../../lib/mistakes-passage.ts";
 
 interface PlanFile {
   atlasSha: string | null;
@@ -17,6 +18,8 @@ interface PlanFile {
 }
 
 type Merged = ReturnType<typeof mergeFindings>;
+
+const findingKey = (f: Mistake): string => `${f.uuid ?? ""}\u0000${f.category}\u0000${f.quote}`;
 
 // A full run re-derives everything, corpus-wide findings included: the
 // detectors compare across documents, which is the one thing the chunked
@@ -48,16 +51,23 @@ function write(next: Artifact, nextState: unknown): void {
 
 function mergeInto(artifact: Artifact, plan: PlanFile, read: ChunkResults, nodes: MistakeSweepNode[]) {
   const evaluated = new Set(read.evaluated);
-  const documents = [...artifact.findings.filter((f) => f.uuid != null && !evaluated.has(f.uuid)), ...read.incoming];
-  const { corpus, ran } = corpusFindings(plan.full || flag("full"), nodes, documents);
   // A finding a human already ruled out must not come back on the next sweep of
   // its document — otherwise the review has to be re-applied by hand each time.
-  const vetoed = suppressRejected([...read.incoming, ...corpus], artifact.rejected ?? []);
-  const merged = mergeFindings(artifact.findings, vetoed.findings, evaluated, plan.removed ?? [], {
+  // A key the artifact's own findings accept stays, as in the worker's veto pass.
+  const accepted = new Set(artifact.findings.map(findingKey));
+  const rejected = (artifact.rejected ?? []).filter((r) => !accepted.has(findingKey(r)));
+  const kept = suppressRejected(read.incoming, rejected);
+  // Both passes read the same chunks, so both can file one defect. Deduped after
+  // the veto, so a vetoed twin cannot take the real one with it.
+  const incoming = onePerPassage(kept.findings);
+  const documents = [...artifact.findings.filter((f) => f.uuid != null && !evaluated.has(f.uuid)), ...incoming];
+  const { corpus, ran } = corpusFindings(plan.full || flag("full"), nodes, documents);
+  const corpusKept = suppressRejected(corpus, rejected);
+  const merged = mergeFindings(artifact.findings, [...incoming, ...corpusKept.findings], evaluated, plan.removed ?? [], {
     dropCorpus: flag("drop-corpus"),
     corpusDetectors: ran,
   });
-  return { merged, suppressed: vetoed.suppressed };
+  return { merged, suppressed: kept.suppressed + corpusKept.suppressed };
 }
 
 function nextArtifact(artifact: Artifact, merged: Merged, sha: string | null, documentsScanned: number): Artifact {
