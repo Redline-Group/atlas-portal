@@ -28,7 +28,3 @@ Aggregate Backstop Capital is the loss layer behind Prime capital and the Surplu
 ## Related work
 
 - [Private #1079](https://github.com/soterlabs/next-gen-atlas-private/pull/1079) (draft) renames Aggregate Backstop Capital to Sky Reserves and leaves the thresholds and the phase-out arithmetic unchanged.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

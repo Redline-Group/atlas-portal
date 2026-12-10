@@ -35,7 +35,3 @@ On this evidence every Prime's capital stack is junior only, and the atlas canno
 ## Related work
 
 - Atlas Health Check ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags srUSDS and OSRC bidding as absent and suggests a "not yet implemented" status (A.3.2.2.4.3). No PR.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

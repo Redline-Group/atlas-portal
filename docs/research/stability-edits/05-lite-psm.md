@@ -32,7 +32,3 @@ About 2.65B USDC sits in the Lite PSM under Sky Core, while the atlas describes 
 ## Related work
 
 - Atlas Health Check ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) asks to confirm the transition status and flags the stale accord dates (A.3.3.2.7.1.1, A.2.8.2.2.2.6). No PR.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

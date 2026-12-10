@@ -40,7 +40,3 @@ The first leaves A.3.7.1.3.6 unchanged. The second also needs "that is recommend
 ## Related work
 
 - **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags the same pair (A.3.1.1.1, A.3.7.1.3.6); no PR.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

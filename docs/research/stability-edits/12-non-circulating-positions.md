@@ -35,7 +35,3 @@ This records the gap; it does not close it. Narrowing item 3 to the listed proxi
 
 - Atlas Health Check ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) raises the same gap and the Unichain row (A.3.5.3.2.1.1.1.0.6.1), with no PR.
 - [Public #407](https://github.com/sky-ecosystem/next-gen-atlas/pull/407) and [public #410](https://github.com/sky-ecosystem/next-gen-atlas/pull/410) (open) add Spark Savings ALM Proxies on Ethereum and X Layer, with no row here.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

@@ -92,7 +92,7 @@ These findings, or parts of findings, are covered by an open PR, issue or Potent
 
 Each finding below has the same layout: an **Evidence** line naming what was checked, then *What the atlas says*, *What we found*, *Proposed edit* (a link to the finding's decision write-up in [stability-edits/](stability-edits/)), *Related work* and *Open follow-ups*. Related work lists matching items on the Redline backlog page, the Projects: Atlas board, and open or recent PRs and issues in the public atlas repository ("public #") and Soter Labs' private working repository ("private #"; bare numbers are its board issues), as read on 8 December 2026. If private PR #1282 merges, A.1 document numbers from A.1.4 on shift down by one.
 
-This log holds the evidence. The proposed edit for each finding, with the decision box, is in its write-up, linked from the tables above and from each entry.
+This log holds the evidence. The proposed edit for each finding is in its write-up, linked from the tables above and from each entry.
 
 ---
 

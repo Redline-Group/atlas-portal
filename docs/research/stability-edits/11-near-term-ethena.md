@@ -36,7 +36,3 @@ Because the model has no owner or date (A.3.2.2.1.1.1.2.1), nothing schedules a 
 
 - [Public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (open) removes the maturity-decay documents and keeps "In the near term" (proposed A.3.2.2.1.1.1.2.1).
 - Atlas Health Check ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags the same label (A.3.2.2.1.1.1.2.1).
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

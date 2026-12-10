@@ -40,7 +40,3 @@ It is the last protocol layer after Genesis Capital before USDS holders take a h
 
 - **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags A.3.6.1.1; no PR.
 - **[private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091)** (draft) rewrites A.3.7.1.6.2 and keeps the airdrop; the last fuller-edit bullet coordinates with it.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

@@ -38,7 +38,3 @@ A Prime cannot size the capacity A.3.3.2.4.2 asks it to hold for an obligation w
 ## Related work
 
 - **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) asks whether the alert tool exists and notes the empty penalty (A.3.3.2.4.1.1, A.3.3.2.4.3). Nothing covers the purchase duty.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

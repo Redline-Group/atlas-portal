@@ -75,7 +75,6 @@ Template for each, aiming at 200 to 400 words. Each leads with the smallest edit
 ## Fuller edit         optional second step; omit if none
 ## Likely objection    one line, with the answer
 ## Related work        only if an open PR, issue or tracker row touches it
-## Decision            [ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)
 ```
 
 Accuracy rules:

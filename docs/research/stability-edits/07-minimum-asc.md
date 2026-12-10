@@ -37,7 +37,3 @@ With penalties off (A.3.3.2.2.2), the tool's output is the whole of the Minimum 
 ## Related work
 
 - Atlas Health Check ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) asks whether the tool is built and whether the Keel exemption still applies (A.3.3.2.2.2.1, A.3.3.2.2.3). No PR.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

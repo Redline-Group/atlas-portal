@@ -29,7 +29,3 @@ The waterfall says what pays a loss, not how fast (A.3.7.1.6). Until the transfe
 ## Likely objection
 
 "Executive Votes cover the transfer today, so this is low priority." Agreed: it is a missing optimisation, not a missing mechanism (A.3.7.1.6.1). Treat it as housekeeping. The edit only records who owns the item the Atlas says "must be developed" (A.3.7.1.6.1).
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

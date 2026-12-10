@@ -18,7 +18,3 @@ No srUSDS deployment was found, so the formula is not in use yet. It sets srUSDS
 ## Likely objection
 
 "Too trivial to raise on its own." Agreed. Batch it with other renames (A.3.2.2.4.2.3.2).
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Not now  [ ] No, this is wrong (why: ...)

@@ -38,7 +38,3 @@ A reader following A.3.9 finds nothing, and no one can tell which oracle policy 
 
 - Atlas Health Check ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) flags the A.3.9 reference, the expired oracle dates and the 20 million rule not being applied (A.3.7.1.1.1, A.3.7.1.1.4, A.3.7.1.1.3.1). No PR.
 - [Public #401](https://github.com/sky-ecosystem/next-gen-atlas/pull/401) (merged) sets WBTC `chip` and `tip` to 0 and keeps the A.3.9 reference (A.3.7.1.1.1.6 to A.3.7.1.1.1.8).
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)

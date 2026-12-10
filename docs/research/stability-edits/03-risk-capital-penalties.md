@@ -37,7 +37,3 @@ A trigger instead of a date ("until Core GovOps has published the calculated pen
 
 - **[private #883](https://github.com/soterlabs/next-gen-atlas-private/pull/883) and [private #893](https://github.com/soterlabs/next-gen-atlas-private/pull/893)** (open, competing) handle the 90% Encumbrance Ratio consequence (A.3.2.2.7.2.1.1.7), not the end condition, the 103% gap or the vote route.
 - **[public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403)** makes Phase-In breaches subject to the penalties in A.3.2.2.7.2, which this waiver leaves unpaid.
-
-## Decision
-
-[ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)
