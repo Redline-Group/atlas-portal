@@ -31,7 +31,7 @@ The [board](https://app.notion.com/p/2f5d79b5de3880b2bfd7d8b31a211ba1?v=2f5d79b5
 
 ## Summary
 
-Sixteen findings. Grouped by type and priority.
+Fifteen findings. Grouped by type and priority.
 
 ### Priority 1: the atlas describes a mechanism that does not exist or has stopped
 
@@ -50,7 +50,7 @@ Following the text as written gives conflicting answers, or leaves open who deci
 
 | Finding | Atlas | Entry |
 |---|---|---|
-| A temporary rating cap of 30 with no exit leaves the High and Extreme bands unreachable, Effective Age mixes units, and the reference code disagrees with the prose | A.3.2.2.1.2.2.1, A.3.2.2.1.2.4.2.2, A.3.2.2.1.2.3.4, A.3.2.2.1.1.1.1.5 | [Risk Capital formulas](#risk-capital-formulas-the-rating-cap-empties-the-top-bands-effective-age-mixes-units-and-the-reference-code-disagrees-with-the-prose) |
+| The lending-market reference code grows exposure at default by a year of interest, where the prose uses the amount deployed | A.3.2.2.1.1.1.1.1.5.2, A.3.2.2.1.1.1.1.5 | [Risk Capital formulas](#risk-capital-formulas-the-lending-reference-code-defines-exposure-differently-from-the-prose) |
 | One article has the Core Executor Agents set the Base Rate "in consultation with" the Core Council Risk Advisor, the other has the SP-BEAM operators follow the Risk Advisor's instructions, and nothing says who decides when they disagree | A.3.1.1.1, A.3.7.1.3.6, A.0.1.1.50 | [Base Rate authority](#base-rate-authority-consult-in-one-article-follow-instructions-in-the-other) |
 
 ### Priority 3: written as live or in progress, but not real
@@ -60,7 +60,6 @@ Following the text as written gives conflicting answers, or leaves open who deci
 | The Lite PSM "is being transitioned to Grove" with no status, owner or trigger, while Sky keeps sole control and the accord's dates lapse | A.3.3.2.7.1.1, A.2.8.2.2.2.6 | [Lite PSM](#the-lite-psm-is-being-transitioned-to-grove-and-nothing-on-chain-has-moved) |
 | srUSDS, Senior Risk Capital and TEJRC are specified as working parts of the capital stack with no status marker, and none was found in use | A.3.2.1.2.2.1.1.3, A.3.2.1.2.2.2, A.3.2.2.4.2.1, A.3.2.2.4.3 | [Risk capital paths not in use](#risk-capital-paths-written-as-live-but-not-in-use-srusds-senior-risk-capital-and-tejrc) |
 | Minimum ASC has no penalty, a detection tool whose existence cannot be verified, and a Keel exemption broader than its stated reason | A.3.3.2.2.2, A.3.3.2.2.2.1, A.3.3.2.2.3, A.3.3.2.2.4 | [Minimum ASC](#minimum-actively-stabilizing-collateral-no-penalty-an-unverifiable-detection-tool-an-untested-keel-exemption) |
-| The Demand Absorption Buffer has no monitor and no penalty, and its definition calls a USDS buffer a subset of non-USDS ASC | A.3.3.1.1, A.3.3.2.3, A.3.3.2.3.1, A.3.3.2.3.2 | [Demand Absorption Buffer](#demand-absorption-buffer-a-requirement-with-no-monitor-and-no-penalty) |
 
 ### Priority 4: stale wording, housekeeping or hardening
 
@@ -75,7 +74,7 @@ Following the text as written gives conflicting answers, or leaves open who deci
 
 ## Already being addressed elsewhere
 
-These findings, or parts of findings, are covered by an open PR or issue, so the entries leave them out. Where we have something to add about a line that work edits, a short comment is drafted in [atlas-stability-comments.md](atlas-stability-comments.md). Related points it does not edit are drafted as separate issues in [atlas-stability-issues.md](atlas-stability-issues.md).
+These findings, or parts of findings, are covered by an open PR, issue or Potential Mistakes tracker row, so the entries leave them out. Where we have something to add about a line that work edits, a short comment is drafted in [atlas-stability-comments.md](atlas-stability-comments.md). Related points it does not edit are drafted as separate issues in [atlas-stability-issues.md](atlas-stability-issues.md).
 
 | Finding (part) | Atlas | Addressed by | Comment |
 |---|---|---|---|
@@ -86,6 +85,9 @@ These findings, or parts of findings, are covered by an open PR or issue, so the
 | Keepers: Chainlink's payment stream ended on 2026-05-23 | A.3.7.1.4.1 | [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154) (open) | 3 |
 | Genesis phase-out: a negative Surplus Buffer is both a normal input and the crisis test | A.3.5.3.1.3, A.3.7.1.6 | [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) counts the buffer "to the extent it is positive"; [private #1079](https://github.com/soterlabs/next-gen-atlas-private/pull/1079) deletes Allocated Genesis Capital (both drafts) | 4 |
 | Stale names: the empty Arranger list and the Makerburn/Daistats rule | A.3.4.3.2.1, A.3.4.3.3.2 | [private #341](https://github.com/soterlabs/next-gen-atlas-private/issues/341) (open) proposes removing A.3.4.3 | 5 |
+| Risk Capital formulas: the temporary cap of 30 has no exit, so the High and Extreme bands cannot run; a jump at a rating of 50; the smart-contract reference code freezes the rating | A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1, A.3.2.2.1.2.3.4 | [Potential Mistakes row](https://app.notion.com/p/41dd79b5de3881a0983cc938af6a0b37) (Redline) | posted on the row |
+| Risk Capital formulas: Effective Age is a 0–1 weight but is imported in months | A.3.2.2.1.2.4.2.2, A.3.2.2.1.2.4.2.2.2 | [Potential Mistakes row](https://app.notion.com/p/41dd79b5de388196a94dd60864e88ebc) (Redline) | posted on the row |
+| Demand Absorption Buffer: called a subset of ASC, which is defined as non-USDS; no monitor and no penalty | A.3.3.2.3.1, A.3.3.1.1, A.3.3.2.3.2 | [Potential Mistakes row](https://app.notion.com/p/41dd79b5de388185ab0ff2afabca94c4) (Redline) | posted on the row |
 | Stale names: "Sky Core Facilitator" | A.3.2.2.7.2.1.4, A.3.2.2.7.2.3.2 | Not a defect: it is the same role, and [public #242](https://github.com/sky-ecosystem/next-gen-atlas/pull/242) removed "Sky" only "where the context is unambiguous" | none |
 
 Each finding below has the same layout: an **Evidence** line naming what was checked, then *What the atlas says*, *What we found*, *Why it matters*, *Possible edit*, *Related work* and *Open follow-ups*. Related work lists matching items on the Redline backlog page, the Projects: Atlas board, and open or recent PRs and issues in the public atlas repository ("public #") and Soter Labs' private working repository ("private #"; bare numbers are its board issues), as read on 8 December 2026. If private PR #1282 merges, A.1 document numbers from A.1.4 on shift down by one.
@@ -366,7 +368,7 @@ Outside the Stability Scope some penalties are live, for example a Prime Spell S
 
 - Once a real breach happens, turning penalties on becomes a decision about one named Prime, so it is much harder to make neutrally.
 - Prime capital stacks are junior-only (see the risk capital paths entry), so the loss layer the penalties protect is thinner than the framework assumes.
-- The formula those penalties would apply to has its own defects, in the Risk Capital formulas entry. Switching the waiver off before they are fixed would assess penalties against requirements whose top risk bands cannot be reached (A.3.2.2.1.2.2.1).
+- The formula those penalties would apply to has its own defects: its temporary cap of 30 leaves the top risk bands unreachable (A.3.2.2.1.2.2.1; [Potential Mistakes row](https://app.notion.com/p/41dd79b5de3881a0983cc938af6a0b37)). Switching the waiver off before they are fixed would assess penalties against those requirements.
 
 ### Possible edit
 
@@ -389,79 +391,33 @@ None.
 
 ---
 
-## Risk Capital formulas: the rating cap empties the top bands, Effective Age mixes units, and the reference code disagrees with the prose
+## Risk Capital formulas: the lending reference code defines exposure differently from the prose
 
 **Evidence:** atlas text only; no chain read.
 
 ### What the atlas says
 
-The Instance RRC methodology (A.3.2.2.1) sets each Prime's capital requirement from financial, smart-contract and administrative parts, given as prose formulas, two with Python reference implementations (A.3.2.2.1.1.1.1.5, A.3.2.2.1.2.3.4). The findings below are places where the prose cannot run as written or disagrees with its own reference code.
+The Instance RRC methodology (A.3.2.2.1) gives the lending-market Financial RRC as prose formulas with a Python reference implementation (A.3.2.2.1.1.1.1.5). The two disagree on what exposure at default is.
 
 ### What we found
 
-#### Effective Age is a weight, and it is measured in months
-
-Legal Recourse Assets blend two exposures (A.3.2.2.1.2.4.2.2):
-
-```
-Exposure = Equivalent Loss * Effective Age + Raw Exposure * (1 - Effective Age)
-```
-
-- **This only works as a 0–1 weight.** Any Effective Age above 1 makes the raw-exposure term negative.
-- **The imported quantity is defined in months.** It comes from A.3.2.2.1.2.2.4.3, where Effective Age is CA × ln(1 + gmTVL / TVLthreshold), and contract age CA "is the average age, in months" (A.3.2.2.1.2.2.4.3.1).
-- **The cap is in years, and the conversion is unstated.** The imported age "cannot exceed one (1) year" (A.3.2.2.1.2.4.2.2.2), which in years gives the 0–1 weight the formula needs, but nothing says to convert. Left in months, a 3-month-old contract at the TVL threshold gives 3 × ln 2 ≈ 2.08, and the complement goes negative.
-
-#### The rating cap makes High and Extreme dead
-
-Smart Contract Risk Rating Calculation · A.3.2.2.1.2.2 ([link](/atlas?id=00fd9362-f606-49bc-a425-9c96008be238)) :
-
-```
-SCRR = min(CAP, (SR + CCR) × LAF × AF)
-```
-
-CAP is 30, and both cap documents call it "a temporary cap" (A.3.2.2.1.2.2.1). The Administrative Risk Rating uses the same temporary cap (A.3.2.2.1.3.1.1).
-
-The capital methodology that consumes the rating defines four bands (reference implementation A.3.2.2.1.2.3.4):
-
-| Band | Rating |
-|---|---|
-| Low | at or below 25 |
-| Medium | above 25, at or below 50 |
-| High | above 50, at or below 75 |
-| Extreme | above 75, which forces a 100% capital ratio |
-
-- **A computed rating never exceeds Medium.** It cannot exceed 30 (A.3.2.2.1.2.2.1), so the High and Extreme branches, including the 100% extreme result, do not run.
-- **A root backdoor lands in Medium.** Its starting administrative rating of 100 (A.3.2.2.1.3.1.2.3) is capped at 30 (A.3.2.2.1.3.1.1, A.3.2.2.1.3.1).
-- **The cut-off also hides a jump.** The medium-risk blend `(1 − α) × f1 + 0.15 × α × f2` (A.3.2.2.1.2.3.4) is 0.15 times the high-risk result at a rating of 50, and the high-risk branch just above 50 drops the 0.15, a jump of about 6.7 times. The cap at 30 (A.3.2.2.1.2.2.1) means neither can occur.
-- **An interim state, not a contradiction.** Because the cap is "temporary" (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the unreachable bands read as waiting for the cap to lift. The defect is that nothing says when or on what condition it lifts, so the specified bands cannot run in the meantime.
-
-#### The reference code freezes the rating, and defines exposure differently
-
-- **The code fixes the rating that the prose varies.**
-  - In the prose, thresholds are functions of the actual rating: `x_start(r) = i × (r_i − r)` (A.3.2.2.1.2.3.3.1.5.1).
-  - In the medium branch, the reference code calls `f1_thresholds_low_risk(25)` and `f2_thresholds_high_risk(50)` (A.3.2.2.1.2.3.4).
-  - At a rating of 30, which is inside the cap, the prose F1 start is 0.01 × (50 − 30) = 0.20. The code uses 0.01 × (50 − 25) = 0.25.
 - **Exposure at default differs.** The prose defines it as "the total amount of funds from the Allocation System that have been deployed into the decentralized lending protocol" (A.3.2.2.1.1.1.1.1.5.2). The code grosses each debt up by `exp((0.04 + borrow APY) × 1 year)` (A.3.2.2.1.1.1.1.5).
 - **One smaller mismatch.** The prose distance-to-default subtracts the debt's own yield r_s as well as its interest. The code subtracts borrow APY and does not subtract a yield on the debt.
 
 ### Why it matters
 
-These formulas are the atlas's definition of how much capital a Prime needs (A.3.2.2.1). Waived penalties (A.3.2.2.7.2.1.1.7) and a temporary dashboard that can replace the atlas figures (A.3.2.2.1.4) soften their effect today, but neither removes the text. If either ends, the formulas apply as written, including rating bands that cannot be reached while the temporary cap stands (A.3.2.2.1.2.2.1).
+These formulas are the atlas's definition of how much capital a Prime needs (A.3.2.2.1). Following the prose and running the reference code give different requirements for the same position.
 
 ### Possible edit
 
-- state Effective Age for Legal Recourse Assets as a fraction from 0 to 1, and show the conversion from the month-based definition;
-- give the temporary cap (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1) an exit condition, or delete the High and Extreme branches until a rating can reach them, and until then say that a root backdoor is capped at 30;
-- make the reference code take the actual rating in the medium branch;
-- make exposure at default the amount deployed, or change the prose if the gross-up is the intended definition.
+- make exposure at default the amount deployed, or change the prose if the gross-up is the intended definition (A.3.2.2.1.1.1.1.1.5.2, A.3.2.2.1.1.1.1.5);
+- align the distance-to-default yield term the same way.
 
 ### Related work
 
-[sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) replaces the lending-market Instance Financial RRC method with BA Labs' CORE model. If it passes:
-- **Potential Mistakes tracker:** two unfiled rows cover the cap of 30 and the Effective Age units ([CAP](https://app.notion.com/p/41dd79b5de3881a0983cc938af6a0b37), [Effective Age](https://app.notion.com/p/41dd79b5de388196a94dd60864e88ebc)).
-- **To re-check:** the exposure-at-default point, because the lending reference implementation (A.3.2.2.1.1.1.1.5) is rewritten.
-- **Unchanged** (draft issue C): the rating cap and bands (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1), the frozen rating in the smart-contract reference code (A.3.2.2.1.2.3.4), and Effective Age, which is only renumbered (A.3.2.2.1.2.4.2.2.2 becomes A.3.2.2.1.2.4.1.2.2).
-- **Not binding for now:** while the Phase-In Plan is in force, its CRR replaces any CRR under A.3.2.2.1 except where a 100% CRR is required (proposed A.3.2.2.1.4.1), until Phase 7 (proposed A.3.2.2.1.4.8).
+- [sky-ecosystem/next-gen-atlas#403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) (SL#1105, approved and in the 2026-12-07 proposal) replaces the lending-market method with BA Labs' CORE model and rewrites this reference implementation (A.3.2.2.1.1.1.1.5). If it passes, re-check both points.
+- While the Phase-In Plan is in force, its CRR replaces any CRR under A.3.2.2.1 except where a 100% CRR is required (proposed A.3.2.2.1.4.1), until Phase 7 (proposed A.3.2.2.1.4.8).
+- The rating cap, the jump at 50, the frozen rating and Effective Age are on the Potential Mistakes tracker ([CAP](https://app.notion.com/p/41dd79b5de3881a0983cc938af6a0b37), [Effective Age](https://app.notion.com/p/41dd79b5de388196a94dd60864e88ebc)); see *Already being addressed elsewhere*.
 
 ### Open follow-ups
 
@@ -704,7 +660,7 @@ Arguments that it is:
 - the Keel exemption limited to Keel's Solana holdings and tied to a named, testable condition;
 - an explicit zero floor (or not) on the incentive;
 - a decision on whether the Low Yield ASC Penalty was meant to lapse;
-- a penalty that starts after N cycles of published detection data (see the Demand Absorption Buffer entry for the sequence).
+- a penalty that starts after the detection tool's output has been published for N consecutive Monthly Settlement Cycles, with grace periods and cure windows written in advance.
 
 ### Related work
 
@@ -713,91 +669,6 @@ Arguments that it is:
 ### Open follow-ups
 
 - [ ] Ask the Core Council Risk Advisor (forum) whether the ASC monitor listed as work in progress until June 2026 was delivered, and whether it has ever reported a violation.
-
----
-
-## Demand Absorption Buffer: a requirement with no monitor and no penalty
-
-**Evidence:** atlas text and history; Keel's on-chain rate limits (read 2026-12-04).
-
-### What the atlas says
-
-Minimum Demand Absorption Buffer · A.3.3.2.3 ([link](/atlas?id=1e129119-a2ce-4978-b235-c50f2a1c5e2e)) :
-
-> Every Prime Agent must maintain a Demand Absorption Buffer equal to 25% of their required Actively Stabilizing Collateral.
-
-Penalties For Failing To Satisfy Demand Absorption Buffer Requirement · A.3.3.2.3.2 ([link](/atlas?id=eabe411c-6325-4732-8615-8fb9f2037945)) :
-
-> Penalties for failing to maintain the Minimum Demand Absorption Buffer will be specified in a future iteration of the Asset Liability Management framework.
-
-- In effect the requirement is 25% of 5%, so 1.25% of each Prime's Collateral Portfolio (A.3.3.2.3, A.3.3.2.2).
-- What the implementation sentence counts (A.3.3.2.3.1): USDS for sale at no more than 1.001 USD; USDS or DAI in PSMs; or "autonomous systems that generate USDS dynamically through the allocation as needed".
-
-**The definition contradicts itself.** A.3.3.2.3.1 says the buffer is "a subset of ASC consisting of USDS". The conceptual framework says the opposite:
-- A.3.3.1.1 defines Actively Stabilizing Collateral as "highly liquid market making non-USDS assets", and A.3.3.1.2 defines the Demand Absorption Buffer, separately, as "highly liquid market making USDS assets".
-- A.3.3.1.3.3 says the buffer "is USDS", A.3.3.1.3.1 excludes USDS from the portfolio on which ASC is measured, and the ASC implementation list (A.3.3.2.2.1, A.3.3.2.2.1.1.1) holds only non-USDS balances.
-
-So the "subset" sentence (A.3.3.2.3.1) and the "non-USDS" definition (A.3.3.1.1) cannot both be followed, and an ASC check is the wrong tool for a USDS balance.
-
-### What we found
-
-#### Is there a monitor? Not in the atlas
-
-The Demand Absorption Buffer subtree is only these three documents (A.3.3.2.3, A.3.3.2.3.1, A.3.3.2.3.2). Unlike its two neighbours, nobody is assigned to check it:
-
-| Requirement | Who checks it | Atlas |
-|---|---|---|
-| Risk Capital | Core GovOps, every Settlement Cycle | A.3.2.2.7.1 |
-| Minimum ASC | The Core Council Risk Advisor builds a detection tool; violations reported within 24h | A.3.3.2.2.2.1 |
-| Demand Absorption Buffer | **Nobody named** | A.3.3.2.3 subtree |
-
-- The ASC tool (A.3.3.2.2.2.1) does not see a USDS buffer (A.3.3.1.1), and even on the "subset" reading (A.3.3.2.3.1) a Prime can meet the ASC minimum without buffer assets.
-- Outside the atlas, no public DAB monitor was found in Soter's MSC workbooks, the Sky forum MSC posts or this repo.
-
-#### Could one be built? Mostly from the chain
-
-- **USDS/DAI in PSMs** and **USDS held for sale** are on-chain ALM-proxy balances.
-- **"Autonomous systems that generate USDS dynamically"** (A.3.3.2.3.1) best matches a Prime's live USDS mint rate limit, also on-chain; Keel's Ethereum limit is 10,000 USDS (rate-limits contract `0x65e7b39e508944f7c4278d3e4580f84eb20b26a7`).
-- **The denominator** (Collateral Portfolio) is off-chain; Soter's settlement workbooks are the closest public source.
-- **Gap in the definition:** the atlas does not say whether unused mint headroom counts at its full value or needs some backing. That decides whether most Primes trivially comply.
-
-#### How would the ecosystem know a monitor exists?
-
-Today it would not: the ASC tool reports only to five named parties (A.3.3.2.2.2.1), and a DAB monitor would be as invisible unless the atlas listed it as Active Data (address, URL, responsible party), as it does for other live instances.
-
-#### When to switch penalties on
-
-The usual sequence, and where each of the three stands:
-
-| Step | Risk Capital | Minimum ASC | DAB |
-|---|---|---|---|
-| Rule written | yes (A.3.2.2) | yes (A.3.3.2.2) | yes (A.3.3.2.3) |
-| Measurement method defined | yes | yes | partly (mint headroom, see *Could one be built?* above, and the subset/non-USDS clash) |
-| Monitor assigned | yes (A.3.2.2.7.1) | yes (A.3.3.2.2.2.1) | **no** |
-| Monitor public | no | no | no |
-| Penalty specified | yes, suspended (A.3.2.2.7.2.1.1.7) | no (A.3.3.2.2.2) | no (A.3.3.2.3.2) |
-
-**A possible trigger for this and its neighbours:** penalties start after the monitor's output has been published for N consecutive Monthly Settlement Cycles, with grace periods and cure windows written in advance. That gives Primes notice, tests the monitor on real data, and keeps the decision away from any one named Prime.
-
-### Why it matters
-
-The buffer is the Prime-level tool for absorbing excess USDS supply at close to 1 USD (A.3.3.2.3.1). It has no monitor, no penalty (A.3.3.2.3.2), and a definition that contradicts the framework it sits in (A.3.3.1.1). So nothing in the atlas shows whether any Prime holds one, or what would count if it did.
-
-### Possible edit
-
-- delete "a subset of ASC" from A.3.3.2.3.1, and point the buffer at A.3.3.1.2, which already defines it as USDS; A.3.3.1.3.3 (the buffer "is USDS") and A.3.3.1.3.1 (USDS excluded from the Agent Collateral Portfolio) support the same reading;
-- a DAB monitoring clause, assigning someone to measure DAB each cycle (the Core Council Risk Advisor's ASC tool, A.3.3.2.2.2.1, is the natural home only after the definition is fixed; until then it is the wrong category);
-- a clarification of how mint headroom counts toward the DAB;
-- an Active Data entry naming the monitor and where its results are published;
-- a dated or triggered sunset for "a future iteration".
-
-### Related work
-
-- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) and an unfiled [Potential Mistakes row](https://app.notion.com/p/41dd79b5de388185ab0ff2afabca94c4) flag the same "subset of ASC" contradiction (A.3.3.2.3.1). Neither covers the missing monitor or penalty.
-
-### Open follow-ups
-
-- [ ] Ask whether the Core Council Risk Advisor's ASC tool (A.3.3.2.2.2.1) also measures DAB, and whether either has any output.
 
 ---
 

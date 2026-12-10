@@ -102,3 +102,15 @@ Noticed this because after reading thru Stability Scope and doing further resear
 - This has happened once before. Until [next-gen-atlas#30](https://github.com/sky-ecosystem/next-gen-atlas/pull/30) (merged 2025-07-18), the Arranger list (A.3.4.3.2.1) said that "the Clydesdale RWA Arranged Structure must be wound down by the Stability Facilitator". Replacing the list with "No current active Arrangers." deleted that rule, and nothing replaced it.
 
 **Suggestion.** Before A.3.4.1 to A.3.4.4 are removed, assign reporting and wind-down for any Arranged Structure that still holds assets. For example, the Core Facilitator could report on them quarterly and wind them down, with residual assets returning to Sky Core, as A.1.14.5.3 provides for terminated Prime Agents. The Arranger sections can then go.
+
+---
+
+## 6. Redline's Potential Mistakes tracker: three Stability Scope rows
+
+Posted on 2026-12-10 as comments on the [Findings](https://app.notion.com/p/41dd79b5de388194834fc4c2af3287b0) rows. The log now lists these points under *Already being addressed elsewhere*.
+
+**[A.3.2.2.1.2.2.1#structural](https://app.notion.com/p/41dd79b5de3881a0983cc938af6a0b37) (cap of 30).** Raising the cap exposes the 6.7× jump at a rating of 50 (A.3.2.2.1.2.3.4); the reference code's medium branch fixes the ratings at 25 and 50, where the prose uses the actual rating (A.3.2.2.1.2.3.3.1.5.1 vs A.3.2.2.1.2.3.4); #403 leaves both unchanged.
+
+**[A.3.2.2.1.2.4.2.2.2#numeric](https://app.notion.com/p/41dd79b5de388196a94dd60864e88ebc) (Effective Age units).** #403 renumbers the document to A.3.2.2.1.2.4.1.2.2, so the row's Doc No will go stale.
+
+**[A.3.3.2.3.1#contradiction](https://app.notion.com/p/41dd79b5de388185ab0ff2afabca94c4) (buffer as "a subset of ASC").** A.3.3.1.3.3 and A.3.3.1.2 define the buffer as USDS, so the fix is to delete "a subset of ASC" in A.3.3.2.3.1, not to change A.3.3.1.1; the buffer also has no monitor and no penalty (A.3.3.2.3.2), and the ASC tool (A.3.3.2.2.2.1) does not cover it.
