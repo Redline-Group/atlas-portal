@@ -8,24 +8,9 @@ This doc has two sections. The first, "Patterns across the Scope", shows general
 
 ## Patterns across the Scope
 
-1. **Open-ended temporal words.** "Near term", "temporarily", "future iteration", "being transitioned", "gradually" and "while … undergoes refinement" appear throughout. They carry no date, owner or exit test, and several are more than a year old (see the SKY Backstop, Risk Capital penalties and "Near term" entries).
-2. **Every scheduled Prime-level financial penalty in the Stability Scope is deferred or waived** (A.3.2.2.7.2.1.1.7, A.3.3.2.2.2, A.3.3.2.3.2, A.3.3.2.4.3); what remains is discretionary. See the Risk Capital penalties entry.
-3. **Tools the Scope calls for have no visible output** (A.3.3.2.2.2.1, A.3.3.2.4.1.1, A.3.7.1.6.1, A.3.2.2.7.2.1.1.7):
-   - the ASC detection tool (A.3.3.2.2.2.1);
-   - the Peg Defense alert tool (A.3.3.2.4.1.1);
-   - the Genesis Capital automation (A.3.7.1.6.1);
-   - the shadow Risk Capital penalty calculation (A.3.2.2.7.2.1.1.7).
-
-   None is recorded as built, and the atlas has no place (Active Data, URL, operator) where it would be. A fuller list of these tools, with what covers each, can be found in the [monitoring tools table](https://app.notion.com/p/Tools-and-monitors-the-Atlas-requires-and-what-covers-them-431d79b5de388116ad82e8314802bdcb).
-4. **Missing addresses.** Several mechanisms the Scope relies on are named only in prose and never located: keepers (A.3.7.1.4), alert tools (A.3.3.2.4.1.1), native rollup bridges (A.4.2.2). That makes them unverifiable from the atlas alone.
-5. **Most of the loss waterfall runs at governance speed** (A.3.7.1.6.1, A.3.6): Prime capital with penalties waived, the Surplus Buffer, Genesis Capital by Executive Vote, a disabled SKY Backstop, then a USDS haircut. See the SKY Backstop and Genesis Capital Backstop entries.
-6. **Defects that a chain read does not show.** They sit in the formulas and the cross-references:
-   - the smart-contract and administrative ratings carry a temporary cap of 30 with no exit, below the top bands the methodology defines (A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1);
-   - the document that sets the Base Rate has the Executor Agents consult the Risk Advisor, while the document that moves it has the operators follow the Risk Advisor's instructions (A.3.1.1.1, A.3.7.1.3.6);
-   - the buffer that is supposed to be USDS is called a subset of a category defined as non-USDS (A.3.3.2.3.1, A.3.3.1.1);
-   - vault parameters cite a document number that does not exist (A.3.7.1.1.1).
-
-The [board](https://app.notion.com/p/2f5d79b5de3880b2bfd7d8b31a211ba1?v=2f5d79b5de388069a543000ce2b87c66) tracks the same patterns elsewhere in the atlas. #879 asks whether the Monthly Settlement Cycle automation tooling was delivered: the Stage 2 tooling exists (Soter Labs' [settlement-cycle repo](https://github.com/soterlabs/settlement-cycle), A.2.4.1.2.2.2.3.1), but no post shows the Stage 3 update (A.2.4.1.2.2.3.3.2). #784 flags the MKR to SKY Delayed Upgrade Penalty for having no ceiling, sunset or review trigger.
+1. **Open-ended temporal words.** "Near term", "temporarily", "future iteration", "being transitioned", "gradually" and "while … undergoes refinement" appear throughout. They carry no date, owner or exit test, and several are more than a year old (see the SKY Backstop, Risk Capital penalties and "Near term" entries). The [board](https://app.notion.com/p/2f5d79b5de3880b2bfd7d8b31a211ba1?v=2f5d79b5de388069a543000ce2b87c66) tracks the same pattern outside the Scope: #784 flags the MKR to SKY Delayed Upgrade Penalty for having no ceiling, sunset or review trigger.
+2. **Most of the loss waterfall runs at governance speed** (A.3.7.1.6.1, A.3.6). Every scheduled Prime-level financial penalty in the Scope is deferred or waived (A.3.2.2.7.2.1.1.7, A.3.3.2.2.2, A.3.3.2.3.2, A.3.3.2.4.3), so the waterfall runs through Prime capital with penalties waived, the Surplus Buffer, Genesis Capital by Executive Vote and a disabled SKY Backstop before a USDS haircut. See the Risk Capital penalties, SKY Backstop and Genesis Capital Backstop entries.
+3. **Tools the Scope calls for have no visible output,** and the atlas has no place (Active Data, URL, operator) where one would be recorded. They are listed, with what covers each, in the [monitoring tools table](https://app.notion.com/p/Tools-and-monitors-the-Atlas-requires-and-what-covers-them-431d79b5de388116ad82e8314802bdcb).
 
 ---
 
