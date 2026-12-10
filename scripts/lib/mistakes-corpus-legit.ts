@@ -1,7 +1,6 @@
 // Template divergences that are the Prime Agent artifacts legitimately
-// differing, not the template drifting. Each rule is one kind of veto the
-// reviews kept writing by hand (docs/reviews/2026-12-10-edit-candidates-false-positives.md),
-// stated once here so the detector stops producing the row.
+// differing, not the template drifting: each rule is one kind of veto, stated
+// once so the detector never produces the row.
 import { samePassage } from "./mistakes-passage.ts";
 
 interface DocNode {
