@@ -20,6 +20,10 @@ export function normalizeForCompare(
 ): string;
 export function uniqueWords(a: string, b: string): string[];
 export function wordDistance(a: string, b: string): number;
-export function templateDivergence(nodes: MistakeSweepNode[]): CorpusMistake[];
-export const CORPUS_DETECTORS: Record<string, (nodes: MistakeSweepNode[]) => CorpusMistake[]>;
-export function runCorpusDetectors(nodes: MistakeSweepNode[]): CorpusMistake[];
+/** The document findings a detector row must not repeat (see mistakes-corpus-legit.ts). */
+export interface DetectorOptions {
+  findings?: ReadonlyArray<{ uuid: string | null; quote: string }>;
+}
+export function templateDivergence(nodes: MistakeSweepNode[], options?: DetectorOptions): CorpusMistake[];
+export const CORPUS_DETECTORS: Record<string, (nodes: MistakeSweepNode[], options?: DetectorOptions) => CorpusMistake[]>;
+export function runCorpusDetectors(nodes: MistakeSweepNode[], options?: DetectorOptions): CorpusMistake[];

@@ -22,8 +22,9 @@ type Merged = ReturnType<typeof mergeFindings>;
 // detectors compare across documents, which is the one thing the chunked
 // document sweep structurally cannot do. Their previous rows are retired and
 // rebuilt, so --full genuinely means "re-derive", not "re-read the documents".
-function corpusFindings(full: boolean, nodes: MistakeSweepNode[]): { corpus: Mistake[]; ran: string[] } {
-  const corpus = full ? runCorpusDetectors(nodes) : [];
+// `documents` are the document findings, which a detector row must not repeat.
+function corpusFindings(full: boolean, nodes: MistakeSweepNode[], documents: Mistake[]): { corpus: Mistake[]; ran: string[] } {
+  const corpus = full ? runCorpusDetectors(nodes, { findings: documents }) : [];
   const ran = full ? Object.keys(CORPUS_DETECTORS) : [];
   if (full) console.log(`corpus detectors: ${ran.join(", ")} → ${corpus.length} findings`);
   return { corpus, ran };
@@ -46,11 +47,13 @@ function write(next: Artifact, nextState: unknown): void {
 }
 
 function mergeInto(artifact: Artifact, plan: PlanFile, read: ChunkResults, nodes: MistakeSweepNode[]) {
-  const { corpus, ran } = corpusFindings(plan.full || flag("full"), nodes);
+  const evaluated = new Set(read.evaluated);
+  const documents = [...artifact.findings.filter((f) => f.uuid != null && !evaluated.has(f.uuid)), ...read.incoming];
+  const { corpus, ran } = corpusFindings(plan.full || flag("full"), nodes, documents);
   // A finding a human already ruled out must not come back on the next sweep of
   // its document — otherwise the review has to be re-applied by hand each time.
   const vetoed = suppressRejected([...read.incoming, ...corpus], artifact.rejected ?? []);
-  const merged = mergeFindings(artifact.findings, vetoed.findings, new Set(read.evaluated), plan.removed ?? [], {
+  const merged = mergeFindings(artifact.findings, vetoed.findings, evaluated, plan.removed ?? [], {
     dropCorpus: flag("drop-corpus"),
     corpusDetectors: ran,
   });

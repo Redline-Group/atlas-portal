@@ -1,6 +1,7 @@
 // Pure scoring for the edit-candidates eval: the screen's ranking quality and
 // what it costs in documents sent on, and how many gold findings an explaining
 // model wrote down again.
+import { samePassage, squash } from "../lib/mistakes-passage.ts";
 import type { GoldCase, GoldFinding, GoldLabel } from "./eval-edit-candidates-gold.ts";
 
 export interface Scored {
@@ -36,18 +37,6 @@ export function operatingPoint(rows: readonly Scored[], target: number): Operati
   return { recall: share("defect"), threshold, cleanFlagged: share("clean"), vetoedFlagged: share("vetoed") };
 }
 
-const WINDOW = 20;
-const squash = (s: string): string => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
-
-/** Two quotes point at the same passage: one holds the other, or they share a 20-character run. */
-export function sameQuote(a: string, b: string): boolean {
-  const [short, long] = [squash(a), squash(b)].sort((x, y) => x.length - y.length);
-  if (!short) return false;
-  if (long.includes(short)) return true;
-  for (let i = 0; i + WINDOW <= short.length; i += 4) if (long.includes(short.slice(i, i + WINDOW))) return true;
-  return false;
-}
-
 export interface ModelFinding {
   uuid: string;
   quote: string;
@@ -73,7 +62,7 @@ export function scoreExplain(cases: readonly GoldCase[], found: readonly ModelFi
   const byUuid = new Map(cases.map((c) => [c.uuid, c]));
   const live = found.filter((f) => !sent || sent.has(f.uuid));
   const valid = live.filter((f) => byUuid.has(f.uuid) && inDoc(byUuid.get(f.uuid)!, f.quote));
-  const hit = (uuid: string, g: GoldFinding) => valid.some((f) => f.uuid === uuid && sameQuote(f.quote, g.quote));
+  const hit = (uuid: string, g: GoldFinding) => valid.some((f) => f.uuid === uuid && samePassage(f.quote, g.quote));
   const s: ExplainScore = {
     valid: valid.length, invalid: live.length - valid.length, goldFound: 0, goldTotal: 0, goldFoundByPass: {},
     vetoesRaised: 0, vetoesTotal: 0, cleanFlagged: 0, cleanTotal: 0,

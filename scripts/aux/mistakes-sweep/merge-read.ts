@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { validateFinding, type Mistake, type MistakeSweepNode } from "../../lib/mistakes-sweep.mjs";
+import { onePerPassage } from "../../lib/mistakes-passage.ts";
 import { FINDINGS } from "./context.ts";
 
 export interface PlanChunk {
@@ -54,5 +55,6 @@ export function readChunks(chunks: PlanChunk[], nodeMap: Record<string, MistakeS
     }
     out.evaluated.push(...chunk.docs);
   }
-  return out;
+  // The language and factual passes read the same chunks, so both can file one defect.
+  return { ...out, incoming: onePerPassage(out.incoming) };
 }

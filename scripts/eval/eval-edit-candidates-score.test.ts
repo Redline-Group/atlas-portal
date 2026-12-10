@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { GoldCase } from "./eval-edit-candidates-gold.ts";
-import { auc, operatingPoint, sameQuote, scoreExplain } from "./eval-edit-candidates-score.ts";
+import { auc, operatingPoint, scoreExplain } from "./eval-edit-candidates-score.ts";
 
 const doc = (uuid: string, label: GoldCase["label"], text: string, quotes: string[] = [], vetoes: string[] = []): GoldCase => ({
   uuid, label, docNo: "A.1", title: "T", type: "Core", text, path: [],
@@ -24,11 +24,6 @@ describe("screen scoring", () => {
 });
 
 describe("explain scoring", () => {
-  test("quotes match by containment or a shared run, not by a short common word", () => {
-    expect(sameQuote("at the proscribed conversion rate", "the  proscribed conversion rate listed in the Atlas")).toBe(true);
-    expect(sameQuote("the rate", "an entirely different sentence about the rate of change")).toBe(true);
-    expect(sameQuote("holders of the token must convert", "the Facilitator may veto a proposal")).toBe(false);
-  });
   const cases = [
     doc("d", "defect", "pay at the proscribed rate. A fine sentence here.", ["the proscribed rate"], ["A fine sentence"]),
     doc("c", "clean", "nothing wrong in this text"),
