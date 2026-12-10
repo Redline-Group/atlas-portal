@@ -1,6 +1,6 @@
-# Non-circulating positions: the rule covers every ALM Proxy, and the table lists two
+# Non-circulating positions: the rule covers every ALM Proxy, and the table lists two agents'
 
-**Smallest edit:** Make the rule and the table agree. Either item 3 of A.3.5.3.2.1.1 points to the ALM Proxies the table lists, or the table (A.3.5.3.2.1.1.1.0.6.1) says it lists only some of them.
+**Smallest edit:** Record the gap: the table (A.3.5.3.2.1.1.1.0.6.1) says it lists only some of the ALM Proxies that item 3 of A.3.5.3.2.1.1 covers.
 
 ## The problem
 
@@ -11,7 +11,7 @@ Circulating USDS Supply · A.3.5.3.2.1.1 ([link](https://atlas.redline.support/a
 - The table (A.3.5.3.2.1.1.1.0.6.1) lists a SubProxy for every Prime and Executor Agent. Its ALM Proxy rows cover only Spark (Ethereum, Arbitrum, and PSM3 reserves on Arbitrum, Base and Optimism) and Osero (Ethereum).
 - It has no Grove, Keel, Obex or Pattern ALM Proxy row. It has no Unichain PSM3 row either, though a Unichain PSM3 exists (A.3.3.2.2.1.1.1).
 - The rule says the positions "are specified in" the table (A.3.5.3.2.1.1); nothing says whether the table is complete (A.3.5.3.2.1.1.1).
-- The two-row scope was deliberate: the fix for [private #868](https://github.com/soterlabs/next-gen-atlas-private/issues/868) (closed) listed only the Spark and Osero deployments the Core Council Risk Advisor then tracked.
+- The two-agent scope was deliberate: the fix for [private #868](https://github.com/soterlabs/next-gen-atlas-private/issues/868) (closed) listed only the Spark and Osero deployments the Core Council Risk Advisor then tracked.
 
 ## Why it matters
 
@@ -19,14 +19,13 @@ The target backstop is 1.5% of circulating supply (A.3.5.3.2.1). If supply is co
 
 ## Smallest edit
 
-Choose one:
-
-- **Circulating USDS Supply · A.3.5.3.2.1.1, item 3.** Replace "held by an Agent in its ALM Proxy on any blockchain" with "held by an Agent in an ALM Proxy listed in A.3.5.3.2.1.1.1.0.6.1".
 - **Current Non-Circulating Balance Positions · A.3.5.3.2.1.1.1.0.6.1.** Add above the table: "The ALM Proxy positions listed are those the Core Council Risk Advisor currently tracks; not every ALM Proxy within item 3 of A.3.5.3.2.1.1 is yet listed."
+
+This records the gap; it does not close it. Narrowing item 3 to the listed proxies is not offered: positions may be added only if they fall within a category of A.3.5.3.2.1.1 (A.3.5.3.2.1.1.1), so the table could then never grow.
 
 ## Fuller edit
 
-- Reconcile the table (A.3.5.3.2.1.1.1.0.6.1) with item 3. Add a row, or an explicit zero, for each Prime ALM Proxy on each chain, plus Spark's Unichain PSM3 reserves.
+- Reconcile the table (A.3.5.3.2.1.1.1.0.6.1) with item 3. Add a row for each Prime ALM Proxy on each chain, plus the Unichain PSM3 reserves (A.3.3.2.2.1.1.1).
 
 ## Likely objection
 

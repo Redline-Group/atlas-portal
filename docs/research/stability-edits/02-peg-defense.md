@@ -1,6 +1,6 @@
 # The Peg Defense purchase duty has no maximum
 
-**Smallest edit:** add one sentence to A.3.3.2.4.2 that caps each Prime Agent's cumulative purchases per Peg Defense Event, or names who sets that cap.
+**Smallest edit:** add one sentence to A.3.3.2.4.2 that ends each Prime Agent's purchase obligation once its cumulative purchases in a Peg Defense Event reach a limit, or names who sets the limit. Voluntary buying above it stays allowed.
 
 ## The problem
 
@@ -9,7 +9,7 @@ Peg Defense Obligations · A.3.3.2.4.2:
 > In a Peg Defense Event, all Prime Agents must immediately begin to buy USDS at a rate of at least 6.25% of their Actively Stabilizing Collateral requirement every six (6) hours. […] maintaining sufficient capacity to satisfy this obligation for the duration of the Peg Defense Event.
 
 - **The duty lasts as long as the event,** which ends only when the average price recovers (A.3.3.2.4.1). Nothing caps the total spend before then.
-- **It reaches the whole requirement in four days:** 25% per day, then continues at the same rate (A.3.3.2.4.2).
+- **It reaches about the whole initial requirement in four days:** 25% per day, then continues at the same rate (A.3.3.2.4.2).
 - **The funding routes are not sized** (A.3.3.2.4.2.1); nothing says what happens when they run out.
 
 ## Why it matters
@@ -20,8 +20,8 @@ A Prime cannot size the capacity A.3.3.2.4.2 asks it to hold for an obligation w
 
 **A.3.3.2.4.2:** Add after the second sentence one of:
 
-- Option A (A.3.3.2.4.2): "The cumulative purchases of each Prime Agent in a single Peg Defense Event are limited to [N]% of its Actively Stabilizing Collateral requirement as measured at the onset of the event."
-- Option B (A.3.3.2.4.2): "The maximum cumulative purchases of each Prime Agent in a single Peg Defense Event are set by [the Core Council Risk Advisor] and published before they apply."
+- Option A (A.3.3.2.4.2): "The obligation in this document ends for a Prime Agent once its cumulative purchases in a single Peg Defense Event reach [N]% of its Actively Stabilizing Collateral requirement as measured at the onset of the event." The onset basis differs from the per-period measurement on purpose, so the limit does not shrink as collateral is sold.
+- Option B (A.3.3.2.4.2): "The obligation in this document ends for a Prime Agent once its cumulative purchases in a single Peg Defense Event reach a limit set by [the Core Council Risk Advisor] and published before it applies."
 
 ## Fuller edit
 
@@ -33,7 +33,7 @@ A Prime cannot size the capacity A.3.3.2.4.2 asks it to hold for an obligation w
 
 ## Likely objection
 
-"The LayerZero scope and the deferred penalties are intended." The smallest edit touches neither; it caps the duty in A.3.3.2.4.2, whatever triggers the event.
+"A limit weakens peg defense exactly when it is needed." An obligation no Prime can size is not credible either (A.3.3.2.4.2). The limit ends only the duty, not voluntary buying, and Option B lets the Risk Advisor set it high. The LayerZero scope and the deferred penalties are left untouched.
 
 ## Related work
 

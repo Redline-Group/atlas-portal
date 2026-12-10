@@ -9,12 +9,12 @@ Near-Term Treatment · A.3.2.2.1.1.1.2.1 ([link](https://atlas.redline.support/a
 > In the near term pending development of the implementation of the model for perpetual positions, the Instance Financial CRRs specified in the documents herein will apply.
 
 - The parent says the model "will be specified in a future iteration of the Atlas" (A.3.2.2.1.1.1.2). Neither names an owner, date or deliverable, and "near term" has run since June 2025 (history of A.3.2.2.1.1.1.2.1).
-- Most of the positions it prices no longer exist. Spark's USDe and sUSDe instances hold nothing beyond dust, and their rate limits are 0 (A.6.1.1.1.2.6.1.4.1.4.1, A.6.1.1.1.2.6.1.4.1.4.2). Grove never held USDe or sUSDe.
+- Most of the Ethena positions it prices no longer exist; the Superstate treatment it also covers (A.3.2.2.1.1.1.2.1.2) was not checked. Spark's USDe and sUSDe instances are already Completed with rate limits of 0 (A.6.1.1.1.2.6.1.4, A.6.1.1.1.2.6.1.4.1.4.1, A.6.1.1.1.2.6.1.4.1.4.2), and on-chain they hold nothing beyond dust. On-chain, Grove never held USDe or sUSDe.
 - The one that may remain, Grove's Pendle PTs (held through a broker, if at all), shows coverage "Pending" (A.6.1.1.2.2.6.1.3.1.4.3.1, A.6.1.1.2.2.6.1.3.1.4.4.1), and its CRR depends on a maturity the Atlas does not record (A.3.2.2.1.1.1.2.1.1.1.3.1).
 
 ## Why it matters
 
-Because the model has no owner or date (A.3.2.2.1.1.1.2.1), nothing schedules a review of a treatment that prices mostly closed positions, and the Atlas alone gives no way to check the one that may remain (A.6.1.1.2.2.6.1.3.1.4.3).
+Because the model has no owner or date (A.3.2.2.1.1.1.2.1), nothing schedules a review of a treatment that prices mostly closed Ethena positions, and the Atlas alone gives no way to check the one that may remain (A.6.1.1.2.2.6.1.3.1.4.3).
 
 ## Smallest edit
 
@@ -23,7 +23,7 @@ Because the model has no owner or date (A.3.2.2.1.1.1.2.1), nothing schedules a 
 ## Fuller edit
 
 - Record the PT contract address and maturity in each of Grove's PT instances (A.6.1.1.2.2.6.1.3.1.4.3, A.6.1.1.2.2.6.1.3.1.4.4).
-- Mark Spark's closed Ethena instances as inactive, or remove them (A.6.1.1.1.2.6.1.4.1.4.1, A.6.1.1.1.2.6.1.4.1.4.2).
+- Optionally remove Spark's Ethena instances, which are already Completed (A.6.1.1.1.2.6.1.4.1.4.1, A.6.1.1.1.2.6.1.4.1.4.2).
 
 ## Likely objection
 

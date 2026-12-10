@@ -4,7 +4,7 @@
 
 ## The problem
 
-- The formula in A.3.2.2.4.2.3.2 ([link](https://atlas.redline.support/atlas?id=cb9bb5b1-50a7-49d8-8ff6-27269061f87e)) uses "Total Interest Paid by Stars on ESRC Portion". Everywhere else, the Stability Scope says Prime Agents.
+- The formula in A.3.2.2.4.2.3.2 ([link](https://atlas.redline.support/atlas?id=cb9bb5b1-50a7-49d8-8ff6-27269061f87e)) uses "Total Interest Paid by Stars on ESRC Portion". Elsewhere the Stability Scope says Prime Agents or Primes.
 - [Public #280](https://github.com/sky-ecosystem/next-gen-atlas/pull/280) (merged) edited this document and left the term in place.
 
 ## Why it matters

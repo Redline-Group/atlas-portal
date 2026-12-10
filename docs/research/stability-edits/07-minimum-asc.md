@@ -1,6 +1,6 @@
 # Minimum ASC: no penalty, and a detection tool with no visible output
 
-**Smallest edit:** in A.3.3.2.2.2.1, have the Core Council Risk Advisor develop *and operate* the detection tool, and publish a monthly count of violations per Prime Agent.
+**Smallest edit:** in A.3.3.2.2.2.1, have the Core Council Risk Advisor develop the detection tool by a date *and operate* it, and publish a monthly count of violations per Prime Agent.
 
 ## The problem
 
@@ -11,8 +11,8 @@
 
   > In the near term, the Core Council Risk Advisor must develop a tool to automatically detect and report failures by Prime Agents to maintain the Minimum Actively Stabilizing Collateral. Each violation by a Prime Agent must be reported within 24 hours to the following parties:
 
-- Whether it runs cannot be checked. BA Labs listed an "Actively Stabilizing Collateral monitor" as work in progress until June 2026 ([forum](https://forum.skyeco.com/t/27738/1)); later reviews drop it, and no ASC dashboard or violation report is public (A.3.3.2.2.2.1).
-- The incentive is capped at the minimum (A.3.3.2.2.4.1.1), so a shortfall costs only the forgone incentive.
+- Outside its five recipients (A.3.3.2.2.2.1), nobody can check whether it runs. BA Labs, the Core Council Risk Advisor, listed an "Actively Stabilizing Collateral monitor" as work in progress until June 2026 ([forum](https://forum.skyeco.com/t/27738/1)); later reviews drop it, neither BA Labs dashboard has an ASC page, and no violation report has been posted on the forum.
+- The incentive is capped at the minimum (A.3.3.2.2.4.1.1), so a shortfall costs at most the forgone incentive.
 
 ## Why it matters
 
@@ -20,7 +20,7 @@ With penalties off (A.3.3.2.2.2), the tool's output is the whole of the Minimum 
 
 ## Smallest edit
 
-- **A.3.3.2.2.2.1:** Replace "must develop a tool" with "must develop and operate a tool".
+- **A.3.3.2.2.2.1:** Replace "must develop a tool" with "must develop, by [date], and operate a tool".
 - **A.3.3.2.2.2.1:** Add "The Core Council Risk Advisor must publish a monthly summary of violations, stating the number of violations by each Prime Agent."
 
 ## Fuller edit
@@ -32,7 +32,7 @@ With penalties off (A.3.3.2.2.2), the tool's output is the whole of the Minimum 
 
 ## Likely objection
 
-"The tool may exist privately, and the Keel exemption is intended." The smallest edit leaves Keel alone and asks only that the tool's output be visible (A.3.3.2.2.2.1).
+"The tool may exist privately, and the Keel exemption is intended." The smallest edit leaves Keel alone and asks only that the tool's output be visible (A.3.3.2.2.2.1). Publishing per-Prime counts is a disclosure choice Primes may resist; counts without amounts keep it small.
 
 ## Related work
 

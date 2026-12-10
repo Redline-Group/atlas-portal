@@ -22,7 +22,7 @@ Operator Execution · A.3.7.1.3.6.2:
 
 ## Why it matters
 
-The Base Rate "should" be modified daily (A.3.1.1.1.1), so this gap applies to a daily decision.
+The Base Rate "should" be modified "on a daily basis, as necessary" (A.3.1.1.1.1), so the gap can arise as often as daily.
 
 ## Smallest edit
 
@@ -31,11 +31,11 @@ The Base Rate "should" be modified daily (A.3.1.1.1.1), so this gap applies to a
 - "If the Core Executor Agents and the Core Council Risk Advisor disagree, the Core Council Risk Advisor's rate change request under A.3.7.1.3.6.1 is the decision, and the Core Executor Agents implement it."
 - "If the Core Executor Agents and the Core Council Risk Advisor disagree, the Core Executor Agents' decision prevails, and the Core Council Risk Advisor posts it as the rate change request under A.3.7.1.3.6.1."
 
-Either leaves A.3.7.1.3.6 unchanged.
+The first leaves A.3.7.1.3.6 unchanged. The second also needs "that is recommending the change" deleted from A.3.7.1.3.6.1, because the Risk Advisor would then post a change it does not recommend.
 
 ## Likely objection
 
-"'In consultation with' (setting) and 'follow instructions' (executing) are compatible." Only while the two agree. In both cases above, A.3.1.1.1 and A.3.7.1.3.6 give different rates; reconciling them means reading "set" as "approve what the Risk Advisor posts", which A.3.1.1.1 does not say.
+"'In consultation with' (setting) and 'follow instructions' (executing) are compatible." Only while the two agree. In Case 1, A.3.1.1.1 and A.3.7.1.3.6 give different rates; in Case 2, the Executor Agents' decision cannot be carried out through SP-BEAM (A.3.7.1.3.6.1); reconciling them means reading "set" as "approve what the Risk Advisor posts", which A.3.1.1.1 does not say.
 
 ## Related work
 

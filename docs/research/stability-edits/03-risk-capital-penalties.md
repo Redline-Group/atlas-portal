@@ -10,7 +10,7 @@ Short-Term Exemption · A.3.2.2.7.2.1.1.7:
 
 - **No end condition.** "While the Risk Framework undergoes refinement" has no date, owner or test, so the waiver never ends on its own (A.3.2.2.7.2.1.1.7).
 - **The "short-term" text is over a year old,** unedited since 2025-11-07 (history of A.3.2.2.7.2.1.1.7).
-- **The waived machinery is complete:** bands, schedules and collection (A.3.2.2.7.2.1.1.2 to A.3.2.2.7.2.1.1.6).
+- **The waived machinery is written out:** bands, schedules and collection (A.3.2.2.7.2.1.1.2 to A.3.2.2.7.2.1.1.6).
 
 ## Why it matters
 
@@ -18,12 +18,9 @@ Once a real breach happens, ending the waiver becomes a decision about one named
 
 ## Smallest edit
 
-**A.3.2.2.7.2.1.1.7:** Replace "While the Risk Framework undergoes refinement," with either
+**A.3.2.2.7.2.1.1.7:** Replace "However, throughout this interim phase, such calculated penalties will not be formally assessed" with "However, until [date], such calculated penalties will not be formally assessed". The first sentence's time clause stays as it is: it governs calculation, not the waiver.
 
-- "Until [date],"; or
-- "Until Core GovOps has published the calculated penalties for [N] consecutive Monthly Settlement Cycles,"
-
-and replace "throughout this interim phase" with "until then".
+A trigger instead of a date ("until Core GovOps has published the calculated penalties for [N] consecutive Monthly Settlement Cycles") needs a publication duty beside it and a backstop date ("or [date], whichever is earlier"), because calculation starts only "once the infrastructure is in place" (A.3.2.2.7.2.1.1.7).
 
 ## Fuller edit
 

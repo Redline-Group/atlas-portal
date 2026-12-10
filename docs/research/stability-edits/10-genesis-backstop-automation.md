@@ -10,13 +10,13 @@ Implementation · A.3.7.1.6.1 ([link](https://atlas.redline.support/atlas?id=438
 >
 > A solution must be developed to allow these transfers to be accomplished on an automated basis without waiting for the GSM Pause Delay (see A.1.10.3 - Governance Security Delay Requirements).
 
-- The duty names no owner, date or deliverable (A.3.7.1.6.1). No atlas document, deployed contract, chainlog entry or GitHub code mentions an automated Genesis Capital transfer.
-- Emergency Spells do not make a transfer faster. Only Standby Spells bypass the GSM Pause Delay, and they do it by triggering a MOM contract (A.1.10.5.2.1). None of the listed Standby Spells moves capital (A.1.10.5.2.2).
-- So a transfer waits for the vote to pass, then for the GSM Pause Delay (A.1.10.3), which is 48 hours on-chain (`MCD_PAUSE.delay()` = 172,800 s).
+- The duty names no owner, date or deliverable (A.3.7.1.6.1). No other atlas document, deployed contract, chainlog entry or GitHub code mentions an automated Genesis Capital transfer.
+- Emergency Spells skip the normal Spell cadence (A.1.10.5.1), not the GSM Pause Delay. Among Spells, only Standby Spells bypass it, by triggering a MOM contract (A.1.10.5.2.1), and none of the listed Standby Spells moves capital (A.1.10.5.2.2).
+- So a transfer waits for the vote to pass, then for the GSM Pause Delay of 48 hours (A.1.10.3.1.2; on-chain `MCD_PAUSE.delay()` = 172,800 s).
 
 ## Why it matters
 
-The waterfall says what pays a loss, not how fast (A.3.7.1.6). Until the transfer lands, the loss sits as visible protocol debt. With debt auctions disabled, the SKY Backstop step after it also waits for a vote (A.3.7.1.6.2).
+The waterfall says what pays a loss, not how fast (A.3.7.1.6). Until the transfer lands, the loss sits as visible protocol debt. On-chain, debt auctions are disabled (see write-up 01), so the SKY Backstop step after it (A.3.7.1.6.2) would also need an Executive Vote.
 
 ## Smallest edit
 
@@ -24,7 +24,7 @@ The waterfall says what pays a loss, not how fast (A.3.7.1.6). Until the transfe
 
 ## Fuller edit
 
-- **Implementation · A.3.7.1.6.1.** Replace "In the near term, transfers are made through Executive Votes" with "Until that solution is deployed, transfers are made through Executive Votes, subject to the GSM Pause Delay (see A.1.10.3),". This replaces an open-ended "near term" with the condition that ends it.
+- **Implementation · A.3.7.1.6.1.** Replace "In the near term, transfers are made through Executive Votes" with "Until the automated solution below is deployed, transfers are made through Executive Votes, subject to the GSM Pause Delay (see A.1.10.3),". This replaces an open-ended "near term" with the condition that ends it.
 
 ## Likely objection
 
