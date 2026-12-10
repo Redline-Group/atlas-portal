@@ -249,9 +249,12 @@ const rejectionKey = (f) => `${f.uuid ?? ""}\u0000${f.category}\u0000${f.quote}`
  * time — which is how a review like docs/reviews/*-false-positives.md becomes
  * a document nobody trusts.
  */
-export function suppressRejected(incoming, rejected = []) {
-  if (!rejected.length) return { findings: incoming, suppressed: 0 };
-  const veto = new Set(rejected.map(rejectionKey));
+export function suppressRejected(incoming, rejected = [], accepted = []) {
+  // A key the artifact's own findings also list was accepted after another
+  // reading of the passage was rejected, so it stands (as in the worker's vetoPass).
+  const standing = new Set(accepted.map(rejectionKey));
+  const veto = new Set(rejected.map(rejectionKey).filter((k) => !standing.has(k)));
+  if (!veto.size) return { findings: incoming, suppressed: 0 };
   const findings = incoming.filter((f) => !veto.has(rejectionKey(f)));
   return { findings, suppressed: incoming.length - findings.length };
 }
@@ -288,7 +291,7 @@ export function mergeFindings(previous, incoming, evaluated, removed = [], { dro
   };
 }
 
-const SEVERITY_RANK = { high: 0, medium: 1, low: 2 };
+export const SEVERITY_RANK = { high: 0, medium: 1, low: 2 };
 
 /** Severity first, then atlas order by doc_no — the order the report and the
  *  rendered markdown both expect, so a merge never reshuffles unrelated rows. */
