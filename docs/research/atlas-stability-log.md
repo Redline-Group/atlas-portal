@@ -31,7 +31,7 @@ The [board](https://app.notion.com/p/2f5d79b5de3880b2bfd7d8b31a211ba1?v=2f5d79b5
 
 ## Summary
 
-Fourteen findings. Grouped by type and priority.
+Thirteen findings. Grouped by type and priority.
 
 ### Priority 1: the atlas describes a mechanism that does not exist or has stopped
 
@@ -40,7 +40,6 @@ These might present an opportunity to develop and maintain the missing monitorin
 | Finding | Atlas | Entry |
 |---|---|---|
 | The SKY Backstop "will automatically generate and sell SKY", but debt auctions are disabled on-chain and wired to MKR, and it has been "temporarily limitless" since at least 2024 | A.3.6, A.3.6.1, A.3.6.1.1, A.3.7.1.6.2 | [SKY Backstop](#sky-backstop-automatic-on-paper-switched-off-on-chain-temporarily-limitless-since-at-least-2024) |
-| Keepers "must … maintain sufficient funding", but the named providers have dropped away and every job checked runs from one address the atlas does not name | A.3.7.1.4, A.3.7.1.4.1 | [Keepers](#keepers-still-running-but-on-one-unnamed-address-while-the-named-providers-have-dropped-away) |
 | The Peg Defense Event watches only LayerZero-connected DEXes (a bridge carrying under 1% of bridged USDS, sUSDS and DAI), has no alert tool or penalties, and its purchase duty has no maximum spend | A.3.3.2.4.1, A.3.3.2.4.1.1, A.3.3.2.4.2, A.3.3.2.4.3 | [Peg Defense Event](#peg-defense-event-defined-over-layerzero-dexes-under-1-of-bridged-usds-susds-and-dai-no-public-alert-tool-penalties-deferred) |
 | Risk Capital penalties are waived "while the Risk Framework undergoes refinement", with no end condition | A.3.2.2.7.2.1.1.2, A.3.2.2.7.2.1.1.7, A.3.2.2.7.2.3 | [Risk Capital penalties](#risk-capital-penalties-are-switched-off-with-no-end-condition) |
 
@@ -83,6 +82,7 @@ These findings, or parts of findings, are covered by an open PR, issue or Potent
 | Risk Capital formulas: the lending reference code grows exposure at default by a year of interest, where the prose uses the amount deployed | A.3.2.2.1.1.1.1.1.5.2, A.3.2.2.1.1.1.1.5 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) rewrites this reference implementation; re-check if it does not pass | none |
 | "Near term" / Ethena: the Ethena short-term/long-term clause | A.3.2.2.1.2.4.3 | [public #403](https://github.com/sky-ecosystem/next-gen-atlas/pull/403) removes it and its pointer | none |
 | Keepers: Chainlink's payment stream ended on 2026-05-23 | A.3.7.1.4.1 | [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154) (open) | 3 |
+| Keepers: the named providers have dropped away, every job checked runs from one address the atlas does not name, and a keeper running out of gas stopped USDS staking rewards on 2026-12-04 | A.3.7.1.4, A.3.7.1.4.1 | Soter Labs' [keeper monitoring task](https://app.notion.com/p/430d79b5de38807b9d8ae5e323d3589c) (in progress, cites the A.3.7.1.4 funding clause) and [postmortem](https://app.notion.com/p/42fd79b5de3880009360d2ee1bfec122) | none |
 | Genesis phase-out: a negative Surplus Buffer is both a normal input and the crisis test | A.3.5.3.1.3, A.3.7.1.6 | [private #1091](https://github.com/soterlabs/next-gen-atlas-private/pull/1091) counts the buffer "to the extent it is positive"; [private #1079](https://github.com/soterlabs/next-gen-atlas-private/pull/1079) deletes Allocated Genesis Capital (both drafts) | 4 |
 | Stale names: the empty Arranger list and the Makerburn/Daistats rule | A.3.4.3.2.1, A.3.4.3.3.2 | [private #341](https://github.com/soterlabs/next-gen-atlas-private/issues/341) (open) proposes removing A.3.4.3 | 5 |
 | Risk Capital formulas: the temporary cap of 30 has no exit, so the High and Extreme bands cannot run; a jump at a rating of 50; the smart-contract reference code freezes the rating | A.3.2.2.1.2.2.1, A.3.2.2.1.3.1.1, A.3.2.2.1.2.3.4 | [Potential Mistakes row](https://app.notion.com/p/41dd79b5de3881a0983cc938af6a0b37) (Redline) | posted on the row |
@@ -162,75 +162,6 @@ Post Backstop Settlement · A.3.7.1.6.2 ([link](/atlas?id=1edfed11-0234-4d15-b52
 ### Open follow-ups
 
 None.
-
----
-
-## Keepers: still running, but on one unnamed address, while the named providers have dropped away
-
-**Evidence:** atlas text; on-chain reads at Ethereum block 26,556,505; recent transactions from the Blockscout API.
-
-### What the atlas says
-
-Keepers · A.3.7.1.4 ([link](/atlas?id=f2bba617-0bc5-4983-8885-4ab686ae4fc7)) :
-
-> Keepers are a critical component of the Sky Protocol infrastructure. […] Due to their importance, it is essential that keepers operate continuously and reliably. They must also maintain sufficient funding to cover gas costs required for their execution. The subdocuments herein specify the current keeper providers and, where applicable, their associated payment streams.
-
-Chainlink Automation · A.3.7.1.4.1 ([link](/atlas?id=af29fc28-e4d4-4921-98e5-9468f06068ec)) :
-
-> Chainlink Automation
->
-> Budget: 1,500 USDS per day
-> Stream Duration: 3 years (start date 29 May 2023).
-
-TechOps Services · A.3.7.1.4.2 ([link](/atlas?id=cc7914f8-61bd-4cc6-933c-715ceff3ea19)) :
-
-> TechOps Services operates the `SKY` lane in the dss-cron Sequencer, handling keeper creation, setup, and regularly scheduled automatic execution with 24/7 support services for the Sky Protocol.
-
-- **No addresses.** The atlas never names the dss-cron Sequencer contract, its jobs, the Chainlink upkeep or the payment contracts, and lists no TechOps payment stream (A.3.7.1.4, A.3.7.1.4.1, A.3.7.1.4.2).
-- **No monitor.** Nobody is assigned to check that keepers "operate continuously and reliably" or are funded (A.3.7.1.4); see the [monitoring tools table](https://app.notion.com/p/Tools-and-monitors-the-Atlas-requires-and-what-covers-them-431d79b5de388116ad82e8314802bdcb).
-
-### What we found
-
-#### Where to find them (Sky chainlog, not atlas)
-
-The dss-cron Sequencer (`CRON_SEQUENCER`, `0x238b4E35dAed6100C6162fAE4510261f88996EC9`) registers two networks, `SKY` and `CHAINLINK`, and nine jobs, and Chainlink's payment adapter and top-up contract point to Chainlink Automation upkeep `0x2f9bc66c4d503fae9850502605ca8eaf9bb028a5`.
-
-#### The payment stream
-
-Chainlink's three-year stream (A.3.7.1.4.1) ended on 2026-05-23 with no replacement, as tracked in [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154) (draft comment 3).
-
-#### Are they running?
-
-- **The jobs are.** According to Blockscout, the last 50 calls to each of three jobs all came from one address, `0x39C9fb0257C054609DE6ea4f68391f072B860de3`:
-  - [`CRON_AUTOLINE_JOB`](https://eth.blockscout.com/address/0x67AD4000e73579B9725eE3A149F85C4Af0A61361?tab=txs) (debt ceilings): 16 September to 9 December 2026;
-  - [`CRON_LITE_PSM_JOB`](https://eth.blockscout.com/address/0x0C86162ba3E507592fC8282b07cF18c7F902C401?tab=txs) (Lite PSM buffer): 20 November to 5 December 2026;
-  - [`CRON_ORACLE_JOB`](https://eth.blockscout.com/address/0xe717Ec34b2707fc8c226b34be5eae8482d06ED03?tab=txs) (price feeds): 17 October to 4 December 2026.
-  - The atlas gives TechOps the `SKY` lane (A.3.7.1.4.2), so the address is likely TechOps', but the atlas lists none that would confirm it.
-- **Chainlink appears not to be.** The upkeep still holds LINK and is not paused, but last performed at block 25,690,080, around 2026-08-06, about ten weeks after its stream ended. #154 records a planned move to the Chainlink Runtime Environment, which may explain it; a change in the sequencer, or the `SKY` lane winning every window, would look the same from here.
-- **The named providers have dropped away.** Gelato and Keep3r were deactivated in May 2026 (public #217), Chainlink is idle, and TechOps Services' own status is in question (#1131).
-- **It has already failed once.** USDS staking rewards stopped on 2026-12-04 because a keeper ran out of gas ([Soter postmortem](https://app.notion.com/p/42fd79b5de3880009360d2ee1bfec122)).
-- **So, in practice, one keeper.** The three jobs checked have a single caller (the other six were not checked), probably TechOps' `SKY` lane (A.3.7.1.4.2). The Article asks that keepers "operate continuously and reliably" and does not require redundancy (A.3.7.1.4); a minimum number of independent networks is a proposal (see Possible edit), not a gap in the text.
-
-### Why it matters
-
-The nine jobs maintain debt ceilings, oracles, D3M and Lite PSM buffers, rewards, the flapper and the emergency paths; a stale oracle or an un-poked emergency path during a stress event is a stability failure. The atlas puts the funding duty on the keepers themselves ("They must also maintain sufficient funding", A.3.7.1.4), names no funder, and the only payment stream it records ended six months ago (A.3.7.1.4.1).
-
-### Possible edit
-
-- list the sequencer, each job, each network's keeper or upkeep address and each payment stream as Active Data, so they can be checked;
-- record TechOps' funding source, or that it has none;
-- assign someone to monitor keeper liveness and funding, with a minimum of two independent networks.
-
-### Related work
-
-- **TechOps Services** (soterlabs/next-gen-atlas-private#1131, Backlog): asks whether TechOps Services still exists, as it is reported to have merged with the Sky Frontier Foundation. Since TechOps runs the `SKY` lane (A.3.7.1.4.2), the answer also decides who runs the keeper lane.
-- **Atlas Health Check** ([Notion](https://app.notion.com/p/401d79b5de3881f3a1c0e039cde25ec3)) covers the Chainlink stream ending (#154), not the single caller or the missing addresses.
-- **Soter's keeper monitoring:** after USDS staking rewards stopped on 2026-12-04 because a keeper ran out of gas, Soter's [postmortem](https://app.notion.com/p/42fd79b5de3880009360d2ee1bfec122) names "No low-balance alert", "No funding buffer" and "Single point of failure". Its ["Gas and Sky keepers monitoring"](https://app.notion.com/p/430d79b5de38807b9d8ae5e323d3589c) task, in progress, cites the A.3.7.1.4 funding clause.
-- **The stream:** [private #154](https://github.com/soterlabs/next-gen-atlas-private/issues/154) (open) covers the Chainlink stream's expiry and the move to the Chainlink Runtime Environment. It does not cover the quiet upkeep, the single caller or the missing addresses.
-
-### Open follow-ups
-
-- [ ] Confirm whether the Chainlink upkeep migrated to a newer registry, or genuinely stopped.
 
 ---
 
@@ -799,7 +730,7 @@ Implementation · A.3.7.1.6.1 ([link](/atlas?id=4381df75-0d4f-4f17-a263-f796cc33
 
 ### Why it matters
 
-**Priority: low.** Executive Votes handle the transfer today (A.3.7.1.6.1), so this is a missing optimisation, not a missing mechanism. That contrasts with the SKY Backstop and the keeper funding (see those entries), where what the atlas describes does not exist.
+**Priority: low.** Executive Votes handle the transfer today (A.3.7.1.6.1), so this is a missing optimisation, not a missing mechanism. That contrasts with the SKY Backstop (see that entry), where what the atlas describes does not exist.
 
 A loss sits as protocol debt until it is covered, and the waterfall (A.3.7.1.6, A.3.7.1.6.2) says what pays, not how fast. A 2–3 day gap is tolerable in most scenarios, since USDS keeps redeeming through the Lite PSM. What the delay still risks:
 - **A visible deficit.** A loss that is public and on-chain for days could itself trigger outflows, and the November 2026 run (see the Peg Defense entry) shows how fast those move.

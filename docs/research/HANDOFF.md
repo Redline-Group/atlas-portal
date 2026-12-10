@@ -45,36 +45,37 @@ Keeper monitoring is not proposed: Soter Labs is already building it, after a ke
 
 ### 2. One decision-ready write-up per Stability Scope finding
 
-14 write-ups, one per finding entry in the log, in `docs/research/stability-edits/NN-slug.md`. Each lets a reader answer quickly: **Yes, make this edit / Not now / No, this is wrong.** This was started with four subagents and stopped before any file was written.
+13 write-ups, one per finding entry in the log, in `docs/research/stability-edits/NN-slug.md`. Each lets a reader answer quickly: **Yes, make this edit / Not now / No, this is wrong.** This was started with four subagents and stopped before any file was written.
 
 The planned files:
 1. `01-sky-backstop`
-2. `02-keepers`
-3. `03-peg-defense`
-4. `04-risk-capital-penalties`: keep the 103% gap and the vote route as short bullets inside the edit. The 90% consequence is handled by #883.
-5. `05-base-rate-authority`
-6. `06-lite-psm`
-7. `07-risk-capital-paths`: srUSDS, Senior Risk Capital and TEJRC, merged into one finding.
-8. `08-minimum-asc`
-9. `09-sky-core-vaults`
-10. `10-genesis-phase-out`: leave out the sign problem, which #1091 and #1079 handle. Note that the 125M/150M overlap was intended (private issue #94).
-11. `11-genesis-backstop-automation`
-12. `12-near-term-ethena`: leave out the Ethena clause, which #403 removes.
-13. `13-non-circulating-positions`: note that the two-row scope was deliberate (private issue #868).
-14. `14-stars`
+2. `02-peg-defense`
+3. `03-risk-capital-penalties`: keep the 103% gap and the vote route as short bullets inside the edit. The 90% consequence is handled by #883.
+4. `04-base-rate-authority`
+5. `05-lite-psm`
+6. `06-risk-capital-paths`: srUSDS, Senior Risk Capital and TEJRC, merged into one finding.
+7. `07-minimum-asc`
+8. `08-sky-core-vaults`
+9. `09-genesis-phase-out`: leave out the sign problem, which #1091 and #1079 handle. Note that the 125M/150M overlap was intended (private issue #94).
+10. `10-genesis-backstop-automation`
+11. `11-near-term-ethena`: leave out the Ethena clause, which #403 removes.
+12. `12-non-circulating-positions`: note that the two-row scope was deliberate (private issue #868).
+13. `13-stars`
 
-Every finding was re-checked against the Atlas at `3258eea` and against both Notion databases and recent soterlabs issues. All hold, none is fully tracked elsewhere, and the log carries the wording corrections. Findings 10 (Genesis phase-out) and 13 (non-circulating positions) are the weakest, so "Not now" is a fair outcome for both.
+Every finding was re-checked against the Atlas at `3258eea` and against both Notion databases and recent soterlabs issues. All hold, none is fully tracked elsewhere, and the log carries the wording corrections. Findings 9 (Genesis phase-out) and 12 (non-circulating positions) are the weakest, so "Not now" is a fair outcome for both.
 
-Template for each, aiming at 250 to 450 words:
+Template for each, aiming at 200 to 400 words. Each leads with the smallest edit that fixes the core defect; anything bigger is an optional second step.
 
 ```
 # <Plain title>
-**Edit proposed:** <one sentence: what changes, in which document(s)>
-## The problem      2–5 bullets, Atlas doc_no inline, verbatim quotes where wording matters
-## Why it matters   1–3 sentences
-## Proposed edit    per document: Replace "<current>" with "<new>" / Add / Delete
-## Related work     only if an open PR/issue touches it
-## Decision         [ ] Yes, make this edit  [ ] Not now  [ ] No, this is wrong (why: ...)
+**Smallest edit:** <one sentence: the least change that fixes the core defect, in which document(s)>
+## The problem         2–4 bullets, Atlas doc_no inline, verbatim quotes where wording matters
+## Why it matters      1–2 sentences
+## Smallest edit       per document: Replace "<current>" with "<new>" / Add / Delete
+## Fuller edit         optional second step; omit if none
+## Likely objection    one line, with the answer
+## Related work        only if an open PR, issue or tracker row touches it
+## Decision            [ ] Yes, smallest edit  [ ] Yes, and the fuller edit  [ ] Not now  [ ] No, this is wrong (why: ...)
 ```
 
 Accuracy rules:
