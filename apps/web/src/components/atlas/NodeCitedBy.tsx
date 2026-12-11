@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import type { AtlasNode } from "@/types";
 import { atlasHref } from "@/lib/routes";
 import { track } from "../../lib/analytics";
 import { AtlasLink } from "../AtlasLink";
 import { Tooltip } from "../Tooltip";
 import { useAtlasActions } from "./AtlasActionsContext";
 import { bodyGutter, type RowColumns } from "./nodeRowLayout";
+import { useHomeLabel } from "./useHomeLabel";
 
 function CitedByIcon() {
   return (
@@ -15,10 +17,15 @@ function CitedByIcon() {
   );
 }
 
-function CitedByLink({ nodeId, citerId }: { nodeId: string; citerId: string }) {
+function citedByLabel(citer: AtlasNode | undefined, home: string | undefined): string {
+  if (!citer) return "Cited By";
+  return `Cited By • ${citer.doc_no} • ${citer.title}${home ? ` • (${home})` : ""}`;
+}
+
+function CitedByLink({ nodeId, citerId, homeLabel }: { nodeId: string; citerId: string; homeLabel: ReturnType<typeof useHomeLabel> }) {
   const { navigate, docs } = useAtlasActions();
   const citer = docs?.[citerId];
-  const label = citer ? `Cited By • ${citer.doc_no} • ${citer.title}` : "Cited By";
+  const label = citedByLabel(citer, homeLabel(citer)?.text);
   const open = () => {
     track("reader_cited_by_nav", { node_id: nodeId, target: citerId });
     navigate(citerId);
@@ -44,12 +51,14 @@ export interface NodeCitedByProps {
 
 // One icon per doc that cites this one, along the card's bottom edge under the body text.
 export function NodeCitedBy({ nodeId, citers, columns, children }: NodeCitedByProps) {
+  const { docs, docNoToId } = useAtlasActions();
+  const homeLabel = useHomeLabel(docs, docNoToId);
   const noun = citers.length === 1 ? "document" : "documents";
   return (
     <div className="atlas-cited-by">
       {/* The list indents to the body text; the meta keeps the full width to wrap into. */}
       <ul className="atlas-cited-by-list" style={{ marginLeft: bodyGutter(columns).width }} aria-label={`Cited by ${citers.length} ${noun}`}>
-        {citers.map((id) => <CitedByLink key={id} nodeId={nodeId} citerId={id} />)}
+        {citers.map((id) => <CitedByLink key={id} nodeId={nodeId} citerId={id} homeLabel={homeLabel} />)}
       </ul>
       {children}
     </div>

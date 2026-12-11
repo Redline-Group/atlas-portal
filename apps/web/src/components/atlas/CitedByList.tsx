@@ -1,30 +1,19 @@
-import { useMemo } from "react";
-import type { AtlasNode, HitLabel } from "@/types";
+import type { AtlasNode } from "@/types";
 import { atlasHref } from "@/lib/routes";
 import type { EdgeResult } from "../../lib/graph";
-import { computeLabels } from "../../lib/hitLabels";
 import { AtlasLink } from "../AtlasLink";
 import { HitLabelPill } from "../HitLabelPill";
 import { SourceMark } from "../SourceMark";
 import { Tooltip } from "../Tooltip";
 import { PanelHeading } from "./PanelHeading";
 import type { Nav } from "./panelSections";
+import { useHomeLabel } from "./useHomeLabel";
 
 interface CitedByListProps {
   citedBy: EdgeResult["inbound"];
   onNav: Nav;
   docs?: Record<string, AtlasNode>;
   docNoToId?: Map<string, string>;
-}
-
-// The agent a citer belongs to, else its scope — the same clue search's gutter shows.
-function useHomeLabel(docs?: Record<string, AtlasNode>, docNoToId?: Map<string, string>) {
-  return useMemo(() => {
-    if (!docs || !docNoToId) return () => null;
-    const byDocNo = { get: (no: string) => docs[docNoToId.get(no) ?? ""] };
-    return (doc: AtlasNode | undefined): HitLabel | null =>
-      (doc && computeLabels(doc, byDocNo).find((l) => l.kind !== "icd")) || null;
-  }, [docs, docNoToId]);
 }
 
 // Documents that cite this one, by doc_no (a short id when the edge has none).
