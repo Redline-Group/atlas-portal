@@ -9,6 +9,7 @@ import { fetchJson } from "@/lib/verify";
 import { captureException } from "./analytics";
 import { liveAtlasBase, handledStale, handledStaleMessage } from "./atlasBase";
 import type { GraphData } from "@/lib/graphData";
+import { createChannel } from "./createChannel";
 
 // GraphData moved to the DOM-free ./graphData so server-side report builders
 // can import it without this worker/analytics layer. Re-exported here so
@@ -65,7 +66,7 @@ const readyCallbacks: Array<{ resolve: () => void; reject: (e: Error) => void }>
 
 // Kept across a worker respawn: the index only changes with the atlas bundle.
 let citedBy: CitedByIndex | null = null;
-const citedByListeners = new Set<() => void>();
+const citedByChannel = createChannel<void>();
 
 // Pending callbacks keyed by request id.
 const edgePending = new Map<string, (r: EdgeResult) => void>();
@@ -115,7 +116,7 @@ function onWorkerMessage(msg: GraphWorkerOutMessage): void {
 
   if (msg.type === "citedBy") {
     citedBy = msg.index;
-    for (const cb of citedByListeners) cb();
+    citedByChannel.emit();
     return;
   }
 
@@ -204,14 +205,11 @@ export async function getEdges(id: string): Promise<EdgeResult> {
 }
 
 /** useSyncExternalStore pair for the cited-by index; null until the worker posts it. */
-export function subscribeCitedBy(cb: () => void): () => void {
-  citedByListeners.add(cb);
-  return () => citedByListeners.delete(cb);
-}
+export const subscribeCitedBy = citedByChannel.subscribe;
 export const citedBySnapshot = (): CitedByIndex | null => citedBy;
 
-/** Spawns the worker if none is running; it posts the cited-by index as it boots. */
+/** Spawns the worker if none is running; it posts the cited-by index as it boots.
+ *  Async so a failed spawn rejects rather than throws into a render effect. */
 export async function warmGraph(): Promise<void> {
   getWorker();
-  await whenReady();
 }

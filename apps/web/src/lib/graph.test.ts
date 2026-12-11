@@ -226,13 +226,11 @@ describe("cited-by index", () => {
     const g = await import("./graph");
     const onChange = vi.fn();
     const unsubscribe = g.subscribeCitedBy(onChange);
-    const warmed = g.warmGraph();
+    g.warmGraph();
     const w = MockWorker.instances[0];
     expect(g.citedBySnapshot()).toBeNull();
 
     w.emit("message", { data: { type: "citedBy", index: { target: ["a", "b"] } } });
-    w.emit("message", { data: { type: "ready" } });
-    await warmed;
 
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(g.citedBySnapshot()).toEqual({ target: ["a", "b"] });

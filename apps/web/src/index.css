@@ -1514,8 +1514,12 @@ mark {
   display: flex;
   align-items: center;
 }
+/* Clears the "N hidden" tab pinned bottom-right (HiddenChildrenTab). */
+.atlas-node[data-has-hidden="true"] {
+  --hidden-tab-clearance: 96px;
+}
 .atlas-node.is-selected[data-has-hidden="true"] .atlas-node-meta {
-  right: 96px;
+  right: var(--hidden-tab-clearance);
 }
 .atlas-node.is-selected .atlas-node-meta {
   background-color: var(--bg);
@@ -1529,24 +1533,24 @@ mark {
   padding-bottom: 8px;
 }
 .atlas-cited-by {
-  padding: 0 8px 6px 0;
+  --cited-by-icon: 14px;
+  --foot-line: 24px;
+  padding: 0 var(--hidden-tab-clearance, 8px) 6px 0;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   column-gap: 12px;
   row-gap: 4px;
 }
-.atlas-node[data-has-hidden="true"] .atlas-cited-by {
-  padding-right: 96px;
-}
 .atlas-cited-by-list {
   flex: 1 1 120px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+}
+.atlas-cited-by-icon {
+  width: var(--cited-by-icon);
+  height: var(--cited-by-icon);
 }
 .atlas-cited-by-link {
   display: block;
@@ -1560,11 +1564,12 @@ mark {
 .atlas-cited-by > .atlas-node-meta {
   position: static;
   margin-left: auto;
+  min-height: var(--foot-line);
 }
-/* Lifts the icons' last line by half the 24px meta strip's extra height over a
-   14px icon (NodeCitedBy's svg), so that line's centre meets the strip's centre. */
+/* Lifts the icons' last line by half the meta strip's extra height, so that
+   line's centre meets the strip's centre. */
 .atlas-cited-by:has(> .atlas-node-meta) .atlas-cited-by-list {
-  margin-bottom: 5px;
+  margin-bottom: calc((var(--foot-line) - var(--cited-by-icon)) / 2);
 }
 .atlas-node-toggle {
   width: 14px;

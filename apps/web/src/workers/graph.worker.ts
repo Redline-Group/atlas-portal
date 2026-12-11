@@ -27,6 +27,8 @@ async function init() {
     edges: RelationEdge[];
   }>(`${base}relations.json`, "relations.json");
 
+  // Posted first: reader cards need only this, not the graph build below.
+  post({ type: "citedBy", index: citedByIndex(data.edges) });
   graph = new MultiDirectedGraph();
 
   for (const entity of data.entities) {
@@ -41,8 +43,6 @@ async function init() {
     graph.addDirectedEdge(edge.f, edge.t, { type: edge.e, s: edge.s ?? null, m: edge.m ?? null });
   }
 
-  // Posted once, before ready: every reader card reads its citers from it.
-  post({ type: "citedBy", index: citedByIndex(data.edges) });
   post({ type: "ready" });
 }
 
