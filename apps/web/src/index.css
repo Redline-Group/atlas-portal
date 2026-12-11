@@ -1520,6 +1520,47 @@ mark {
 .atlas-node.is-selected .atlas-node-meta {
   background-color: var(--bg);
 }
+
+/* Cited-by footer: one icon per citing doc along the bottom edge, under the body
+   text. It takes over the band the body's bottom padding left for the meta strip,
+   and on the selected card carries the meta itself as its last flex item, so the
+   icons wrap around it at any width instead of sliding under it. */
+.atlas-node:has(> .atlas-cited-by) .atlas-node-body {
+  padding-bottom: 8px;
+}
+.atlas-cited-by {
+  padding: 0 8px 6px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+.atlas-node[data-has-hidden="true"] .atlas-cited-by {
+  padding-right: 96px;
+}
+.atlas-cited-by-list {
+  flex: 1 1 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.atlas-cited-by-link {
+  display: block;
+  color: var(--tan-3);
+  transition: color 0.1s;
+}
+.atlas-cited-by-link:hover,
+.atlas-cited-by-link:focus-visible {
+  color: var(--accent);
+}
+.atlas-cited-by > .atlas-node-meta {
+  position: static;
+  margin-left: auto;
+}
 .atlas-node-toggle {
   width: 14px;
   flex-shrink: 0;

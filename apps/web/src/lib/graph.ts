@@ -3,6 +3,7 @@ import type {
   GraphEntity,
   RelationEdge,
   GraphWorkerOutMessage,
+  CitedByIndex,
 } from "@/types";
 import { fetchJson } from "@/lib/verify";
 import { captureException } from "./analytics";
@@ -62,6 +63,10 @@ let ready = false;
 // instead of hanging forever — see failWorker.
 const readyCallbacks: Array<{ resolve: () => void; reject: (e: Error) => void }> = [];
 
+// Kept across a worker respawn: the index only changes with the atlas bundle.
+let citedBy: CitedByIndex | null = null;
+const citedByListeners = new Set<() => void>();
+
 // Pending callbacks keyed by request id.
 const edgePending = new Map<string, (r: EdgeResult) => void>();
 
@@ -87,6 +92,40 @@ function registerPending<K, V>(
   });
 }
 
+function onWorkerMessage(msg: GraphWorkerOutMessage): void {
+  if (msg.type === "error") {
+    // Stale pinned sha (404 on the sha-keyed relations.json) → force-forward.
+    if (!handledStaleMessage(msg.message)) {
+      console.error("[graph]", msg.message);
+      captureException(new Error(msg.message), { mechanism: "graph.worker" });
+      // init() failed → the worker will never post "ready". Settle every waiter
+      // with the error and drop the worker so the next consumer call respawns a
+      // fresh one (a transient 500/network error on relations.json recovers).
+      failWorker(new Error(msg.message));
+    }
+    return;
+  }
+
+  if (msg.type === "ready") {
+    ready = true;
+    for (const cb of readyCallbacks) cb.resolve();
+    readyCallbacks.length = 0;
+    return;
+  }
+
+  if (msg.type === "citedBy") {
+    citedBy = msg.index;
+    for (const cb of citedByListeners) cb();
+    return;
+  }
+
+  if (msg.type === "edges") {
+    const cb = edgePending.get(msg.id);
+    if (cb) { edgePending.delete(msg.id); cb({ outbound: msg.outbound, inbound: msg.inbound }); }
+    return;
+  }
+}
+
 function getWorker(): Worker {
   if (worker) return worker;
 
@@ -105,34 +144,7 @@ function getWorker(): Worker {
   const isCurrent = () => worker === w;
 
   w.addEventListener("message", (e: MessageEvent<GraphWorkerOutMessage>) => {
-    if (!isCurrent()) return;
-    const msg = e.data;
-
-    if (msg.type === "error") {
-      // Stale pinned sha (404 on the sha-keyed relations.json) → force-forward.
-      if (!handledStaleMessage(msg.message)) {
-        console.error("[graph]", msg.message);
-        captureException(new Error(msg.message), { mechanism: "graph.worker" });
-        // init() failed → the worker will never post "ready". Settle every waiter
-        // with the error and drop the worker so the next consumer call respawns a
-        // fresh one (a transient 500/network error on relations.json recovers).
-        failWorker(new Error(msg.message));
-      }
-      return;
-    }
-
-    if (msg.type === "ready") {
-      ready = true;
-      for (const cb of readyCallbacks) cb.resolve();
-      readyCallbacks.length = 0;
-      return;
-    }
-
-    if (msg.type === "edges") {
-      const cb = edgePending.get(msg.id);
-      if (cb) { edgePending.delete(msg.id); cb({ outbound: msg.outbound, inbound: msg.inbound }); }
-      return;
-    }
+    if (isCurrent()) onWorkerMessage(e.data);
   });
 
   // Worker-script load / uncaught errors never arrive as a message, so the
@@ -189,4 +201,17 @@ export async function getEdges(id: string): Promise<EdgeResult> {
     registerPending(edgePending, id, resolve, reject, "edges");
     w.postMessage({ type: "edges", id });
   });
+}
+
+/** useSyncExternalStore pair for the cited-by index; null until the worker posts it. */
+export function subscribeCitedBy(cb: () => void): () => void {
+  citedByListeners.add(cb);
+  return () => citedByListeners.delete(cb);
+}
+export const citedBySnapshot = (): CitedByIndex | null => citedBy;
+
+/** Spawns the worker if none is running; it posts the cited-by index as it boots. */
+export async function warmGraph(): Promise<void> {
+  getWorker();
+  await whenReady();
 }

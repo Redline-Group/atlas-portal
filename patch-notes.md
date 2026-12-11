@@ -35,6 +35,7 @@
 
 ## 2026-12-11
 
+- Added a link to each citing document along the bottom of every document card, and showed each citer's agent or scope and title in the panel's "cited by" list.
 - Marked failed primitive invocations as Failed on Radar, and stopped counting them as in progress in the Rewards report.
 
 ## 2026-12-01

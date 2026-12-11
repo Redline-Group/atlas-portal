@@ -14,9 +14,9 @@ export function useReaderActions(
   const handleSelectSubtree = useCallback((rootId: string) => {
     selectSubtree(collectSubtree(data.atlas.byParent, rootId));
   }, [selectSubtree, data]);
-  const { docNoToId } = data.atlas;
+  const { docNoToId, docs } = data.atlas;
   return useMemo(
-    () => ({ navigate, toggle, splitNavigate, pendulum, selectSubtree: handleSelectSubtree, docNoToId }),
-    [navigate, toggle, splitNavigate, pendulum, handleSelectSubtree, docNoToId],
+    () => ({ navigate, toggle, splitNavigate, pendulum, selectSubtree: handleSelectSubtree, docNoToId, docs }),
+    [navigate, toggle, splitNavigate, pendulum, handleSelectSubtree, docNoToId, docs],
   );
 }

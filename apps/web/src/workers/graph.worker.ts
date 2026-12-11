@@ -8,6 +8,7 @@ import type {
   GraphWorkerInMessage,
   GraphWorkerOutMessage,
   SerializedSubgraph,
+  CitedByIndex,
 } from "@/types";
 import { fetchJson } from "@/lib/verify";
 
@@ -40,7 +41,15 @@ async function init() {
     graph.addDirectedEdge(edge.f, edge.t, { type: edge.e, s: edge.s ?? null, m: edge.m ?? null });
   }
 
+  // Posted once, before ready: every reader card reads its citers from it.
+  post({ type: "citedBy", index: citedByIndex(data.edges) });
   post({ type: "ready" });
+}
+
+function citedByIndex(edges: RelationEdge[]): CitedByIndex {
+  const index: CitedByIndex = {};
+  for (const e of edges) if (e.e === "cites") (index[e.t] ??= []).push(e.f);
+  return index;
 }
 
 function post(msg: GraphWorkerOutMessage) {
