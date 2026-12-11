@@ -1,12 +1,12 @@
 import { memo } from "react";
 import { type FlatEntry } from "@/lib/atlasHelpers";
-import { NodeMeta } from "./NodeMeta";
 import { useAtlasActions } from "./AtlasActionsContext";
 import { usePreviewFade } from "../../lib/previewFilter";
 import { useDataSource } from "../../lib/dataSource";
 import { NodeSelectBox } from "./NodeSelectBox";
 import { NodeRowBar } from "./NodeRowBar";
 import { NodeBody } from "./NodeBody";
+import { NodeFoot } from "./NodeFoot";
 import { HiddenChildrenTab } from "./HiddenChildrenTab";
 import { useRowActivation } from "./useRowActivation";
 import { nodeRowAttrs } from "./nodeRowAttrs";
@@ -58,12 +58,12 @@ export const CollapsibleNode = memo(function CollapsibleNode(props: CollapsibleN
         inSplit={idPrefix === "junior"}
         isPreview={isPreview}
       />
-      {isSelected && isExpanded && <div className="atlas-node-meta"><NodeMeta node={node} /></div>}
       {/* The flat view ignores depth gating, so the tab would be a dead button. */}
       {gatedCount > 0 && onExpandChildren && !inSelectedOnly && (
         <HiddenChildrenTab nodeId={node.id} docNo={node.doc_no} count={gatedCount} onReveal={onExpandChildren} />
       )}
       {isExpanded && <NodeBody entry={entry} agentName={agentName} columns={columns} onNavigate={navigate} />}
+      {isExpanded && <NodeFoot node={node} columns={columns} showMeta={isSelected} showCitedBy={hasContent} />}
     </article>
   );
 });

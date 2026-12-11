@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, type MouseEvent } from "react";
+import type { AtlasNode } from "@/types";
 import type { SplitOpenVia } from "../../hooks/useSplitPane";
 import { isShiftClick } from "../../lib/clickKind";
 
@@ -22,6 +23,8 @@ interface AtlasActions {
    *  every row's `entry` changes — so putting it here costs no extra renders.
    *  Optional: without it the label degrades to plain text. */
   docNoToId?: Map<string, string>;
+  /** Every loaded doc by id, for naming a row's citers. Same identity contract as docNoToId. */
+  docs?: Record<string, AtlasNode>;
 }
 
 export const AtlasActionsContext = createContext<AtlasActions | null>(null);
