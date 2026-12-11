@@ -20,12 +20,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sql } from "./db.ts";
+import { LOCK_KEYS } from "./advisory-lock.ts";
 
 const MIGRATIONS_DIR = join(import.meta.dir, "migrations");
 
-// Arbitrary fixed key shared by every caller of runMigrations(); all that
-// matters is that every migration runner agrees on the same value.
-const MIGRATION_LOCK_KEY = 4711_2026;
+// Shared by every caller of runMigrations(); the keys are listed in advisory-lock.ts.
+const MIGRATION_LOCK_KEY = LOCK_KEYS.migrate;
 
 // Opt out of the per-file transaction wrapper (for non-transactional DDL).
 const NO_TX_RE = /^\s*--\s*migrate:no-transaction\b/im;

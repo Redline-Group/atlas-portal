@@ -6,8 +6,9 @@
 import { config } from "../config.ts";
 import { sql } from "../db.ts";
 import { backfillPreviewDiffBases, type BackfillResult } from "./diff-base-backfill.ts";
+import { LOCK_KEYS } from "../advisory-lock.ts";
 
-const LOCK_KEY = 4711_2033;
+const LOCK_KEY = LOCK_KEYS.diffBaseBackfill;
 const RETRY_MS = 5 * 60_000;
 
 interface Reserved {

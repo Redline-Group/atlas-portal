@@ -23,6 +23,7 @@ import { shutdownPosthog } from "./posthog-node.ts";
 import { realStore } from "./briefings-store.ts";
 import type { BriefingDeps } from "./briefings-deps.ts";
 import { runBriefings } from "./briefings-passes.ts";
+import { LOCK_KEYS } from "./advisory-lock.ts";
 
 export type { StoredRow, BriefingWrite, FailedDoc, ToEmbed, BriefingStore } from "./briefings-store.ts";
 export type { ModelReply, BriefingDeps, Live } from "./briefings-deps.ts";
@@ -32,9 +33,7 @@ export { seedPass, embedPass, runBriefings } from "./briefings-passes.ts";
 export { writePass } from "./briefings-write.ts";
 
 // One run at a time, across callers (the worker tail, dev-preflight, a hand run).
-// Arbitrary fixed key like the others: migrate.ts 4711_2026, diff-base-backfill-boot.ts
-// 4711_2033, sync-embeddings.ts 4711_2042. All that matters is that they differ.
-const BRIEFINGS_LOCK_KEY = 4711_2051;
+const BRIEFINGS_LOCK_KEY = LOCK_KEYS.briefings;
 
 // ------------------------------------------------------------------- entry point
 

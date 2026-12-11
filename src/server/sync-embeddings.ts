@@ -16,6 +16,7 @@ import { shutdownPosthog } from "./posthog-node.ts";
 import { docRowToNode, loadDocMetaSnapshot } from "./retrieval/indexes.ts";
 import type { EmbedUnit } from "./retrieval/embed-units.ts";
 import { byDocNo, planEmbedRows, shippedPolicy } from "./retrieval/embed-rows.ts";
+import { LOCK_KEYS } from "./advisory-lock.ts";
 
 interface HaveRow {
   hash: string;
@@ -80,7 +81,7 @@ export function batchSizeFromEnv(env: NodeJS.ProcessEnv = process.env): number {
 // provider that answers nothing costs 3 x 120s + withRetry's 3s of backoff, then
 // that batch is skipped (`continue`) and the loop walks to the next one. Over a
 // cold 11,584-doc set that is 232 batches x 363s ~= 23 HOURS of walking, with
-// EMBED_LOCK_KEY held throughout — on the boot path (atlas-updater.ts's detached
+// LOCK_KEYS.embeddings held throughout — on the boot path (atlas-updater.ts's detached
 // spawn, no deadline of its own) every worker tick stands down for as long as it
 // lasts and `staleEmbeds=` stays flat. So this stops a single call parking
 // forever; it does NOT make a dead provider self-healing, and restarting the web
@@ -145,12 +146,9 @@ const realEmbedDeps: EmbedDeps = {
   sleep: defaultSleep,
 };
 
-// One reconcile at a time, across every caller — arbitrary fixed key, like
-// migrate.ts's 4711_2026 and preview/diff-base-backfill-boot.ts's 4711_2033; all that
-// matters is that the three callers agree and the three keys stay distinct.
-const EMBED_LOCK_KEY = 4711_2042;
+// One reconcile at a time, across every caller, under LOCK_KEYS.embeddings (advisory-lock.ts).
 
-/** Runs `fn` under EMBED_LOCK_KEY, or skips it when another process holds it.
+/** Runs `fn` under LOCK_KEYS.embeddings, or skips it when another process holds it.
  *
  *  Three callers can overlap, and on a COLD atlas_doc_embeddings all three want
  *  the same ~11.6k vectors: the atlas worker's post-sync tail, the web service's
@@ -191,7 +189,7 @@ async function withEmbedLock(fn: () => Promise<void>): Promise<void> {
   let state: "mine" | "held" | "unavailable" = "unavailable";
   try {
     reserved = await sql.reserve();
-    const rows = (await reserved`SELECT pg_try_advisory_lock(${EMBED_LOCK_KEY})`) as {
+    const rows = (await reserved`SELECT pg_try_advisory_lock(${LOCK_KEYS.embeddings})`) as {
       pg_try_advisory_lock: boolean;
     }[];
     state = rows[0]?.pg_try_advisory_lock ? "mine" : "held";
@@ -208,7 +206,7 @@ async function withEmbedLock(fn: () => Promise<void>): Promise<void> {
     if (reserved) {
       if (state === "mine") {
         try {
-          await reserved`SELECT pg_advisory_unlock(${EMBED_LOCK_KEY})`;
+          await reserved`SELECT pg_advisory_unlock(${LOCK_KEYS.embeddings})`;
         } catch {
           /* connection already dead — the lock dies with the session */
         }

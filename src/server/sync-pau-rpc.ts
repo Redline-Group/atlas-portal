@@ -14,10 +14,10 @@ import reg from "../data/pau-registry.json" with { type: "json" };
 import type { PauRegistry } from "../lib/pauRegistry.ts";
 import { logSourcesFor } from "../../scripts/lib/log-sources.ts";
 import { svmSourceFor } from "./pau/svm-hypersync.ts";
+import { LOCK_KEYS } from "./advisory-lock.ts";
 
-// One run at a time across callers. Arbitrary fixed key; it only has to differ
-// from the others (sync-briefings.ts lists them).
-const LOCK_KEY = 4711_2063;
+// One run at a time across callers; the keys are listed in advisory-lock.ts.
+const LOCK_KEY = LOCK_KEYS.pauRpc;
 const T0 = Date.now();
 
 async function run(): Promise<void> {

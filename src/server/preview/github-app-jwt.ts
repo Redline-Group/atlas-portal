@@ -56,25 +56,21 @@ export async function appJwt(): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   if (cachedJwt && cachedJwt.exp - 30 > now) return cachedJwt.token;
 
-  // GitHub issues App private keys in PKCS#1 ("BEGIN RSA PRIVATE KEY") form.
-  // jose's importPKCS8 flatly rejects that, so we sign manually with
-  // node:crypto instead of pulling in a JWT library — createSign/createVerify
-  // accept BOTH PKCS#1 and PKCS#8 PEMs, so this is robust to whichever an
-  // operator pastes. Railway env vars often carry the PEM with literal "\n"
-  // escapes instead of real newlines; normalize before handing it to OpenSSL.
-  const privateKey = normalizePem(config.githubAppPrivateKey);
+  const { token, exp } = signAppJwt(config.githubAppId, config.githubAppPrivateKey, now);
+  cachedJwt = { token, exp };
+  return token;
+}
 
+/** RS256 JWT for any App, valid ten minutes. Both PKCS#1 and PKCS#8 keys sign (createSign accepts either; jose's importPKCS8 does not). */
+export function signAppJwt(appId: string, rawKey: string, now = Math.floor(Date.now() / 1000)): { token: string; exp: number } {
+  const privateKey = normalizePem(rawKey);
   const iat = now - 60; // clock skew tolerance
   const exp = now + 9 * 60; // GitHub's hard max is 10 minutes
   const header = { alg: "RS256", typ: "JWT" };
-  const payload = { iat, exp, iss: config.githubAppId };
-
+  const payload = { iat, exp, iss: appId };
   const signingInput = `${b64url(Buffer.from(JSON.stringify(header)))}.${b64url(Buffer.from(JSON.stringify(payload)))}`;
   const signature = crypto.createSign("RSA-SHA256").update(signingInput).sign(privateKey);
-  const token = `${signingInput}.${b64url(signature)}`;
-
-  cachedJwt = { token, exp };
-  return token;
+  return { token: `${signingInput}.${b64url(signature)}`, exp };
 }
 
 /** Drops the cached App JWT. Test-only, called by github-app.ts's cache reset. */
