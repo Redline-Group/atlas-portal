@@ -4671,7 +4671,37 @@
       "xlayer"
     ]
   },
+  "0x79fa5824c20a769639d5f80a0b16ad29ff226dfc": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "ERC1967Proxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0xdce929a335c75a1676ef5957a4d7a3b928c48820",
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
   "0x4ae46a509f6b1d9056937ba4500cb143933d2dc8": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x9531b24c0029ec1c87579e24c7f622028614abfc": {
     "chain": "xlayer",
     "chains": [
       "xlayer"
@@ -5548,6 +5578,48 @@
     },
     "presentOnChains": [
       "arbitrum"
+    ]
+  },
+  "0xa72bd04b19c5ea96a1a6ee9a8b1680604dcd251b": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0xd568f50d2bd433dfedf5a430b1b2f6077600ed53": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x694504ebcabc62dda57ed0fec83a6195c55d94ec": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
     ]
   },
   "0x5612697f3f8c393a860ac0c9cf5b315c248cb0a0": {
