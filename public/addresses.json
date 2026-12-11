@@ -2869,6 +2869,25 @@
       "ethereum"
     ]
   },
+  "0x2e1b01adabb8d4981863394bea23a1263cbaedfc": {
+    "chain": "avalanche",
+    "chains": [
+      "avalanche",
+      "ethereum"
+    ],
+    "etherscanName": "GnosisSafeProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+    "codeByChain": {
+      "ethereum": true,
+      "avalanche": true
+    },
+    "presentOnChains": [
+      "avalanche",
+      "ethereum"
+    ]
+  },
   "0xc20059e0317de91738d13af027dfc4a50781b066": {
     "chain": "ethereum",
     "chains": [
@@ -3272,25 +3291,6 @@
     "presentOnChains": [
       "avalanche",
       "arbitrum"
-    ]
-  },
-  "0x2e1b01adabb8d4981863394bea23a1263cbaedfc": {
-    "chain": "avalanche",
-    "chains": [
-      "avalanche",
-      "ethereum"
-    ],
-    "etherscanName": "GnosisSafeProxy",
-    "isContract": true,
-    "isProxy": true,
-    "implementation": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
-    "codeByChain": {
-      "ethereum": true,
-      "avalanche": true
-    },
-    "presentOnChains": [
-      "avalanche",
-      "ethereum"
     ]
   },
   "0xcf8d58a6eef2a1cae2ce69bc463b1178fb76ba1e": {
@@ -4097,6 +4097,21 @@
       "ethereum"
     ]
   },
+  "0x5c0896de1d85aeeb77731f16f2cafb3133947316": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
   "0xfe6eb3b609a7c8352a241f7f3a21cea4e9209b8f": {
     "chain": "ethereum",
     "chains": [
@@ -4147,6 +4162,36 @@
       "avalanche"
     ]
   },
+  "0x7c9879c80b3b00d3965545e751784f44a3376098": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "AdministeredAgent",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x8d719a830b00e5571db00d173505cd56c0ec224a": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "ALMProxy",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
   "0x80128dbb9f07b93dde62a6daeadb69ed14a7d354": {
     "chain": "ethereum",
     "chains": [
@@ -4172,21 +4217,6 @@
     "isContract": true,
     "isProxy": true,
     "implementation": "0x1b992302652a92611dcd5090d1cb388c6377f455",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x7c9879c80b3b00d3965545e751784f44a3376098": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "AdministeredAgent",
-    "isContract": true,
-    "isProxy": false,
     "codeByChain": {
       "ethereum": true
     },
@@ -4610,12 +4640,14 @@
   "0xe6d5d041fc5e7fdd0a53c13e78a1cc7e4ffcb667": {
     "chain": "xlayer",
     "chains": [
-      "xlayer"
+      "xlayer",
+      "ethereum"
     ],
     "etherscanName": "ALMProxy",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
+      "ethereum": false,
       "xlayer": true
     },
     "presentOnChains": [
@@ -4652,6 +4684,21 @@
     ]
   },
   "0xdb6c283f8026a2d1d69b90464011bafb0a1090f4": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x30382798803c8911828c6c08d62b03267ed5cfce": {
     "chain": "xlayer",
     "chains": [
       "xlayer"
@@ -5211,6 +5258,22 @@
       "ethereum"
     ]
   },
+  "0xc6132faf04627c8d05d6e759fabb331ef2d8f8fd": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "MigratableEntityProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x5a0dc8e73d6846f12630b8f7d5197fa8cf669cfe",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
   "0x93c81adc7f98fdbc8c7a15ecbed312c8f6adbcb3": {
     "chain": "avalanche",
     "chains": [
@@ -5312,6 +5375,69 @@
     "implementation": "0xcd979b10a55fcdac23ec785ce3066c6ef8a479a4",
     "codeByChain": {
       "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x4623cdef0fb92499fd20f710318cf17b8a7eb6bc": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "Controller",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x36f61446638be126a189689552f38159d30f95ef": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "AccessControls",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x222712581c3631ddf938f98dab29a6d098ec6829": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "RateLimits",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xbc65ad17c5c0a2a4d159fa5a503f4992c7b545fe": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum",
+      "xlayer"
+    ],
+    "etherscanName": "ERC1967Proxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0xf943cb8d5f06f2bbf352878ebef3ec5c537a20ba",
+    "codeByChain": {
+      "ethereum": true,
+      "xlayer": false
     },
     "presentOnChains": [
       "ethereum"
