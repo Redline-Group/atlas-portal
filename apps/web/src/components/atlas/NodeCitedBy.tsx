@@ -48,7 +48,7 @@ export function NodeCitedBy({ nodeId, citers, columns, children }: NodeCitedByPr
   return (
     <div className="atlas-cited-by">
       {/* The list indents to the body text; the meta keeps the full width to wrap into. */}
-      <ul className="atlas-cited-by-list" style={{ marginLeft: bodyGutter(columns).width + 12 }} aria-label={`Cited by ${citers.length} ${noun}`}>
+      <ul className="atlas-cited-by-list" style={{ marginLeft: bodyGutter(columns).width }} aria-label={`Cited by ${citers.length} ${noun}`}>
         {citers.map((id) => <CitedByLink key={id} nodeId={nodeId} citerId={id} />)}
       </ul>
       {children}

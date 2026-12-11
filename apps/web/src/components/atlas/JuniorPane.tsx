@@ -108,9 +108,7 @@ export function JuniorPane({
 
   const ctxValue = useMemo(
     () => ({
-      navigate: onReroot,
-      toggle: handleToggle,
-      splitNavigate: onShowInMain,
+      navigate: onReroot, toggle: handleToggle, splitNavigate: onShowInMain,
       docNoToId: data.atlas.docNoToId,
       docs: data.atlas.docs,
     }),
