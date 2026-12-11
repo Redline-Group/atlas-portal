@@ -199,6 +199,30 @@
         "bucket": "empty"
       },
       {
+        "uuid": "20376e25-f067-400e-be73-dc2552766c47",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.1.3.1.0.6.1",
+        "title": "List Of Distribution Reward Payments",
+        "bucket": "empty"
+      },
+      {
+        "uuid": "3dd71633-a629-47af-b806-f7930f1332da",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.2.3.1.0.6.1",
+        "title": "List Of Distribution Reward Payments",
+        "bucket": "empty"
+      },
+      {
+        "uuid": "a75fa6c5-8d93-43fe-acad-dfb07e226668",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.3.3.1.0.6.1",
+        "title": "List Of Distribution Reward Payments",
+        "bucket": "empty"
+      },
+      {
+        "uuid": "e05bf544-6a9c-42f5-9135-01a41887a75f",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.4.3.1.0.6.1",
+        "title": "List Of Distribution Reward Payments",
+        "bucket": "empty"
+      },
+      {
         "uuid": "09282f1f-f4fa-40b6-9073-6adc42f31569",
         "doc_no": "A.6.1.1.4.2.5.1.2.1.3.1.0.6.1",
         "title": "List Of Distribution Reward Payments",
@@ -265,27 +289,9 @@
         "bucket": "empty"
       },
       {
-        "uuid": "20376e25-f067-400e-be73-dc2552766c47",
-        "doc_no": "A.6.1.1.4.2.5.1.4.1.4.1.0.6.1",
-        "title": "List Of Distribution Reward Payments",
-        "bucket": "empty"
-      },
-      {
-        "uuid": "a75fa6c5-8d93-43fe-acad-dfb07e226668",
-        "doc_no": "A.6.1.1.4.2.5.1.4.2.4.1.0.6.1",
-        "title": "List Of Distribution Reward Payments",
-        "bucket": "empty"
-      },
-      {
-        "uuid": "3dd71633-a629-47af-b806-f7930f1332da",
-        "doc_no": "A.6.1.1.4.2.5.1.4.3.4.1.0.6.1",
-        "title": "List Of Distribution Reward Payments",
-        "bucket": "empty"
-      },
-      {
-        "uuid": "e05bf544-6a9c-42f5-9135-01a41887a75f",
-        "doc_no": "A.6.1.1.4.2.5.1.4.4.4.1.0.6.1",
-        "title": "List Of Distribution Reward Payments",
+        "uuid": "afe3fba8-14b9-47b7-bd71-20be58c47f29",
+        "doc_no": "A.6.1.1.4.2.5.2.1.5.1.1.1.3.1.0.6.1",
+        "title": "List Of Integration Boost Payments",
         "bucket": "empty"
       },
       {
@@ -303,12 +309,6 @@
       {
         "uuid": "71d49eb8-0224-4fe7-831e-e49467e2f90d",
         "doc_no": "A.6.1.1.4.2.5.2.2.3.3.1.0.6.1",
-        "title": "List Of Integration Boost Payments",
-        "bucket": "empty"
-      },
-      {
-        "uuid": "afe3fba8-14b9-47b7-bd71-20be58c47f29",
-        "doc_no": "A.6.1.1.4.2.5.2.4.1.4.1.0.6.1",
         "title": "List Of Integration Boost Payments",
         "bucket": "empty"
       },
@@ -383,8 +383,8 @@
   "empty-scaffolding": {
     "counts": {
       "total": 1088,
-      "empty": 926,
-      "populated": 162
+      "empty": 928,
+      "populated": 160
     },
     "members": [
       {
@@ -3331,13 +3331,13 @@
         "uuid": "95beed80-4199-4c08-82bd-0ae7827c98b0",
         "doc_no": "A.6.1.1.4.2.5.1.1.4",
         "title": "In Progress Invocations Directory",
-        "bucket": "populated"
+        "bucket": "empty"
       },
       {
         "uuid": "9e28ce11-cd68-4c1a-b872-eae49dc4887e",
         "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1",
         "title": "Failed Invocations",
-        "bucket": "empty"
+        "bucket": "populated"
       },
       {
         "uuid": "6e3010db-596c-478b-9aed-8fb4222a53d1",
@@ -3361,7 +3361,7 @@
         "uuid": "05362fab-8fc5-487c-af2e-b6ebf6f4445e",
         "doc_no": "A.6.1.1.4.2.5.1.4",
         "title": "In Progress Invocations",
-        "bucket": "populated"
+        "bucket": "empty"
       },
       {
         "uuid": "5c4c9ad3-b437-463c-8a2d-c87be9da1a0b",
@@ -3379,13 +3379,13 @@
         "uuid": "2a9c16c1-c8e4-40eb-96a0-f908ee506a8c",
         "doc_no": "A.6.1.1.4.2.5.2.1.4",
         "title": "In Progress Invocations Directory",
-        "bucket": "populated"
+        "bucket": "empty"
       },
       {
         "uuid": "df61a722-0030-4edd-9bec-5be8af796083",
         "doc_no": "A.6.1.1.4.2.5.2.1.5.1.1",
         "title": "Failed Invocations",
-        "bucket": "empty"
+        "bucket": "populated"
       },
       {
         "uuid": "24c1bfcf-3525-4ba8-86d8-266435c603f0",
@@ -3409,7 +3409,7 @@
         "uuid": "77018376-b8b2-4a4f-b9c9-e3fc6838be62",
         "doc_no": "A.6.1.1.4.2.5.2.4",
         "title": "In Progress Invocations",
-        "bucket": "populated"
+        "bucket": "empty"
       },
       {
         "uuid": "5aa36020-011e-457b-8605-95988a244606",
@@ -7145,8 +7145,8 @@
   },
   "formula-docs": {
     "counts": {
-      "total": 56,
-      "A.3.2": 54
+      "total": 52,
+      "A.3.2": 50
     },
     "members": [
       {
@@ -7160,68 +7160,43 @@
         "title": "Payment Frequency And Mechanism"
       },
       {
-        "uuid": "6766c25f-3e67-41e0-8b66-5af444c40572",
-        "doc_no": "A.3.2.2.1.1.1.1.1.1",
-        "title": "Calculate Probability Of Default"
-      },
-      {
-        "uuid": "0fcaf411-74e1-4b99-be50-40eb36bd6566",
-        "doc_no": "A.3.2.2.1.1.1.1.1.1.1",
-        "title": "Leverage Adjusted Drift To Risk Ratio"
-      },
-      {
-        "uuid": "b449741c-0144-406e-9d18-eabb050bcba0",
-        "doc_no": "A.3.2.2.1.1.1.1.1.1.2",
-        "title": "Distance To Default"
-      },
-      {
-        "uuid": "6eedb98a-0238-421a-9f8d-613859ddfcef",
-        "doc_no": "A.3.2.2.1.1.1.1.1.1.3",
-        "title": "Downward Adjusted Distance To Default"
-      },
-      {
-        "uuid": "d7f84a30-53f6-425c-afba-3ffc59e03e0f",
-        "doc_no": "A.3.2.2.1.1.1.1.1.1.4",
-        "title": "Total Variance Of Underlying Asset Portfolio"
-      },
-      {
-        "uuid": "1db43b96-d2eb-4563-87ad-d5046c21b66c",
+        "uuid": "434b29e4-46ca-4778-a7a9-4ed1402cfa90",
         "doc_no": "A.3.2.2.1.1.1.1.1.1.5",
-        "title": "Total Variance Of Debt Portfolio"
+        "title": "Jump Volatility Feed"
       },
       {
-        "uuid": "ae1dbcb9-828d-40c0-8ad8-96b3072dad4e",
-        "doc_no": "A.3.2.2.1.1.1.1.1.1.6",
-        "title": "Correlation Between Asset Portfolio And Debt Portfolio"
+        "uuid": "c18bf42b-e22a-41f7-8de9-7942b5912834",
+        "doc_no": "A.3.2.2.1.1.1.1.1.2.2",
+        "title": "Slippage"
       },
       {
-        "uuid": "c614e705-59c8-40bd-aa15-c8d61c0ead4f",
-        "doc_no": "A.3.2.2.1.1.1.1.1.1.7",
-        "title": "Weight Of Asset In Underlying Asset Portfolio"
+        "uuid": "510ae254-d38f-4d18-bdd7-c84e70bf184c",
+        "doc_no": "A.3.2.2.1.1.1.1.1.2.3",
+        "title": "Market Impact Law"
       },
       {
-        "uuid": "c5605290-8c64-4ed0-8fab-f2824488c4c9",
-        "doc_no": "A.3.2.2.1.1.1.1.1.1.8",
-        "title": "Weight Of Debt Instrument In Debt Portfolio"
+        "uuid": "1a584c9e-3cba-4a35-b8dc-45ab5a4f3339",
+        "doc_no": "A.3.2.2.1.1.1.1.1.3.2",
+        "title": "Close-Factor Regimes"
       },
       {
-        "uuid": "c9bd4928-d054-4e89-9a98-720c439b0db3",
-        "doc_no": "A.3.2.2.1.1.1.1.1.2",
-        "title": "Calculate Loss Given Default"
+        "uuid": "89532484-254f-4660-8a9f-9be0a9192346",
+        "doc_no": "A.3.2.2.1.1.1.1.1.3.3",
+        "title": "Liquidator Profitability Constraint"
       },
       {
-        "uuid": "bbf43294-09c2-413a-b0a4-745cb72d1cd8",
-        "doc_no": "A.3.2.2.1.1.1.1.1.3",
-        "title": "Calculate Asset Correlation Coefficient"
-      },
-      {
-        "uuid": "152bc5d8-7642-424c-b5fc-9242479f705e",
+        "uuid": "e512ca05-d258-4381-9739-f47f150e8fe0",
         "doc_no": "A.3.2.2.1.1.1.1.1.4",
-        "title": "Calculate Capital Requirement Without Buffers"
+        "title": "Calculate Bad Debt At Horizon"
+      },
+      {
+        "uuid": "e510ea1c-2ef6-4922-b2bb-0e350ff49ef8",
+        "doc_no": "A.3.2.2.1.1.1.1.1.5",
+        "title": "Calculate Capital Ratio Requirement"
       },
       {
         "uuid": "fc471b5a-6741-4f50-aa69-302a34479526",
-        "doc_no": "A.3.2.2.1.1.1.1.1.5",
+        "doc_no": "A.3.2.2.1.1.1.1.1.6",
         "title": "Calculate Required Risk Capital"
       },
       {
@@ -7428,12 +7403,17 @@
         "uuid": "1d676660-675c-40a4-8319-23671c55491b",
         "doc_no": "A.3.2.2.1.3.1.4",
         "title": "Lindy Adjustment Factor"
+      },
+      {
+        "uuid": "b3fe2e62-0406-4c35-872f-e5558126e6d6",
+        "doc_no": "A.3.2.2.1.4.7",
+        "title": "Phase CRR For Phases 1 To 6"
       }
     ]
   },
   "numbered-step-docs": {
     "counts": {
-      "total": 57
+      "total": 58
     },
     "members": [
       {
@@ -7607,6 +7587,11 @@
         "title": "Lawyer Registry Conflict Handling Criterion"
       },
       {
+        "uuid": "88cac778-b92b-44d6-8999-058ca14c955b",
+        "doc_no": "A.2.13.2.2.1",
+        "title": "Emergency Voting"
+      },
+      {
         "uuid": "4e8cd2d1-4c74-49fd-b3fe-f8b6ccc1a79f",
         "doc_no": "A.3.3.2.2.1.1.1",
         "title": "Resting Actively Stabilizing Collateral Calculations"
@@ -7725,7 +7710,7 @@
   },
   "prohibition-language": {
     "counts": {
-      "total": 54
+      "total": 56
     },
     "members": [
       {
@@ -7884,18 +7869,28 @@
         "title": "Out Of Scope Vulnerabilities And Other Limitations"
       },
       {
+        "uuid": "5bbd5b60-f213-49ce-add5-910cbc89ddd8",
+        "doc_no": "A.2.13.2.1",
+        "title": "SKY Holdings Rule"
+      },
+      {
+        "uuid": "06f3d4c2-a289-4cf6-9300-2e30cd0e1f3d",
+        "doc_no": "A.2.13.2.2",
+        "title": "Voting Rule"
+      },
+      {
         "uuid": "b914352c-f270-46e8-991a-468a4b01dc49",
         "doc_no": "A.3.1.2.5.3",
         "title": "Use Of Funds"
       },
       {
         "uuid": "836668a9-235b-458d-80fa-91a9d08c84b4",
-        "doc_no": "A.3.2.2.1.1.1.1.3.5",
+        "doc_no": "A.3.2.2.1.1.1.1.3.2",
         "title": "Kamino"
       },
       {
         "uuid": "05036471-be13-42e6-b278-7ae128de708b",
-        "doc_no": "A.3.2.2.1.1.1.1.3.6",
+        "doc_no": "A.3.2.2.1.1.1.1.3.3",
         "title": "Drift"
       },
       {
@@ -7910,17 +7905,17 @@
       },
       {
         "uuid": "66506235-0e6c-4fa9-8e22-5eb4f19cb330",
-        "doc_no": "A.3.2.2.1.1.1.5.3.1.1",
-        "title": "Additional Restrictions On Investments In JTRSY And JAAA On Avalanche"
+        "doc_no": "A.3.2.2.1.1.1.4.3.1",
+        "title": "Restrictions On Investments In JTRSY And JAAA On Avalanche"
       },
       {
         "uuid": "8cbfb295-019d-4ac6-af19-1a1fead233b0",
-        "doc_no": "A.3.2.2.1.1.1.5.3.1.2",
-        "title": "Additional Restrictions On Investments In ACRDX On Plume And Ethereum Mainnet"
+        "doc_no": "A.3.2.2.1.1.1.4.3.2",
+        "title": "Restrictions On Investments In ACRDX On Plume And Ethereum Mainnet"
       },
       {
         "uuid": "c5d70220-4797-4df9-8977-4998d4a57888",
-        "doc_no": "A.3.2.2.1.1.1.5.3.2",
+        "doc_no": "A.3.2.2.1.1.1.4.3.3",
         "title": "Restrictions On Investments On Plume"
       },
       {
@@ -8002,13 +7997,13 @@
   },
   "title-templates": {
     "counts": {
-      "total": 994,
+      "total": 996,
       "Primitive Hub Document": 136,
       "Global Activation Status": 140,
       "Hub Data Repository": 136,
       "Single Instance Configuration Document": 48,
       "Parameters": 255,
-      "Rate Limits": 168,
+      "Rate Limits": 170,
       "Data Repository": 103,
       "Omni Documents": 8
     },
@@ -11686,6 +11681,54 @@
         "bucket": "Hub Data Repository"
       },
       {
+        "uuid": "f46ff617-d495-402f-a3dc-f4822a018b19",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.1.1",
+        "title": "Parameters",
+        "bucket": "Parameters"
+      },
+      {
+        "uuid": "a4a10d71-42f8-49f3-9eeb-dda2ceb1332a",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.1.3",
+        "title": "Data Repository",
+        "bucket": "Data Repository"
+      },
+      {
+        "uuid": "a8cf666e-2fb6-4830-bc53-5005e0111408",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.2.1",
+        "title": "Parameters",
+        "bucket": "Parameters"
+      },
+      {
+        "uuid": "1bd8546a-db64-46e5-9271-efc314b0a374",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.2.3",
+        "title": "Data Repository",
+        "bucket": "Data Repository"
+      },
+      {
+        "uuid": "58b69a0b-a8f3-40cd-bc36-154aa61d8f0c",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.3.1",
+        "title": "Parameters",
+        "bucket": "Parameters"
+      },
+      {
+        "uuid": "0d530623-4cf8-4046-ac19-5a2095a805d2",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.3.3",
+        "title": "Data Repository",
+        "bucket": "Data Repository"
+      },
+      {
+        "uuid": "79da10fb-e6c0-491f-8e18-80edc9e642ad",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.4.1",
+        "title": "Parameters",
+        "bucket": "Parameters"
+      },
+      {
+        "uuid": "07bcf5db-08bd-4091-9416-38e2561e992b",
+        "doc_no": "A.6.1.1.4.2.5.1.1.5.1.1.4.3",
+        "title": "Data Repository",
+        "bucket": "Data Repository"
+      },
+      {
         "uuid": "5455497f-bfb3-49a0-a788-0b7db4da799b",
         "doc_no": "A.6.1.1.4.2.5.1.2.1.1",
         "title": "Parameters",
@@ -11818,54 +11861,6 @@
         "bucket": "Data Repository"
       },
       {
-        "uuid": "f46ff617-d495-402f-a3dc-f4822a018b19",
-        "doc_no": "A.6.1.1.4.2.5.1.4.1.2",
-        "title": "Parameters",
-        "bucket": "Parameters"
-      },
-      {
-        "uuid": "a4a10d71-42f8-49f3-9eeb-dda2ceb1332a",
-        "doc_no": "A.6.1.1.4.2.5.1.4.1.4",
-        "title": "Data Repository",
-        "bucket": "Data Repository"
-      },
-      {
-        "uuid": "58b69a0b-a8f3-40cd-bc36-154aa61d8f0c",
-        "doc_no": "A.6.1.1.4.2.5.1.4.2.2",
-        "title": "Parameters",
-        "bucket": "Parameters"
-      },
-      {
-        "uuid": "0d530623-4cf8-4046-ac19-5a2095a805d2",
-        "doc_no": "A.6.1.1.4.2.5.1.4.2.4",
-        "title": "Data Repository",
-        "bucket": "Data Repository"
-      },
-      {
-        "uuid": "a8cf666e-2fb6-4830-bc53-5005e0111408",
-        "doc_no": "A.6.1.1.4.2.5.1.4.3.2",
-        "title": "Parameters",
-        "bucket": "Parameters"
-      },
-      {
-        "uuid": "1bd8546a-db64-46e5-9271-efc314b0a374",
-        "doc_no": "A.6.1.1.4.2.5.1.4.3.4",
-        "title": "Data Repository",
-        "bucket": "Data Repository"
-      },
-      {
-        "uuid": "79da10fb-e6c0-491f-8e18-80edc9e642ad",
-        "doc_no": "A.6.1.1.4.2.5.1.4.4.2",
-        "title": "Parameters",
-        "bucket": "Parameters"
-      },
-      {
-        "uuid": "07bcf5db-08bd-4091-9416-38e2561e992b",
-        "doc_no": "A.6.1.1.4.2.5.1.4.4.4",
-        "title": "Data Repository",
-        "bucket": "Data Repository"
-      },
-      {
         "uuid": "4d0912c0-d103-43b2-a6bd-c764b83436ec",
         "doc_no": "A.6.1.1.4.2.5.2.1",
         "title": "Primitive Hub Document",
@@ -11882,6 +11877,18 @@
         "doc_no": "A.6.1.1.4.2.5.2.1.5",
         "title": "Hub Data Repository",
         "bucket": "Hub Data Repository"
+      },
+      {
+        "uuid": "8976aeab-15f0-44a3-8e94-145cc998be81",
+        "doc_no": "A.6.1.1.4.2.5.2.1.5.1.1.1.1",
+        "title": "Parameters",
+        "bucket": "Parameters"
+      },
+      {
+        "uuid": "ab31a239-9f46-491f-ab8c-b1954bbdb20f",
+        "doc_no": "A.6.1.1.4.2.5.2.1.5.1.1.1.3",
+        "title": "Data Repository",
+        "bucket": "Data Repository"
       },
       {
         "uuid": "a0d70867-be02-4ef6-89c2-40cf796b6696",
@@ -11916,18 +11923,6 @@
       {
         "uuid": "88095904-1a04-449c-b421-3a3c7e4fa437",
         "doc_no": "A.6.1.1.4.2.5.2.2.3.3",
-        "title": "Data Repository",
-        "bucket": "Data Repository"
-      },
-      {
-        "uuid": "8976aeab-15f0-44a3-8e94-145cc998be81",
-        "doc_no": "A.6.1.1.4.2.5.2.4.1.2",
-        "title": "Parameters",
-        "bucket": "Parameters"
-      },
-      {
-        "uuid": "ab31a239-9f46-491f-ab8c-b1954bbdb20f",
-        "doc_no": "A.6.1.1.4.2.5.2.4.1.4",
         "title": "Data Repository",
         "bucket": "Data Repository"
       },
@@ -12886,6 +12881,12 @@
         "bucket": "Parameters"
       },
       {
+        "uuid": "535a6256-a311-46a2-a22e-bc7554be34ef",
+        "doc_no": "A.6.1.1.6.2.6.1.3.1.2.1.2.4",
+        "title": "Rate Limits",
+        "bucket": "Rate Limits"
+      },
+      {
         "uuid": "f4572c7d-15e0-44e6-842e-80b93f4a3357",
         "doc_no": "A.6.1.1.6.2.6.2.1",
         "title": "Primitive Hub Document",
@@ -13436,6 +13437,12 @@
         "doc_no": "A.6.1.1.7.2.6.1.1.5",
         "title": "Hub Data Repository",
         "bucket": "Hub Data Repository"
+      },
+      {
+        "uuid": "cec50748-c32f-4496-8e8d-d4a38dbb0e63",
+        "doc_no": "A.6.1.1.7.2.6.1.2.1.1.2",
+        "title": "Rate Limits",
+        "bucket": "Rate Limits"
       },
       {
         "uuid": "192cf8b5-2bd1-43a5-bfa1-5321e8ffd9e1",
@@ -14488,8 +14495,8 @@
   },
   "cross-scope-duplication": {
     "counts": {
-      "total": 174,
-      "groups": 70
+      "total": 159,
+      "groups": 65
     },
     "members": [
       {
@@ -14757,36 +14764,6 @@
         "bucket": "transfer asset to destination"
       },
       {
-        "uuid": "1cb17b82-a294-4942-8183-4d90b224a79d",
-        "doc_no": "A.2.2.10.1.1.1.2.5.3.1",
-        "title": "RateLimits Query",
-        "bucket": "ratelimits query"
-      },
-      {
-        "uuid": "f671061e-11a0-4d3b-bb6e-9f4ee9a012a9",
-        "doc_no": "A.2.2.10.1.1.1.2.5.3.2",
-        "title": "Set RateLimit",
-        "bucket": "set ratelimit"
-      },
-      {
-        "uuid": "a85b7e8b-c4e9-44de-b717-efa4c8268d3b",
-        "doc_no": "A.2.2.10.1.1.1.2.5.3.3",
-        "title": "Set Unlimited RateLimit",
-        "bucket": "set unlimited ratelimit"
-      },
-      {
-        "uuid": "39217368-efa1-4168-a231-b010d6e23dfa",
-        "doc_no": "A.2.2.10.1.1.1.2.5.3.4",
-        "title": "Set Trigger For RateLimit Decrease",
-        "bucket": "set trigger for ratelimit decrease"
-      },
-      {
-        "uuid": "ee55aa72-1405-49cb-a7fe-3e8adc9ee64c",
-        "doc_no": "A.2.2.10.1.1.1.2.5.3.5",
-        "title": "Set Trigger For RateLimit Increase",
-        "bucket": "set trigger for ratelimit increase"
-      },
-      {
         "uuid": "d6a20032-cb17-40b6-8360-ebc344c46789",
         "doc_no": "A.2.2.10.1.1.1.4.4",
         "title": "Attestation",
@@ -14926,13 +14903,13 @@
       },
       {
         "uuid": "836668a9-235b-458d-80fa-91a9d08c84b4",
-        "doc_no": "A.3.2.2.1.1.1.1.3.5",
+        "doc_no": "A.3.2.2.1.1.1.1.3.2",
         "title": "Kamino",
         "bucket": "kamino"
       },
       {
         "uuid": "05036471-be13-42e6-b278-7ae128de708b",
-        "doc_no": "A.3.2.2.1.1.1.1.3.6",
+        "doc_no": "A.3.2.2.1.1.1.1.3.3",
         "title": "Drift",
         "bucket": "drift"
       },
@@ -15303,36 +15280,6 @@
         "bucket": "short-term transitionary measures"
       },
       {
-        "uuid": "89577062-a38b-4cf7-a1ae-33c0bcff1cca",
-        "doc_no": "A.6.1.1.1.2.6.1.2.2.1.3.1",
-        "title": "RateLimits Query",
-        "bucket": "ratelimits query"
-      },
-      {
-        "uuid": "24e955c5-4555-41f5-b4f3-e9bcf6baf0e9",
-        "doc_no": "A.6.1.1.1.2.6.1.2.2.1.3.2",
-        "title": "Set RateLimit",
-        "bucket": "set ratelimit"
-      },
-      {
-        "uuid": "241dde83-2f9b-486d-be55-19895291c183",
-        "doc_no": "A.6.1.1.1.2.6.1.2.2.1.3.3",
-        "title": "Set Unlimited RateLimit",
-        "bucket": "set unlimited ratelimit"
-      },
-      {
-        "uuid": "c58e3657-404b-40f7-b83e-26063d908155",
-        "doc_no": "A.6.1.1.1.2.6.1.2.2.1.3.4",
-        "title": "Set Trigger For RateLimit Decrease",
-        "bucket": "set trigger for ratelimit decrease"
-      },
-      {
-        "uuid": "873c7ba8-1bff-451f-8987-0c21a62c6993",
-        "doc_no": "A.6.1.1.1.2.6.1.2.2.1.3.5",
-        "title": "Set Trigger For RateLimit Increase",
-        "bucket": "set trigger for ratelimit increase"
-      },
-      {
         "uuid": "9a541aa7-a734-4226-8695-8b61e13387e6",
         "doc_no": "A.6.1.1.1.2.6.1.3.1.6.5.2.4.1",
         "title": "Inflow Rate Limits",
@@ -15433,36 +15380,6 @@
         "doc_no": "A.6.1.1.2.2.6.1.2.2.1.2.3.3.12.3",
         "title": "Remove Liquidity From Uniswap V3",
         "bucket": "remove liquidity from uniswap v3"
-      },
-      {
-        "uuid": "5aea6114-5e7e-4bb1-86fa-c54135015397",
-        "doc_no": "A.6.1.1.2.2.6.1.2.2.1.3.1",
-        "title": "RateLimits Query",
-        "bucket": "ratelimits query"
-      },
-      {
-        "uuid": "aec1d10f-a5df-48d4-bbea-1b02c279c919",
-        "doc_no": "A.6.1.1.2.2.6.1.2.2.1.3.2",
-        "title": "Set RateLimit",
-        "bucket": "set ratelimit"
-      },
-      {
-        "uuid": "533d7220-75e3-43aa-8f1b-5512fdb9b828",
-        "doc_no": "A.6.1.1.2.2.6.1.2.2.1.3.3",
-        "title": "Set Unlimited RateLimit",
-        "bucket": "set unlimited ratelimit"
-      },
-      {
-        "uuid": "bc991d91-b79f-488c-b5d7-d632898c676e",
-        "doc_no": "A.6.1.1.2.2.6.1.2.2.1.3.4",
-        "title": "Set Trigger For RateLimit Decrease",
-        "bucket": "set trigger for ratelimit decrease"
-      },
-      {
-        "uuid": "d1dbab82-8be1-41f4-a4a3-ddc3cd0a917c",
-        "doc_no": "A.6.1.1.2.2.6.1.2.2.1.3.5",
-        "title": "Set Trigger For RateLimit Increase",
-        "bucket": "set trigger for ratelimit increase"
       },
       {
         "uuid": "631d1b05-9828-4b53-a8ab-80dccf549f05",

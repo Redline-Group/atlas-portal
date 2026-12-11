@@ -499,6 +499,12 @@
       "title": "Liquidity Layer Shared Contracts"
     },
     {
+      "taskKey": "u:5b0627e8-102b-42ea-8d9b-38463591faf9",
+      "uuid": "5b0627e8-102b-42ea-8d9b-38463591faf9",
+      "docNo": "A.2.2.10.1.1.1.2.3.1.1",
+      "title": "Beacon"
+    },
+    {
       "taskKey": "u:b7c73a0c-456d-4e75-93ac-8eec185ece31",
       "uuid": "b7c73a0c-456d-4e75-93ac-8eec185ece31",
       "docNo": "A.2.2.10.1.1.1.2.3.1.2",
@@ -565,6 +571,12 @@
       "title": "Earlier Factory Deployments"
     },
     {
+      "taskKey": "u:8e966e54-bc12-4e9a-b83f-065ed611e5d3",
+      "uuid": "8e966e54-bc12-4e9a-b83f-065ed611e5d3",
+      "docNo": "A.2.2.10.1.1.1.2.3.2.2",
+      "title": "Facets"
+    },
+    {
       "taskKey": "u:b4e986f3-b3a7-4483-ac7a-17ea8f792220",
       "uuid": "b4e986f3-b3a7-4483-ac7a-17ea8f792220",
       "docNo": "A.2.2.10.1.1.1.2.3.2.3",
@@ -605,6 +617,12 @@
       "uuid": "eb4e8e2e-2a55-4c67-aa11-d26b07a481d9",
       "docNo": "A.2.2.10.1.1.1.2.3.3.1",
       "title": "Beacon"
+    },
+    {
+      "taskKey": "u:2f52b12c-4e4e-46cf-9682-6e5f219666b2",
+      "uuid": "2f52b12c-4e4e-46cf-9682-6e5f219666b2",
+      "docNo": "A.2.2.10.1.1.1.2.3.3.2",
+      "title": "Facets"
     },
     {
       "taskKey": "u:7a8d1c7d-60cd-4126-853d-28f5e8433fb6",
@@ -1051,6 +1069,36 @@
       "title": "Rate Limit Management"
     },
     {
+      "taskKey": "u:1cb17b82-a294-4942-8183-4d90b224a79d",
+      "uuid": "1cb17b82-a294-4942-8183-4d90b224a79d",
+      "docNo": "A.2.2.10.1.1.1.2.5.3.1",
+      "title": "Rate Limits Query"
+    },
+    {
+      "taskKey": "u:f671061e-11a0-4d3b-bb6e-9f4ee9a012a9",
+      "uuid": "f671061e-11a0-4d3b-bb6e-9f4ee9a012a9",
+      "docNo": "A.2.2.10.1.1.1.2.5.3.2",
+      "title": "Set Rate Limit"
+    },
+    {
+      "taskKey": "u:a85b7e8b-c4e9-44de-b717-efa4c8268d3b",
+      "uuid": "a85b7e8b-c4e9-44de-b717-efa4c8268d3b",
+      "docNo": "A.2.2.10.1.1.1.2.5.3.3",
+      "title": "Set Unlimited Rate Limit"
+    },
+    {
+      "taskKey": "u:39217368-efa1-4168-a231-b010d6e23dfa",
+      "uuid": "39217368-efa1-4168-a231-b010d6e23dfa",
+      "docNo": "A.2.2.10.1.1.1.2.5.3.4",
+      "title": "Set Trigger For Rate Limit Decrease"
+    },
+    {
+      "taskKey": "u:ee55aa72-1405-49cb-a7fe-3e8adc9ee64c",
+      "uuid": "ee55aa72-1405-49cb-a7fe-3e8adc9ee64c",
+      "docNo": "A.2.2.10.1.1.1.2.5.3.5",
+      "title": "Set Trigger For Rate Limit Increase"
+    },
+    {
       "taskKey": "u:1dd13ef2-ee4a-4487-8fc3-0e9d83a3bbd1",
       "uuid": "1dd13ef2-ee4a-4487-8fc3-0e9d83a3bbd1",
       "docNo": "A.2.2.10.1.1.1.2.5.4.2.2",
@@ -1115,6 +1163,18 @@
       "uuid": "bc82068a-967d-474e-baf6-d5b2f79c89b3",
       "docNo": "A.2.2.10.1.1.1.3.2.5.5",
       "title": "Unused weETH Capacity"
+    },
+    {
+      "taskKey": "u:41824fb1-a4e0-4f58-9095-0b3e646fb42c",
+      "uuid": "41824fb1-a4e0-4f58-9095-0b3e646fb42c",
+      "docNo": "A.2.2.10.1.1.1.3.5",
+      "title": "Transition And Compliance"
+    },
+    {
+      "taskKey": "u:33e0e235-0031-4b44-9f56-c19df46daa02",
+      "uuid": "33e0e235-0031-4b44-9f56-c19df46daa02",
+      "docNo": "A.2.2.10.1.1.1.3.5.2",
+      "title": "Spark Exception"
     },
     {
       "taskKey": "u:4f81276e-01d0-4403-a91b-4604a00045ac",
@@ -1321,6 +1381,12 @@
       "title": "Mandate and Rationale"
     },
     {
+      "taskKey": "u:d4e77225-2dd1-49f8-aa19-0ae01dc03145",
+      "uuid": "d4e77225-2dd1-49f8-aa19-0ae01dc03145",
+      "docNo": "A.2.2.10.1.2.6.1.1",
+      "title": "Use Of Allocation Instance Funds And Addresses"
+    },
+    {
       "taskKey": "u:c09435ff-d876-442a-899c-ad494175500b",
       "uuid": "c09435ff-d876-442a-899c-ad494175500b",
       "docNo": "A.2.3.1.2.1",
@@ -1363,6 +1429,12 @@
       "title": "Grove Foundation Grant Authorization: November 2026"
     },
     {
+      "taskKey": "u:74f44fdc-22e1-40ae-b145-fa79bb576206",
+      "uuid": "74f44fdc-22e1-40ae-b145-fa79bb576206",
+      "docNo": "A.2.8.2.2.2.4.5.2.7",
+      "title": "Grove Foundation Grant Authorization: December 2026"
+    },
+    {
       "taskKey": "u:529ad9e9-5ab0-44a2-8026-8cb0fa17a179",
       "uuid": "529ad9e9-5ab0-44a2-8026-8cb0fa17a179",
       "docNo": "A.2.8.2.2.2.4.7.1",
@@ -1381,10 +1453,364 @@
       "title": "Transfer Of USDS To Skybase Foundation Operational Multisig"
     },
     {
+      "taskKey": "u:5bbd5b60-f213-49ce-add5-910cbc89ddd8",
+      "uuid": "5bbd5b60-f213-49ce-add5-910cbc89ddd8",
+      "docNo": "A.2.13.2.1",
+      "title": "SKY Holdings Rule"
+    },
+    {
+      "taskKey": "u:268af0e9-be3d-458e-9ccd-5a560abc7540",
+      "uuid": "268af0e9-be3d-458e-9ccd-5a560abc7540",
+      "docNo": "A.3.2.1.1.3.2",
+      "title": "Inability To Calculate Types Of RRC"
+    },
+    {
+      "taskKey": "u:622580fb-1153-4ef7-8196-4e643f2178b7",
+      "uuid": "622580fb-1153-4ef7-8196-4e643f2178b7",
+      "docNo": "A.3.2.1.1.4.1",
+      "title": "Introduction"
+    },
+    {
+      "taskKey": "u:b2c5ee5d-81f6-4066-94b5-e9d1b781cbc9",
+      "uuid": "b2c5ee5d-81f6-4066-94b5-e9d1b781cbc9",
+      "docNo": "A.3.2.1.1.4.3.1.1",
+      "title": "Lending Markets"
+    },
+    {
+      "taskKey": "u:72076b08-d4f4-4cbf-af6d-379363cade39",
+      "uuid": "72076b08-d4f4-4cbf-af6d-379363cade39",
+      "docNo": "A.3.2.1.1.4.3.1.2",
+      "title": "Real World Assets"
+    },
+    {
+      "taskKey": "u:38580dc9-dc5b-4842-88a2-7ab6eb3fcb14",
+      "uuid": "38580dc9-dc5b-4842-88a2-7ab6eb3fcb14",
+      "docNo": "A.3.2.1.1.4.3.2.2",
+      "title": "Direct Exposures"
+    },
+    {
+      "taskKey": "u:1d4cd705-2892-4b59-82e8-609c4649652d",
+      "uuid": "1d4cd705-2892-4b59-82e8-609c4649652d",
+      "docNo": "A.3.2.1.1.4.3.2.3",
+      "title": "Bond-Like Instruments"
+    },
+    {
+      "taskKey": "u:0658e6cd-d785-498a-94c4-71cfbc319c24",
+      "uuid": "0658e6cd-d785-498a-94c4-71cfbc319c24",
+      "docNo": "A.3.2.1.1.4.3.2.4",
+      "title": "Cash Stablecoins"
+    },
+    {
+      "taskKey": "u:0442fb55-5abb-4fa8-8f50-9a6f0bf6b86f",
+      "uuid": "0442fb55-5abb-4fa8-8f50-9a6f0bf6b86f",
+      "docNo": "A.3.2.2.1.1.1.1.1",
+      "title": "Process For Calculating Instance Financial RRC"
+    },
+    {
+      "taskKey": "u:9cdc8245-d8be-447e-b293-0b3293a03e91",
+      "uuid": "9cdc8245-d8be-447e-b293-0b3293a03e91",
+      "docNo": "A.3.2.2.1.1.1.1.1.1",
+      "title": "Simulate Price Scenarios"
+    },
+    {
+      "taskKey": "u:a43787d4-ed3e-4e38-8498-43470952df7e",
+      "uuid": "a43787d4-ed3e-4e38-8498-43470952df7e",
+      "docNo": "A.3.2.2.1.1.1.1.1.1.1",
+      "title": "Return Basis"
+    },
+    {
+      "taskKey": "u:78fd31f2-6175-48e9-90de-e28cdcf159ba",
+      "uuid": "78fd31f2-6175-48e9-90de-e28cdcf159ba",
+      "docNo": "A.3.2.2.1.1.1.1.1.1.2",
+      "title": "Modeled Underlyings And Token Mapping"
+    },
+    {
+      "taskKey": "u:71aed356-8255-4ea2-9064-356055363ab8",
+      "uuid": "71aed356-8255-4ea2-9064-356055363ab8",
+      "docNo": "A.3.2.2.1.1.1.1.1.1.3",
+      "title": "Diffusive Model"
+    },
+    {
+      "taskKey": "u:ffdf5e70-fbf7-4883-be6a-c32081343625",
+      "uuid": "ffdf5e70-fbf7-4883-be6a-c32081343625",
+      "docNo": "A.3.2.2.1.1.1.1.1.1.4",
+      "title": "Jump Model"
+    },
+    {
+      "taskKey": "u:434b29e4-46ca-4778-a7a9-4ed1402cfa90",
+      "uuid": "434b29e4-46ca-4778-a7a9-4ed1402cfa90",
+      "docNo": "A.3.2.2.1.1.1.1.1.1.5",
+      "title": "Jump Volatility Feed"
+    },
+    {
+      "taskKey": "u:0ad173c0-3452-448c-9374-e568e05488d9",
+      "uuid": "0ad173c0-3452-448c-9374-e568e05488d9",
+      "docNo": "A.3.2.2.1.1.1.1.1.1.6",
+      "title": "Cross-Asset Dependence"
+    },
+    {
+      "taskKey": "u:564a5e18-222f-4e5b-bd7e-97cf55a1ed5c",
+      "uuid": "564a5e18-222f-4e5b-bd7e-97cf55a1ed5c",
+      "docNo": "A.3.2.2.1.1.1.1.1.1.7",
+      "title": "Derivative Token Basis"
+    },
+    {
+      "taskKey": "u:b9055127-5e60-4d20-9148-db44d2308b0a",
+      "uuid": "b9055127-5e60-4d20-9148-db44d2308b0a",
+      "docNo": "A.3.2.2.1.1.1.1.1.1.8",
+      "title": "Simulation Parameters"
+    },
+    {
+      "taskKey": "u:268bd2ef-adc3-466d-9772-ef6b0c233690",
+      "uuid": "268bd2ef-adc3-466d-9772-ef6b0c233690",
+      "docNo": "A.3.2.2.1.1.1.1.1.2",
+      "title": "Calculate Market Impact"
+    },
+    {
+      "taskKey": "u:4650dd16-168e-4f7a-853d-942bef3d1d8f",
+      "uuid": "4650dd16-168e-4f7a-853d-942bef3d1d8f",
+      "docNo": "A.3.2.2.1.1.1.1.1.2.1",
+      "title": "Order Book Construction"
+    },
+    {
+      "taskKey": "u:c18bf42b-e22a-41f7-8de9-7942b5912834",
+      "uuid": "c18bf42b-e22a-41f7-8de9-7942b5912834",
+      "docNo": "A.3.2.2.1.1.1.1.1.2.2",
+      "title": "Slippage"
+    },
+    {
+      "taskKey": "u:510ae254-d38f-4d18-bdd7-c84e70bf184c",
+      "uuid": "510ae254-d38f-4d18-bdd7-c84e70bf184c",
+      "docNo": "A.3.2.2.1.1.1.1.1.2.3",
+      "title": "Market Impact Law"
+    },
+    {
+      "taskKey": "u:bec080ef-5c72-4918-af97-25887a602afb",
+      "uuid": "bec080ef-5c72-4918-af97-25887a602afb",
+      "docNo": "A.3.2.2.1.1.1.1.1.2.4",
+      "title": "Impact Decay"
+    },
+    {
+      "taskKey": "u:43d39bbe-98cf-46ac-817e-fd7b56ea2bfd",
+      "uuid": "43d39bbe-98cf-46ac-817e-fd7b56ea2bfd",
+      "docNo": "A.3.2.2.1.1.1.1.1.3",
+      "title": "Simulate Liquidations"
+    },
+    {
+      "taskKey": "u:5c3b2e67-def9-4be1-ab04-7cd4e604181d",
+      "uuid": "5c3b2e67-def9-4be1-ab04-7cd4e604181d",
+      "docNo": "A.3.2.2.1.1.1.1.1.3.1",
+      "title": "Token Treatment"
+    },
+    {
+      "taskKey": "u:1a584c9e-3cba-4a35-b8dc-45ab5a4f3339",
+      "uuid": "1a584c9e-3cba-4a35-b8dc-45ab5a4f3339",
+      "docNo": "A.3.2.2.1.1.1.1.1.3.2",
+      "title": "Close-Factor Regimes"
+    },
+    {
+      "taskKey": "u:89532484-254f-4660-8a9f-9be0a9192346",
+      "uuid": "89532484-254f-4660-8a9f-9be0a9192346",
+      "docNo": "A.3.2.2.1.1.1.1.1.3.3",
+      "title": "Liquidator Profitability Constraint"
+    },
+    {
+      "taskKey": "u:2a4f3b18-176d-4116-a369-84e309762923",
+      "uuid": "2a4f3b18-176d-4116-a369-84e309762923",
+      "docNo": "A.3.2.2.1.1.1.1.1.3.4",
+      "title": "Cross-Protocol Liquidation Pressure"
+    },
+    {
+      "taskKey": "u:e512ca05-d258-4381-9739-f47f150e8fe0",
+      "uuid": "e512ca05-d258-4381-9739-f47f150e8fe0",
+      "docNo": "A.3.2.2.1.1.1.1.1.4",
+      "title": "Calculate Bad Debt At Horizon"
+    },
+    {
+      "taskKey": "u:e510ea1c-2ef6-4922-b2bb-0e350ff49ef8",
+      "uuid": "e510ea1c-2ef6-4922-b2bb-0e350ff49ef8",
+      "docNo": "A.3.2.2.1.1.1.1.1.5",
+      "title": "Calculate Capital Ratio Requirement"
+    },
+    {
+      "taskKey": "u:c15820d0-938a-4c37-8017-994eef623f68",
+      "uuid": "c15820d0-938a-4c37-8017-994eef623f68",
+      "docNo": "A.3.2.2.1.1.1.1.1.5.1",
+      "title": "Confidence Level"
+    },
+    {
+      "taskKey": "u:c6abf9bb-0963-4b58-b8a2-c85db563200b",
+      "uuid": "c6abf9bb-0963-4b58-b8a2-c85db563200b",
+      "docNo": "A.3.2.2.1.1.1.1.1.5.2",
+      "title": "Smoothing"
+    },
+    {
+      "taskKey": "u:e6515007-8cad-492a-9611-5c3b2de45a42",
+      "uuid": "e6515007-8cad-492a-9611-5c3b2de45a42",
+      "docNo": "A.3.2.2.1.1.1.1.1.5.3",
+      "title": "Morpho Vaults"
+    },
+    {
+      "taskKey": "u:68880426-1981-4ad0-919e-8d8b7114f534",
+      "uuid": "68880426-1981-4ad0-919e-8d8b7114f534",
+      "docNo": "A.3.2.2.1.1.1.1.1.5.4",
+      "title": "Unavailable CORE CRR"
+    },
+    {
+      "taskKey": "u:fc471b5a-6741-4f50-aa69-302a34479526",
+      "uuid": "fc471b5a-6741-4f50-aa69-302a34479526",
+      "docNo": "A.3.2.2.1.1.1.1.1.6",
+      "title": "Calculate Required Risk Capital"
+    },
+    {
+      "taskKey": "u:49ed449e-6caf-4b70-9b9f-eef294f80c0e",
+      "uuid": "49ed449e-6caf-4b70-9b9f-eef294f80c0e",
+      "docNo": "A.3.2.2.1.1.1.1.1.6.1",
+      "title": "Exposure At Default"
+    },
+    {
+      "taskKey": "u:3b4c7006-0bb1-4885-9c57-e97abf3d59e9",
+      "uuid": "3b4c7006-0bb1-4885-9c57-e97abf3d59e9",
+      "docNo": "A.3.2.2.1.1.1.1.1.6.2",
+      "title": "Capital Buffer Multiplier"
+    },
+    {
+      "taskKey": "u:c2ce2867-2364-438b-ad55-bbf9d39e7187",
+      "uuid": "c2ce2867-2364-438b-ad55-bbf9d39e7187",
+      "docNo": "A.3.2.2.1.1.1.1.1.7",
+      "title": "Model Recalibration"
+    },
+    {
+      "taskKey": "u:304deaf7-bf69-413e-ad46-9b8da4b10c37",
+      "uuid": "304deaf7-bf69-413e-ad46-9b8da4b10c37",
+      "docNo": "A.3.2.2.1.1.1.1.1.8",
+      "title": "Disclosure"
+    },
+    {
+      "taskKey": "u:881a9eee-1d05-4394-b0eb-cad2f9c1b181",
+      "uuid": "881a9eee-1d05-4394-b0eb-cad2f9c1b181",
+      "docNo": "A.3.2.2.1.1.1.1.2",
+      "title": "Covered Protocols"
+    },
+    {
+      "taskKey": "u:d3000c93-d5d5-4a9e-b8c7-484aa3d16633",
+      "uuid": "d3000c93-d5d5-4a9e-b8c7-484aa3d16633",
+      "docNo": "A.3.2.2.1.1.1.1.3.1",
+      "title": "Maple"
+    },
+    {
+      "taskKey": "u:836668a9-235b-458d-80fa-91a9d08c84b4",
+      "uuid": "836668a9-235b-458d-80fa-91a9d08c84b4",
+      "docNo": "A.3.2.2.1.1.1.1.3.2",
+      "title": "Kamino"
+    },
+    {
+      "taskKey": "u:05036471-be13-42e6-b278-7ae128de708b",
+      "uuid": "05036471-be13-42e6-b278-7ae128de708b",
+      "docNo": "A.3.2.2.1.1.1.1.3.3",
+      "title": "Drift"
+    },
+    {
+      "taskKey": "u:3f49b256-b18d-4a2a-b5a9-f55318455a3c",
+      "uuid": "3f49b256-b18d-4a2a-b5a9-f55318455a3c",
+      "docNo": "A.3.2.2.1.1.1.1.3.4",
+      "title": "Anchorage"
+    },
+    {
+      "taskKey": "u:f3df0565-407c-43bb-9b3e-52bbc5223a26",
+      "uuid": "f3df0565-407c-43bb-9b3e-52bbc5223a26",
+      "docNo": "A.3.2.2.1.1.1.1.3.5.1",
+      "title": "Morpho Grove x Steakhouse High Yield USDC Vault"
+    },
+    {
+      "taskKey": "u:200cd606-26e9-427e-b965-976e7140a976",
+      "uuid": "200cd606-26e9-427e-b965-976e7140a976",
+      "docNo": "A.3.2.2.1.1.1.1.3.6",
+      "title": "Uniswap V3"
+    },
+    {
       "taskKey": "u:edbd7845-ac1e-4a48-a725-89632e225849",
       "uuid": "edbd7845-ac1e-4a48-a725-89632e225849",
-      "docNo": "A.3.2.2.1.1.1.1.3.10",
+      "docNo": "A.3.2.2.1.1.1.1.3.7",
       "title": "Galaxy Warehouse"
+    },
+    {
+      "taskKey": "u:e96da090-34ff-4445-a1d3-22cc69be2e51",
+      "uuid": "e96da090-34ff-4445-a1d3-22cc69be2e51",
+      "docNo": "A.3.2.2.1.1.1.1.5",
+      "title": "Reference Implementation"
+    },
+    {
+      "taskKey": "u:92727d50-1ca0-48a9-93a0-0e504e845654",
+      "uuid": "92727d50-1ca0-48a9-93a0-0e504e845654",
+      "docNo": "A.3.2.2.1.1.1.2.1",
+      "title": "Near-Term Treatment"
+    },
+    {
+      "taskKey": "u:7ce05a43-e3ec-4c54-a11e-30e56526cfdd",
+      "uuid": "7ce05a43-e3ec-4c54-a11e-30e56526cfdd",
+      "docNo": "A.3.2.2.1.1.1.2.1.1.1",
+      "title": "Ethena Capital Ratio Requirement"
+    },
+    {
+      "taskKey": "u:e0fa035c-e8f3-4cd2-8ca1-a6afbd1825eb",
+      "uuid": "e0fa035c-e8f3-4cd2-8ca1-a6afbd1825eb",
+      "docNo": "A.3.2.2.1.1.1.2.1.1.1.1",
+      "title": "Direct Ethena Exposures"
+    },
+    {
+      "taskKey": "u:d549b42d-a62e-4a5c-98a8-0ddc72aa6a67",
+      "uuid": "d549b42d-a62e-4a5c-98a8-0ddc72aa6a67",
+      "docNo": "A.3.2.2.1.1.1.2.1.1.1.2",
+      "title": "Indirect Ethena Exposures"
+    },
+    {
+      "taskKey": "u:4094c159-9132-454a-81be-361a461b5098",
+      "uuid": "4094c159-9132-454a-81be-361a461b5098",
+      "docNo": "A.3.2.2.1.1.1.2.1.1.1.3",
+      "title": "Pendle Ethena Exposures"
+    },
+    {
+      "taskKey": "u:ffca1065-7f92-4815-8a65-52bdbc82c558",
+      "uuid": "ffca1065-7f92-4815-8a65-52bdbc82c558",
+      "docNo": "A.3.2.2.1.1.1.2.1.2.1",
+      "title": "Superstate Capital Ratio Requirement"
+    },
+    {
+      "taskKey": "u:a479643e-fbd3-4c9b-aba0-40f4657a8011",
+      "uuid": "a479643e-fbd3-4c9b-aba0-40f4657a8011",
+      "docNo": "A.3.2.2.1.1.1.3.1",
+      "title": "Near-Term Treatment"
+    },
+    {
+      "taskKey": "u:da454ffd-494a-4806-acb5-93653b1b8b11",
+      "uuid": "da454ffd-494a-4806-acb5-93653b1b8b11",
+      "docNo": "A.3.2.2.1.1.1.4.2.2.2",
+      "title": "Adjustment For Credit Risk Mitigation"
+    },
+    {
+      "taskKey": "u:34a37582-aa59-4c04-92d6-3cc758e9e92e",
+      "uuid": "34a37582-aa59-4c04-92d6-3cc758e9e92e",
+      "docNo": "A.3.2.2.1.1.1.4.2.4.1",
+      "title": "Calculate Risk Weighted Assets"
+    },
+    {
+      "taskKey": "u:6047795b-9a0e-4410-b794-76083388281e",
+      "uuid": "6047795b-9a0e-4410-b794-76083388281e",
+      "docNo": "A.3.2.2.1.1.1.4.2.5",
+      "title": "Apply Leverage Adjustment"
+    },
+    {
+      "taskKey": "u:70013695-3823-407a-9603-b38795ba9899",
+      "uuid": "70013695-3823-407a-9603-b38795ba9899",
+      "docNo": "A.3.2.2.1.1.1.4.2.6",
+      "title": "Determine Required Risk Capital"
+    },
+    {
+      "taskKey": "u:66506235-0e6c-4fa9-8e22-5eb4f19cb330",
+      "uuid": "66506235-0e6c-4fa9-8e22-5eb4f19cb330",
+      "docNo": "A.3.2.2.1.1.1.4.3.1",
+      "title": "Restrictions On Investments In JTRSY And JAAA On Avalanche"
     },
     {
       "taskKey": "u:0016d78c-66e7-447f-9691-eaff8ea68d6d",
@@ -1417,10 +1843,106 @@
       "title": "Category 2 Effectiveness Coefficient"
     },
     {
+      "taskKey": "u:60833a59-f7f8-45db-92c0-a3bc71ea5375",
+      "uuid": "60833a59-f7f8-45db-92c0-a3bc71ea5375",
+      "docNo": "A.3.2.2.1.2.4.1.2.1.1",
+      "title": "Raw Exposure"
+    },
+    {
+      "taskKey": "u:e5cf1f62-b8e7-405d-9e3e-46e2e4cbcfd1",
+      "uuid": "e5cf1f62-b8e7-405d-9e3e-46e2e4cbcfd1",
+      "docNo": "A.3.2.2.1.3.3.1",
+      "title": "Legal Recourse Assets"
+    },
+    {
+      "taskKey": "u:f8ab70ef-f6b9-4bfd-a23c-4b8200a87870",
+      "uuid": "f8ab70ef-f6b9-4bfd-a23c-4b8200a87870",
+      "docNo": "A.3.2.2.1.4",
+      "title": "CRR Phase-In Plan"
+    },
+    {
+      "taskKey": "u:5233415a-81ab-4245-9675-7b4be24a9765",
+      "uuid": "5233415a-81ab-4245-9675-7b4be24a9765",
+      "docNo": "A.3.2.2.1.4.1",
+      "title": "Precedence Of Phase-In Plan CRR"
+    },
+    {
+      "taskKey": "u:d5b507ca-0a55-40e4-b5c4-69d236476e6c",
+      "uuid": "d5b507ca-0a55-40e4-b5c4-69d236476e6c",
+      "docNo": "A.3.2.2.1.4.2",
+      "title": "Allocation Categories"
+    },
+    {
+      "taskKey": "u:2df24f72-1876-46cf-8ab9-7baa0558bcd2",
+      "uuid": "2df24f72-1876-46cf-8ab9-7baa0558bcd2",
+      "docNo": "A.3.2.2.1.4.3",
+      "title": "Floor CRR"
+    },
+    {
+      "taskKey": "u:ffa587c6-832f-4714-9e78-58ec78e9bbf0",
+      "uuid": "ffa587c6-832f-4714-9e78-58ec78e9bbf0",
+      "docNo": "A.3.2.2.1.4.4",
+      "title": "Current CRR"
+    },
+    {
+      "taskKey": "u:eea4d283-2019-4046-aa27-e089fd919632",
+      "uuid": "eea4d283-2019-4046-aa27-e089fd919632",
+      "docNo": "A.3.2.2.1.4.5",
+      "title": "Phase 6 CRR"
+    },
+    {
+      "taskKey": "u:664dfbd6-7f5d-4e75-8c44-0746a9c9e9bf",
+      "uuid": "664dfbd6-7f5d-4e75-8c44-0746a9c9e9bf",
+      "docNo": "A.3.2.2.1.4.6",
+      "title": "Phase Timeline"
+    },
+    {
+      "taskKey": "u:b3fe2e62-0406-4c35-872f-e5558126e6d6",
+      "uuid": "b3fe2e62-0406-4c35-872f-e5558126e6d6",
+      "docNo": "A.3.2.2.1.4.7",
+      "title": "Phase CRR For Phases 1 To 6"
+    },
+    {
+      "taskKey": "u:5d00af91-8c00-44fc-93d3-da150b7d43c7",
+      "uuid": "5d00af91-8c00-44fc-93d3-da150b7d43c7",
+      "docNo": "A.3.2.2.1.4.8",
+      "title": "Phase 7 CRR"
+    },
+    {
+      "taskKey": "u:9697ce84-de03-48cd-bb32-d6287b7d5451",
+      "uuid": "9697ce84-de03-48cd-bb32-d6287b7d5451",
+      "docNo": "A.3.2.2.1.4.9",
+      "title": "Allocations Not In The Allocation Schedule"
+    },
+    {
+      "taskKey": "u:88c75645-91e1-4bb7-904b-f8be4d2d9e7e",
+      "uuid": "88c75645-91e1-4bb7-904b-f8be4d2d9e7e",
+      "docNo": "A.3.2.2.1.4.10",
+      "title": "Allocations Subject To Other Phase-In Plans"
+    },
+    {
+      "taskKey": "u:7beb5201-fb5e-43bb-aa0d-9b80196298e7",
+      "uuid": "7beb5201-fb5e-43bb-aa0d-9b80196298e7",
+      "docNo": "A.3.2.2.1.4.11",
+      "title": "Allocation Schedule"
+    },
+    {
       "taskKey": "u:33ef06d4-6ee3-4302-943d-1b932d8c88b4",
       "uuid": "33ef06d4-6ee3-4302-943d-1b932d8c88b4",
       "docNo": "A.3.2.2.4.3.3",
       "title": "Bidding Process"
+    },
+    {
+      "taskKey": "u:0f4b2490-bb15-480d-b719-be2bfec69c85",
+      "uuid": "0f4b2490-bb15-480d-b719-be2bfec69c85",
+      "docNo": "A.3.2.2.6.2.1",
+      "title": "Phased Update To Risk Capital For Changes In Methodology Or Governance Parameters"
+    },
+    {
+      "taskKey": "u:e083b732-237d-461b-92a4-fe91ea636e3f",
+      "uuid": "e083b732-237d-461b-92a4-fe91ea636e3f",
+      "docNo": "A.3.2.2.6.2.2",
+      "title": "No Penalties For Changes In Methodology Or Governance Parameters In Near Term"
     },
     {
       "taskKey": "u:ddb90fee-2851-4bf0-b924-f1d73e30ce7a",
@@ -1511,6 +2033,30 @@
       "uuid": "17630a67-b287-4f44-bc60-f2a4f5d16cfa",
       "docNo": "A.3.7.1.2.1.7",
       "title": "ALLOCATOR-PRYSM-A Parameters"
+    },
+    {
+      "taskKey": "u:8894272c-9379-4a3e-b878-8def47ab84e1",
+      "uuid": "8894272c-9379-4a3e-b878-8def47ab84e1",
+      "docNo": "A.3.7.1.6.7",
+      "title": "Prime Agent SubProxy Balance Requirement"
+    },
+    {
+      "taskKey": "u:eb9612d3-9645-4735-8f1c-f2758074cabd",
+      "uuid": "eb9612d3-9645-4735-8f1c-f2758074cabd",
+      "docNo": "A.3.7.1.6.7.1",
+      "title": "SubProxy Balance"
+    },
+    {
+      "taskKey": "u:f146ad8d-5d93-484e-aef8-c36f1d07c4a1",
+      "uuid": "f146ad8d-5d93-484e-aef8-c36f1d07c4a1",
+      "docNo": "A.3.7.1.6.7.2",
+      "title": "Restriction On Transfers Below Eligible Genesis Capital"
+    },
+    {
+      "taskKey": "u:6bb32041-55e6-499c-a886-c58df28929ec",
+      "uuid": "6bb32041-55e6-499c-a886-c58df28929ec",
+      "docNo": "A.3.7.1.6.7.3",
+      "title": "Review Of SubProxy Transfers"
     },
     {
       "taskKey": "u:3afc0502-e0ba-45a1-ae05-fe539053cf07",
@@ -1795,6 +2341,78 @@
       "title": "Custody"
     },
     {
+      "taskKey": "u:1bae9188-f480-49d7-91c5-c3f271260e60",
+      "uuid": "1bae9188-f480-49d7-91c5-c3f271260e60",
+      "docNo": "A.6.1.1.5.2.6.1.2.1.1.3.2.1.2",
+      "title": "USDS For USDC Swap Maximum"
+    },
+    {
+      "taskKey": "u:3b53c3b4-1d13-4197-8078-54523949784f",
+      "uuid": "3b53c3b4-1d13-4197-8078-54523949784f",
+      "docNo": "A.6.1.1.5.2.6.1.2.1.2.2.1",
+      "title": "Prime Relayer Multisig"
+    },
+    {
+      "taskKey": "u:c96f7c83-92e7-4874-9c03-4a450cc904ff",
+      "uuid": "c96f7c83-92e7-4874-9c03-4a450cc904ff",
+      "docNo": "A.6.1.1.5.2.6.1.2.1.2.2.1.4",
+      "title": "Usage Standards"
+    },
+    {
+      "taskKey": "u:b32dec2f-51e1-44b0-a81b-679b648ed659",
+      "uuid": "b32dec2f-51e1-44b0-a81b-679b648ed659",
+      "docNo": "A.6.1.1.5.2.6.1.2.1.2.2.2",
+      "title": "Core Operator Relayer Multisig"
+    },
+    {
+      "taskKey": "u:476f94f2-3e35-4d99-9664-c91984104b6b",
+      "uuid": "476f94f2-3e35-4d99-9664-c91984104b6b",
+      "docNo": "A.6.1.1.5.2.6.1.2.1.2.2.2.4",
+      "title": "Usage Standards"
+    },
+    {
+      "taskKey": "u:49e6c234-7102-43e0-80a6-fb14e259e1f7",
+      "uuid": "49e6c234-7102-43e0-80a6-fb14e259e1f7",
+      "docNo": "A.6.1.1.5.2.6.1.2.1.2.2.3",
+      "title": "Freezer Multisig"
+    },
+    {
+      "taskKey": "u:0ec7c5be-32a2-4d3b-b856-71face6612a9",
+      "uuid": "0ec7c5be-32a2-4d3b-b856-71face6612a9",
+      "docNo": "A.6.1.1.5.2.6.1.2.2.1.2.1.2.6.1.1",
+      "title": "swapUSDSToUSDC Function"
+    },
+    {
+      "taskKey": "u:c73a58b7-0931-44ab-8599-eca4dc70194a",
+      "uuid": "c73a58b7-0931-44ab-8599-eca4dc70194a",
+      "docNo": "A.6.1.1.6.2.6.1.2.1.1.3.2.1.2",
+      "title": "USDS For USDC Swap Maximum"
+    },
+    {
+      "taskKey": "u:42f3ceba-f9bc-48bb-aa89-dde3feb21479",
+      "uuid": "42f3ceba-f9bc-48bb-aa89-dde3feb21479",
+      "docNo": "A.6.1.1.6.2.6.1.2.1.2.2.1",
+      "title": "Relayer Multisig"
+    },
+    {
+      "taskKey": "u:9fd84c4e-5160-4b87-857d-8dde97d08ff2",
+      "uuid": "9fd84c4e-5160-4b87-857d-8dde97d08ff2",
+      "docNo": "A.6.1.1.6.2.6.1.2.1.2.2.1.4",
+      "title": "Usage Standards"
+    },
+    {
+      "taskKey": "u:841e629e-c887-48ec-8219-e0b1c86145d6",
+      "uuid": "841e629e-c887-48ec-8219-e0b1c86145d6",
+      "docNo": "A.6.1.1.6.2.6.1.2.1.2.2.2",
+      "title": "Freezer Multisig"
+    },
+    {
+      "taskKey": "u:b08f57de-599d-46e4-aabe-64b1db5a38ad",
+      "uuid": "b08f57de-599d-46e4-aabe-64b1db5a38ad",
+      "docNo": "A.6.1.1.6.2.6.1.2.2.1.2.1.2.6.1.1",
+      "title": "swapUSDSToUSDC Function"
+    },
+    {
       "taskKey": "u:2e9207c7-4fae-4bd7-a0b2-83c14e62825a",
       "uuid": "2e9207c7-4fae-4bd7-a0b2-83c14e62825a",
       "docNo": "A.6.1.1.7.2.6.1.2.1.1.1.2.2.5",
@@ -1877,6 +2495,12 @@
       "uuid": "aae0e1ba-4ed0-4484-9187-3e53f3695ae8",
       "docNo": "A.6.1.1.7.2.6.1.2.2.1.1",
       "title": "Role Hierarchies And Permissions"
+    },
+    {
+      "taskKey": "u:b762ae11-c8fa-465d-a8a0-4909257551dd",
+      "uuid": "b762ae11-c8fa-465d-a8a0-4909257551dd",
+      "docNo": "A.6.1.1.7.2.6.1.2.2.1.2.1.4",
+      "title": "PSM Facet"
     },
     {
       "taskKey": "t:abdicated functions|risk",

@@ -1825,6 +1825,69 @@
       "ethereum"
     ]
   },
+  "0x2621cc0b3f3c079c1db0e80794aa24976f0b9e3c": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "UniswapV2Pair",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x832c0f94ccacaf7bc48849875abd35fe06082d72": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "LockstakeUrn",
+    "isContract": true,
+    "isProxy": false,
+    "implementation": "0x7b4cb30d13983bf81767531433cebd4214908a99",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x3d25235b7c414cb67bf09561a33fd6ce62c11dcf": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "LockstakeUrn",
+    "isContract": true,
+    "isProxy": false,
+    "implementation": "0x7b4cb30d13983bf81767531433cebd4214908a99",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x5055e390b2e9fba6fc7f597610988e9174cce6e8": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "LockstakeUrn",
+    "isContract": true,
+    "isProxy": false,
+    "implementation": "0x7b4cb30d13983bf81767531433cebd4214908a99",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
   "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd": {
     "chain": "ethereum",
     "chains": [
@@ -1835,6 +1898,523 @@
     "isContract": true,
     "isProxy": true,
     "implementation": "0x4e7991e5c547ce825bdeb665ee14a3274f9f61e0",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xf08943f817e1f902debc884c7b19ea5764594ac9": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "GroveBasin",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x6a9da2d710bb9b700acde7cb81f10f1ff8c89041": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "ERC1967Proxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x9e2693f54831f6f52b0bb952c2935d26919a3626",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x9477724bb54ad5417de8baff29e59df3fb4da74f": {
+    "chain": "plume",
+    "chains": [
+      "plume",
+      "ethereum"
+    ],
+    "etherscanName": "ShareToken",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true,
+      "plume": true
+    },
+    "presentOnChains": [
+      "plume",
+      "ethereum"
+    ]
+  },
+  "0x58f93d6b1ef2f44ec379cb975657c132cbed3b6b": {
+    "chain": "avalanche",
+    "chains": [
+      "avalanche"
+    ],
+    "etherscanName": "ShareToken",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "avalanche": true
+    },
+    "presentOnChains": [
+      "avalanche"
+    ]
+  },
+  "0x5a0f93d040de44e78f251b03c43be9cf317dcf64": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "Tranche",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x8c213ee79581ff4984583c6a801e5263418c4b86": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "Tranche",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x3e23311f9ff660e3c3d87e4b7c207b3c3d7e04f0": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "isContract": false,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": false
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x2c0adff8e114f3ca106051144353ac703d24b901": {
+    "chain": "avalanche",
+    "chains": [
+      "avalanche"
+    ],
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "avalanche": true
+    },
+    "presentOnChains": [
+      "avalanche"
+    ]
+  },
+  "0xbeef2d50b428675a1921bc6bbf4bfb9d8cf1461a": {
+    "chain": "base",
+    "chains": [
+      "base"
+    ],
+    "etherscanName": "MetaMorphoV1_1",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "base": true
+    },
+    "presentOnChains": [
+      "base"
+    ]
+  },
+  "0xbeeff08df54897e7544ab01d0e86f013da354111": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xbeef0786756810478b88982de00f3cd7fdb8e7c7": {
+    "chain": "base",
+    "chains": [
+      "base"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "base": true
+    },
+    "presentOnChains": [
+      "base"
+    ]
+  },
+  "0xbeeff039907422219fb367e525954ddc092854d9": {
+    "chain": "robinhood",
+    "chains": [
+      "robinhood"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "robinhood": true
+    },
+    "presentOnChains": [
+      "robinhood"
+    ]
+  },
+  "0x51c2d74017390cbbd30550179a16a1c28f7210fc": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "ERC1967Proxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x77684815f44b28726bc3efa4471b88ef3b93feb0",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xbafead7c60ea473758ed6c6021505e8bbd7e8e5d": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "UniswapV3Pool",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x49506c3aa028693458d6ee816b2ec28522946872": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "isContract": false,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": false
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x38464507e02c983f20428a6e8566693fe9e422a9": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "ImmutableBeaconProxy",
+    "isContract": true,
+    "isProxy": false,
+    "implementation": "0xe0a9a32de2589f478074843d277ceb7234ffbd49",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x73e65dbd630f90604062f6e02fab9138e713edd9": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "MetaMorpho",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x7bfa7c4f149e7415b73bdedfe609237e29cbf34a": {
+    "chain": "base",
+    "chains": [
+      "base"
+    ],
+    "etherscanName": "MetaMorphoV1_1",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "base": true
+    },
+    "presentOnChains": [
+      "base"
+    ]
+  },
+  "0x56a76b428244a50513ec81e225a293d128fd581d": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "MetaMorphoV1_1",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xb0c424116172b55cbb6dd3136f5989f7959e5b91": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xfc8c624b6080a0a780583799f2a862de936f6e22": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xde770c84fe66e063336b31737cfe9790f18c4087": {
+    "chain": "robinhood",
+    "chains": [
+      "robinhood"
+    ],
+    "etherscanName": "ERC1967Proxy",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "robinhood": true
+    },
+    "presentOnChains": [
+      "robinhood"
+    ]
+  },
+  "0xc358c90d32375721cb3924320fdc2f8b694347ca": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "ERC1967Proxy",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x2bbe31d63e6813e3ac858c04dae43fb2a72b0d11": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "fToken",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xf62e339f21d8018940f188f6987bcdf02a849619": {
+    "chain": "base",
+    "chains": [
+      "base"
+    ],
+    "etherscanName": "fToken",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "base": true
+    },
+    "presentOnChains": [
+      "base"
+    ]
+  },
+  "0x3459fcc94390c3372c0f7b4cd3f8795f0e5afe96": {
+    "chain": "arbitrum",
+    "chains": [
+      "arbitrum"
+    ],
+    "etherscanName": "fToken",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "arbitrum": true
+    },
+    "presentOnChains": [
+      "arbitrum"
+    ]
+  },
+  "0x4dedf26112b3ec8ec46e7e31ea5e123490b05b8b": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x779224df1c756b4edd899854f32a53e8c2b2ce5d": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x59275fb72c8004f44ba44432e25082932fd677f1": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x377c3bd93f2a2984e1e7be6a5c22c525ed4a4815": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xc02ab1a5eaa8d1b114ef786d9bde108cd4364359": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xe7df13b8e3d6740fe17cbe928c7334243d86c92f": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x802148d518a6de2af866f9a61ffb5e5c39156db2": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "MaplePool",
+    "isContract": true,
+    "isProxy": false,
     "codeByChain": {
       "ethereum": true
     },
@@ -3177,22 +3757,6 @@
       "ethereum"
     ]
   },
-  "0xc02ab1a5eaa8d1b114ef786d9bde108cd4364359": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
-    "isContract": true,
-    "isProxy": true,
-    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0xdc035d45d973e3ec169d2276ddab16f1e407384f": {
     "chain": "ethereum",
     "chains": [
@@ -3203,22 +3767,6 @@
     "isContract": true,
     "isProxy": true,
     "implementation": "0x1923dfee706a8e78157416c29cbccfde7cdf4102",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x377c3bd93f2a2984e1e7be6a5c22c525ed4a4815": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
-    "isContract": true,
-    "isProxy": true,
-    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
     "codeByChain": {
       "ethereum": true
     },
@@ -3243,22 +3791,6 @@
       "ethereum"
     ]
   },
-  "0x4dedf26112b3ec8ec46e7e31ea5e123490b05b8b": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
-    "isContract": true,
-    "isProxy": true,
-    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0x6b175474e89094c44da98b954eedeac495271d0f": {
     "chain": "ethereum",
     "chains": [
@@ -3275,22 +3807,6 @@
       "ethereum"
     ]
   },
-  "0xe7df13b8e3d6740fe17cbe928c7334243d86c92f": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
-    "isContract": true,
-    "isProxy": true,
-    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0xdac17f958d2ee523a2206206994597c13d831ec7": {
     "chain": "ethereum",
     "chains": [
@@ -3300,22 +3816,6 @@
     "etherscanName": "TetherToken",
     "isContract": true,
     "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x779224df1c756b4edd899854f32a53e8c2b2ce5d": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "InitializableImmutableAdminUpgradeabilityProxy",
-    "isContract": true,
-    "isProxy": true,
-    "implementation": "0x6175ddec3b9b38c88157c10a01ed4a3fa8639cc6",
     "codeByChain": {
       "ethereum": true
     },
@@ -3401,20 +3901,6 @@
       "ethereum"
     ]
   },
-  "0x59275fb72c8004f44ba44432e25082932fd677f1": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0x8292bb45bf1ee4d140127049757c2e0ff06317ed": {
     "chain": "ethereum",
     "chains": [
@@ -3437,21 +3923,6 @@
       "ethereum"
     ],
     "etherscanName": "CurveStableSwapNG",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x56a76b428244a50513ec81e225a293d128fd581d": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "MetaMorphoV1_1",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -3562,36 +4033,6 @@
       "ethereum",
       "base",
       "xlayer"
-    ]
-  },
-  "0xb0c424116172b55cbb6dd3136f5989f7959e5b91": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "VaultV2",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0xfc8c624b6080a0a780583799f2a862de936f6e22": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "VaultV2",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
     ]
   },
   "0x9e396de3312d373b87f9bd8763fb48184b42aac0": {
@@ -3772,22 +4213,6 @@
       "ethereum"
     ]
   },
-  "0x38464507e02c983f20428a6e8566693fe9e422a9": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "ImmutableBeaconProxy",
-    "isContract": true,
-    "isProxy": false,
-    "implementation": "0xe0a9a32de2589f478074843d277ceb7234ffbd49",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0xa632d59b9b804a956bfaa9b48af3a1b74808fc1f": {
     "chain": "ethereum",
     "chains": [
@@ -3865,20 +4290,6 @@
       "ethereum": false
     }
   },
-  "0x49506c3aa028693458d6ee816b2ec28522946872": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "isContract": false,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": false
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0xd010b876696f345d9e0a1b70f573244fcc2e0a0e": {
     "chain": "ethereum",
     "chains": [
@@ -3935,21 +4346,6 @@
     },
     "presentOnChains": [
       "ethereum"
-    ]
-  },
-  "0x7bfa7c4f149e7415b73bdedfe609237e29cbf34a": {
-    "chain": "base",
-    "chains": [
-      "base"
-    ],
-    "etherscanName": "MetaMorphoV1_1",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "base": true
-    },
-    "presentOnChains": [
-      "base"
     ]
   },
   "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": {
@@ -4046,21 +4442,6 @@
       "arbitrum"
     ]
   },
-  "0xde770c84fe66e063336b31737cfe9790f18c4087": {
-    "chain": "robinhood",
-    "chains": [
-      "robinhood"
-    ],
-    "etherscanName": "ERC1967Proxy",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "robinhood": true
-    },
-    "presentOnChains": [
-      "robinhood"
-    ]
-  },
   "0x5fc5360d0400a0fd4f2af552add042d716f1d168": {
     "chain": "robinhood",
     "chains": [
@@ -4119,21 +4500,6 @@
     },
     "presentOnChains": [
       "robinhood"
-    ]
-  },
-  "0xc358c90d32375721cb3924320fdc2f8b694347ca": {
-    "chain": "xlayer",
-    "chains": [
-      "xlayer"
-    ],
-    "etherscanName": "ERC1967Proxy",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "xlayer": true
-    },
-    "presentOnChains": [
-      "xlayer"
     ]
   },
   "0x779ded0c9e1022225f8e0630b35a9b54be713736": {
@@ -4315,21 +4681,6 @@
       "ethereum"
     ]
   },
-  "0x73e65dbd630f90604062f6e02fab9138e713edd9": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "MetaMorpho",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0xe41a0583334f0dc4e023acd0bfef3667f6fe0597": {
     "chain": "ethereum",
     "chains": [
@@ -4433,21 +4784,6 @@
     "isContract": true,
     "isProxy": true,
     "implementation": "0xadc45df3cf1584624c97338bef33363bf5b97ada",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "MaplePool",
-    "isContract": true,
-    "isProxy": false,
     "codeByChain": {
       "ethereum": true
     },
@@ -4623,52 +4959,6 @@
       "ethereum"
     ]
   },
-  "0x6a9da2d710bb9b700acde7cb81f10f1ff8c89041": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "ERC1967Proxy",
-    "isContract": true,
-    "isProxy": true,
-    "implementation": "0x9e2693f54831f6f52b0bb952c2935d26919a3626",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x8c213ee79581ff4984583c6a801e5263418c4b86": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "Tranche",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x2bbe31d63e6813e3ac858c04dae43fb2a72b0d11": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "fToken",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0xa29e963992597b21bcdcaa969d571984869c4ff5": {
     "chain": "ethereum",
     "chains": [
@@ -4681,21 +4971,6 @@
     },
     "presentOnChains": [
       "ethereum"
-    ]
-  },
-  "0xf62e339f21d8018940f188f6987bcdf02a849619": {
-    "chain": "base",
-    "chains": [
-      "base"
-    ],
-    "etherscanName": "fToken",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "base": true
-    },
-    "presentOnChains": [
-      "base"
     ]
   },
   "0x5875eee11cf8398102fdad704c9e96607675467a": {
@@ -4728,21 +5003,6 @@
     },
     "presentOnChains": [
       "base"
-    ]
-  },
-  "0x3459fcc94390c3372c0f7b4cd3f8795f0e5afe96": {
-    "chain": "arbitrum",
-    "chains": [
-      "arbitrum"
-    ],
-    "etherscanName": "fToken",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "arbitrum": true
-    },
-    "presentOnChains": [
-      "arbitrum"
     ]
   },
   "0xddb46999f8891663a8f2828d25298f70416d7610": {
@@ -5530,16 +5790,16 @@
       "base": true,
       "avalanche": true,
       "plasma": true,
-      "robinhood": true,
-      "plume": true
+      "plume": true,
+      "robinhood": true
     },
     "presentOnChains": [
       "ethereum",
       "base",
       "avalanche",
       "plasma",
-      "robinhood",
-      "plume"
+      "plume",
+      "robinhood"
     ]
   },
   "0x4236b772beeeaff57550aa392a0f227c0b908ce7": {
@@ -5573,15 +5833,15 @@
       "base": true,
       "avalanche": true,
       "plasma": true,
-      "robinhood": true,
-      "plume": true
+      "plume": true,
+      "robinhood": true
     },
     "presentOnChains": [
       "avalanche",
       "base",
       "plasma",
-      "robinhood",
-      "plume"
+      "plume",
+      "robinhood"
     ]
   },
   "0x7107dd8f56642327945294a18a4280c78e153644": {
@@ -5940,24 +6200,6 @@
       "ethereum"
     ]
   },
-  "0x9477724bb54ad5417de8baff29e59df3fb4da74f": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum",
-      "plume"
-    ],
-    "etherscanName": "ShareToken",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true,
-      "plume": true
-    },
-    "presentOnChains": [
-      "ethereum",
-      "plume"
-    ]
-  },
   "0x74a739ea1dc67c5a0179ebad665d1d3c4b80b712": {
     "chain": "ethereum",
     "chains": [
@@ -6072,21 +6314,6 @@
       "ethereum"
     ],
     "etherscanName": "CurveStableSwapNG",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0xbeeff08df54897e7544ab01d0e86f013da354111": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "VaultV2",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -6353,51 +6580,7 @@
       "ethereum"
     ]
   },
-  "0x51c2d74017390cbbd30550179a16a1c28f7210fc": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "ERC1967Proxy",
-    "isContract": true,
-    "isProxy": true,
-    "implementation": "0x77684815f44b28726bc3efa4471b88ef3b93feb0",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x2c0adff8e114f3ca106051144353ac703d24b901": {
-    "chain": "avalanche",
-    "chains": [
-      "avalanche"
-    ],
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "avalanche": true
-    },
-    "presentOnChains": [
-      "avalanche"
-    ]
-  },
   "0x2e3a11807b94e689387f60cd4bf52a56857f2edc": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "isContract": false,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": false
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x3e23311f9ff660e3c3d87e4b7c207b3c3d7e04f0": {
     "chain": "ethereum",
     "chains": [
       "ethereum"
@@ -6464,21 +6647,6 @@
       "ethereum": false
     }
   },
-  "0xbafead7c60ea473758ed6c6021505e8bbd7e8e5d": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "UniswapV3Pool",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0x29209cecfefa6f675e6f1f829320d67ce2b025e5": {
     "chain": "ethereum",
     "chains": [
@@ -6530,21 +6698,6 @@
       "ethereum"
     ],
     "etherscanName": "TimelockController",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0xf08943f817e1f902debc884c7b19ea5764594ac9": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "GroveBasin",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -6774,21 +6927,6 @@
       "avalanche"
     ]
   },
-  "0xbeef0786756810478b88982de00f3cd7fdb8e7c7": {
-    "chain": "base",
-    "chains": [
-      "base"
-    ],
-    "etherscanName": "VaultV2",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "base": true
-    },
-    "presentOnChains": [
-      "base"
-    ]
-  },
   "0x1be9b8c406120b2c2b8990d0522cd226a3d60e36": {
     "chain": "base",
     "chains": [
@@ -6898,21 +7036,6 @@
       "monad"
     ]
   },
-  "0xbeeff039907422219fb367e525954ddc092854d9": {
-    "chain": "robinhood",
-    "chains": [
-      "robinhood"
-    ],
-    "etherscanName": "VaultV2",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "robinhood": true
-    },
-    "presentOnChains": [
-      "robinhood"
-    ]
-  },
   "0xce5c1afa115ff8b1d6913509bfc79d9ae08cc857": {
     "chain": "robinhood",
     "chains": [
@@ -7014,21 +7137,6 @@
     },
     "presentOnChains": [
       "ethereum"
-    ]
-  },
-  "0xbeef2d50b428675a1921bc6bbf4bfb9d8cf1461a": {
-    "chain": "base",
-    "chains": [
-      "base"
-    ],
-    "etherscanName": "MetaMorphoV1_1",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "base": true
-    },
-    "presentOnChains": [
-      "base"
     ]
   },
   "0xbeef0e0834849acc03f0089f01f4f1eeb06873c9": {
@@ -7612,6 +7720,17 @@
       "ethereum"
     ]
   },
+  "0xd66241b84dc4d6ccd4aa072a9da22b4b218fc1b0": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "isContract": false,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": false
+    }
+  },
   "0x33c71422b3e20ef2472bc9aa9252220caeaf207e": {
     "chain": "ethereum",
     "chains": [
@@ -7637,17 +7756,6 @@
     "presentOnChains": [
       "ethereum"
     ]
-  },
-  "0xd66241b84dc4d6ccd4aa072a9da22b4b218fc1b0": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "isContract": false,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": false
-    }
   },
   "0x3f32bc09d41ee699844f8296e806417d6bf61bba": {
     "chain": "ethereum",
@@ -8184,21 +8292,6 @@
     "isContract": true,
     "isProxy": true,
     "implementation": "0x41675c099f32341bf84bfc5382af534df5c7461a",
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
-  "0x802148d518a6de2af866f9a61ffb5e5c39156db2": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "VaultV2",
-    "isContract": true,
-    "isProxy": false,
     "codeByChain": {
       "ethereum": true
     },
