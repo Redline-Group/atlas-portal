@@ -33,6 +33,10 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-12-11
+
+- Marked failed primitive invocations as Failed on Radar, and stopped counting them as in progress in the Rewards report.
+
 ## 2026-12-01
 
 - Limited cousin instances at the same venue to the same chain and status, and stopped pairing instances whose names share only one word.

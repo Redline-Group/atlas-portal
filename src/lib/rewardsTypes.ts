@@ -1,11 +1,10 @@
 // Atlas-canonical Instance statuses (A.2.2.1.3.2). An Instance is an
 // operational deployment with exactly one of these values.
 export type InstanceStatus = "Active" | "Suspended" | "Completed";
-// Atlas Invocation status (A.2.2.1.4.1). Invocations are the in-progress act
-// of enabling a Primitive — they're distinct from Instances. The atlas
-// placeholder currently enumerates only "InProgress"; widen the union when
-// the atlas fills in the full vocabulary.
-export type InvocationStatus = "InProgress";
+// Atlas Invocation status (A.2.2.1.4.1). Invocations are the act of enabling a
+// Primitive, distinct from Instances; a failed one is archived under the
+// primitive hub's Failed Invocations directory.
+export type InvocationStatus = "InProgress" | "Failed";
 export type PrimitiveKind = "DR" | "IB";
 
 export interface EntityRef {

@@ -198,6 +198,12 @@ describe("buildRewardsIndex — DR/IB extraction", () => {
     }
   });
 
+  it("leaves failed invocations out of the in-progress list", () => {
+    const failed = new Set(graph.invocations.filter((e) => e.m?.includes('"status":"Failed"')).map((e) => e.id));
+    const listed = idx.agents.flatMap((a) => [...(a.dr?.invocations ?? []), ...(a.ib?.invocations ?? [])]);
+    for (const icd of listed) expect(failed.has(icd.id), icd.name).toBe(false);
+  });
+
   it("DR instances carry a reward code and a resolved payments controller + responsible party", () => {
     const withActiveDr = idx.agents.find((a) => (a.dr?.active.length ?? 0) > 0)!;
     const icd = withActiveDr.dr!.active[0];

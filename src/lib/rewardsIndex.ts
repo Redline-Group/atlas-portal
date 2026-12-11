@@ -89,7 +89,8 @@ function buildGraphCtx(byDocNo: Map<string, AtlasNode>, graph?: GraphData): Grap
   const invocationMetaById = new Map<string, InvocationMeta>();
   for (const ent of graph?.invocations ?? []) {
     const m = parseMeta<InvocationMeta>(ent.m);
-    if (!m) continue;
+    // The report lists invocations as in progress; a failed one is archived, not live.
+    if (!m || m.status === "Failed") continue;
     invocationEntities.push(ent);
     invocationMetaById.set(ent.id, {
       agent_doc_id: m.agent_doc_id ?? null,
