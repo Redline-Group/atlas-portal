@@ -1561,6 +1561,11 @@ mark {
   position: static;
   margin-left: auto;
 }
+/* Lifts the icons' last line by half the 24px meta strip's extra height over a
+   16px icon, so that line's centre meets the strip's centre. */
+.atlas-cited-by:has(> .atlas-node-meta) .atlas-cited-by-list {
+  margin-bottom: 4px;
+}
 .atlas-node-toggle {
   width: 14px;
   flex-shrink: 0;
