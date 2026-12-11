@@ -87,7 +87,7 @@
       ]
     },
     "Core|addr": {
-      "total": 542,
+      "total": 548,
       "uncovered": 0,
       "samples": []
     },
@@ -173,8 +173,8 @@
       "samples": []
     },
     "Core|plain": {
-      "total": 8559,
-      "uncovered": 6443,
+      "total": 8553,
+      "uncovered": 6439,
       "samples": [
         "A.0.1.1.1",
         "A.0.1.1.10",
