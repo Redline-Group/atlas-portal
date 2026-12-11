@@ -14,7 +14,7 @@ export const BAKEOFF_MODELS = ["anthropic/claude-haiku-5.5", "openai/gpt-6-luna"
 // Expected preciseness and enforcement come from docs/risk-assessment-rubric.md's calibration.
 const CALIBRATION: { uuid: string; note: string; preciseness?: number; enforcement?: string }[] = [
   { uuid: "475fe222-9e4a-4e9d-9be6-a7a424ce02f8", note: "Minimum ASC", preciseness: 5 },
-  { uuid: "bce9331b-04ca-4c50-9783-098739fc72c8", note: "Liquidation Penalty", preciseness: 3 },
+  { uuid: "7f2f2eba-1933-4974-8436-54372d3188b1", note: "Liquidation Penalty (chop)", preciseness: 3 },
   { uuid: "035ec13b-5676-45f0-a3b3-8b8e24a4adcf", note: "Legal/Regulatory Risk Monitoring", preciseness: 2, enforcement: "weak" },
   { uuid: "a2df2b73-c1c5-40d6-b87e-43ba24f54870", note: "IJRC stub", preciseness: 1 },
   { uuid: "39473e1a-63f8-433b-a850-08f53b2dcf02", note: "Lite PSM" },

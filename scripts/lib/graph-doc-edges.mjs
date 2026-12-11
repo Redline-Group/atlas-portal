@@ -86,7 +86,7 @@ export function extractDocEdges(allDocs, docById, docByDocNo, entityByDocId) {
 
   // --- 2f. instance_of / invocation_of (ICD → primitive root). The atlas
   // distinguishes operational Instances (Active/Suspended/Completed) from
-  // in-progress Invocations (InProgress); we emit distinct edge types so
+  // Invocations (InProgress, or Failed once archived); we emit distinct edge types so
   // consumers can filter without inspecting meta. Meta still carries the status
   // for in-scope primitives. Out-of-scope ICDs default to instance_of with no
   // status. Also emit entity→entity `invoked_by` from the Instance/Invocation
