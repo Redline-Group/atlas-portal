@@ -13190,10 +13190,9 @@ exports[`allocation-system sub-doc content > Spark > Ethereum Mainnet - Uniswap 
     "title": "Inflow Rate Limit",
   },
   {
-    "content": "The outflow rate limit parameters are:
+    "content": "The outflow rate limit parameter is:
 
-- \`maxAmount\`: 50,000,000 PYUSD/USDS
-- \`slope\`: 200,000,000 PYUSD/USDS per day",
+- \`maxAmount\`: Unlimited",
     "title": "Outflow Rate Limit",
   },
   {
@@ -13400,10 +13399,9 @@ exports[`allocation-system sub-doc content > Spark > Ethereum Mainnet - Uniswap 
     "title": "Inflow Rate Limit",
   },
   {
-    "content": "The outflow rate limit parameters are:
+    "content": "The outflow rate limit parameter is:
 
-- \`maxAmount\`: 50,000,000 USDT/USDS
-- \`slope\`: 200,000,000 USDT/USDS per day",
+- \`maxAmount\`: Unlimited",
     "title": "Outflow Rate Limit",
   },
   {
@@ -14387,7 +14385,7 @@ exports[`edge type counts > all edge types and their counts 1`] = `
   "invoked_by": 242,
   "listed_in": 46,
   "located_at": 236,
-  "mentions": 1141,
+  "mentions": 1158,
   "operational_executor_agent_for": 9,
   "operational_facilitator_for": 2,
   "operational_govops_for": 2,
@@ -16732,8 +16730,7 @@ The co-curator addresses are:
       "Inflow Rate Limit ID": "0x6bfdd5645c15990954c62067dd1996d467bad0a86baf3fa4f3407446141be964",
       "Maximum Slippage": "Max slippage: 0.1%",
       "Network": "Ethereum Mainnet",
-      "Outflow Rate Limit / maxAmount": "50,000,000 PYUSD/USDS",
-      "Outflow Rate Limit / slope": "200,000,000 PYUSD/USDS per day",
+      "Outflow Rate Limit / maxAmount": "Unlimited",
       "Outflow Rate Limit ID": "0xecf2c24977c8862ed6f1d3364e569026d387725d99e941a6920fd62d095b5fbf",
       "Pool ID": "0xe63e32b2ae40601662f760d6bf5d771057324fbd97784fe1d3717069f7b75d45",
       "Swap Fee": "0.0005%",
@@ -16810,8 +16807,7 @@ The co-curator addresses are:
       "Inflow Rate Limit ID": "0xbd2caffdd0cda33082a91d1ec4046e93f88c7e6e2c75e22e7e4bd9c62fa5e449",
       "Maximum Slippage": "Max slippage: 0.2%",
       "Network": "Ethereum Mainnet",
-      "Outflow Rate Limit / maxAmount": "50,000,000 USDT/USDS",
-      "Outflow Rate Limit / slope": "200,000,000 USDT/USDS per day",
+      "Outflow Rate Limit / maxAmount": "Unlimited",
       "Outflow Rate Limit ID": "0x661ad1d19f29b347501284d89e451ad4dab05a47206d44559b997e7f2feccc04",
       "Pool ID": "0x3b1b1f2e775a6db1664f8e7d59ad568605ea2406312c11aef03146c0cf89d5b9",
       "Swap Fee": "0.0005%",

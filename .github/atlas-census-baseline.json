@@ -87,7 +87,7 @@
       ]
     },
     "Core|addr": {
-      "total": 530,
+      "total": 542,
       "uncovered": 0,
       "samples": []
     },
@@ -122,7 +122,7 @@
       "samples": []
     },
     "Core|addr,s:role-for-is": {
-      "total": 3,
+      "total": 4,
       "uncovered": 0,
       "samples": []
     },
@@ -157,8 +157,8 @@
       "samples": []
     },
     "Core|bullet-kv": {
-      "total": 440,
-      "uncovered": 143,
+      "total": 443,
+      "uncovered": 146,
       "samples": [
         "A.2.2.10.1.1.1.2.3.1.2.1.1",
         "A.2.2.10.1.1.1.2.3.1.2.16.1",
@@ -173,8 +173,8 @@
       "samples": []
     },
     "Core|plain": {
-      "total": 8548,
-      "uncovered": 6432,
+      "total": 8559,
+      "uncovered": 6443,
       "samples": [
         "A.0.1.1.1",
         "A.0.1.1.10",
