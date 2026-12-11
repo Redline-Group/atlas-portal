@@ -4180,13 +4180,15 @@
   "0x8d719a830b00e5571db00d173505cd56c0ec224a": {
     "chain": "ethereum",
     "chains": [
-      "ethereum"
+      "ethereum",
+      "xlayer"
     ],
     "etherscanName": "ALMProxy",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
-      "ethereum": true
+      "ethereum": true,
+      "xlayer": false
     },
     "presentOnChains": [
       "ethereum"
@@ -5583,6 +5585,81 @@
       "xlayer"
     ],
     "etherscanName": "TransferAssetFacet",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x8d19d306ca6075f74b26b150383379aedb0250f6": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "Controller",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x30271ae5d90b34f0f8baa840aae63a7dbf347e84": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "AccessControls",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0xbc3ea763532aa0dec71449414b85ca66c6dd63e2": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "RateLimits",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x4a966353b421df6ddd08e432a1e55b884cb92d4e": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "CCTPFacet",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x3fc45da74c30644172620520f6baf6783aec11f2": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "ERC4626Facet",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
