@@ -3290,8 +3290,14 @@ a.atlas-annotates:focus-visible {
   background: linear-gradient(
     to left,
     var(--tan-2) calc(var(--turn) - 10%),
-    color-mix(in srgb, var(--tan-2) 30%, transparent) calc(var(--turn) + 10%)
+    color-mix(in srgb, var(--tan-2) 50%, transparent) calc(var(--turn) + 10%)
   );
+}
+/* Dotted tail under the last line: that line sums every deeper level. */
+.subtree-more {
+  height: 2px;
+  width: 10px;
+  background: repeating-linear-gradient(to left, var(--tan-2) 0 2px, transparent 2px 4px);
 }
 .atlas-node-gutter {
   display: flex;

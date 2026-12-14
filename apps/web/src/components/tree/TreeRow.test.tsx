@@ -245,4 +245,16 @@ describe("TreeRow subtree lines", () => {
     const second = render(<TreeRow index={1} style={{}} ariaAttributes={aria} {...data} />);
     expect(second.container.querySelector(".subtree-lines")).toBeNull();
   });
+  it("marks the last line when it sums deeper levels", () => {
+    const parent = node({ id: "p", doc_no: "A.1", title: "Parent" });
+    const rows = [{ node: parent, hasChildren: true, treeDepth: 1 }];
+    const deep = { ...baseData(rows), levels: new Map([["p", [1, 1, 1, 1, 1, 1, 1, 1, 1]]]) };
+    const folded = render(<TreeRow index={0} style={{}} ariaAttributes={aria} {...deep} />);
+    expect(folded.container.querySelectorAll(".subtree-line")).toHaveLength(8);
+    expect(folded.container.querySelector(".subtree-more")).not.toBeNull();
+    folded.unmount();
+    const flat = { ...baseData(rows), levels: new Map([["p", [1, 1, 1, 1, 1, 1, 1, 1]]]) };
+    const exact = render(<TreeRow index={0} style={{}} ariaAttributes={aria} {...flat} />);
+    expect(exact.container.querySelector(".subtree-more")).toBeNull();
+  });
 });

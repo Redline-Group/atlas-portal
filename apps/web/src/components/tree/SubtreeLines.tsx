@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { decadeFill, describeLevels, foldLevels, magnitude, type LevelCounts } from "../../lib/subtreeLevels";
 
-// 2px lines on a 3px pitch: eight fit a tree row with room to spare.
+// 2px lines on a 3px pitch: eight and the fold marker fit a tree row.
 const MAX_LINES = 8;
 const MAX_MAGNITUDE = 4;
 /** Column width in px; must match .subtree-lines in index.css. */
@@ -12,7 +12,7 @@ export const SUBTREE_LINES_W = 20;
 // its decade (300 of 100–999 turns at 30%).
 export function SubtreeLines({ counts }: { counts: LevelCounts | undefined }) {
   if (!counts) return null;
-  const { levels } = foldLevels(counts, MAX_LINES);
+  const { levels, folded } = foldLevels(counts, MAX_LINES);
   return (
     <span className="subtree-lines" role="img" aria-label={describeLevels(counts)}>
       {levels.map((count, i) => {
@@ -23,6 +23,7 @@ export function SubtreeLines({ counts }: { counts: LevelCounts | undefined }) {
         } as CSSProperties;
         return <span key={i} className="subtree-line" style={style} />;
       })}
+      {folded && <span className="subtree-more" />}
     </span>
   );
 }
