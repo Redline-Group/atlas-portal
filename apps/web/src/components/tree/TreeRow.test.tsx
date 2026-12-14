@@ -239,8 +239,8 @@ describe("TreeRow subtree lines", () => {
     ]), levels: new Map([["p", [3, 50]]]) };
     const first = render(<TreeRow index={0} style={{}} ariaAttributes={aria} {...data} />);
     expect(first.container.querySelectorAll(".subtree-line")).toHaveLength(2);
-    const tones = [...first.container.querySelectorAll(".subtree-line")].map((el) => el.getAttribute("data-tone"));
-    expect(tones).toEqual(["low", "high"]);
+    const fills = [...first.container.querySelectorAll<HTMLElement>(".subtree-line")].map((el) => el.style.getPropertyValue("--fill"));
+    expect(fills).toEqual(["0.3", "0.5"]);
     first.unmount();
     const second = render(<TreeRow index={1} style={{}} ariaAttributes={aria} {...data} />);
     expect(second.container.querySelector(".subtree-lines")).toBeNull();
