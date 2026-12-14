@@ -3274,6 +3274,7 @@ a.atlas-annotates:focus-visible {
 /* Subtree indicators: how many documents sit under a document, per level.
    Both read "more ink = more documents", so one text token carries every theme. */
 .subtree-lines {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -3286,18 +3287,24 @@ a.atlas-annotates:focus-visible {
   height: 2px;
   width: calc(var(--mag) * 5px);
   border-radius: 1px;
-  /* Bright from the right edge to where the count sits in its decade, then dim; the blend spans a fifth of the line. */
+  /* Bright from the right edge to where the count sits in its decade, then dim; the blend spans 30% of the line. */
   background: linear-gradient(
     to left,
-    var(--tan-2) calc(var(--turn) - 10%),
-    color-mix(in srgb, var(--tan-2) 50%, transparent) calc(var(--turn) + 10%)
+    var(--tan-2) calc(var(--turn) - 15%),
+    color-mix(in srgb, var(--tan-2) 55%, transparent) calc(var(--turn) + 15%)
   );
 }
-/* Dotted tail under the last line: that line sums every deeper level. */
+/* A square dot caps the right end of a last line that sums every deeper level. */
+.subtree-line[data-folded] {
+  mask-image: linear-gradient(to left, transparent 5px, black 5px);
+}
 .subtree-more {
-  height: 2px;
-  width: 10px;
-  background: repeating-linear-gradient(to left, var(--tan-2) 0 2px, transparent 2px 4px);
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  width: 4px;
+  height: 4px;
+  background: var(--tan-2);
 }
 .atlas-node-gutter {
   display: flex;

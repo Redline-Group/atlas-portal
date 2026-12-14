@@ -21,7 +21,8 @@ export function SubtreeLines({ counts }: { counts: LevelCounts | undefined }) {
           "--mag": Math.min(magnitude(count), MAX_MAGNITUDE),
           "--fill": capped ? 1 : decadeFill(count),
         } as CSSProperties;
-        return <span key={i} className="subtree-line" style={style} />;
+        const sums = folded && i === levels.length - 1;
+        return <span key={i} className="subtree-line" data-folded={sums || undefined} style={style} />;
       })}
       {folded && <span className="subtree-more" />}
     </span>
