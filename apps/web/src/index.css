@@ -3304,6 +3304,5 @@ a.atlas-annotates:focus-visible {
   width: 8px;
   height: 8px;
   border-radius: 1px;
-  /* An unlit square keeps a faint fill so the row of five always reads as a row. */
-  background: color-mix(in srgb, var(--tan-2) calc(8% + var(--step) * 18.4%), transparent);
+  background: color-mix(in srgb, var(--tan-2) calc(var(--step) * 20%), transparent);
 }

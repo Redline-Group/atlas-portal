@@ -15,7 +15,7 @@ export const reader: FeatureGroup = {
           "Navigate the tree with the arrow keys and Enter; depth is colour-coded, and shift-clicking a row's chevron expands three levels at once.",
           "In the reader, the » button on a document opens and closes everything beneath it — alt-click reverses the direction it would go next.",
           "The small stack of lines at the right edge of a tree row shows what is inside that document: one line per level beneath it, nearest level on top; a line grows a step at 10, 100 and 1,000 documents and brightens as it nears the next step.",
-          "Open a document in the reader and a row of five squares under its number counts every document inside it: the first square brightens through five steps, then dims and lights the next one, so a row lit further right holds more; hover the squares for the exact counts.",
+          "Open a document in the reader and a row of squares under its number shows how many documents are inside it: a square brightens through five steps and stays lit, then the next one starts, each worth five times the last, so more and brighter squares mean more documents; hover them for the exact counts.",
           "Each document carries a type pill plus buttons to copy its link or its doc number.",
           "The owning Prime or Executor Agent shows as a pill in the left gutter of the document.",
           "Each document that cites an open document shows as a ↙ circle along the bottom edge of its card — hover one for its number and title, click it to go there.",

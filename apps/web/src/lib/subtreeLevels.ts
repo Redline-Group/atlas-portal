@@ -50,13 +50,13 @@ export function describeLevels(counts: LevelCounts): string {
   return `${total} ${total === 1 ? "document" : "documents"} inside: ${perLevel}`;
 }
 
-/** Digits 1–base, least significant first: a digit past `base` drops to 1 and carries. */
-export function carryDigits(count: number, base: number): number[] {
-  const digits: number[] = [];
+/** Steps lit per square, 1–base each: a square fills, stays full, and the next one starts, each worth base× the last. */
+export function meterSteps(count: number, base: number): number[] {
+  const steps: number[] = [];
   for (let rest = Math.floor(count); rest > 0; ) {
-    const digit = rest % base || base;
-    digits.push(digit);
-    rest = (rest - digit) / base;
+    const step = rest % base || base;
+    steps.push(step);
+    rest = (rest - step) / base;
   }
-  return digits;
+  return steps.map((step, i) => (i < steps.length - 1 ? base : step));
 }
