@@ -3286,9 +3286,9 @@ a.atlas-annotates:focus-visible {
   height: 2px;
   width: calc(var(--mag) * 5px);
   border-radius: 1px;
-  /* Bright up to where the count sits in its decade, then dim; the blend spans a fifth of the line. */
+  /* Bright from the right edge to where the count sits in its decade, then dim; the blend spans a fifth of the line. */
   background: linear-gradient(
-    to right,
+    to left,
     var(--tan-2) calc(var(--turn) - 10%),
     color-mix(in srgb, var(--tan-2) 30%, transparent) calc(var(--turn) + 10%)
   );
