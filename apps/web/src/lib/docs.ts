@@ -69,12 +69,14 @@ function toBundle(
     byParentEntries: [string | null, AtlasNode[]][];
     docNoToIdEntries: [string, string][];
   },
+  partial = false,
 ): AtlasBundle {
   const bundle: AtlasBundle = {
     docs: msg.docs,
     atlasCommit: msg.atlasCommit ?? null,
     byParent: new Map(msg.byParentEntries),
     docNoToId: new Map(msg.docNoToIdEntries),
+    ...(partial ? { partial } : {}),
   };
   registerRefs(base, bundle);
   return bundle;
@@ -112,7 +114,7 @@ function spawn(base: string): WorkerHandles {
     const msg = e.data;
     if (msg.type === "shallow") {
       shallowSettled = true;
-      resolveShallow(toBundle(base, msg));
+      resolveShallow(toBundle(base, msg, true));
     } else if (msg.type === "ready") {
       resolveFull(toBundle(base, msg));
       worker.terminate();

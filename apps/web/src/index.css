@@ -3270,3 +3270,52 @@ a.atlas-annotates:focus-visible {
     display: none;
   }
 }
+
+/* Subtree indicators: how many documents sit under a document, per level.
+   Both read "more ink = more documents", so one text token carries every theme. */
+.subtree-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  width: 16px;
+  flex-shrink: 0;
+  color: var(--tan-2);
+}
+.subtree-line {
+  height: 2px;
+  width: calc(var(--mag) * 4px);
+  border-radius: 1px;
+  background: currentColor;
+  /* The floor keeps a single document's line visible. */
+  opacity: calc(0.25 + 0.75 * var(--fill));
+}
+.atlas-node-gutter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.subtree-squares {
+  display: inline-flex;
+  gap: 2px;
+}
+.subtree-square {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--tan-2) var(--ink), transparent);
+  color: var(--bg-deep);
+  font: 700 9px/9px "Source Code Pro", ui-monospace, monospace;
+  text-align: center;
+}
+.subtree-square[data-tier="1"] {
+  --ink: 28%;
+  color: var(--tan);
+}
+.subtree-square[data-tier="2"] {
+  --ink: 60%;
+}
+.subtree-square[data-tier="3"] {
+  --ink: 100%;
+}

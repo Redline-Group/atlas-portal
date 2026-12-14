@@ -42,6 +42,7 @@ function node(over: Partial<AtlasNode> = {}): AtlasNode {
 function baseData(visibleNodes: VisibleNode[]): TreeRowData {
   return {
     visibleNodes,
+    levels: null,
     selectedIndex: -1,
     focusedIndex: -1,
     expandedIds: new Set(),
@@ -225,5 +226,21 @@ describe("TreeRow annotation rows", () => {
       <TreeRow index={0} style={{}} ariaAttributes={aria} {...baseData(visibleNodes)} />,
     );
     expect(container.querySelectorAll(".atlas-chiclet-minor")).toHaveLength(0);
+  });
+});
+
+describe("TreeRow subtree lines", () => {
+  it("draws one line per level below the document, and none for a leaf", () => {
+    const parent = node({ id: "p", doc_no: "A.1", title: "Parent" });
+    const leaf = node({ id: "l", doc_no: "A.2", title: "Leaf" });
+    const data = { ...baseData([
+      { node: parent, hasChildren: true, treeDepth: 1 },
+      { node: leaf, hasChildren: false, treeDepth: 1 },
+    ]), levels: new Map([["p", [3, 40]]]) };
+    const first = render(<TreeRow index={0} style={{}} ariaAttributes={aria} {...data} />);
+    expect(first.container.querySelectorAll(".subtree-line")).toHaveLength(2);
+    first.unmount();
+    const second = render(<TreeRow index={1} style={{}} ariaAttributes={aria} {...data} />);
+    expect(second.container.querySelector(".subtree-lines")).toBeNull();
   });
 });

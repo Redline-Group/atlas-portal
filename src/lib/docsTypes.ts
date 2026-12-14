@@ -11,4 +11,6 @@ export interface AtlasBundle {
   /** doc_no → node id (for doc_no-based lookups) */
   docNoToId: Map<string, string>;
   atlasCommit: string | null;
+  /** Set on the shallow (depth ≤ 5) bundle: whole-tree totals are not known yet. */
+  partial?: boolean;
 }
