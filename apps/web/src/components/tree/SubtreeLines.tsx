@@ -5,24 +5,19 @@ import { decadeFill, describeLevels, foldLevels, magnitude, type LevelCounts } f
 const MAX_LINES = 8;
 const MAX_MAGNITUDE = 4;
 /** Column width in px; must match .subtree-lines in index.css. */
-export const SUBTREE_LINES_W = 23;
+export const SUBTREE_LINES_W = 16;
 
-// One line per level below the document, nearest level on top; length is the
-// count's power of ten plus 1px per level down, brightness how far the count
-// is through that decade.
+// One line per level below the document, nearest level on top. Four lengths,
+// one per power of ten; two tones, the brighter from half a decade up (5, 50, 500, 5,000).
 export function SubtreeLines({ counts }: { counts: LevelCounts | undefined }) {
   if (!counts) return null;
   const { levels } = foldLevels(counts, MAX_LINES);
   return (
     <span className="subtree-lines" role="img" aria-label={describeLevels(counts)}>
       {levels.map((count, i) => {
-        const capped = magnitude(count) > MAX_MAGNITUDE;
-        const style = {
-          "--level": i,
-          "--mag": Math.min(magnitude(count), MAX_MAGNITUDE),
-          "--fill": capped ? 1 : decadeFill(count),
-        } as CSSProperties;
-        return <span key={i} className="subtree-line" style={style} />;
+        const high = magnitude(count) > MAX_MAGNITUDE || decadeFill(count) >= 0.5;
+        const style = { "--mag": Math.min(magnitude(count), MAX_MAGNITUDE) } as CSSProperties;
+        return <span key={i} className="subtree-line" data-tone={high ? "high" : "low"} style={style} />;
       })}
     </span>
   );

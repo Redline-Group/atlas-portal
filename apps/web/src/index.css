@@ -3278,17 +3278,19 @@ a.atlas-annotates:focus-visible {
   flex-direction: column;
   align-items: flex-end;
   gap: 1px;
-  width: 23px;
+  width: 16px;
   flex-shrink: 0;
   color: var(--tan-2);
 }
 .subtree-line {
   height: 2px;
-  width: calc(var(--mag) * 4px + var(--level) * 1px);
+  width: calc(var(--mag) * 4px);
   border-radius: 1px;
   background: currentColor;
-  /* The floor keeps a single document's line visible. */
-  opacity: calc(0.25 + 0.75 * var(--fill));
+  opacity: 0.4;
+}
+.subtree-line[data-tone="high"] {
+  opacity: 1;
 }
 .atlas-node-gutter {
   display: flex;

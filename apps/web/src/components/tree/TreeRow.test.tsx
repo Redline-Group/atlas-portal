@@ -236,9 +236,11 @@ describe("TreeRow subtree lines", () => {
     const data = { ...baseData([
       { node: parent, hasChildren: true, treeDepth: 1 },
       { node: leaf, hasChildren: false, treeDepth: 1 },
-    ]), levels: new Map([["p", [3, 40]]]) };
+    ]), levels: new Map([["p", [3, 50]]]) };
     const first = render(<TreeRow index={0} style={{}} ariaAttributes={aria} {...data} />);
     expect(first.container.querySelectorAll(".subtree-line")).toHaveLength(2);
+    const tones = [...first.container.querySelectorAll(".subtree-line")].map((el) => el.getAttribute("data-tone"));
+    expect(tones).toEqual(["low", "high"]);
     first.unmount();
     const second = render(<TreeRow index={1} style={{}} ariaAttributes={aria} {...data} />);
     expect(second.container.querySelector(".subtree-lines")).toBeNull();
