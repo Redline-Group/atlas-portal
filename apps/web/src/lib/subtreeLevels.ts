@@ -49,3 +49,14 @@ export function describeLevels(counts: LevelCounts): string {
   const perLevel = counts.map((n, i) => `${n} at level ${i + 1}`).join(", ");
   return `${total} ${total === 1 ? "document" : "documents"} inside: ${perLevel}`;
 }
+
+/** Digits 1–base, least significant first: a digit past `base` drops to 1 and carries. */
+export function carryDigits(count: number, base: number): number[] {
+  const digits: number[] = [];
+  for (let rest = Math.floor(count); rest > 0; ) {
+    const digit = rest % base || base;
+    digits.push(digit);
+    rest = (rest - digit) / base;
+  }
+  return digits;
+}

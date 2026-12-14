@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AtlasNode } from "@/types";
-import { decadeFill, describeLevels, foldLevels, magnitude, subtreeLevels } from "./subtreeLevels";
+import { carryDigits, decadeFill, describeLevels, foldLevels, magnitude, subtreeLevels } from "./subtreeLevels";
 
 const n = (id: string) => ({ id }) as AtlasNode;
 
@@ -52,4 +52,19 @@ describe("foldLevels", () => {
 
 it("describes the levels in words", () => {
   expect(describeLevels([2, 30])).toBe("32 documents inside: 2 at level 1, 30 at level 2");
+});
+
+describe("carryDigits", () => {
+  it("brightens one square to the base, then dims it and bumps the next", () => {
+    expect(carryDigits(0, 5)).toEqual([]);
+    expect(carryDigits(5, 5)).toEqual([5]);
+    expect(carryDigits(6, 5)).toEqual([1, 1]);
+    expect(carryDigits(30, 5)).toEqual([5, 5]);
+    expect(carryDigits(31, 5)).toEqual([1, 1, 1]);
+  });
+
+  it("fills five squares at 3,905 and needs a sixth after", () => {
+    expect(carryDigits(3905, 5)).toEqual([5, 5, 5, 5, 5]);
+    expect(carryDigits(3906, 5)).toHaveLength(6);
+  });
 });

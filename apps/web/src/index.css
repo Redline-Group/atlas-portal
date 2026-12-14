@@ -3301,21 +3301,9 @@ a.atlas-annotates:focus-visible {
   gap: 2px;
 }
 .subtree-square {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 1px;
-  background: color-mix(in srgb, var(--tan-2) var(--ink), transparent);
-  color: var(--bg-deep);
-  font: 700 9px/9px "Source Code Pro", ui-monospace, monospace;
-  text-align: center;
-}
-.subtree-square[data-tier="1"] {
-  --ink: 28%;
-  color: var(--tan);
-}
-.subtree-square[data-tier="2"] {
-  --ink: 60%;
-}
-.subtree-square[data-tier="3"] {
-  --ink: 100%;
+  /* An unlit square keeps a faint fill so the row of five always reads as a row. */
+  background: color-mix(in srgb, var(--tan-2) calc(8% + var(--step) * 18.4%), transparent);
 }
