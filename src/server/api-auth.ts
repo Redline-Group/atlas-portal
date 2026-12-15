@@ -1,5 +1,5 @@
 // The one gate for every token-gated route (/mcp now; the RPC and log proxies next).
-// Two kinds of credential pass: a service token from MCP_AUTH_TOKENS (CI, smoke
+// Two kinds of credential pass: a service token from SERVICE_API_TOKENS (CI, smoke
 // checks) and a team member's personal token (api-tokens.ts). Fails closed: with
 // neither available the route answers 503 and never reaches its handler.
 import { createHash, timingSafeEqual } from "node:crypto";
@@ -59,7 +59,7 @@ export class Throttle {
 const failures = new Throttle();
 
 export const defaultAuthSources = (): AuthSources => ({
-  serviceTokens: config.mcpAuthTokens,
+  serviceTokens: config.serviceApiTokens,
   lookup: config.usersEnabled ? lookupToken : null,
 });
 

@@ -641,19 +641,19 @@ describe("handleRequest — direct handleOgImage/handleOgCard exports", () => {
 describe("handleRequest — /mcp", () => {
   const TOKEN = "test-mcp-token";
   const AUTH = { authorization: `Bearer ${TOKEN}` };
-  const origTokens = config.mcpAuthTokens;
+  const origTokens = config.serviceApiTokens;
   const origUsers = config.usersEnabled;
   beforeEach(() => {
-    config.mcpAuthTokens = ["previous-token", TOKEN];
+    config.serviceApiTokens = ["previous-token", TOKEN];
   });
   afterEach(() => {
     fakeMcpHandleRequest = null;
-    config.mcpAuthTokens = origTokens;
+    config.serviceApiTokens = origTokens;
     config.usersEnabled = origUsers;
   });
 
   it("answers 503 to everyone when no service token is configured and logins are off, before any MCP machinery", async () => {
-    config.mcpAuthTokens = [];
+    config.serviceApiTokens = [];
     config.usersEnabled = false;
     let reached = false;
     fakeMcpHandleRequest = async () => ((reached = true), new Response("{}"));
@@ -679,7 +679,7 @@ describe("handleRequest — /mcp", () => {
 
   it("accepts every configured token", async () => {
     fakeMcpHandleRequest = async () => new Response('{"jsonrpc":"2.0","id":1,"result":{}}', { status: 200 });
-    for (const t of config.mcpAuthTokens) {
+    for (const t of config.serviceApiTokens) {
       const req = new Request("http://localhost/mcp", { method: "POST", headers: { authorization: `Bearer ${t}` }, body: "{}" });
       expect((await handleRequest(req, stubServer)).status).toBe(200);
     }

@@ -731,7 +731,7 @@ export const config = {
 
   // MCP transport mount path (streamable HTTP, bearer-token gated; see api-auth.ts).
   mcpPath: process.env.MCP_PATH ?? "/mcp",
-  mcpAuthTokens: (process.env.MCP_AUTH_TOKENS ?? "").split(",").map((t) => t.trim()).filter(Boolean),
+  serviceApiTokens: (process.env.SERVICE_API_TOKENS ?? "").split(",").map((t) => t.trim()).filter(Boolean),
   // Per-tool-response byte budget (chat/output-budget.ts fitToBudget). MCP
   // clients have a bounded context window, so a single 300-600KB tool response
   // overflows the very assistant that called it (observed on atlas_entity /
