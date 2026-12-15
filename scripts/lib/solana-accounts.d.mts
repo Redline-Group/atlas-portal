@@ -47,5 +47,10 @@ export function fetchSolanaAccounts(
 ): Promise<FetchAccountsResult>;
 export function applySolanaAccounts(
   addresses: Record<string, Record<string, unknown>>,
-  options?: { names?: Record<string, string>; log?: (m: string) => void; fetchAccounts?: typeof fetchSolanaAccounts },
-): Promise<{ checked: number; failed: number; byType: Record<string, number> }>;
+  options?: {
+    names?: Record<string, string>;
+    previous?: Record<string, Record<string, unknown>>;
+    log?: (m: string) => void;
+    fetchAccounts?: typeof fetchSolanaAccounts;
+  },
+): Promise<{ checked: number; failed: number; kept: number; byType: Record<string, number> }>;
