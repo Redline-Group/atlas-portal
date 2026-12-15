@@ -25,14 +25,10 @@ export function useApiTokens(enabled: boolean): ApiTokensState {
   }, [enabled, reload]);
   const create = async (label: string) => {
     setError(null);
-    try {
-      setCreated(await createApiToken(label));
-    } catch (e) {
-      setError(reason(e));
-      return false;
-    }
-    await reload();
-    return true;
+    const made = await createApiToken(label).catch((e: unknown) => (setError(reason(e)), null));
+    if (made) setCreated(made);
+    if (made) await reload();
+    return made !== null;
   };
   const revoke = async (id: string) => {
     setError(null);
