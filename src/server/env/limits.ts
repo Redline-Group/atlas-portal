@@ -17,7 +17,7 @@ export const chatLimits: EnvGroup = {
     },
     {
       name: "INTERNAL_GITHUB_LOGINS",
-      doc: "CSV of GitHub logins, case-insensitive, whose browsers tag every analytics event `internal: true` so PostHog can filter the team out. Only the github provider matches. The logins never reach the browser.",
+      doc: "CSV of GitHub logins, case-insensitive, of the team. They can create personal API tokens on /connect for /mcp and the other token-gated routes, and their browsers tag every analytics event `internal: true` so PostHog can filter the team out. Only the github provider matches. Membership follows the login name, so remove a login when its owner leaves or renames the account: GitHub lets anyone register a freed name. The logins never reach the browser.",
       default: "",
     },
     {
