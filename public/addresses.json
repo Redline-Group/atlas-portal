@@ -275,6 +275,32 @@
       "ethereum"
     ]
   },
+  "0x3a119944ddd3df23e9d1ad80e02c39e9b7264a44": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "isContract": false,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": false
+    }
+  },
+  "0xfbfa3905fd60f0e2db82cc99a6c76e2b6e7686c2": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "VoteDelegate",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
   "0x44effc473e81632b12486866aa1678edbb7beec3": {
     "chain": "ethereum",
     "chains": [
@@ -4706,6 +4732,7 @@
     "chains": [
       "xlayer"
     ],
+    "etherscanName": "ALMProxy",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -5585,6 +5612,7 @@
     "chains": [
       "xlayer"
     ],
+    "etherscanName": "Controller",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -5613,6 +5641,7 @@
     "chains": [
       "xlayer"
     ],
+    "etherscanName": "RateLimits",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
