@@ -381,6 +381,10 @@ describe("suppressRejected", () => {
   it("is a no-op when nothing has been rejected", () => {
     expect(suppressRejected([row()], []).findings).toHaveLength(1);
   });
+
+  it("keeps a key the artifact's findings accept despite a matching veto", () => {
+    expect(suppressRejected([row()], [row()], [row()]).findings).toHaveLength(1);
+  });
 });
 
 describe("ordering", () => {

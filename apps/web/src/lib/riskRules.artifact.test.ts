@@ -44,8 +44,8 @@ describe("enumerateRiskCandidates (real artifacts)", () => {
     const uuids = new Set(candidates.map((r) => r.uuid));
     // A.3.3.2.2 Minimum ASC (preciseness 5)
     expect(uuids.has("475fe222-9e4a-4e9d-9be6-a7a424ce02f8")).toBe(true);
-    // A.3.2.2.1.1.1.1.1.2.1 Liquidation Penalty (preciseness 3)
-    expect(uuids.has("bce9331b-04ca-4c50-9783-098739fc72c8")).toBe(true);
+    // A.3.7.1.1.2.5.7 Liquidation Penalty (chop) (preciseness 3)
+    expect(uuids.has("7f2f2eba-1933-4974-8436-54372d3188b1")).toBe(true);
     // A.2.9.1.5 Legal And Regulatory Risk Monitoring (preciseness 2, keyword residue)
     expect(uuids.has("035ec13b-5676-45f0-a3b3-8b8e24a4adcf")).toBe(true);
     // A.3.2.1.2.2.1.1.1.1 IJRC stub (preciseness 1)

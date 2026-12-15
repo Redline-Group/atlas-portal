@@ -8,6 +8,7 @@ import type {
   GraphWorkerInMessage,
   GraphWorkerOutMessage,
   SerializedSubgraph,
+  CitedByIndex,
 } from "@/types";
 import { fetchJson } from "@/lib/verify";
 
@@ -26,6 +27,8 @@ async function init() {
     edges: RelationEdge[];
   }>(`${base}relations.json`, "relations.json");
 
+  // Posted first: reader cards need only this, not the graph build below.
+  post({ type: "citedBy", index: citedByIndex(data.edges) });
   graph = new MultiDirectedGraph();
 
   for (const entity of data.entities) {
@@ -41,6 +44,12 @@ async function init() {
   }
 
   post({ type: "ready" });
+}
+
+function citedByIndex(edges: RelationEdge[]): CitedByIndex {
+  const index: CitedByIndex = {};
+  for (const e of edges) if (e.e === "cites") (index[e.t] ??= []).push(e.f);
+  return index;
 }
 
 function post(msg: GraphWorkerOutMessage) {

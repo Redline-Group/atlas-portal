@@ -123,9 +123,9 @@ human reference):
 - `12b7d480-68a0-4493-9534-d6915f86c112` — Risk-Capital Incident Response
   (A.2.2.10.1.1.3.2.1.4): defined incident framework; Sky Core may impose
   penalties up to conservatorship to make losses whole.
-- `bce9331b-04ca-4c50-9783-098739fc72c8` — Liquidation Penalty
-  (A.3.2.2.1.1.1.1.1.2.1): on-chain automatic cost when a position violates
-  collateral requirements — contract-enforced. It applies to Sky Core vaults
+- `7f2f2eba-1933-4974-8436-54372d3188b1` — Liquidation Penalty (chop)
+  (A.3.7.1.1.2.5.7): on-chain automatic cost when a vault is liquidated for
+  insufficient collateral — contract-enforced. It applies to Sky Core vaults
   only. It does not reach a Prime's off-chain collateralized lending, or a
   Prime's choice of third-party lending market.
 - `0082c12d-f1a7-46ff-a4aa-5fe42ece1a4d` — Peg Stability Module
@@ -172,9 +172,9 @@ Preciseness:
   "Prime Agents must maintain at least 5% of their Collateral Portfolio in
   Actively Stabilizing Collateral" — named actor, numeric threshold,
   verifiable portfolio share.
-- **3** — A.3.2.2.1.1.1.1.1.2.1 "Liquidation Penalty" (`bce9331b`): the
-  parameter is named and its role in the debt machinery is clear, but the
-  magnitude is "contractually agreed upon" — delegated, not stated.
+- **3** — A.3.7.1.1.2.5.7 "Liquidation Penalty (chop)" (`7f2f2eba`): the
+  parameter is named and its role in the liquidation machinery is clear, but
+  the magnitude is set per vault type by Sky Governance — delegated, not stated.
 - **2** — A.2.9.1.5 "Legal And Regulatory Risk Monitoring" (`035ec13b`): a
   real monitoring obligation with enumerated response categories, but no
   threshold, cadence, or metric anywhere — compliance is arguable.
@@ -187,7 +187,7 @@ Enforcement:
   Penalty Mechanisms (`b8ee2d12`) and escalates to conservatorship
   (`5c3dd35a`) — named enforcer, defined path, concrete remedy.
 - **strong** — vault-level collateral rules: violation is liquidated with an
-  on-chain Liquidation Penalty (`bce9331b`) — contract-enforced, no human in
+  on-chain Liquidation Penalty (`7f2f2eba`) — contract-enforced, no human in
   the loop.
 - **strong** — controller rate limits (e.g. "The swap is subject to the
   on-chain rate limit identified by `LIMIT_USDS_TO_USDC`"): a call above the

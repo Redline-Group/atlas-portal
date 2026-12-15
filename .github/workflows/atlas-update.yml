@@ -14,6 +14,17 @@ on:
   schedule:
     # Hourly. Self-aborts if the atlas submodule SHA hasn't advanced.
     - cron: "0 * * * *"
+  # A pending bump is rebuilt on every change to main, so a fix merged for a
+  # red bump reaches it at once instead of at the next scheduled run (which
+  # GitHub often delays by hours). Self-aborts like the schedule when no bump
+  # is pending, including on the push the bump's own merge makes.
+  push:
+    branches: [main]
+
+# The schedule and a push can start together; both force-push the same bump branch.
+concurrency:
+  group: atlas-update
+  cancel-in-progress: false
 
 permissions:
   contents: write

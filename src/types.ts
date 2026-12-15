@@ -199,4 +199,8 @@ export type GraphWorkerOutMessage =
   | { type: "entity"; slug: string; entity: GraphEntity | null; edges: ResolvedEdge[] }
   | ({ type: "neighbors"; id: string } & SerializedSubgraph)
   | ({ type: "subgraph"; rootId: string } & SerializedSubgraph)
+  | { type: "citedBy"; index: CitedByIndex }
   | { type: "error"; message: string };
+
+/** Doc id → ids of the docs whose text links to it (`cites` edges), in build order. */
+export type CitedByIndex = Record<string, string[]>;

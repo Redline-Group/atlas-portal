@@ -33,7 +33,7 @@ export function agentShortName(title: string): string {
 // The heading-depth cap (6) makes parentId unreliable for deep nodes, but ICDs
 // nest far deeper than that (e.g. A.6.1.1.3.2.5.2.3.1), so prefix lookup via
 // byDocNo is the reliable way to walk the chain.
-export function computeLabels(doc: AtlasNode, byDocNo: Map<string, AtlasNode>): HitLabel[] {
+export function computeLabels(doc: AtlasNode, byDocNo: Pick<Map<string, AtlasNode>, "get">): HitLabel[] {
   const chain: AtlasNode[] = [doc];
   const parts = doc.doc_no.split(".");
   for (let i = parts.length - 1; i >= 1; i--) {

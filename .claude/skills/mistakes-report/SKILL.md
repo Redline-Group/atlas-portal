@@ -33,6 +33,8 @@ The cycle is **incremental**: a run re-reads the documents whose title, type, or
 
 The worker's rows go live without review. To rule one out, add it to `rejected` in `public/potential-mistakes.json` (the report's CSV export has the uuid, category and quote), with `rejectedReason`, `rejectedOn`, `rejectedIn` and `rejectedBy`, and commit. The worker deletes the stored row on its next run after the deploy and never writes it again while the quoted text stands. The rules under "Rules that keep the sweep honest" apply to these vetoes unchanged.
 
+**A veto you keep writing is a rule.** A veto is quote-exact, so it holds one row and nothing like it: the next document with the same shape comes back, and the same reason gets written again. When a review's reasons fall into a kind (a parent its children qualify, each Prime naming its own agent, one defect filed twice), fix what produced the kind and veto only the rows already written: the prompt (`src/server/edit-candidates/prompt.ts`, with an eval run), the corpus rules (`scripts/lib/mistakes-corpus-legit.ts`) or the duplicate rule (`scripts/lib/mistakes-passage.ts`). [2026-12-10-edit-candidates-false-positives.md](../../../docs/reviews/2026-12-10-edit-candidates-false-positives.md) traces every veto to the step that caused it.
+
 ## Entry points
 
 - **`pnpm mistakes:status`** — read-only. How much has drifted since the last sweep. Safe anywhere, writes nothing.
@@ -119,6 +121,8 @@ One JSON object per line in `findings/NNN.jsonl`:
 
 **Say who decided each veto in `rejectedBy`.** `human` when a person made or confirmed the call; `ai-review` when an AI reviewer's verdict was applied without a person checking that row (an AI review pass over the backlog, a duplicate merge). An `ai-review` veto suppresses re-adds exactly like a human one, so a wrong one hides a real defect silently — that is why it is marked: a person auditing the list confirms it (set `human`) or moves the row back to `findings`. Rows recorded before the field existed have none.
 
+**One row per (document, category, passage).** Both passes read the same chunks, so one defect can come back twice; `onePerPassage` (`scripts/lib/mistakes-passage.ts`) keeps the most confident, in `merge` and in the worker alike. Category is in the key on purpose: one sentence often holds two real defects of different kinds (a run-on and a wrong word), and only the prompt can tell those from one defect filed under two categories.
+
 **A re-evaluated document's old findings are dropped.** That is the point: a defect fixed upstream disappears instead of lingering. It also means a lazy re-read silently deletes real findings, so agents get the whole document, not a diff of it.
 
 **`merge` will not advance a chunk whose JSONL is malformed.** A truncated last line means the agent died mid-write; the chunk stays queued rather than being half-trusted.
@@ -132,7 +136,7 @@ What a corpus row may have done to it depends on whether something can rebuild i
 | carries a `detector` that just ran | retired and re-derived from scratch |
 | carries no `detector` (hand-authored) | kept — nothing can rebuild it. `--drop-corpus` is the deliberate purge |
 
-That is what makes `--full` mean *re-derive everything* rather than *re-read every document and hope*. Detector output is a candidate list like any other pass: expect false positives where artifacts legitimately differ (each Prime names its own executor agent, its own multisig), and veto those into `rejected` — `suppressRejected` keeps them out of every later run.
+That is what makes `--full` mean *re-derive everything* rather than *re-read every document and hope*. Detector output is a candidate list like any other pass. The kinds of legitimate difference the reviews kept vetoing are rules in `scripts/lib/mistakes-corpus-legit.ts`, so the detector no longer writes them: each artifact naming its own thing (Amatsu against Ozone), wording with the same words (plural, `sub-`, reordering), wording each artifact's own child titles bear out, and a row a document finding on the odd artifact already reports. What is left is judgement (one Prime counting circulating supply where another counts total): veto those into `rejected`, and `suppressRejected` keeps them out of every later run.
 
 **A finding that names one document belongs to that document.** Seven rows once carried `uuid: null` while naming a single doc — they showed as `corpus` in the report, could never be re-evaluated, and never drifted. They were backfilled by resolving each verbatim quote against the atlas (2026-09-16). If a sweep ever emits a document-anchored row without a UUID again, resolve it rather than leaving it corpus-wide: only a finding with no single home belongs in that bucket.
 

@@ -177,6 +177,12 @@ describe("classifyIcd", () => {
     expect(classifyIcd(icd, primRoot, docByDocNo)).toEqual({ kind: "invocation", status: "InProgress" });
   });
 
+  it("classifies an ICD archived under Failed Invocations", () => {
+    const icd = mkDoc("icd7", "A.6.1.1.1.2.1.1.1.5.1.1.1", "Test Invocation Instance Configuration Document");
+    const docByDocNo = tierMap("A.6.1.1.1.2.1.1.1.5.1.1", "Failed Invocations");
+    expect(classifyIcd(icd, primRoot, docByDocNo)).toEqual({ kind: "invocation", status: "Failed" });
+  });
+
   it("returns null/null when the ICD isn't under the primitive root at all", () => {
     const icd = mkDoc("icd5", "A.6.1.1.9.2.1.1.2.1", "Test Instance Configuration Document");
     expect(classifyIcd(icd, primRoot, new Map())).toEqual({ kind: null, status: null });

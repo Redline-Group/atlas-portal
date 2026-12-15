@@ -33,7 +33,7 @@ export const MECHANISM_UUIDS: string[] = [
   "b8ee2d12-c94b-4d22-b55e-d2b6e6d94ad0", // A.3.2.2.7.2 Penalty Mechanisms
   "5c3dd35a-0c67-44c2-b51b-d40bc865af85", // A.3.2.2.7.2.1.4 Conservatorship For Breach Of Capital Requirements
   "12b7d480-68a0-4493-9534-d6915f86c112", // A.2.2.10.1.1.3.2.1.4 Risk-Capital Incident Response
-  "bce9331b-04ca-4c50-9783-098739fc72c8", // A.3.2.2.1.1.1.1.1.2.1 Liquidation Penalty
+  "7f2f2eba-1933-4974-8436-54372d3188b1", // A.3.7.1.1.2.5.7 Liquidation Penalty (chop)
   "0082c12d-f1a7-46ff-a4aa-5fe42ece1a4d", // A.3.3.2.1.1 Peg Stability Module
   "3eb6f099-2736-4f62-9cb8-096a8fcca757", // A.3.5 Surplus Buffer and Smart Burn Engine
   "4d8b0d82-97da-4041-b185-4b98c2779cbe", // A.3.6 SKY Backstop

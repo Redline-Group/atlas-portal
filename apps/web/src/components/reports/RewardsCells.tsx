@@ -18,15 +18,15 @@ export function EntityChip({ e }: { e: EntityRef }) {
   );
 }
 
-// InProgress is an Invocation status (not an Instance status) per atlas
-// A.2.2.1.4. Its pill is intentionally rendered as an outline (transparent
-// fill + dashed border) so it doesn't read as a peer of Active/Suspended/
-// Completed — those are operational, InProgress is pre-operational.
+// InProgress and Failed are Invocation statuses (not Instance statuses) per
+// atlas A.2.2.1.4. Their pills are dashed outlines so they don't read as peers
+// of Active/Suspended/Completed — those are operational, invocations are not.
 const STATUS_STYLE: Record<string, string> = {
   Active: "bg-[color-mix(in_srgb,var(--accent)_18%,transparent)] text-tan",
   Completed: "bg-[var(--hover)] text-tan-3 border border-[var(--tan-3)]",
   Suspended: "bg-[color-mix(in_srgb,var(--red)_18%,transparent)] text-tan-2",
   InProgress: "bg-transparent text-accent border border-dashed border-[var(--accent)]",
+  Failed: "bg-transparent text-tan-3 border border-dashed border-[var(--red)]",
   Inactive: "bg-transparent text-tan-3 opacity-60 border border-[var(--border)]",
 };
 

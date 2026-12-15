@@ -3,11 +3,9 @@ import type { CousinDoc } from "../../lib/cousins";
 import type { EdgeResult } from "../../lib/graph";
 import { RelatedDocList } from "./RelatedDocList";
 import { RelationsList } from "./RelationsList";
-import { AtlasLink } from "../AtlasLink";
-import { atlasHref } from "@/lib/routes";
 import type { Nav, PanelRelation } from "./panelSections";
 import { SourceMark } from "../SourceMark";
-import { PanelHeading } from "./PanelHeading";
+import { CitedByList } from "./CitedByList";
 
 interface PanelNotesProps {
   id: string;
@@ -20,6 +18,7 @@ interface PanelNotesProps {
   selectable?: boolean;
   byParent?: Map<string | null, AtlasNode[]>;
   docNoToId?: Map<string, string>;
+  docs?: Record<string, AtlasNode>;
 }
 
 const CARD_STACK = "flex flex-col gap-[10px]";
@@ -41,7 +40,7 @@ export function PanelNotes(props: PanelNotesProps) {
       {linkedNodes.length > 0 && (
         <RelatedDocList {...list} label="linked documents" kind="linked_doc" items={linkedNodes.map((node) => ({ node }))} />
       )}
-      {citedBy.length > 0 && <CitedByList citedBy={citedBy} onNav={onNav} />}
+      {citedBy.length > 0 && <CitedByList citedBy={citedBy} onNav={onNav} docs={props.docs} docNoToId={props.docNoToId} />}
       {relations.length > 0 && <RelationsList {...props} />}
       {cousinDocs.length > 0 && (
         <RelatedDocList {...list} label="cousin documents" kind="cousin_doc"
@@ -54,28 +53,5 @@ export function PanelNotes(props: PanelNotesProps) {
           className="mt-8 pt-5 border-t border-border" listClassName={CARD_STACK} />
       )}
     </>
-  );
-}
-
-// Documents that cite this one, by doc_no (a short id when the edge has none).
-function CitedByList({ citedBy, onNav }: { citedBy: EdgeResult["inbound"]; onNav: Nav }) {
-  return (
-    <div className="mt-8">
-      <PanelHeading mark={<SourceMark source="derived" bare hint="Found by our scan of each document's links; the Atlas does not list what cites it." />}>
-        cited by · {citedBy.length}
-      </PanelHeading>
-      <div className="space-y-1">
-        {citedBy.map((e, i) => (
-          <AtlasLink
-            key={i}
-            to={atlasHref(e.f)}
-            onOpen={() => onNav("cited_by", e.f)}
-            className="block w-full px-2 py-1.5 rounded text-xs mono hover:bg-hover transition-colors text-accent hover:underline"
-          >
-            {e.s?.[0] ?? e.f.slice(0, 8)}
-          </AtlasLink>
-        ))}
-      </div>
-    </div>
   );
 }

@@ -15,7 +15,7 @@ Internal names still say "mistakes" (`public/potential-mistakes.json`, `scripts/
 ## Rules the sweep holds
 
 - **A document is recorded as read only when a whole, parseable reply covered it.** A failed or cut-off request records nothing, counts one failure for each of its documents and ends the run. After `MAX_FAILURES` at the same version a document is parked until it changes, and the run logs a `[drift]` line.
-- **A row is kept only when** it names a document the request asked about, its quote is a literal substring of that document, its category is in `CATEGORIES`, and it is not vetoed (`validRows`, `sweep.ts`). The `pass` is derived from the category.
+- **A row is kept only when** it names a document the request asked about, its quote is a literal substring of that document, its category is in `CATEGORIES`, and it is not vetoed (`validRows`, `sweep.ts`). The `pass` is derived from the category. One row is kept per (document, category, passage), the most confident (`onePerPassage`, `scripts/lib/mistakes-passage.ts`).
 - **Re-reading a document replaces its candidates**, so one fixed upstream disappears. A candidate found again keeps its `first_seen` (`replace`, `store-pg.ts`); the report's "First found" filter reads it.
 - **Reading order is whole groups of (citers, target)** (`queue.ts`). A citer is due only while its target reads as moved, so a run that stops early must never have read a target without its citers. A removed document keeps its record until every citer has been read.
 - **The month's spend stays under `EDIT_CANDIDATES_MONTHLY_USD`** (default 5). Requests run one at a time; each starts only if the month's recorded spend plus `EDIT_CANDIDATES_RESERVE_USD` fits, and records the cost OpenRouter reports. A request that may have been charged but reported no cost is charged the reserve. Spend is kept per UTC month in `edit_candidate_spend`.
@@ -28,6 +28,7 @@ Internal names still say "mistakes" (`public/potential-mistakes.json`, `scripts/
 `prompt.ts` holds the instructions and the chunk layout: each queued document with its ancestor titles, then a `CONTEXT ONLY` block with its parent, the documents it links to and its nearest siblings, clipped. `pnpm eval:edit-candidates --context` sends exactly these chunks and scores them against the reviewed sweep, so change the prompt or the context budget only with a fresh eval run.
 
 - Gemini 4 Carbon with context recovers 175 of 274 reviewed findings, against 133 with each document alone; the gain is in the factual categories (71 of 137 against 39). It costs about $3.90 per 1,000 documents read.
+- Naming the readings the reviews kept vetoing (a parent its children qualify, a sibling convention) in the prompt, and adding the children to the context, did not pay: 148 of 259 found against 160, 14 of 84 vetoes raised against 16, at 7% more cost. Those false positives are vetoed instead.
 - Gemini 4 Hydrogen and Claude Opus 5.5 recover fewer (118 and 98, documents alone).
 - A decision-model screen in front of it (Jev, Gemini Decision 1, GPT-6 Luna Decisions, Liquid d1.2-ultra) is not used: at 90% recall the best still passes more than half of the clean documents.
 

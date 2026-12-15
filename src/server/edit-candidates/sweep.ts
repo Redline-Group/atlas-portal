@@ -3,6 +3,7 @@
 // context. A document is recorded as read only when a whole, parseable reply
 // covered it; a failed request leaves its documents queued and ends the run.
 import { STATE_VERSION, buildBacklinks, planSweep, validateFinding } from "../../../scripts/lib/mistakes-sweep.mjs";
+import { onePerPassage } from "../../../scripts/lib/mistakes-passage.ts";
 import type { EditDeps, Live } from "./deps.ts";
 import { SWEEP_SYSTEM, chunkMessage, packChunks, sweepIndex, type SweepChunk, type SweepIndex } from "./prompt.ts";
 import { settledRemovals, sweepQueue, type SweepPlan } from "./queue.ts";
@@ -34,7 +35,7 @@ export function parseReply(content: string, finishReason: string | null): unknow
   }
 }
 
-/** The rows that name a requested document, quote it verbatim and are not vetoed. */
+/** The rows that name a requested document, quote it verbatim and are not vetoed, one per passage and category. */
 function validRows(parsed: unknown[], chunk: SweepChunk, live: Live, vetoed: ReadonlySet<string>): CandidateWrite[] {
   const asked = new Set(chunk.docs.map((d) => d.id));
   const out: CandidateWrite[] = [];
@@ -47,7 +48,7 @@ function validRows(parsed: unknown[], chunk: SweepChunk, live: Live, vetoed: Rea
     }
     if (!vetoed.has(candidateKey(v.finding))) out.push({ ...v.finding, fix: v.finding.fix || null });
   }
-  return out;
+  return onePerPassage(out);
 }
 
 interface Run {

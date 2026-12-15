@@ -81,7 +81,9 @@ export function dedupeIds<T extends { id: string }>(findings: T[]): T[];
 export function suppressRejected(
   incoming: Mistake[],
   rejected?: Mistake[],
+  accepted?: Mistake[],
 ): { findings: Mistake[]; suppressed: number };
+export const SEVERITY_RANK: Readonly<Record<string, number>>;
 export function mergeFindings(
   previous: Mistake[],
   incoming: Mistake[],

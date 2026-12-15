@@ -429,10 +429,14 @@ includes the widgets. If you later move to a custom domain, also set
 
 # Part 2 — GitHub (atlas-update workflow)
 
-`.github/workflows/atlas-update.yml` runs **hourly**. It checks whether the
-atlas submodule has advanced, and if so: runs `build:index` + `build:graph` +
-`test:snap:update`, commits the new submodule pointer + updated graph
-snapshots, and pushes to `main` — triggering a Railway web service redeploy.
+`.github/workflows/atlas-update.yml` runs **hourly** and on every push to
+`main`. It checks whether upstream atlas main has moved past the submodule pin,
+and if so: runs `build:index` + `build:graph` + `test:snap:update`, commits the
+new submodule pointer, graph snapshots and census baselines to an
+`atlas-update/<sha>` branch, and opens a PR. `atlas-bump-merge.yml` merges that
+PR once CI and the E2E gate pass. A bump whose CI goes red is fixed on a branch
+off `main`, never on the bump branch; the runbook is
+`.claude/skills/atlas-bump-fix/SKILL.md`.
 
 The workflow is responsible for keeping the **git submodule pointer** and
 **graph snapshots** current. It does **not** sync Postgres or build history —

@@ -76,7 +76,7 @@ export function primitiveStatusFor(primRoot, docByDocNo) {
 }
 
 // Classify an ICD as Instance (Active/Suspended/Completed) or Invocation
-// (InProgress). Per atlas A.2.2.1.3 / A.2.2.1.4 these are distinct: an
+// (InProgress/Failed). Per atlas A.2.2.1.3 / A.2.2.1.4 these are distinct: an
 // Invocation is the in-progress act of enabling a Primitive; an Instance is the
 // resulting operational deployment. Tier docs sit at variable depth under
 // primRoot (flat .2/.3 layouts vs nested .1.5.1.2 Suspended), so walk up the
@@ -89,6 +89,7 @@ export function classifyIcd(icd, primRoot, docByDocNo) {
     if (title.startsWith("completed instances")) return { kind: "instance", status: "Completed" };
     if (title.startsWith("suspended instances")) return { kind: "instance", status: "Suspended" };
     if (title.startsWith("in progress invocations")) return { kind: "invocation", status: "InProgress" };
+    if (title.startsWith("failed invocations")) return { kind: "invocation", status: "Failed" };
     const lastDot = cur.doc_no.lastIndexOf(".");
     if (lastDot < 0) break;
     cur = docByDocNo.get(cur.doc_no.slice(0, lastDot));

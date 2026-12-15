@@ -5,63 +5,13 @@ import { SearchResultMatchNote } from "./SearchResultMatchNote";
 import { realDepth, depthColor } from "@/lib/depth";
 import { atlasHref } from "@/lib/routes";
 import { useDataSource } from "../lib/dataSource";
-import type { HitLabel, SearchHit } from "@/types";
+import type { SearchHit } from "@/types";
+import { HitLabelPill } from "./HitLabelPill";
 
 interface Props {
   hit: SearchHit;
   rank: number; // 0-based position in the result list
   onResultClick: (hit: SearchHit, rank: number) => void;
-}
-
-// AGENT / ICD get a colored kind tag; a bare scope label carries no prefix.
-const LABEL_TAG: Record<HitLabel["kind"], string | null> = {
-  scope: null,
-  agent: "AGENT",
-  icd: "ICD",
-};
-// One chip shape for all pills (differentiated by accent color, so they read as
-// a set): a faint accent-tinted dark fill, an accent border, an accent-colored
-// kind tag, and a name. Deliberately quieter than the results themselves.
-// Distinct hues per kind — agent warm (--entity-agent), ICD cool
-// (--entity-instance, since an ICD defines an instance), scope neutral tan — so
-// scope and ICD don't blur together. Only the agent name is bright; scope/ICD
-// names sit at --tan-2, dimmer than the adjacent result title.
-const LABEL_ACCENT: Record<HitLabel["kind"], string> = {
-  scope: "var(--tan-3)",
-  icd: "var(--entity-instance)",
-  agent: "var(--entity-agent)",
-};
-const LABEL_NAME: Record<HitLabel["kind"], string> = {
-  scope: "var(--tan-2)",
-  icd: "var(--tan-2)",
-  agent: "var(--tan)",
-};
-
-// Hover title: the ICD tag is expanded to its full name so the tooltip adds
-// information instead of repeating the pill's own "ICD NAME" text verbatim.
-function labelTitle(label: HitLabel): string {
-  if (label.kind === "icd") return `Instance Configuration Document for ${label.text}`;
-  const tag = LABEL_TAG[label.kind];
-  return tag ? `${tag}: ${label.text}` : label.text;
-}
-
-function GutterLabel({ label }: { label: HitLabel }) {
-  const accent = LABEL_ACCENT[label.kind];
-  const tag = LABEL_TAG[label.kind];
-  return (
-    <span
-      className="block text-center text-[10px] leading-tight px-1.5 py-0.5 rounded break-words"
-      style={{
-        color: LABEL_NAME[label.kind],
-        background: `color-mix(in srgb, ${accent} 15%, transparent)`,
-        border: `1px dotted color-mix(in srgb, ${accent} 55%, transparent)`,
-      }}
-      title={labelTitle(label)}
-    >
-      {tag && <span className="mr-1" style={{ color: accent }}>{tag}</span>}
-      {label.text}
-    </span>
-  );
 }
 
 export const SearchResult = memo(function SearchResult({ hit, rank, onResultClick }: Props) {
@@ -77,7 +27,7 @@ export const SearchResult = memo(function SearchResult({ hit, rank, onResultClic
       {hit.labels && hit.labels.length > 0 && (
         <div className="lg:absolute lg:right-full lg:mr-3 lg:top-3 lg:w-[140px] lg:p-0 px-4 pt-2 mono flex flex-wrap lg:flex-col items-start lg:items-stretch justify-start gap-1">
           {hit.labels.map((label) => (
-            <GutterLabel key={label.kind + label.text} label={label} />
+            <HitLabelPill key={label.kind + label.text} label={label} className="block text-center break-words" />
           ))}
         </div>
       )}

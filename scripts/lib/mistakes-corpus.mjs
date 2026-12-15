@@ -12,6 +12,8 @@
 // "re-derive everything" rather than "re-read every document and hope". A
 // corpus row with no `detector` is hand-authored and is never touched.
 
+import { legitimateDivergence, legitContext } from "./mistakes-corpus-legit.ts";
+
 /** Prime Agent artifacts are the one place the atlas instantiates the same
  *  template eight times, which is what makes divergence detectable at all. */
 const ARTIFACT_ROOT = /^A\.6\.1\.1\.[0-9]+$/;
@@ -89,7 +91,7 @@ export function uniqueWords(a, b) {
  * or a doc_no it could not place in the slot space. Both are MADE of digits, so
  * anything that asks "did a number move here" has to strip them first.
  */
-const REFERENCE_RE = /a\.[0-9]+(?:\.(?:\*|[0-9]+|var[0-9]+))*/g;
+export const REFERENCE_RE = /a\.[0-9]+(?:\.(?:\*|[0-9]+|var[0-9]+))*/g;
 
 /** The distinct references inside a set of words, in order, for comparison. */
 const referencesIn = (words) => (words.join(" ").match(REFERENCE_RE) ?? []).sort().join("|");
@@ -130,6 +132,30 @@ const MIN_SENTENCE_WORDS = 12;
 const MIN_ARTIFACTS = 4;
 const MAX_DIVERGENT_WORDS = 6;
 
+/** The report row for one divergence: the odd reading against the majority one. */
+function divergenceRow(slot, major, minor, majorOnly, minorOnly, severity) {
+  const say = (rows, words) => `${rows.map((r) => r.name).join(", ")} say "${words.join(" ")}"`;
+  // A slot can have more than one divergent sentence, so the differing word
+  // goes in the id: without it the rows collide and the report shows one.
+  const tag = (minorOnly[0] ?? majorOnly[0] ?? "").replace(/[^a-z0-9]+/gi, "").slice(0, 12);
+  return {
+    id: `${slot}#structural${tag ? `-${tag}` : ""}`,
+    docNo: slot,
+    uuid: null,
+    file: "A.6.1.1.* (all prime artifacts)",
+    category: "structural",
+    severity,
+    pass: "deterministic",
+    detector: "template-divergence",
+    quote: minor[1][0].raw,
+    issue:
+      `The same sentence at ${slot} does not say the same thing in every Prime Agent artifact: ` +
+      `${say(major[1], majorOnly)}, while ${say(minor[1], minorOnly)}. ` +
+      "Only visible corpus-wide; no single chunk of the sweep contains both.",
+    fix: "",
+  };
+}
+
 /**
  * Template divergence: one sentence, instantiated at the same slot in several
  * Prime Agent artifacts, that does not say the same thing in all of them.
@@ -140,7 +166,8 @@ const MAX_DIVERGENT_WORDS = 6;
  * defect; a one-word difference in a sentence eight artifacts otherwise share is
  * the template drifting.
  */
-export function templateDivergence(nodes) {
+export function templateDivergence(nodes, options = {}) {
+  const legit = legitContext(nodes, options.findings);
   const names = new Map(
     nodes.filter((n) => ARTIFACT_ROOT.test(n.doc_no)).map((n) => [n.doc_no, n.title]),
   );
@@ -213,31 +240,12 @@ export function templateDivergence(nodes) {
         if (new Set([...majorRoots, ...minorRoots]).size < MIN_ARTIFACTS) continue;
         const changed = wordDistance(major[0], minor[0]);
         if (changed === 0 || changed > MAX_DIVERGENT_WORDS) continue;
-      const majorOnly = uniqueWords(major[0], minor[0]);
-      const minorOnly = uniqueWords(minor[0], major[0]);
-      if (!majorOnly.length && !minorOnly.length) continue; // reordering only
-
-      const say = (rows, words) =>
-        `${rows.map((r) => r.name).join(", ")} say "${words.join(" ")}"`;
-      // A slot can have more than one divergent sentence, so the differing word
-      // goes in the id: without it the rows collide and the report shows one.
-      const tag = (minorOnly[0] ?? majorOnly[0] ?? "").replace(/[^a-z0-9]+/gi, "").slice(0, 12);
-      findings.push({
-        id: `${slot}#structural${tag ? `-${tag}` : ""}`,
-        docNo: slot,
-        uuid: null,
-        file: "A.6.1.1.* (all prime artifacts)",
-        category: "structural",
-        severity: divergenceSeverity(majorOnly, minorOnly),
-        pass: "deterministic",
-        detector: "template-divergence",
-        quote: minor[1][0].raw,
-        issue:
-          `The same sentence at ${slot} does not say the same thing in every Prime Agent artifact: ` +
-          `${say(major[1], majorOnly)}, while ${say(minor[1], minorOnly)}. ` +
-          "Only visible corpus-wide; no single chunk of the sweep contains both.",
-          fix: "",
-        });
+        const majorOnly = uniqueWords(major[0], minor[0]);
+        const minorOnly = uniqueWords(minor[0], major[0]);
+        if (!majorOnly.length && !minorOnly.length) continue; // reordering only
+        const severity = divergenceSeverity(majorOnly, minorOnly);
+        if (legitimateDivergence({ major, minor, majorOnly, minorOnly, severity }, legit)) continue;
+        findings.push(divergenceRow(slot, major, minor, majorOnly, minorOnly, severity));
       }
     }
   }
@@ -249,6 +257,6 @@ export const CORPUS_DETECTORS = { "template-divergence": templateDivergence };
 
 /** Run them all. Findings carry `detector`, which is what makes them
  *  re-derivable and therefore safe for `--full` to retire and rebuild. */
-export function runCorpusDetectors(nodes) {
-  return Object.values(CORPUS_DETECTORS).flatMap((d) => d(nodes));
+export function runCorpusDetectors(nodes, options = {}) {
+  return Object.values(CORPUS_DETECTORS).flatMap((d) => d(nodes, options));
 }
