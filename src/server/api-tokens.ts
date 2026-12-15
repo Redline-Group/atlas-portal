@@ -53,22 +53,25 @@ export async function listTokens(userId: string): Promise<TokenSummary[]> {
   return rows.map(summary);
 }
 
-export async function countActiveTokens(userId: string): Promise<number> {
-  const rows = (await sql`
-    SELECT count(*)::int AS n FROM api_tokens WHERE user_id = ${userId} AND revoked_at IS NULL
-  `) as { n: number }[];
-  return rows[0]?.n ?? 0;
-}
-
-/** Stores a new token and returns it in the clear: the only time it is ever readable. */
-export async function createToken(userId: string, label: string): Promise<TokenSummary & { token: string }> {
+/**
+ * Stores a new token and returns it in the clear, the only time it is ever readable;
+ * null when the user already has MAX_ACTIVE_TOKENS. The user row lock makes the cap hold under concurrent creates.
+ */
+export async function createToken(userId: string, label: string): Promise<(TokenSummary & { token: string }) | null> {
   const token = mintToken();
-  const rows = (await sql`
-    INSERT INTO api_tokens (user_id, label, token_hash, hint)
-    VALUES (${userId}, ${label}, ${hashToken(token)}, ${hintOf(token)})
-    RETURNING id, label, hint, created_at, last_used_at
-  `) as TokenRow[];
-  return { ...summary(rows[0]), token };
+  return sql.begin(async (tx) => {
+    await tx`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
+    const [{ n }] = (await tx`
+      SELECT count(*)::int AS n FROM api_tokens WHERE user_id = ${userId} AND revoked_at IS NULL
+    `) as { n: number }[];
+    if (n >= MAX_ACTIVE_TOKENS) return null;
+    const rows = (await tx`
+      INSERT INTO api_tokens (user_id, label, token_hash, hint)
+      VALUES (${userId}, ${label}, ${hashToken(token)}, ${hintOf(token)})
+      RETURNING id, label, hint, created_at, last_used_at
+    `) as TokenRow[];
+    return { ...summary(rows[0]), token };
+  });
 }
 
 export async function revokeToken(userId: string, id: string): Promise<boolean> {

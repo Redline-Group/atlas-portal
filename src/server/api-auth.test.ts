@@ -50,13 +50,21 @@ describe("authorize", () => {
     expect(looked).toBe(false);
   });
 
-  it("locks a client out after repeated failures, and a correct token does not bypass the lockout", async () => {
+  it("locks a client out after repeated failures, and a correct service token does not bypass the lockout", async () => {
     const throttle = new Throttle(3, 60_000);
     const from = { "x-forwarded-for": "1.1.1.1, 203.0.113.9" };
     for (let i = 0; i < 3; i++) expect(await status(attempt({ ...from, authorization: "Bearer wrong" }, throttle))).toBe(401);
     expect(await status(attempt({ ...from, authorization: "Bearer wrong" }, throttle))).toBe(429);
     expect(await status(attempt({ ...from, authorization: "Bearer right-token" }, throttle))).toBe(429);
-    expect(await status(attempt({ ...from, authorization: `Bearer ${PERSONAL}` }, throttle))).toBe(429);
+    expect(await status(attempt({ ...from }, throttle))).toBe(429);
+  });
+
+  it("lets a valid personal token through a lockout that other callers on its address caused", async () => {
+    const throttle = new Throttle(3, 60_000);
+    const from = { "x-forwarded-for": "203.0.113.9" };
+    for (let i = 0; i < 3; i++) await attempt({ ...from, authorization: "Bearer revoked" }, throttle);
+    expect((await attempt({ ...from, authorization: `Bearer ${PERSONAL}` }, throttle)).principal).toEqual({ kind: "user", ...OWNER });
+    expect(await status(attempt({ ...from, authorization: "Bearer revoked" }, throttle))).toBe(429);
   });
 
   it("does not reset the lockout when the client spoofs the left side of X-Forwarded-For", async () => {

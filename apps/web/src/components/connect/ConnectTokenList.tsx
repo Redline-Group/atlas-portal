@@ -8,7 +8,6 @@ export type ConnectTokenListProps = {
 
 const day = (iso: string) => iso.slice(0, 10);
 
-/** The signed-in member's live tokens, each with its last use and a revoke button. */
 export function ConnectTokenList({ tokens, onRevoke }: ConnectTokenListProps) {
   if (!tokens) return null;
   if (tokens.length === 0) {

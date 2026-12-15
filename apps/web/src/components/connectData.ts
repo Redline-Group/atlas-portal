@@ -7,7 +7,7 @@ export const ENDPOINT = "https://atlas.redline.support/mcp";
 export const CLIENTS: { name: string; note: string; code: string }[] = [
   {
     name: "Claude Code (CLI)",
-    note: "One command adds it as an HTTP server, reading your token from `REDLINE_TOKEN`. Check it with `claude mcp list`.",
+    note: "One command adds it as an HTTP server. Export `REDLINE_TOKEN` first: your shell fills the token in when the command runs, so run it again after you change tokens. Check it with `claude mcp list`.",
     code: `claude mcp add --transport http redline-atlas ${ENDPOINT} --header "Authorization: Bearer $REDLINE_TOKEN"`,
   },
   {

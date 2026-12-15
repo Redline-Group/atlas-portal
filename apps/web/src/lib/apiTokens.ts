@@ -27,5 +27,4 @@ export const createApiToken = (label: string): Promise<NewApiToken> =>
 
 export const revokeApiToken = (id: string): Promise<unknown> => call(`tokens/${encodeURIComponent(id)}`, { method: "DELETE" });
 
-/** The shell line the Connect page offers once a token is created. */
 export const tokenExportLine = (token: string): string => `export REDLINE_TOKEN=${token}`;

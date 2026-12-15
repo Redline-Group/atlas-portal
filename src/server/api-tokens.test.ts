@@ -19,6 +19,7 @@ function execTag(strings: TemplateStringsArray, ...v: unknown[]): Promise<unknow
   if (text.startsWith("SELECT id, label, hint, created_at, last_used_at FROM api_tokens")) {
     return Promise.resolve(live(v[0] as string).sort((a, b) => b.created_at.getTime() - a.created_at.getTime()));
   }
+  if (text.startsWith("SELECT id FROM users WHERE id")) return Promise.resolve(users.filter((u) => u.id === v[0]).map(({ id }) => ({ id })));
   if (text.startsWith("SELECT count(*)::int AS n")) return Promise.resolve([{ n: live(v[0] as string).length }]);
   if (text.startsWith("INSERT INTO api_tokens")) {
     const [user_id, label, token_hash, hint] = v as string[];
@@ -45,8 +46,10 @@ function execTag(strings: TemplateStringsArray, ...v: unknown[]): Promise<unknow
   return Promise.reject(new Error(`unmocked SQL: ${text}`));
 }
 
+const sqlMock = Object.assign(execTag, { begin: <T>(cb: (tx: typeof execTag) => Promise<T>) => cb(execTag) });
+
 mock.module("./db.ts", () => ({
-  sql: execTag,
+  sql: sqlMock,
   dbTarget: () => "mock-db",
   waitForDb: () => Promise.resolve(),
   toVectorLiteral: (vec: number[]) => `[${vec.join(",")}]`,

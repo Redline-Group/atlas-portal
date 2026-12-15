@@ -5,7 +5,7 @@ import { json, isNonEmptyString } from "./http.ts";
 import { getSessionUser } from "./session.ts";
 import { isInternalUser } from "./auth-me.ts";
 import { UUID_RE } from "../lib/patterns.ts";
-import { MAX_ACTIVE_TOKENS, MAX_LABEL_LEN, countActiveTokens, createToken, listTokens, revokeToken } from "./api-tokens.ts";
+import { MAX_LABEL_LEN, createToken, listTokens, revokeToken } from "./api-tokens.ts";
 
 async function isInternal(userId: string): Promise<boolean> {
   const rows = (await sql`SELECT provider, github_login FROM users WHERE id = ${userId}`) as {
@@ -24,8 +24,8 @@ async function create(req: Request, userId: string, refresh?: string): Promise<R
   const label = await readLabel(req);
   if (!label) return json({ error: "empty_label" }, 400);
   if (label.length > MAX_LABEL_LEN) return json({ error: "label_too_long" }, 400);
-  if ((await countActiveTokens(userId)) >= MAX_ACTIVE_TOKENS) return json({ error: "too_many_tokens" }, 409);
-  return json(await createToken(userId, label), 201, refresh);
+  const made = await createToken(userId, label);
+  return made ? json(made, 201, refresh) : json({ error: "too_many_tokens" }, 409);
 }
 
 export async function handleApiTokens(req: Request): Promise<Response> {

@@ -58,7 +58,7 @@ describe("ConnectTokens", () => {
     render(<ConnectTokens />);
     expect(await screen.findByText("No tokens yet.")).toBeInTheDocument();
 
-    fetchMock.mockResolvedValueOnce(reply({ ...listed, token: "rl_secret" }, 201)).mockResolvedValueOnce(reply([listed]));
+    fetchMock.mockResolvedValueOnce(reply({ ...listed, token: "rl_secret" }, 201));
     fireEvent.change(screen.getByLabelText("Token name"), { target: { value: "work laptop" } });
     fireEvent.click(screen.getByRole("button", { name: "Create token" }));
 
@@ -81,10 +81,26 @@ describe("ConnectTokens", () => {
     expect(screen.getByLabelText("Token name")).toHaveValue("one more");
   });
 
+  it("keeps a just-created token on screen when revoking it fails", async () => {
+    auth.user = member;
+    vi.stubGlobal("confirm", () => true);
+    fetchMock.mockResolvedValueOnce(reply([])).mockResolvedValueOnce(reply({ ...listed, token: "rl_secret" }, 201));
+    render(<ConnectTokens />);
+    await screen.findByText("No tokens yet.");
+    fireEvent.change(screen.getByLabelText("Token name"), { target: { value: "work laptop" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create token" }));
+    await screen.findByText("export REDLINE_TOKEN=rl_secret");
+    fetchMock.mockResolvedValueOnce(reply({ error: "unauthenticated" }, 401));
+    fireEvent.click(screen.getByRole("button", { name: "revoke" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your sign-in has expired");
+    expect(screen.getByText("export REDLINE_TOKEN=rl_secret")).toBeInTheDocument();
+    expect(screen.getByText("rl_…abcd")).toBeInTheDocument();
+  });
+
   it("revokes a token after confirmation", async () => {
     auth.user = member;
     vi.stubGlobal("confirm", () => true);
-    fetchMock.mockResolvedValueOnce(reply([listed])).mockResolvedValueOnce(reply({ ok: true })).mockResolvedValueOnce(reply([]));
+    fetchMock.mockResolvedValueOnce(reply([listed])).mockResolvedValueOnce(reply({ ok: true }));
     render(<ConnectTokens />);
     fireEvent.click(await screen.findByRole("button", { name: "revoke" }));
     await waitFor(() => expect(screen.getByText("No tokens yet.")).toBeInTheDocument());

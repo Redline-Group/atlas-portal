@@ -8,6 +8,8 @@ const ERRORS: Record<string, string> = {
   too_many_tokens: "You have the most tokens allowed. Revoke one first.",
   label_too_long: "Keep the name to 64 characters.",
   empty_label: "Give the token a name.",
+  unauthenticated: "Your sign-in has expired. Reload the page and sign in again.",
+  not_internal: "Personal tokens are for the Redline team.",
 };
 
 const control = { background: "var(--surface)", border: "1px solid var(--border)", color: "var(--tan-2)" };

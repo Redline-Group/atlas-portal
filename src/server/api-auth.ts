@@ -18,7 +18,6 @@ export interface AuthSources {
 
 const digest = (v: string) => createHash("sha256").update(v).digest();
 
-/** The token from `Authorization: Bearer <token>`, or null. */
 export function bearerToken(req: Request): string | null {
   return /^Bearer\s+(\S+)\s*$/i.exec(req.headers.get("authorization") ?? "")?.[1] ?? null;
 }
@@ -68,8 +67,10 @@ const deny = (status: number, error: string, headers: Record<string, string> = {
   denied: Response.json({ error }, { status, headers: { ...CORS, ...headers } }),
 });
 
-async function resolve(token: string, sources: AuthSources): Promise<Principal | null> {
-  if (matchesServiceToken(token, sources.serviceTokens)) return { kind: "service" };
+// A throttled client gets no service-token check, since an operator may set a guessable
+// one; personal tokens are 256-bit random, so a valid one passes a lockout others caused.
+async function resolve(token: string, sources: AuthSources, throttled: boolean): Promise<Principal | null> {
+  if (!throttled && matchesServiceToken(token, sources.serviceTokens)) return { kind: "service" };
   const owner = sources.lookup ? await sources.lookup(token) : null;
   return owner ? { kind: "user", ...owner } : null;
 }
@@ -82,14 +83,15 @@ export async function authorize(
   throttle: Throttle = failures,
 ): Promise<AuthResult> {
   if (sources.serviceTokens.length === 0 && !sources.lookup) return deny(503, "access is not configured on this server");
-  if (throttle.blocked(client)) return deny(429, "too many failed attempts", { "retry-after": "600" });
+  const throttled = throttle.blocked(client);
   let principal: Principal | null;
   try {
-    principal = token ? await resolve(token, sources) : null;
+    principal = token ? await resolve(token, sources, throttled) : null;
   } catch {
     return deny(503, "token check unavailable", { "retry-after": "30" });
   }
   if (principal) return { principal };
+  if (throttled) return deny(429, "too many failed attempts", { "retry-after": "600" });
   throttle.fail(client);
   return deny(401, "unauthorized", { "www-authenticate": 'Bearer realm="redline"' });
 }
