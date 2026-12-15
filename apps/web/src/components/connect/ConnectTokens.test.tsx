@@ -1,0 +1,110 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
+import type { AuthUser } from "../chat/api";
+
+const auth = vi.hoisted(() => ({
+  enabled: true,
+  providers: ["github", "google"] as string[],
+  user: null as AuthUser | null,
+  openAuth: vi.fn(),
+}));
+vi.mock("../../lib/usersEnabled", () => ({ usersEnabled: () => auth.enabled }));
+vi.mock("../../lib/authProviders", () => ({ authProviders: () => auth.providers }));
+vi.mock("../chat/auth", () => ({ useAuth: () => ({ user: auth.user, loading: false, openAuth: auth.openAuth }) }));
+
+import { ConnectTokens } from "./ConnectTokens";
+
+const member: AuthUser = { id: "u1", name: "Team", avatarUrl: "", provider: "github", email: null, internal: true };
+const listed = { id: "t1", label: "work laptop", hint: "rl_…abcd", createdAt: "2026-12-01T00:00:00Z", lastUsedAt: null };
+const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+let fetchMock: ReturnType<typeof vi.fn>;
+beforeEach(() => {
+  fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  Object.assign(auth, { enabled: true, providers: ["github", "google"], user: null });
+});
+
+describe("ConnectTokens", () => {
+  it("offers GitHub sign-in to a signed-out reader", () => {
+    render(<ConnectTokens />);
+    fireEvent.click(screen.getByRole("button", { name: "sign in with GitHub" }));
+    expect(auth.openAuth).toHaveBeenCalledWith("github");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("tells a signed-in outsider to ask the team, and loads nothing", () => {
+    auth.user = { ...member, internal: undefined };
+    render(<ConnectTokens />);
+    expect(screen.getByText(/Personal tokens are for the Redline team/)).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("falls back to asking the team where GitHub sign-in is unavailable", () => {
+    auth.providers = ["google"];
+    render(<ConnectTokens />);
+    expect(screen.getByText("Ask the Redline team for an access token.")).toBeInTheDocument();
+  });
+
+  it("lets a team member create a token, shows it once as an export line, and lists it", async () => {
+    auth.user = member;
+    fetchMock.mockResolvedValueOnce(reply([]));
+    render(<ConnectTokens />);
+    expect(await screen.findByText("No tokens yet.")).toBeInTheDocument();
+
+    fetchMock.mockResolvedValueOnce(reply({ ...listed, token: "rl_secret" }, 201));
+    fireEvent.change(screen.getByLabelText("Token name"), { target: { value: "work laptop" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create token" }));
+
+    expect(await screen.findByText("export REDLINE_TOKEN=rl_secret")).toBeInTheDocument();
+    expect(await screen.findByText("rl_…abcd")).toBeInTheDocument();
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({ label: "work laptop" });
+
+    fireEvent.click(screen.getByRole("button", { name: "done" }));
+    expect(screen.queryByText("export REDLINE_TOKEN=rl_secret")).not.toBeInTheDocument();
+  });
+
+  it("keeps the name and explains the cap when the server refuses another token", async () => {
+    auth.user = member;
+    fetchMock.mockResolvedValueOnce(reply([listed])).mockResolvedValueOnce(reply({ error: "too_many_tokens" }, 409));
+    render(<ConnectTokens />);
+    await screen.findByText("rl_…abcd");
+    fireEvent.change(screen.getByLabelText("Token name"), { target: { value: "one more" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create token" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Revoke one first");
+    expect(screen.getByLabelText("Token name")).toHaveValue("one more");
+  });
+
+  it("keeps a just-created token on screen when revoking it fails", async () => {
+    auth.user = member;
+    vi.stubGlobal("confirm", () => true);
+    fetchMock.mockResolvedValueOnce(reply([])).mockResolvedValueOnce(reply({ ...listed, token: "rl_secret" }, 201));
+    render(<ConnectTokens />);
+    await screen.findByText("No tokens yet.");
+    fireEvent.change(screen.getByLabelText("Token name"), { target: { value: "work laptop" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create token" }));
+    await screen.findByText("export REDLINE_TOKEN=rl_secret");
+    fetchMock.mockResolvedValueOnce(reply({ error: "unauthenticated" }, 401));
+    fireEvent.click(screen.getByRole("button", { name: "revoke" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your sign-in has expired");
+    expect(screen.getByText("export REDLINE_TOKEN=rl_secret")).toBeInTheDocument();
+    expect(screen.getByText("rl_…abcd")).toBeInTheDocument();
+  });
+
+  it("revokes a token after confirmation", async () => {
+    auth.user = member;
+    vi.stubGlobal("confirm", () => true);
+    fetchMock.mockResolvedValueOnce(reply([listed])).mockResolvedValueOnce(reply({ ok: true }));
+    render(<ConnectTokens />);
+    fireEvent.click(await screen.findByRole("button", { name: "revoke" }));
+    await waitFor(() => expect(screen.getByText("No tokens yet.")).toBeInTheDocument());
+    expect(fetchMock.mock.calls[1][0]).toBe("/api/tokens/t1");
+    expect(fetchMock.mock.calls[1][1].method).toBe("DELETE");
+  });
+});

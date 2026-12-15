@@ -7,6 +7,9 @@ import { it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 
+// The tokens section needs AuthProvider; ConnectTokens.test.tsx covers it.
+vi.mock("./connect/ConnectTokens", () => ({ ConnectTokens: () => null }));
+
 // src/lib/tools.ts caches its fetch in a module-level variable — reset the
 // module registry per test so each test's fetch mock is actually exercised
 // instead of reusing the previous test's cached result (same pattern as

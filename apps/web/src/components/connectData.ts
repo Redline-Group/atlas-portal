@@ -7,22 +7,23 @@ export const ENDPOINT = "https://atlas.redline.support/mcp";
 export const CLIENTS: { name: string; note: string; code: string }[] = [
   {
     name: "Claude Code (CLI)",
-    note: "One command adds it as an HTTP server. Check it with `claude mcp list`.",
-    code: `claude mcp add --transport http redline-atlas ${ENDPOINT}`,
+    note: "One command adds it as an HTTP server. Export `REDLINE_TOKEN` first: your shell fills the token in when the command runs, so after you change tokens run `claude mcp remove redline-atlas` and add it again. Check it with `claude mcp list`: a failed connection usually means the token is missing or revoked.",
+    code: `claude mcp add --transport http redline-atlas ${ENDPOINT} --header "Authorization: Bearer $REDLINE_TOKEN"`,
   },
   {
     name: "Claude Desktop / claude.ai",
-    note: "Settings → Connectors → Add custom connector. Paste the endpoint URL; leave auth blank — the server is public and read-only.",
+    note: "Settings → Connectors → Add custom connector with the endpoint URL. For sign-in choose API key, paste your token, and send it as `Authorization: Bearer`: the form adds the word Bearer itself, so paste the token alone.",
     code: ENDPOINT,
   },
   {
     name: "Project config (.mcp.json, Cursor, Windsurf, …)",
-    note: "Drop this into your client's MCP config. Most editors read the same shape.",
+    note: "Claude Code reads this from `.mcp.json` and fills in `${REDLINE_TOKEN}` from your environment. Other editors use a similar shape but their own syntax for environment variables, or none: check your editor's MCP docs, or paste the token in place of `${REDLINE_TOKEN}`.",
     code: `{
   "mcpServers": {
     "redline-atlas": {
       "type": "http",
-      "url": "${ENDPOINT}"
+      "url": "${ENDPOINT}",
+      "headers": { "Authorization": "Bearer \${REDLINE_TOKEN}" }
     }
   }
 }`,

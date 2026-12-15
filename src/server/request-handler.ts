@@ -48,7 +48,7 @@ async function routeService(req: Request, server: Server<unknown>, pathname: str
   if (pathname.startsWith("/api/atlas/")) return handleAtlasStatic(req, pathname, getArtifacts);
   if (pathname === "/api/og.png") return handleOgCard(new URL(req.url));
   if (pathname.startsWith("/api/og/")) return handleOgImage(new URL(req.url));
-  if (pathname === config.mcpPath) return handleMcp(req);
+  if (pathname === config.mcpPath) return handleMcp(req, server.requestIP(req)?.address);
   return null;
 }
 

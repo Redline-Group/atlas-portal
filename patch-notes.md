@@ -33,6 +33,10 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-12-15
+
+- Required a personal access token, created on the Connect page, for the MCP server.
+
 ## 2026-12-11
 
 - Added a link to each citing document along the bottom of every document card, and showed each citer's agent or scope and title in the panel's "cited by" list.
