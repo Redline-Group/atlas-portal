@@ -642,16 +642,19 @@ describe("handleRequest — /mcp", () => {
   const TOKEN = "test-mcp-token";
   const AUTH = { authorization: `Bearer ${TOKEN}` };
   const origTokens = config.mcpAuthTokens;
+  const origUsers = config.usersEnabled;
   beforeEach(() => {
     config.mcpAuthTokens = ["previous-token", TOKEN];
   });
   afterEach(() => {
     fakeMcpHandleRequest = null;
     config.mcpAuthTokens = origTokens;
+    config.usersEnabled = origUsers;
   });
 
-  it("answers 503 to everyone when no token is configured, before any MCP machinery", async () => {
+  it("answers 503 to everyone when no service token is configured and logins are off, before any MCP machinery", async () => {
     config.mcpAuthTokens = [];
+    config.usersEnabled = false;
     let reached = false;
     fakeMcpHandleRequest = async () => ((reached = true), new Response("{}"));
     const res = await handleRequest(new Request("http://localhost/mcp", { method: "POST", headers: AUTH, body: "{}" }), stubServer);
@@ -668,7 +671,7 @@ describe("handleRequest — /mcp", () => {
     for (const headers of attempts) {
       const res = await handleRequest(new Request("http://localhost/mcp", { method: "POST", headers, body }), stubServer);
       expect(res.status).toBe(401);
-      expect(res.headers.get("www-authenticate")).toBe('Bearer realm="mcp"');
+      expect(res.headers.get("www-authenticate")).toBe('Bearer realm="redline"');
       expect(await res.text()).not.toContain("atlas_");
     }
     expect(reached).toBe(false);

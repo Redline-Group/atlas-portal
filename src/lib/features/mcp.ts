@@ -11,7 +11,8 @@ export const mcp: FeatureGroup = {
         name: "Connecting a client",
         what: "Point Claude Code, Claude Desktop, Cursor/Windsurf, or any MCP client at the Atlas.",
         how: [
-          "Open the Connect page and pick your client. The server needs an access token (ask the Redline team), sent as a bearer token.",
+          "Open the Connect page and pick your client. The server needs an access token, sent as a bearer token.",
+          "Redline team members sign in with GitHub and use the Create token button under Access tokens on the Connect page. The token is shown once; the copy block sets it as `REDLINE_TOKEN`, which the setup snippets read. Revoke a token from the same list. Everyone else asks the Redline team for access.",
           "Copy the setup snippet and paste it into your client's MCP configuration.",
           "Ask your assistant to search, traverse, look up an address, or pull a report — it cites the Atlas directly.",
           "Monthly settlement dollar questions use `external_msc` (Soter Labs workbooks / Sky Forum) — that tool is labeled not-Atlas.",

@@ -1,0 +1,105 @@
+// Personal API tokens (migrations/053_api_tokens.sql): one credential per person for
+// every token-gated route (api-auth.ts). A token is `rl_` + 32 random bytes in
+// base64url; only its sha256 is stored, so a database read cannot replay one.
+import { createHash, randomBytes } from "node:crypto";
+import { sql } from "./db.ts";
+import { isInternalUser } from "./auth-me.ts";
+
+export const MAX_ACTIVE_TOKENS = 20;
+export const MAX_LABEL_LEN = 64;
+const TOKEN_RE = /^rl_[A-Za-z0-9_-]{43}$/;
+// last_used_at is written at most this often per token, so a busy client is not a write per request.
+const TOUCH_EVERY_MS = 10 * 60_000;
+
+export interface TokenOwner {
+  userId: string;
+  tokenId: string;
+}
+
+export interface TokenSummary {
+  id: string;
+  label: string;
+  hint: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+}
+
+interface TokenRow {
+  id: string;
+  label: string;
+  hint: string;
+  created_at: Date;
+  last_used_at: Date | null;
+}
+
+export const mintToken = (): string => `rl_${randomBytes(32).toString("base64url")}`;
+export const hashToken = (token: string): string => createHash("sha256").update(token).digest("hex");
+export const isPersonalToken = (token: string): boolean => TOKEN_RE.test(token);
+const hintOf = (token: string): string => `rl_…${token.slice(-4)}`;
+
+const summary = (r: TokenRow): TokenSummary => ({
+  id: r.id,
+  label: r.label,
+  hint: r.hint,
+  createdAt: r.created_at.toISOString(),
+  lastUsedAt: r.last_used_at ? r.last_used_at.toISOString() : null,
+});
+
+export async function listTokens(userId: string): Promise<TokenSummary[]> {
+  const rows = (await sql`
+    SELECT id, label, hint, created_at, last_used_at FROM api_tokens
+    WHERE user_id = ${userId} AND revoked_at IS NULL ORDER BY created_at DESC
+  `) as TokenRow[];
+  return rows.map(summary);
+}
+
+export async function countActiveTokens(userId: string): Promise<number> {
+  const rows = (await sql`
+    SELECT count(*)::int AS n FROM api_tokens WHERE user_id = ${userId} AND revoked_at IS NULL
+  `) as { n: number }[];
+  return rows[0]?.n ?? 0;
+}
+
+/** Stores a new token and returns it in the clear: the only time it is ever readable. */
+export async function createToken(userId: string, label: string): Promise<TokenSummary & { token: string }> {
+  const token = mintToken();
+  const rows = (await sql`
+    INSERT INTO api_tokens (user_id, label, token_hash, hint)
+    VALUES (${userId}, ${label}, ${hashToken(token)}, ${hintOf(token)})
+    RETURNING id, label, hint, created_at, last_used_at
+  `) as TokenRow[];
+  return { ...summary(rows[0]), token };
+}
+
+export async function revokeToken(userId: string, id: string): Promise<boolean> {
+  const rows = await sql`
+    UPDATE api_tokens SET revoked_at = now()
+    WHERE id = ${id} AND user_id = ${userId} AND revoked_at IS NULL RETURNING id
+  `;
+  return rows.length > 0;
+}
+
+interface LookupRow {
+  id: string;
+  user_id: string;
+  last_used_at: Date | null;
+  provider: string;
+  github_login: string | null;
+}
+
+// The owner must still be on INTERNAL_GITHUB_LOGINS: dropping someone from the team
+// list stops their tokens without anyone having to revoke them.
+export async function lookupToken(token: string): Promise<TokenOwner | null> {
+  if (!isPersonalToken(token)) return null;
+  const rows = (await sql`
+    SELECT t.id, t.user_id, t.last_used_at, u.provider, u.github_login
+    FROM api_tokens t JOIN users u ON u.id = t.user_id
+    WHERE t.token_hash = ${hashToken(token)} AND t.revoked_at IS NULL
+  `) as LookupRow[];
+  const row = rows[0];
+  if (!row || !isInternalUser(row)) return null;
+  if (!row.last_used_at || Date.now() - row.last_used_at.getTime() > TOUCH_EVERY_MS) {
+    sql`UPDATE api_tokens SET last_used_at = now() WHERE id = ${row.id}`.catch(() => {});
+  }
+  return { userId: row.user_id, tokenId: row.id };
+}

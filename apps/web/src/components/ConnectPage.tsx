@@ -4,6 +4,7 @@ import { ENDPOINT } from "./connectData";
 import { loadTools, type ToolInfo } from "../lib/tools";
 import { ConnectClients } from "./connect/ConnectClients";
 import { ConnectCodeBlock } from "./connect/ConnectCodeBlock";
+import { ConnectTokens } from "./connect/ConnectTokens";
 import { ConnectTools } from "./connect/ConnectTools";
 import { ConnectUsage } from "./connect/ConnectUsage";
 import { ConnectVerify } from "./connect/ConnectVerify";
@@ -30,12 +31,14 @@ export function ConnectPage() {
           entities, on-chain addresses, and change history — as structured tools any MCP client can call.
           Point an AI assistant at it and it can search, traverse, and cite the atlas directly. The transport
           is streamable HTTP; the server is read-only and needs an <strong>access token</strong>, sent as{" "}
-          <span className="mono">Authorization: Bearer &lt;token&gt;</span>. Ask the Redline team for one.
+          <span className="mono">Authorization: Bearer &lt;token&gt;</span>. The snippets below read it from{" "}
+          <span className="mono">REDLINE_TOKEN</span>; get one under <a href="#connect-tokens" className="link-accent">Access tokens</a>.
         </p>
 
         <p className="mono text-xs text-tan-3 uppercase tracking-wider mb-2">endpoint</p>
         <ConnectCodeBlock code={ENDPOINT} />
 
+        <ConnectTokens />
         <ConnectClients />
         <ConnectUsage />
         <ConnectVerify tools={tools} />

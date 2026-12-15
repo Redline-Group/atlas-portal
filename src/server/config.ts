@@ -729,7 +729,7 @@ export const config = {
   // a real number exists.
   sseMaxClients: Number(process.env.SSE_MAX_CLIENTS ?? 500),
 
-  // MCP transport mount path (streamable HTTP, bearer-token gated; see mcp-auth.ts).
+  // MCP transport mount path (streamable HTTP, bearer-token gated; see api-auth.ts).
   mcpPath: process.env.MCP_PATH ?? "/mcp",
   mcpAuthTokens: (process.env.MCP_AUTH_TOKENS ?? "").split(",").map((t) => t.trim()).filter(Boolean),
   // Per-tool-response byte budget (chat/output-budget.ts fitToBudget). MCP
