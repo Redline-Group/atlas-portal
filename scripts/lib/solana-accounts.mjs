@@ -208,23 +208,31 @@ export async function fetchSolanaAccounts(
  * account owned by a program the atlas already documents reads as "owned by
  * Solana ALM Controller Program" rather than a bare pubkey.
  *
+ * `previous` is the last written address map: an address the RPC did not
+ * answer for takes its entry from there, so an RPC outage cannot erase facts.
+ *
  * Mutates `addresses` in place and returns aggregate stats. `fetchAccounts` is
  * injectable so tests need no network.
  */
 export async function applySolanaAccounts(
   addresses,
-  { names = {}, log = console.log, fetchAccounts = fetchSolanaAccounts } = {},
+  { names = {}, previous = {}, log = console.log, fetchAccounts = fetchSolanaAccounts } = {},
 ) {
   const pubkeys = Object.entries(addresses)
     .filter(([, info]) => info.chain === "solana")
     .map(([addr]) => addr);
-  const stats = { checked: 0, failed: 0, byType: {} };
+  const stats = { checked: 0, failed: 0, kept: 0, byType: {} };
   if (pubkeys.length === 0) return stats;
 
   const { accounts, failed, error } = await fetchAccounts(pubkeys);
   if (failed) {
     stats.failed = failed;
     log(`  ! ${failed} Solana batch(es) failed${error ? ` (${error})` : ""} — those accounts keep their existing values`);
+  }
+  for (const key of pubkeys) {
+    if (accounts.has(key) || previous[key]?.chain !== "solana") continue;
+    addresses[key] = { ...previous[key] };
+    stats.kept++;
   }
 
   for (const [key, acc] of accounts) {
