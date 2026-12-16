@@ -3294,6 +3294,23 @@ a.atlas-annotates:focus-visible {
     color-mix(in srgb, var(--tan-2) 55%, transparent) calc(var(--turn) + 15%)
   );
 }
+/* Past eight levels the last two lines each sum half the deeper levels and start 1px left of a square as tall as both. */
+.subtree-lines[data-folded] {
+  width: 26px;
+}
+.subtree-line[data-folded] {
+  margin-right: 6px;
+  border-radius: 1px 0 0 1px;
+}
+.subtree-more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 0 1px 1px 0;
+  background: var(--tan-2);
+}
 .atlas-node-gutter {
   display: flex;
   flex-direction: column;
