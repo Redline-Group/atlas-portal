@@ -37,15 +37,18 @@ export function decadeFill(count: number): number {
   return count / 10 ** magnitude(count);
 }
 
-/** At most `max` levels; the last one absorbs every deeper level when there are more. */
+const sum = (counts: LevelCounts) => counts.reduce((total, n) => total + n, 0);
+
+/** At most `max` levels; when there are more, the last two split the deeper levels in half (the first takes the odd one). */
 export function foldLevels(counts: LevelCounts, max: number): { levels: number[]; folded: boolean } {
   if (counts.length <= max) return { levels: [...counts], folded: false };
-  const tail = counts.slice(max - 1).reduce((sum, n) => sum + n, 0);
-  return { levels: [...counts.slice(0, max - 1), tail], folded: true };
+  const rest = counts.slice(max - 2);
+  const half = Math.ceil(rest.length / 2);
+  return { levels: [...counts.slice(0, max - 2), sum(rest.slice(0, half)), sum(rest.slice(half))], folded: true };
 }
 
 export function describeLevels(counts: LevelCounts): string {
-  const total = counts.reduce((sum, n) => sum + n, 0);
+  const total = sum(counts);
   const perLevel = counts.map((n, i) => `${n} at level ${i + 1}`).join(", ");
   return `${total} ${total === 1 ? "document" : "documents"} inside: ${perLevel}`;
 }

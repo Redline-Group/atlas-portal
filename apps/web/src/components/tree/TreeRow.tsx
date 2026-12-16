@@ -9,7 +9,7 @@ import { PreviewMark } from "../preview/PreviewMark";
 import { PreviewRollupBadge } from "../preview/PreviewRollupBadge";
 import type { LevelCounts } from "../../lib/subtreeLevels";
 import { TreeToggle, TOGGLE_WIDTH } from "./TreeToggle";
-import { SubtreeLines, SUBTREE_LINES_W } from "./SubtreeLines";
+import { SubtreeLines, subtreeLinesWidth } from "./SubtreeLines";
 import { usePreviewFade } from "../../lib/previewFilter";
 
 export const ROW_HEIGHT = 29;
@@ -139,7 +139,7 @@ export function TreeRow({
     sidebarWidth - SCROLLBAR_W - 5 - docNoSegments.width - PAD_X - 6 - 5 -
     (reserveToggle ? TOGGLE_WIDTH : 0) -
     (showRollup ? rollupBadgeWidth(rollupEntry?.count ?? 0) : 0) -
-    (counts ? SUBTREE_LINES_W + 2 : 0);
+    (counts ? subtreeLinesWidth(counts) + 2 : 0);
 
   const displayTitle = useMemo(
     () => (title ? truncateTitle(title, Math.max(availableWidth, 20)) : ""),

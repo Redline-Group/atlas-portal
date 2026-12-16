@@ -45,8 +45,13 @@ describe("foldLevels", () => {
     expect(foldLevels([4, 2], 5)).toEqual({ levels: [4, 2], folded: false });
   });
 
-  it("sums the deeper levels into the last slot", () => {
-    expect(foldLevels([1, 2, 3, 4, 5, 6, 7], 5)).toEqual({ levels: [1, 2, 3, 4, 18], folded: true });
+  it("splits the deeper levels in half across the last two slots", () => {
+    const twelve = [1, 1, 1, 1, 1, 1, 7, 8, 9, 10, 11, 12];
+    expect(foldLevels(twelve, 8)).toEqual({ levels: [1, 1, 1, 1, 1, 1, 24, 33], folded: true });
+  });
+
+  it("gives the odd deeper level to the first of the two", () => {
+    expect(foldLevels([1, 2, 3, 4, 5, 6, 7], 5)).toEqual({ levels: [1, 2, 3, 9, 13], folded: true });
   });
 });
 
