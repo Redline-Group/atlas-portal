@@ -1,6 +1,6 @@
 # Jev (TypeSafe) in SAbR — reference notes
 
-**Status (2026-09-22):** **A0 — small-talk judge — is SHIPPED**: Jev replaced the gemma classifier in that seat and the judge now runs on every turn, not only the first. **A1 — citation support — is WIRED** as per-document marks on the answer's Sources chips (✓ backed / – doesn't cover a line / ! may say otherwise), with every Jev `contradicts` routed through the existing `confirm` gate first; see "Wired" at the end of §A1. **A2, A3 and B remain unbuilt research.**
+**Status (2026-09-22):** **A0 — small-talk judge — is SHIPPED**: Jev replaced the gemma classifier in that seat and the judge now runs on every turn, not only the first. **A1 — citation support — is WIRED** as per-document marks on the answer's Sources chips (✓ backed / – doesn't cover a line / ! may say otherwise), with every Jev `contradicts` routed through the existing `confirm` gate first; see "Wired" at the end of §A1. **A2, A3 and B remain unbuilt research.** **(2026-12-16)** Gemini Decision 2 was benchmarked as a drop-in replacement; Jev stays pinned. See §C.
 
 ## A0. Small-talk judge seat — MEASURED 2026-09-22
 
@@ -294,8 +294,43 @@ Files stay ≤ ~150 lines (case builders split from runners); tests colocated; `
 - `tsc -b` clean; `pnpm build` and `REPRO=1 pnpm test` unaffected — no step added to `scripts/lib/build-steps.mjs`.
 - Estimated spend for all of step 1: **well under $0.10**.
 
+## C. Gemini Decision 2 vs Jev 1.13 — MEASURED 2026-12-16
+
+**Verdict: keep `JEV_DEFAULT = typesafe/jev-1.13`.** On quality, Decision 2 is roughly even with Jev and better on some lanes, but it is about 2× slower and costs 1.2–2× as much per call. The latency rules it out for the pre-first-token lanes, and four lanes were not measured at all (see below).
+
+**The swap is mechanical.** Google released Gemini Decision 2 on 2026-12-15. OpenRouter serves it as `google/gemini-decision-2` (it resolves to `-20261215`, provider "Google") on the same `/systemone` endpoint. The `{model, state, questions}` body and the `answers` / `usage.cost` / `gen-dec-…` id come back in the same shape, so `askJev` needs no change. The one difference: a `noul` answer also carries a `confidence` (equal to `noul`), which `JevNoulAnswer` ignores. `output_tokens` is 0, and input tokens are counted lower than Jev's on the same request (153 vs 368 on the probe). Google prices it at $0.10/M input vs Jev's $0.042/M, so per-call cost depends on both rates; the per-lane ratios are measured below. Moving a lane means changing its `*_MODEL` env var or `JEV_DEFAULT`, **and refitting its threshold**: every constant below was fitted on Jev's distribution. Google's own migration note says the same for Decision 1 → 2, whose yes/no probabilities now span the full 0–1 range.
+
+**Results.** Each run used the shipped judge path against the committed corpora, at the shipped thresholds unless noted. Every run is offline, with no real-traffic check.
+
+| Lane (eval) | typesafe/jev-1.13 | google/gemini-decision-2 |
+|---|---|---|
+| Small talk (`scripts/aux/eval-smalltalk-judge.ts`, 168 calls) | 100%, 0 dangerous; gap 0.49 → 0.73 | 100%, 0 dangerous; **gap 0.42 → 0.905** |
+| Quote attribution (`eval:quote-attribution`, 33 cases × 2) | fitted margin 0.13; 3/18 false fires, **including the production incident** | fitted margin 0.05; **1/18** false fires; incident case clean; recall 15/15 both |
+| Citation support, shipped `+pointer` question (`eval:citation`, 395 cases) | **5%** false flags on 78 real citations; catches same_title 61%, cited_elsewhere 92% | 6% false flags; same_title 52%, cited_elsewhere 89% |
+| Refute screen at P(contradicted) ≥ 0.2 (`eval:refute-screen`, 250 cases) | planted contradictions 85/102; **4/72** clean paragraphs flagged | **90/102**; 6/72 flagged; adjudicated real defects 2/3 both |
+| Latency p50 / p95 | **105–123 / 180–243 ms** | 187–267 / 270–547 ms, max 3.7 s |
+| Cost per call | **1×** | 1.24× (small talk), 1.5× (citation), 2.0× (refute) |
+
+For contrast, `google/gemini-decision-1` on the small-talk set overlapped its classes: two factual cases scored up to 0.85, giving 2 dangerous errors at the shipped 0.65. Decision 2 fixes that.
+
+**Reading it.**
+- **Where Decision 2 is better:** it separates the classes more cleanly (small talk, quote attribution) and catches more planted contradictions.
+- **Where Jev is better:** it flags fewer correct citations and catches more wrong-document citations, the hard negatives A1 was built for.
+- **What rules it out today:** latency. The prefetch judge works inside `chatPrefetchJudgeDeadlineMs` (600 ms) before the first token. A p95 of about 550 ms with multi-second tails would make it fall back to the regex path far more often.
+- **The quote-attribution result** is the one worth following up. That lane is still in shadow mode and its margin has never been measured on real traffic, so a Decision 2 arm could go into that real-traffic pass at no extra cost.
+- **Possible upside, not verified:** OpenRouter lists Decision 1 with a 262k context, against Jev's 32k. If Decision 2 matches, the refute screen's "unfit" paragraphs and cite-support's subtree truncation could go away.
+
+**Not measured:**
+- **Prefetch judge** (complexity, census and teach thresholds), **answer coverage**, **search rerank** and the **edit-candidates screen**: each needs a database or extra setup.
+- **Vote evidence**: `votes:sync` got a 403 from github.com in this container.
+- **Real-traffic false-fire checks**: none were run, because they need `DATABASE_URL`.
+- **Google's own pages**: they could not be fetched. Model facts come from search results plus live probes of the endpoint.
+
+**Spend:** under $0.30 for everything above.
+
 ## Sources
 
+- Gemini Decision 2 (2026-12-15): https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/ ; Decisions API: https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions/developer-guide , https://aistudio.google.com/docs/decisions-api ; OpenRouter listing (Decision 1): https://openrouter.ai/google/gemini-decision-1
 - TypeSafe docs index: https://docs.typesafe.ai/llms.txt — API (`/api.md`), models (`/models.md`), primitives (`/primitives/*.md`), jaggedness (`/model-jaggedness/jev-1.13.md`), cookbooks `citation_check`, `semantic_find`, `classifying_rag_passages`, `rerank_typesafe`, `function_calling`, `llm_guardrails`.
 - OpenRouter integration guide: https://openrouter.ai/docs/guides/community/typesafe-sdk
 - Repo survey (2026-09-21): chat judgment sites in `src/server/chat/`, `src/server/facts/`; offline pipelines in `scripts/assess/`, `scripts/aux/mistakes-sweep.ts`, `scripts/lib/graph-duties.mjs`, the `census:*` scripts; evals under `scripts/eval/`.
