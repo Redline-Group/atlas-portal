@@ -3307,6 +3307,7 @@ a.atlas-annotates:focus-visible {
   bottom: 0;
   width: 5px;
   height: 5px;
+  border-radius: 1px;
   background: var(--tan-2);
 }
 .atlas-node-gutter {
