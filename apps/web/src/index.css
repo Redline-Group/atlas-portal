@@ -3294,12 +3294,12 @@ a.atlas-annotates:focus-visible {
     color-mix(in srgb, var(--tan-2) 55%, transparent) calc(var(--turn) + 15%)
   );
 }
-/* Past eight levels the last two lines each sum half the deeper levels and grow out of a square as tall as both. */
+/* Past eight levels the last two lines each sum half the deeper levels and start 2px left of a square as tall as both. */
 .subtree-lines[data-folded] {
-  width: 25px;
+  width: 27px;
 }
 .subtree-line[data-folded] {
-  margin-right: 5px;
+  margin-right: 7px;
   border-radius: 1px 0 0 1px;
 }
 .subtree-more {
