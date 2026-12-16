@@ -15,7 +15,7 @@ const live = (userId: string) => tokens.filter((t) => t.user_id === userId && !t
 
 function execTag(strings: TemplateStringsArray, ...v: unknown[]): Promise<unknown[]> {
   const text = norm(strings);
-  if (text.startsWith("SELECT provider, github_login FROM users")) return Promise.resolve(users.filter((u) => u.id === v[0]));
+  if (text.startsWith("SELECT provider FROM users")) return Promise.resolve(users.filter((u) => u.id === v[0]));
   if (text.startsWith("SELECT id, label, hint, created_at, last_used_at FROM api_tokens")) {
     return Promise.resolve(live(v[0] as string).sort((a, b) => b.created_at.getTime() - a.created_at.getTime()));
   }
@@ -64,6 +64,7 @@ const { signSession, SESSION_COOKIE } = await import("./session.ts");
 
 const TEAM = { id: "11111111-1111-4111-8111-111111111111", provider: "github", github_login: "Teammate" };
 const OUTSIDER = { id: "22222222-2222-4222-8222-222222222222", provider: "github", github_login: "stranger" };
+const GOOGLER = { id: "33333333-3333-4333-8333-333333333333", provider: "google", github_login: null };
 const orig = { secret: config.jwtSecret, logins: config.internalGithubLogins };
 beforeAll(() => {
   config.jwtSecret = "test-secret-0123456789abcdef0123456789abcdef";
@@ -75,7 +76,7 @@ afterAll(() => {
   mock.restore();
 });
 beforeEach(() => {
-  users = [{ ...TEAM }, { ...OUTSIDER }];
+  users = [{ ...TEAM }, { ...OUTSIDER }, { ...GOOGLER }];
   tokens = [];
   touches = 0;
 });
@@ -98,11 +99,16 @@ describe("token format", () => {
 });
 
 describe("/api/tokens access", () => {
-  it("401s without a session and 403s a user outside the team", async () => {
+  it("401s without a session and 403s an account that is not GitHub", async () => {
     expect((await call("/api/tokens", null)).status).toBe(401);
-    expect((await call("/api/tokens", OUTSIDER)).status).toBe(403);
-    expect((await create("laptop", OUTSIDER)).status).toBe(403);
+    expect((await call("/api/tokens", GOOGLER)).status).toBe(403);
+    expect((await create("laptop", GOOGLER)).status).toBe(403);
     expect(tokens).toHaveLength(0);
+  });
+
+  it("lets any GitHub account create a token, team or not", async () => {
+    expect((await create("laptop", OUTSIDER)).status).toBe(201);
+    expect((await call("/api/tokens", OUTSIDER)).status).toBe(200);
   });
 });
 
@@ -129,30 +135,36 @@ describe("creating, listing and revoking", () => {
 
   it("revokes only the caller's own token", async () => {
     const made = (await (await create("laptop")).json()) as { id: string };
-    users[1].github_login = "teammate2";
-    config.internalGithubLogins = ["teammate", "teammate2"];
-    expect((await call(`/api/tokens/${made.id}`, users[1], { method: "DELETE" })).status).toBe(404);
+    expect((await call(`/api/tokens/${made.id}`, OUTSIDER, { method: "DELETE" })).status).toBe(404);
     expect((await call(`/api/tokens/${made.id}`, TEAM, { method: "DELETE" })).status).toBe(200);
     expect((await call(`/api/tokens/${made.id}`, TEAM, { method: "DELETE" })).status).toBe(404);
     expect((await call("/api/tokens/not-a-uuid", TEAM, { method: "DELETE" })).status).toBe(404);
-    config.internalGithubLogins = ["teammate"];
   });
 });
 
 describe("lookupToken", () => {
   it("resolves a live token to its owner and records the use at most once per window", async () => {
     const made = (await (await create("laptop")).json()) as { id: string; token: string };
-    expect(await lookupToken(made.token)).toEqual({ userId: TEAM.id, tokenId: made.id });
+    expect(await lookupToken(made.token)).toEqual({ userId: TEAM.id, tokenId: made.id, internal: true });
     await lookupToken(made.token);
     expect(touches).toBe(1);
   });
 
-  it("refuses a revoked token, a malformed one, and one whose owner left the team", async () => {
+  it("resolves an outsider's token as not internal, and drops internal once the owner leaves the team", async () => {
+    const theirs = (await (await create("laptop", OUTSIDER)).json()) as { id: string; token: string };
+    expect(await lookupToken(theirs.token)).toEqual({ userId: OUTSIDER.id, tokenId: theirs.id, internal: false });
+    const ours = (await (await create("laptop")).json()) as { id: string; token: string };
+    config.internalGithubLogins = [];
+    expect(await lookupToken(ours.token)).toEqual({ userId: TEAM.id, tokenId: ours.id, internal: false });
+    config.internalGithubLogins = ["teammate"];
+  });
+
+  it("refuses a revoked token, a malformed one, and one whose owner is not a GitHub account", async () => {
     const made = (await (await create("laptop")).json()) as { id: string; token: string };
     expect(await lookupToken("rl_" + "x".repeat(10))).toBeNull();
-    config.internalGithubLogins = [];
+    users[0].provider = "google";
     expect(await lookupToken(made.token)).toBeNull();
-    config.internalGithubLogins = ["teammate"];
+    users[0].provider = "github";
     await call(`/api/tokens/${made.id}`, TEAM, { method: "DELETE" });
     expect(await lookupToken(made.token)).toBeNull();
   });

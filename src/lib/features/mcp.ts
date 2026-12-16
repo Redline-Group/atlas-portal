@@ -19,7 +19,7 @@ export const mcp: FeatureGroup = {
           "The Connect page lists the live tool set, so it always matches what the server is actually serving.",
         ],
         note:
-          "Where sign-in with GitHub is available, Redline team members create their own token with the Create token button under Access tokens on the Connect page; it is shown once, and the same list revokes it. Everyone else asks the Redline team for access.",
+          "Where sign-in with GitHub is available, anyone signed in with GitHub creates their own token with the Create token button under Access tokens on the Connect page; it is shown once, and the same list revokes it. Where it is not, ask the Redline team for access.",
       },
     ],
   };

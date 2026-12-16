@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { authorize, bearerToken, clientIp, Throttle, type AuthSources } from "./api-auth.ts";
 
-const OWNER = { userId: "u-1", tokenId: "t-1" };
+const OWNER = { userId: "u-1", tokenId: "t-1", internal: false };
 const PERSONAL = "rl_personal";
 const lookup = async (t: string) => (t === PERSONAL ? OWNER : null);
 const SOURCES: AuthSources = { serviceTokens: ["right-token"], lookup };

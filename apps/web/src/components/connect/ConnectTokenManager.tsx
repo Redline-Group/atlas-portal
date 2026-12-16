@@ -9,7 +9,7 @@ const ERRORS: Record<string, string> = {
   label_too_long: "Keep the name to 64 characters.",
   empty_label: "Give the token a name.",
   unauthenticated: "Your sign-in has expired. Reload the page and sign in again.",
-  not_internal: "Personal tokens are for the Redline team.",
+  not_github: "Personal tokens need a GitHub sign-in.",
 };
 
 const control = { background: "var(--surface)", border: "1px solid var(--border)", color: "var(--tan-2)" };
@@ -28,7 +28,7 @@ function CreatedToken({ token, onDone }: { token: NewApiToken; onDone: () => voi
   );
 }
 
-/** A team member's tokens: create one, see it once, revoke any. */
+/** A GitHub user's tokens: create one, see it once, revoke any. */
 export function ConnectTokenManager() {
   const { tokens, created, error, create, revoke, dismissCreated } = useApiTokens(true);
   const [label, setLabel] = useState("");
@@ -39,8 +39,8 @@ export function ConnectTokenManager() {
   return (
     <>
       <p className="text-sm mb-3" style={{ color: "var(--tan-2)" }}>
-        One personal token works for the MCP server and every other token-gated Redline route. Name each after the
-        machine or tool that uses it, so you can revoke just that one.
+        A personal token connects your MCP client to the Redline server. Name each after the machine or tool that
+        uses it, so you can revoke just that one.
       </p>
       {created && <CreatedToken token={created} onDone={dismissCreated} />}
       <form onSubmit={submit} className="flex gap-2 mb-2">

@@ -1,7 +1,8 @@
 // The one gate for every token-gated route (/mcp now; the RPC and log proxies next).
 // Two kinds of credential pass: a service token from SERVICE_API_TOKENS (CI, smoke
-// checks) and a team member's personal token (api-tokens.ts). Fails closed: with
-// neither available the route answers 503 and never reaches its handler.
+// checks) and a GitHub user's personal token (api-tokens.ts). A team-only route must
+// also check `principal.internal`. Fails closed: with neither available the route
+// answers 503 and never reaches its handler.
 import { createHash, timingSafeEqual } from "node:crypto";
 import { CORS } from "./http.ts";
 import { config } from "./config.ts";

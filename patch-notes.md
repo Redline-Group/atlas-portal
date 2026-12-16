@@ -33,6 +33,10 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-12-16
+
+- Let anyone signed in with GitHub create an MCP access token on the Connect page.
+
 ## 2026-12-15
 
 - Required a personal access token, created on the Connect page, for the MCP server.

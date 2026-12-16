@@ -15,7 +15,7 @@ export interface ApiTokensState {
 const reason = (e: unknown) => (e instanceof Error ? e.message : "request_failed");
 const listed = ({ token: _secret, ...rest }: NewApiToken): ApiToken => rest;
 
-/** The signed-in team member's personal tokens. Loads nothing while `enabled` is false. */
+/** The signed-in GitHub user's personal tokens. Loads nothing while `enabled` is false. */
 export function useApiTokens(enabled: boolean): ApiTokensState {
   const [tokens, setTokens] = useState<ApiToken[] | null>(null);
   const [created, setCreated] = useState<NewApiToken | null>(null);

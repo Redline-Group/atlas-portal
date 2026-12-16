@@ -34,15 +34,24 @@ afterEach(() => {
 describe("ConnectTokens", () => {
   it("offers GitHub sign-in to a signed-out reader", () => {
     render(<ConnectTokens />);
-    fireEvent.click(screen.getByRole("button", { name: "sign in with GitHub" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in with GitHub" }));
     expect(auth.openAuth).toHaveBeenCalledWith("github");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("tells a signed-in outsider to ask the team, and loads nothing", () => {
+  it("shows the token manager to any GitHub account, team or not", async () => {
     auth.user = { ...member, internal: undefined };
+    fetchMock.mockResolvedValueOnce(reply([]));
     render(<ConnectTokens />);
-    expect(screen.getByText(/Personal tokens are for the Redline team/)).toBeInTheDocument();
+    expect(await screen.findByText("No tokens yet.")).toBeInTheDocument();
+  });
+
+  it("offers GitHub sign-in to a Google account, and loads nothing", () => {
+    auth.user = { ...member, provider: "google", internal: undefined };
+    render(<ConnectTokens />);
+    expect(screen.getByText(/Personal tokens belong to GitHub accounts/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Sign in with GitHub" }));
+    expect(auth.openAuth).toHaveBeenCalledWith("github");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
