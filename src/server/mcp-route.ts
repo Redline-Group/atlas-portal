@@ -1,5 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { CORS, withCors } from "./http.ts";
+import { authorize, bearerToken, clientIp } from "./api-auth.ts";
 import { createMcpServer } from "./mcp.ts";
 
 // Stateless MCP endpoint: a fresh server + transport per request. The mcp-session-id
@@ -7,7 +8,9 @@ import { createMcpServer } from "./mcp.ts";
 // mcp.ts), so repeat calls from one agent run cluster without server-side sessions.
 // sessionIdGenerator stays undefined because the SDK's session validation needs a
 // persistent transport per session.
-export async function handleMcp(req: Request): Promise<Response> {
+export async function handleMcp(req: Request, peer?: string | null): Promise<Response> {
+  const { denied } = await authorize(bearerToken(req), clientIp(req, peer));
+  if (denied) return denied;
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: CORS });
   const sessionId = req.headers.get("mcp-session-id") || crypto.randomUUID();
   const mcp = createMcpServer({

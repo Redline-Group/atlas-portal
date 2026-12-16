@@ -702,8 +702,8 @@ export const config = {
   rateLimitTokensPerWindowBoosted: Number(process.env.RATE_LIMIT_TOKENS_PER_WINDOW_BOOSTED ?? 3_000_000),
   rateLimitBoostLogins: loginList(process.env.RATE_LIMIT_BOOST_LOGINS),
 
-  // GitHub logins of the team. /api/auth/me answers `internal: true` for them,
-  // and the browser then tags its analytics events (apps/web/src/lib/internalMark.ts).
+  // GitHub logins of the team: they may create personal API tokens (api-tokens.ts), and
+  // /api/auth/me answers `internal: true` so the browser tags analytics (internalMark.ts).
   // Lowercased and github-only, for the same reasons as rateLimitBoostLogins.
   internalGithubLogins: loginList(process.env.INTERNAL_GITHUB_LOGINS),
 
@@ -729,8 +729,9 @@ export const config = {
   // a real number exists.
   sseMaxClients: Number(process.env.SSE_MAX_CLIENTS ?? 500),
 
-  // MCP transport mount path (streamable HTTP, no auth this phase).
+  // MCP transport mount path (streamable HTTP, bearer-token gated; see api-auth.ts).
   mcpPath: process.env.MCP_PATH ?? "/mcp",
+  serviceApiTokens: (process.env.SERVICE_API_TOKENS ?? "").split(",").map((t) => t.trim()).filter(Boolean),
   // Per-tool-response byte budget (chat/output-budget.ts fitToBudget). MCP
   // clients have a bounded context window, so a single 300-600KB tool response
   // overflows the very assistant that called it (observed on atlas_entity /

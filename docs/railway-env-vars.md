@@ -7,6 +7,7 @@ Quick reference — variable names and which service they go on. For the full st
 | Variable | Value | Required |
 |----------|-------|----------|
 | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` | Yes |
+| `SERVICE_API_TOKENS` | comma-separated service tokens, each from `openssl rand -hex 32` | For CI and service callers, which send one as `REDLINE_TOKEN` (the e2e workflow reads it from the `REDLINE_SERVICE_TOKEN` Actions secret); people use personal tokens from `/connect`. With logins off and no service token, `/mcp` answers 503 |
 | `OPENROUTER_API_KEY` | your key from openrouter.ai | For semantic search |
 | `USERS_ENABLED` | `1` | For logins (profile, saved Collections) |
 | `CHAT_ENABLED` | `1` | For chat (also needs `USERS_ENABLED=1`) |

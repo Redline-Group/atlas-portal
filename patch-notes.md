@@ -33,9 +33,13 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
-## 2026-12-14
+## 2026-12-16
 
 - Added indicators of how many documents sit inside a document: a stack of lines on each tree row and a row of squares under an open document's number.
+
+## 2026-12-15
+
+- Required a personal access token, created on the Connect page, for the MCP server.
 
 ## 2026-12-11
 

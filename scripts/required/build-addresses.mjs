@@ -92,7 +92,9 @@ const solanaLabels = Object.fromEntries(
     .filter(([, a]) => a.chain === "solana" && a.entityLabel)
     .map(([addr, a]) => [addr, a.entityLabel]),
 );
-const solana = await applySolanaAccounts(out, { names: solanaLabels });
+// A failed batch falls back to the entry already on disk.
+const previous = await fs.readFile(OUT_PATH, "utf8").then(JSON.parse, () => ({}));
+const solana = await applySolanaAccounts(out, { names: solanaLabels, previous });
 
 await fs.writeFile(OUT_PATH, JSON.stringify(out, null, 2) + "\n");
 // addresses.atlas.json is kept as a permanent artifact — not deleted.
@@ -127,7 +129,7 @@ console.log(`getCode:            ${code.checked} checked, ${code.corrected} corr
 console.log(`Ambiguous chains resolved on-chain: ${code.resolved}`);
 console.log(
   `Solana accounts:    ${solana.checked} checked` +
-  (solana.failed ? `, ${solana.failed} batch failures (kept previous values)` : ""),
+  (solana.failed ? `, ${solana.failed} batch failures (${solana.kept} kept previous values)` : ""),
 );
 for (const [t, n] of Object.entries(solana.byType).sort((a, b) => b[1] - a[1])) {
   console.log(`  ${t.padEnd(16)} ${n}`);

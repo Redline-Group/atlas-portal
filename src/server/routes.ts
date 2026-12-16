@@ -6,6 +6,7 @@ import { handleChat } from "./chat/chat.ts";
 import { handleConversations, handleSharedConversationCollection } from "./chat/conversations.ts";
 import { handleCollections, handleSharedCollection } from "./collections.ts";
 import { handleCollectionSummary } from "./collection-summary.ts";
+import { handleApiTokens } from "./api-tokens-route.ts";
 import { handleFeedback } from "./feedback.ts";
 import { handleUsage } from "./rate-limit.ts";
 import { handleHistory, handleHistoryBatch } from "./history/history.ts";
@@ -63,6 +64,7 @@ function usersRoutes() {
   // so the redirect runs outside the gate, whether or not logins are enabled.
   const auth = gated(usersOn, (req) => handleAuth(req, new URL(req.url).pathname));
   const collections = gated(usersOn, handleCollections);
+  const tokens = gated(usersOn, handleApiTokens);
   return {
     "/api/auth/*": (req: Request) => canonicalRedirect(req) ?? auth(req),
     // Public share-link read, declared before the auth-gated :id routes.
@@ -70,6 +72,8 @@ function usersRoutes() {
     "/api/collections/:id/summary": gated(usersOn, handleCollectionSummary),
     "/api/collections": collections,
     "/api/collections/:id": collections,
+    "/api/tokens": tokens,
+    "/api/tokens/:id": tokens,
   };
 }
 

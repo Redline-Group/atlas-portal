@@ -322,7 +322,21 @@ describe("applySolanaAccounts", () => {
       fetchAccounts: fetchAccounts({ [KEYPAIR]: account() }, 1) as never,
     });
     expect(addrs[STATE].accountType).toBeUndefined();
-    expect(stats).toMatchObject({ checked: 1, failed: 1 });
+    expect(stats).toMatchObject({ checked: 1, failed: 1, kept: 0 });
+  });
+
+  it("keeps the previous entry for an address in a failed batch", async () => {
+    const addrs = addresses();
+    const was = { chain: "solana", isContract: true, isProxy: true, accountType: "program", implementation: STATE };
+    const stats = await applySolanaAccounts(addrs, {
+      log: () => {},
+      previous: { [PROGRAM]: was, [KEYPAIR]: { chain: "solana", accountType: "pda" }, "0xabc": { chain: "ethereum" } },
+      fetchAccounts: fetchAccounts({ [KEYPAIR]: account() }, 1) as never,
+    });
+    expect(addrs[PROGRAM]).toEqual(was);
+    expect(addrs[KEYPAIR].accountType).toBe("wallet");
+    expect(addrs[STATE].accountType).toBeUndefined();
+    expect(stats).toMatchObject({ checked: 1, failed: 1, kept: 1 });
   });
 
   it("does no work and reports nothing when there are no Solana addresses", async () => {
@@ -332,6 +346,6 @@ describe("applySolanaAccounts", () => {
       { log: () => {}, fetchAccounts: fetchAccounts as never },
     );
     expect(fetchAccounts).not.toHaveBeenCalled();
-    expect(stats).toEqual({ checked: 0, failed: 0, byType: {} });
+    expect(stats).toEqual({ checked: 0, failed: 0, kept: 0, byType: {} });
   });
 });

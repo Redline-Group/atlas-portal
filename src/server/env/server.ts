@@ -34,6 +34,11 @@ export const server: EnvGroup = {
     },
     { name: "MCP_PATH", doc: "Mount path of the MCP transport.", default: "/mcp" },
     {
+      name: "SERVICE_API_TOKENS",
+      doc: "Comma-separated service tokens the token-gated routes (/mcp) accept as `Authorization: Bearer <token>`, for CI and other non-person callers; two at once lets a token rotate without cutting clients off. People use personal tokens from /connect instead. Unset with logins off: those routes answer 503. Generate with: openssl rand -hex 32",
+      default: "",
+    },
+    {
       name: "MCP_MAX_RESULT_CHARS",
       doc: "Character budget for one MCP tool response, so a single response cannot overflow the calling assistant's context.",
       default: "200000",
