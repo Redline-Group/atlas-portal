@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AtlasNode } from "@/types";
-import { decadeFill, describeLevels, foldLevels, magnitude, meterSteps, subtreeLevels } from "./subtreeLevels";
+import { decadeFill, describeLevels, magnitude, meterSteps, pairLevels, subtreeLevels } from "./subtreeLevels";
 
 const n = (id: string) => ({ id }) as AtlasNode;
 
@@ -40,18 +40,13 @@ describe("log scale", () => {
   });
 });
 
-describe("foldLevels", () => {
-  it("leaves a short stack alone", () => {
-    expect(foldLevels([4, 2], 5)).toEqual({ levels: [4, 2], folded: false });
+describe("pairLevels", () => {
+  it("sums each pair of levels, the last one alone when the count is odd", () => {
+    expect(pairLevels([1, 2, 3, 4, 5], 8)).toEqual([3, 7, 5]);
   });
 
-  it("splits the deeper levels in half across the last two slots", () => {
-    const twelve = [1, 1, 1, 1, 1, 1, 7, 8, 9, 10, 11, 12];
-    expect(foldLevels(twelve, 8)).toEqual({ levels: [1, 1, 1, 1, 1, 1, 24, 33], folded: true });
-  });
-
-  it("gives the odd deeper level to the first of the two", () => {
-    expect(foldLevels([1, 2, 3, 4, 5, 6, 7], 5)).toEqual({ levels: [1, 2, 3, 9, 13], folded: true });
+  it("puts anything past the last slot into it", () => {
+    expect(pairLevels([1, 1, 1, 1, 1, 1, 1], 2)).toEqual([2, 5]);
   });
 });
 

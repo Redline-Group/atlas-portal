@@ -39,12 +39,11 @@ export function decadeFill(count: number): number {
 
 const sum = (counts: LevelCounts) => counts.reduce((total, n) => total + n, 0);
 
-/** At most `max` levels; when there are more, the last two split the deeper levels in half (the first takes the odd one). */
-export function foldLevels(counts: LevelCounts, max: number): { levels: number[]; folded: boolean } {
-  if (counts.length <= max) return { levels: [...counts], folded: false };
-  const rest = counts.slice(max - 2);
-  const half = Math.ceil(rest.length / 2);
-  return { levels: [...counts.slice(0, max - 2), sum(rest.slice(0, half)), sum(rest.slice(half))], folded: true };
+/** Two levels per slot (1–2, 3–4, …), at most `max` slots; the last absorbs anything deeper. */
+export function pairLevels(counts: LevelCounts, max: number): number[] {
+  const pairs: number[] = [];
+  for (let i = 0; i < counts.length; i += 2) pairs.push(sum(counts.slice(i, i + 2)));
+  return pairs.length <= max ? pairs : [...pairs.slice(0, max - 1), sum(pairs.slice(max - 1))];
 }
 
 export function describeLevels(counts: LevelCounts): string {
