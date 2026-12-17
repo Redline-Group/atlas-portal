@@ -49,3 +49,18 @@ it("shows a fallback message if tools.json fails to load", async () => {
 
   await waitFor(() => expect(screen.getByText("Couldn't load the tool list.")).toBeInTheDocument());
 });
+
+it("puts the three Claude steps ahead of the developer section", async () => {
+  vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("[]", { status: 200 }));
+  const { ConnectPage } = await import("./ConnectPage");
+
+  render(<ConnectPage />);
+
+  const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+  expect(headings).toEqual(["2. Add Redline to Claude", "3. Ask Claude about the Atlas", "For developers"]);
+  expect(screen.getByText("API key")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "claude.ai/customize/connectors" })).toHaveAttribute(
+    "href",
+    "https://claude.ai/customize/connectors",
+  );
+});

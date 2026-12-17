@@ -3,17 +3,18 @@
 
 export const ENDPOINT = "https://atlas.redline.support/mcp";
 
-// Setup snippets, one per common MCP client. `code` is copyable verbatim.
+// Caveats under step 2's Claude connector steps (ConnectClaude.tsx), from Claude's custom-connector help page.
+export const CLAUDE_NOTES: string[] = [
+  "On the Free plan Claude allows one custom connector.",
+  "Claude cannot edit a connector. To use a new token, remove Redline Atlas in the same settings page and add it again.",
+];
+
+// Setup snippets for developer clients; Claude itself is step 2 (ConnectClaude.tsx). `code` is copyable verbatim.
 export const CLIENTS: { name: string; note: string; code: string }[] = [
   {
     name: "Claude Code (CLI)",
     note: "One command adds it as an HTTP server. Export `REDLINE_TOKEN` first: your shell fills the token in when the command runs, so after you change tokens run `claude mcp remove redline-atlas` and add it again. Check it with `claude mcp list`: a failed connection usually means the token is missing or revoked.",
     code: `claude mcp add --transport http redline-atlas ${ENDPOINT} --header "Authorization: Bearer $REDLINE_TOKEN"`,
-  },
-  {
-    name: "Claude Desktop / claude.ai",
-    note: "Settings → Connectors → Add custom connector with the endpoint URL. For sign-in choose API key, paste your token, and send it as `Authorization: Bearer`: the form adds the word Bearer itself, so paste the token alone.",
-    code: ENDPOINT,
   },
   {
     name: "Project config (.mcp.json, Cursor, Windsurf, …)",

@@ -9,10 +9,10 @@ export const mcp: FeatureGroup = {
     features: [
       {
         name: "Connecting a client",
-        what: "Point Claude Code, Claude Desktop, Cursor/Windsurf, or any MCP client at the Atlas.",
+        what: "Give Claude, or any MCP client such as Claude Code or Cursor, direct access to the Atlas.",
         how: [
-          "Open the Connect page and pick your client. The server needs an access token, sent as a bearer token; the setup snippets read it from `REDLINE_TOKEN`.",
-          "Copy the setup snippet and paste it into your client's MCP configuration.",
+          "Open the Connect page and follow its three steps: sign in with GitHub and press Create token, add Redline Atlas as a custom connector in Claude (Sign-in method: API key, paste the token), then switch it on in a chat from the + button under Connectors.",
+          "Developers: the For developers section has the Claude Code command and an `.mcp.json` snippet, which read the token from `REDLINE_TOKEN`.",
           "Ask your assistant to search, traverse, look up an address, or pull a report — it cites the Atlas directly.",
           "Monthly settlement dollar questions use `external_msc` (Soter Labs workbooks / Sky Forum) — that tool is labeled not-Atlas.",
           "Ask what open Atlas pull requests propose — `atlas_open_prs` lists them, and the preview tools read the changes of any whose public preview has been built on the Preview page.",

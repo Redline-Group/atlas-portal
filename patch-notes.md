@@ -35,7 +35,7 @@
 
 ## 2026-12-16
 
-- Let anyone signed in with GitHub create an MCP access token on the Connect page.
+- Let anyone signed in with GitHub create an MCP access token, and rewrote the Connect page as three plain steps for connecting Claude.
 
 ## 2026-12-15
 

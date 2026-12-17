@@ -64,6 +64,12 @@ export const defaultAuthSources = (): AuthSources => ({
   lookup: config.usersEnabled ? lookupToken : null,
 });
 
+// Shown by MCP clients when they connect without a working token. Without logins nobody can make a token, so it says who to ask.
+export const unauthenticatedMessage = (loginsOn: boolean, appUrl: string): string =>
+  loginsOn
+    ? `Redline MCP now requires authentication. Go to ${appUrl}/connect and sign in with GitHub to get authenticated.`
+    : "Redline MCP now requires authentication. Ask the Redline team for an access token.";
+
 const deny = (status: number, error: string, headers: Record<string, string> = {}): AuthResult => ({
   denied: Response.json({ error }, { status, headers: { ...CORS, ...headers } }),
 });
@@ -94,5 +100,7 @@ export async function authorize(
   if (principal) return { principal };
   if (throttled) return deny(429, "too many failed attempts", { "retry-after": "600" });
   throttle.fail(client);
-  return deny(401, "unauthorized", { "www-authenticate": 'Bearer realm="redline"' });
+  return deny(401, unauthenticatedMessage(sources.lookup !== null, config.appUrl), {
+    "www-authenticate": 'Bearer realm="redline"',
+  });
 }

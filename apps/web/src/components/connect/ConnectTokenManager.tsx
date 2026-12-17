@@ -14,13 +14,19 @@ const ERRORS: Record<string, string> = {
 
 const control = { background: "var(--surface)", border: "1px solid var(--border)", color: "var(--tan-2)" };
 
+// The bare token leads because Claude's connector form takes it alone; pasting the export line there fails.
 function CreatedToken({ token, onDone }: { token: NewApiToken; onDone: () => void }) {
   return (
     <div className="mb-4" data-state="created">
-      <p className="text-xs mb-2" style={{ color: "var(--tan-3)" }}>
-        Copy “{token.label}” now: it is not shown again. Add this line to your shell profile; the setup snippets below read it.
+      <p className="text-sm mb-2" style={{ color: "var(--tan-2)" }}>
+        Copy your token “{token.label}” now and keep it private: it is only shown once. You paste it into Claude in the next step.
       </p>
-      <ConnectCodeBlock code={tokenExportLine(token.token)} />
+      <ConnectCodeBlock code={token.token} />
+      <details className="text-xs mb-3" style={{ color: "var(--tan-3)" }}>
+        <summary className="cursor-pointer">Using Claude Code or a terminal instead?</summary>
+        <p className="mt-2 mb-2">Add this line to your shell profile; the developer setup below reads it.</p>
+        <ConnectCodeBlock code={tokenExportLine(token.token)} />
+      </details>
       <button type="button" onClick={onDone} className="mono text-xs px-2 py-1 rounded" style={control}>
         done
       </button>
@@ -39,14 +45,14 @@ export function ConnectTokenManager() {
   return (
     <>
       <p className="text-sm mb-3" style={{ color: "var(--tan-2)" }}>
-        A personal token connects your MCP client to the Redline server. Name each after the machine or tool that
-        uses it, so you can revoke just that one.
+        Type a name for the token, such as “Claude”, and press Create token. Make one token for each app you
+        connect, so you can turn off just that one later with revoke.
       </p>
       {created && <CreatedToken token={created} onDone={dismissCreated} />}
       <form onSubmit={submit} className="flex gap-2 mb-2">
         <label htmlFor="token-label" className="sr-only">Token name</label>
         <input id="token-label" value={label} onChange={(e) => setLabel(e.target.value)} maxLength={64}
-          placeholder="e.g. work laptop" className="flex-1 text-sm rounded px-2 py-1" style={control} />
+          placeholder="e.g. Claude" className="flex-1 text-sm rounded px-2 py-1" style={control} />
         <button type="submit" disabled={!label.trim()} className="mono text-xs px-3 py-1 rounded" style={control}>
           Create token
         </button>

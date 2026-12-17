@@ -9,9 +9,9 @@ export type ConnectToolsProps = {
 export function ConnectTools({ tools }: ConnectToolsProps) {
   return (
     <>
-      <h2 className="text-base font-semibold mt-8 mb-3" style={{ color: "var(--tan)" }}>
+      <h3 className="text-sm font-semibold mt-6 mb-3" style={{ color: "var(--tan)" }}>
         Tools
-      </h2>
+      </h3>
       <ul className="space-y-2 mb-8">
         {tools === null && (
           <li className="text-xs" style={{ color: "var(--tan-3)" }}>

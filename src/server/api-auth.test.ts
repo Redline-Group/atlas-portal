@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { authorize, bearerToken, clientIp, Throttle, type AuthSources } from "./api-auth.ts";
+import { authorize, bearerToken, clientIp, Throttle, unauthenticatedMessage, type AuthSources } from "./api-auth.ts";
 
 const OWNER = { userId: "u-1", tokenId: "t-1", internal: false };
 const PERSONAL = "rl_personal";
@@ -40,6 +40,7 @@ describe("authorize", () => {
     const res = (await attempt({}, new Throttle())).denied;
     expect(res?.status).toBe(401);
     expect(res?.headers.get("www-authenticate")).toBe('Bearer realm="redline"');
+    expect(((await res?.json()) as { error: string }).error).toMatch(/^Redline MCP now requires authentication\. Go to .*\/connect and sign in with GitHub/);
     expect(await status(attempt({ authorization: "Bearer wrong" }, new Throttle()))).toBe(401);
   });
 
@@ -88,5 +89,14 @@ describe("authorize", () => {
     const sources = { serviceTokens: [], lookup };
     expect(await status(attempt({ authorization: `Bearer ${PERSONAL}` }, new Throttle(), sources))).toBe(200);
     expect(await status(attempt({ authorization: "Bearer right-token" }, new Throttle(), sources))).toBe(401);
+  });
+
+  it("points a client without a token at the Connect page, or at the team when logins are off", () => {
+    expect(unauthenticatedMessage(true, "https://atlas.example")).toBe(
+      "Redline MCP now requires authentication. Go to https://atlas.example/connect and sign in with GitHub to get authenticated.",
+    );
+    expect(unauthenticatedMessage(false, "https://atlas.example")).toBe(
+      "Redline MCP now requires authentication. Ask the Redline team for an access token.",
+    );
   });
 });

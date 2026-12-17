@@ -11,9 +11,9 @@ export type ConnectVerifyProps = {
 export function ConnectVerify({ tools }: ConnectVerifyProps) {
   return (
     <>
-      <h2 className="text-base font-semibold mt-8 mb-3" style={{ color: "var(--tan)" }}>
+      <h3 className="text-sm font-semibold mt-6 mb-3" style={{ color: "var(--tan)" }}>
         Verify the connection
-      </h2>
+      </h3>
       <p className="text-xs mb-2" style={{ color: "var(--tan-3)" }}>
         A raw <span className="mono">tools/list</span> call should return{" "}
         {tools ? `the ${tools.length} tools` : "the tools"}:
