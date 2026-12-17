@@ -33,7 +33,7 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
-## 2026-12-16
+## 2026-12-17
 
 - Let anyone signed in with GitHub create an MCP access token, and rewrote the Connect page as plain step-by-step setup for Claude Desktop, the Claude CLI, Antigravity and other AI tools.
 
