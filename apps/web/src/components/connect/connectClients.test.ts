@@ -24,6 +24,12 @@ describe("setup snippets", () => {
       expect(cmd).toContain("claude mcp add --transport http --scope user redline-atlas https://atlas.redline.support/mcp");
       expect(cmd).not.toContain("rl_");
     }
+    for (const cmd of [CLI_ADD_UNIX, CLI_ADD_WINDOWS]) {
+      const [remove, add] = cmd.split("\n");
+      expect(remove).toContain("claude mcp remove redline-atlas --scope local");
+      expect(remove).toContain("claude mcp remove redline-atlas --scope user");
+      expect(add).toContain("claude mcp add");
+    }
     expect(CLI_ADD_UNIX).toContain("read -rs T");
     expect(CLI_ADD_WINDOWS).toContain("Read-Host");
   });
