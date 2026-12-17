@@ -20,7 +20,7 @@ function diff(over: Partial<PreviewDiff> = {}): PreviewDiff {
 }
 
 describe("preview filter ticks", () => {
-  it("New + Edited + Removed is every change", () => {
+  it("New + Modified + Removed is every change", () => {
     expect(filterPreviewDocs(diff(), ["new", "edited", "removed"])).toEqual(filterPreviewDocs(diff(), []));
     expect(filterPreviewDocs(diff(), []).has("x1")).toBe(true);
   });
@@ -30,7 +30,7 @@ describe("preview filter ticks", () => {
     expect(tickedFilters(["identity-swap"])).toEqual(["new", "edited", "removed", "identity-swap"]);
   });
 
-  it("ticking Exclude › Renumber-only changes stores it; unticking clears it", () => {
+  it("ticking Hide changes › Renumber-only changes stores it; unticking clears it", () => {
     expect(toggleFilter([], "no-renumbered", true, diff())).toEqual(["no-renumbered"]);
     expect(toggleFilter(["no-renumbered"], "no-renumbered", false, diff())).toEqual([]);
     expect(tickedFilters(["no-renumbered"])).toEqual(["new", "edited", "removed", "no-renumbered"]);
@@ -44,6 +44,16 @@ describe("preview filter ticks", () => {
   it("toggling a kind keeps an exclusion, and toggling a flag keeps the kinds", () => {
     expect(toggleFilter(["no-renumbered"], "new", false, diff())).toEqual(["edited", "removed", "no-renumbered"]);
     expect(toggleFilter(["edited"], "retitled", true, diff())).toEqual(["edited", "retitled"]);
+  });
+
+  it("ticking a Changed Only Filters row unticks Unchanged; ticking Unchanged back keeps the row", () => {
+    expect(toggleFilter(["unchanged", "new", "edited"], "retitled", true, diff())).toEqual(["new", "edited", "retitled"]);
+    expect(toggleFilter(["unchanged", "new", "edited", "removed"], "retitled", true, diff())).toEqual(["retitled"]);
+    expect(toggleFilter(["retitled"], "unchanged", true, diff())).toEqual(["unchanged", "new", "edited", "removed", "retitled"]);
+  });
+
+  it("ticking a Hide changes row leaves Unchanged ticked", () => {
+    expect(toggleFilter(["unchanged", "new", "edited"], "no-renumbered", true, diff())).toEqual(["unchanged", "new", "edited", "no-renumbered"]);
   });
 
   it("locks the last ticked kind, never a flag", () => {

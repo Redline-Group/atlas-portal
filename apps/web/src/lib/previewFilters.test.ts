@@ -24,7 +24,7 @@ describe("filterPreviewDocs", () => {
     expect(sorted(filterPreviewDocs(diff(), []))).toEqual(["e1", "n1", "n2", "r1", "t1"]);
   });
 
-  it("Edited includes doc-number-only changes", () => {
+  it("Modified includes doc-number-only changes", () => {
     expect(sorted(filterPreviewDocs(diff(), ["edited"]))).toEqual(["e1", "r1", "t1"]);
   });
 
@@ -56,6 +56,6 @@ describe("describeFilters", () => {
     expect(describeFilters([])).toBe("Changed only");
     expect(describeFilters(["new", "retitled"])).toBe("New · Retitled");
     expect(describeFilters(["no-renumbered"])).toBe("Changed only · No renumbers");
-    expect(describeFilters(["edited", "no-renumbered"])).toBe("Edited · No renumbers");
+    expect(describeFilters(["edited", "no-renumbered"])).toBe("Modified · No renumbers");
   });
 });

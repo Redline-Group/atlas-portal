@@ -5,6 +5,7 @@ import { AtlasActionsContext } from "./AtlasActionsContext";
 import { AtlasLoadFallback, NoticeBar, NOTICE_BAR_STYLE } from "./AtlasLoadStates";
 import { AtlasReaderRow } from "./AtlasReaderRow";
 import { FilteredOutNotice } from "./FilteredOutNotice";
+import { PreviewMergedRemoved, useMergedHidesRemoved } from "../preview/PreviewMergedRemoved";
 import { DrawerToggle } from "../Drawer";
 import { useAtlasView } from "../../hooks/useAtlasView";
 import { useDataSource } from "../../lib/dataSource";
@@ -54,6 +55,8 @@ export function AtlasView({ id, onNavigate, view, onViewChange, splitId, onSplit
     () => ({ navigate: v.handleNavigate, toggle: noop, splitNavigate: onSplitChange, docNoToId }),
     [v.handleNavigate, onSplitChange, docNoToId],
   );
+  const mergedHides = useMergedHidesRemoved(id, data);
+  if (mergedHides) return <PreviewMergedRemoved />;
   if (!data || (id && !data.atlas.docs[id])) return <AtlasLoadFallback id={id} load={v} />;
   return (
     <AtlasActionsContext.Provider value={actions}>

@@ -76,6 +76,9 @@ export interface PreviewDiff {
    *  mode, before meta.json resolves, and for bundles built before per-base
    *  diffs existed. */
   activeBase?: ActiveBase | null;
+  /** Docs the preview bundle holds that it did not add or change. Only the
+   *  filter menu fills it, from the bundle (previewUnchanged.ts). */
+  unchanged?: Set<string>;
   /** True while a preview's diff.json has not been read yet: its empty sets
    *  then mean "not known", not "nothing changed". Absent once it has (and
    *  outside preview). */

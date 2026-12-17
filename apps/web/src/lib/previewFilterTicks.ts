@@ -1,22 +1,26 @@
 import type { PreviewDiff } from "./previewDiff";
-import { PREVIEW_FILTER_GROUPS, PREVIEW_FILTER_IDS, PREVIEW_FILTERS, type PreviewFilterId } from "./previewFilters";
+import { PREVIEW_FILTER_GROUPS, PREVIEW_FILTER_IDS, PREVIEW_FILTERS, dropsUnchanged, type PreviewFilterId } from "./previewFilters";
 
 // Which boxes the preview filter menu shows ticked, and what a click on one
 // writes to the URL. An exhaustive group (the change kinds) covers every
 // change between its filters, so "none ticked" and "all ticked" keep the same
 // docs: the menu shows the first as the second, and the URL stores the second
 // as the first, so "Changed only" stays one clean URL whichever way it is
-// reached. Every other box is ticked exactly when it is stored.
+// reached. Every other box is ticked exactly when it is stored. Unchanged
+// (`wholeAtlas`) is never filled in or collapsed: a selection holding it is
+// stored as ticked, and decides the view (previewTreeView.ts). Ticking a
+// `dropsUnchanged` filter unticks it, once; it can be ticked back.
 
 const EXHAUSTIVE = PREVIEW_FILTER_GROUPS.filter((g) => g.exhaustive).map((g) => g.id as string);
 const inGroup = (group: string) => PREVIEW_FILTERS.filter((f) => f.group === group);
+const changeKinds = (group: string) => inGroup(group).filter((f) => !f.wholeAtlas);
 
 /** The boxes to show ticked for this selection. */
 export function tickedFilters(selected: readonly PreviewFilterId[]): PreviewFilterId[] {
   const ticked = new Set(selected);
   for (const group of EXHAUSTIVE) {
     const members = inGroup(group);
-    if (!members.some((f) => ticked.has(f.id))) for (const f of members) ticked.add(f.id);
+    if (!members.some((f) => ticked.has(f.id))) for (const f of changeKinds(group)) ticked.add(f.id);
   }
   return PREVIEW_FILTER_IDS.filter((id) => ticked.has(id));
 }
@@ -25,8 +29,10 @@ export function tickedFilters(selected: readonly PreviewFilterId[]): PreviewFilt
 export function toggleFilter(selected: readonly PreviewFilterId[], id: PreviewFilterId, on: boolean, diff: PreviewDiff): PreviewFilterId[] {
   const shown = tickedFilters(selected);
   const next = new Set(on ? [...shown, id] : shown.filter((f) => f !== id));
+  if (on && dropsUnchanged(id)) for (const f of PREVIEW_FILTERS) if (f.wholeAtlas) next.delete(f.id);
   for (const group of EXHAUSTIVE) {
-    const available = inGroup(group).filter((f) => f.ids(diff) !== null);
+    if (inGroup(group).some((f) => f.wholeAtlas && next.has(f.id))) continue;
+    const available = changeKinds(group).filter((f) => f.ids(diff) !== null);
     if (available.every((f) => next.has(f.id))) for (const f of inGroup(group)) next.delete(f.id);
   }
   return PREVIEW_FILTER_IDS.filter((f) => next.has(f));

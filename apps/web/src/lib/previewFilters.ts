@@ -9,28 +9,38 @@ import { changedIds } from "./previewChangeKind";
 // with nothing ticked does not narrow. Nothing ticked at all is "Changed only":
 // every doc the preview adds, changes or removes.
 //
-// New, Edited and Removed split that set, so the kind group is `exhaustive`:
+// New, Modified and Removed split that set, so the kind group is `exhaustive`:
 // the menu shows them all ticked when none is stored (previewFilterTicks.ts).
+// Unchanged, the fourth kind, is `wholeAtlas`: ticking it leaves this flat list
+// for the whole tree, with the unticked kinds hidden (previewTreeView.ts).
 //
-// An `exclude` filter, ticked, removes its docs from whatever the rest keep.
-// "Renumber-only changes" is one, so the doc-number-only changes Edited counts
+// The other groups refine the changes the kinds keep; unchanged docs never
+// match them. An `exclude` filter, ticked, removes its docs from what is kept.
+// "Renumber-only changes" is one, so the doc-number-only changes Modified counts
 // can be hidden.
 
-export const PREVIEW_FILTER_IDS = ["new", "edited", "removed", "no-renumbered", "retitled", "identity-swap", "reused-slot", "main-also-changed"] as const;
+export const PREVIEW_FILTER_IDS = ["unchanged", "new", "edited", "removed", "no-renumbered", "retitled", "identity-swap", "reused-slot", "main-also-changed"] as const;
 export type PreviewFilterId = (typeof PREVIEW_FILTER_IDS)[number];
 
+// `dropsUnchanged`: ticking one of the group's filters unticks Unchanged, since
+// a few picked-out changes are lost among the whole tree (previewFilterTicks.ts).
 export const PREVIEW_FILTER_GROUPS = [
-  { id: "kind", label: "Change kind", exhaustive: true },
-  { id: "exclude", label: "Exclude", exhaustive: false },
-  { id: "flag", label: "Flags", exhaustive: false },
+  { id: "kind", label: "Change kind", exhaustive: true, dropsUnchanged: false },
+  { id: "exclude", label: "Hide changes", exhaustive: false, dropsUnchanged: false },
+  { id: "flag", label: "Changed Only Filters", exhaustive: false, dropsUnchanged: true },
 ] as const;
 export type PreviewFilterGroup = (typeof PREVIEW_FILTER_GROUPS)[number]["id"];
+
+export const dropsUnchanged = (id: PreviewFilterId): boolean =>
+  PREVIEW_FILTER_GROUPS.some((g) => g.dropsUnchanged && PREVIEW_FILTERS.some((f) => f.id === id && f.group === g.id));
 
 export interface PreviewFilterDef {
   id: PreviewFilterId;
   group: PreviewFilterGroup;
   /** Removes its docs instead of keeping them (see above). */
   exclude?: boolean;
+  /** Ticked, the reader shows the whole tree instead (previewTreeView.ts). */
+  wholeAtlas?: boolean;
   label: string;
   /** What the filter button says for it, if not the label. */
   short?: string;
@@ -45,11 +55,12 @@ export interface PreviewFilterDef {
 const keys = (o: Record<string, unknown>): Set<string> => new Set(Object.keys(o));
 
 export const PREVIEW_FILTERS: readonly PreviewFilterDef[] = [
+  { id: "unchanged", group: "kind", wholeAtlas: true, label: "Unchanged", glyph: "·", description: "Documents this preview leaves alone", ids: (d) => d.unchanged ?? null },
   { id: "new", group: "kind", label: "New", glyph: "+", description: "Documents this preview adds", ids: (d) => d.added },
   {
     id: "edited",
     group: "kind",
-    label: "Edited",
+    label: "Modified",
     glyph: "Δ",
     description: "Documents this preview changes, including doc-number-only changes",
     ids: (d) => d.changed,
@@ -109,7 +120,7 @@ export const PREVIEW_FILTER_PRESETS: readonly PreviewFilterPreset[] = [
   { label: "Changed only", description: "Every document this preview adds, changes or removes", filters: [] },
 ];
 
-function sameFilters(a: readonly PreviewFilterId[], b: readonly PreviewFilterId[]): boolean {
+export function sameFilters(a: readonly PreviewFilterId[], b: readonly PreviewFilterId[]): boolean {
   return a.length === b.length && a.every((id) => b.includes(id));
 }
 

@@ -35,6 +35,7 @@
 
 ## 2026-12-17
 
+- Added an Unchanged filter and an Atlas Post-Edit view to previews, which shows every document except the ones the edit removes.
 - Let anyone signed in with GitHub create an MCP access token, and rewrote the Connect page as plain step-by-step setup for Claude Desktop, the Claude CLI, Antigravity and other AI tools.
 
 ## 2026-12-15
