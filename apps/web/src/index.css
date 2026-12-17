@@ -2504,6 +2504,22 @@ a.atlas-annotates:focus-visible {
   text-underline-offset: 3px;
 }
 
+/* ─── Connect page tool picker (src/components/connect/ConnectClientPicker.tsx) ───
+   Radio pills; which tool's steps show is generated CSS in connectClients.ts, so no JS. */
+.connect-client-option {
+  border: 1px solid var(--border);
+  color: var(--tan-2);
+}
+.connect-client-option:has(input:checked) {
+  border-color: var(--accent);
+  color: var(--tan);
+  background: var(--hover);
+}
+.connect-client-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* ─── On-chain address pill (src/components/Address.tsx) ─── */
 .rl-addr {
   display: inline-flex;

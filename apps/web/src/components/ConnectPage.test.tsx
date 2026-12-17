@@ -4,7 +4,7 @@
 // of the hand-mirrored array it used to hardcode, so it can't silently drift
 // out of sync with the actual tool registry again.
 import { it, expect, beforeEach, afterEach, vi } from "vitest";
-import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 
 // The tokens section needs AuthProvider; ConnectTokens.test.tsx covers it.
@@ -37,7 +37,6 @@ it("renders the tool list fetched from tools.json, including newly-added tools",
   const toolsList = await screen.findByRole("heading", { name: "Tools" }).then((h) => h.nextElementSibling as HTMLElement);
   await waitFor(() => expect(within(toolsList).getByText("atlas_first_seen")).toBeInTheDocument());
   expect(within(toolsList).getByText("atlas_search")).toBeInTheDocument();
-  expect(screen.getByText(/should return the 2 tools/)).toBeInTheDocument();
   expect(within(toolsList).getByText("atlas_search")).toHaveClass("mcp-tool-name");
 });
 
@@ -48,4 +47,27 @@ it("shows a fallback message if tools.json fails to load", async () => {
   render(<ConnectPage />);
 
   await waitFor(() => expect(screen.getByText("Couldn't load the tool list.")).toBeInTheDocument());
+});
+
+it("asks which tool first and keeps every tool's steps in the page, the first picked", async () => {
+  vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("[]", { status: 200 }));
+  const { ConnectPage } = await import("./ConnectPage");
+
+  const { container } = render(<ConnectPage />);
+
+  const radios = screen.getAllByRole("radio");
+  expect(radios.map((r) => r.closest("label")?.textContent)).toEqual(["Claude Desktop", "Claude CLI", "Antigravity", "Other"]);
+  expect(radios[0]).toBeChecked();
+  const panels = [...container.querySelectorAll("[data-client]")].map((el) => el.getAttribute("data-client"));
+  expect(panels).toEqual(["claude-desktop", "claude-cli", "antigravity", "other"]);
+  const visible = () => screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+  expect(screen.getAllByRole("heading", { level: 2, hidden: true })).toHaveLength(6);
+  expect(visible()).toEqual(["2. Add Redline to Claude Desktop", "3. Ask about the Atlas", "Tools"]);
+  expect(screen.getByText("API key")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "claude.ai/customize/connectors" })).toHaveAttribute(
+    "href",
+    "https://claude.ai/customize/connectors",
+  );
+  fireEvent.click(radios[2]);
+  expect(visible()).toEqual(["2. Add Redline to Antigravity", "3. Ask about the Atlas", "Tools"]);
 });

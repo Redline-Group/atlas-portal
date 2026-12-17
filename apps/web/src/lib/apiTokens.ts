@@ -1,4 +1,4 @@
-// Client for /api/tokens (src/server/api-tokens-route.ts): a team member's
+// Client for /api/tokens (src/server/api-tokens-route.ts): a GitHub user's
 // personal tokens for the MCP server and the other token-gated routes.
 import { apiUrl } from "../components/chat/api";
 

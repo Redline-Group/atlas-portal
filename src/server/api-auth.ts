@@ -1,7 +1,8 @@
 // The one gate for every token-gated route (/mcp now; the RPC and log proxies next).
 // Two kinds of credential pass: a service token from SERVICE_API_TOKENS (CI, smoke
-// checks) and a team member's personal token (api-tokens.ts). Fails closed: with
-// neither available the route answers 503 and never reaches its handler.
+// checks) and a GitHub user's personal token (api-tokens.ts). A team-only route must
+// also check `principal.internal`. Fails closed: with neither available the route
+// answers 503 and never reaches its handler.
 import { createHash, timingSafeEqual } from "node:crypto";
 import { CORS } from "./http.ts";
 import { config } from "./config.ts";
@@ -63,6 +64,12 @@ export const defaultAuthSources = (): AuthSources => ({
   lookup: config.usersEnabled ? lookupToken : null,
 });
 
+// Shown by MCP clients when they connect without a working token. Without logins nobody can make a token, so it says who to ask.
+export const unauthenticatedMessage = (loginsOn: boolean, appUrl: string): string =>
+  loginsOn
+    ? `Redline MCP now requires authentication. Go to ${appUrl}/connect and sign in with GitHub to get authenticated.`
+    : "Redline MCP now requires authentication. Ask the Redline team for an access token.";
+
 const deny = (status: number, error: string, headers: Record<string, string> = {}): AuthResult => ({
   denied: Response.json({ error }, { status, headers: { ...CORS, ...headers } }),
 });
@@ -93,5 +100,7 @@ export async function authorize(
   if (principal) return { principal };
   if (throttled) return deny(429, "too many failed attempts", { "retry-after": "600" });
   throttle.fail(client);
-  return deny(401, "unauthorized", { "www-authenticate": 'Bearer realm="redline"' });
+  return deny(401, unauthenticatedMessage(sources.lookup !== null, config.appUrl), {
+    "www-authenticate": 'Bearer realm="redline"',
+  });
 }

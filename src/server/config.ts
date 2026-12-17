@@ -702,7 +702,7 @@ export const config = {
   rateLimitTokensPerWindowBoosted: Number(process.env.RATE_LIMIT_TOKENS_PER_WINDOW_BOOSTED ?? 3_000_000),
   rateLimitBoostLogins: loginList(process.env.RATE_LIMIT_BOOST_LOGINS),
 
-  // GitHub logins of the team: they may create personal API tokens (api-tokens.ts), and
+  // GitHub logins of the team: their personal API tokens pass team-only routes (api-tokens.ts), and
   // /api/auth/me answers `internal: true` so the browser tags analytics (internalMark.ts).
   // Lowercased and github-only, for the same reasons as rateLimitBoostLogins.
   internalGithubLogins: loginList(process.env.INTERNAL_GITHUB_LOGINS),
