@@ -33,6 +33,10 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-12-17
+
+- Added an Unchanged filter and an Atlas Post-Edit view to previews, which shows every document except the ones the edit removes.
+
 ## 2026-12-15
 
 - Required a personal access token, created on the Connect page, for the MCP server.

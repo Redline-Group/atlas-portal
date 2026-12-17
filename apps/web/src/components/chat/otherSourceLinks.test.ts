@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ToolCallRecord } from "./api";
-import { extractOtherLinks, toolClassesUsed } from "./otherSources";
+import { extractOtherLinks, toolClassesUsed } from "./otherSourceLinks";
 
 const call = (name: string, ok = true): ToolCallRecord => ({ name, args: {}, ok, bytes: 10 });
 

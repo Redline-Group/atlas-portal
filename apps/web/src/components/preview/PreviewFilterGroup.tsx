@@ -1,6 +1,8 @@
 import type { PreviewDiff } from "../../lib/previewDiff";
 import { PREVIEW_FILTERS, type PreviewFilterDef, type PreviewFilterGroup as GroupId, type PreviewFilterId } from "../../lib/previewFilters";
 import { isLastTicked, tickedFilters } from "../../lib/previewFilterTicks";
+import { REFINE_FILTERS, kindCounts, type KindCount } from "../../lib/previewFilterCounts";
+import { PreviewFilterCount } from "./PreviewFilterCount";
 
 export const FILTER_HEADING_CLASS = "px-2 pt-1.5 pb-0.5 text-[10.5px] uppercase tracking-wider text-tan-3";
 export const FILTER_ROW_CLASS =
@@ -19,6 +21,7 @@ interface GroupProps {
 /** One filter group in the preview filter menu: a checkbox per filter. */
 export function PreviewFilterGroup({ group, label, diff, selected, onToggle }: GroupProps) {
   const ticked = tickedFilters(selected);
+  const counts = kindCounts(diff, ticked);
   return (
     <fieldset className="mt-1 pt-1" style={{ borderTop: "1px solid var(--border)" }}>
       <legend className={`${FILTER_HEADING_CLASS} float-left w-full`}>{label}</legend>
@@ -27,6 +30,7 @@ export function PreviewFilterGroup({ group, label, diff, selected, onToggle }: G
           key={f.id}
           filter={f}
           ids={f.ids(diff)}
+          counted={counts.get(f.id)}
           checked={ticked.includes(f.id)}
           locked={isLastTicked(f.id, selected, diff)}
           onToggle={onToggle}
@@ -39,6 +43,8 @@ export function PreviewFilterGroup({ group, label, diff, selected, onToggle }: G
 interface RowProps {
   filter: PreviewFilterDef;
   ids: ReadonlySet<string> | null;
+  /** A change kind's count under the ticked refinements, and its hover deltas. */
+  counted?: KindCount;
   checked: boolean;
   /** The last ticked box of an exhaustive group, which cannot be unticked. */
   locked: boolean;
@@ -48,10 +54,12 @@ interface RowProps {
 // A filter that matches nothing stays listed (greyed) so the menu keeps its
 // shape from one preview to the next, and stays clickable so a kind unticked
 // at zero can be ticked back.
-function FilterRow({ filter, ids, checked, locked, onToggle }: RowProps) {
+function FilterRow({ filter, ids, counted, checked, locked, onToggle }: RowProps) {
   const disabled = !ids || locked;
+  const refines = REFINE_FILTERS.includes(filter);
   return (
     <label
+      data-refine={refines ? filter.id : undefined}
       className={`${FILTER_ROW_CLASS} ${!ids || ids.size === 0 ? "opacity-40" : ""} ${disabled ? "" : "cursor-pointer"}`}
       title={ids ? filter.description : OLD_BUNDLE_TITLE}
     >
@@ -66,7 +74,7 @@ function FilterRow({ filter, ids, checked, locked, onToggle }: RowProps) {
         {filter.glyph}
       </span>
       <span className="flex-1 truncate">{filter.label}</span>
-      <span className="mono text-tan-3 shrink-0">{ids ? ids.size : "–"}</span>
+      <PreviewFilterCount count={counted ? counted.count : ids ? ids.size : null} deltas={counted?.deltas} />
     </label>
   );
 }

@@ -6,7 +6,7 @@ import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 
 const setSubset = vi.fn();
-let subsetValue: "all" | "changed" | "selected" = "all";
+let subsetValue: "all" | "merged" | "changed" | "selected" = "all";
 
 vi.mock("./atlasSubset", () => ({
   useAtlasSubset: () => [subsetValue, setSubset],
@@ -86,6 +86,20 @@ describe("usePreviewView", () => {
     const { result } = renderHook(() => usePreviewView(), { wrapper: Wrapper });
     act(() => result.current.setOnlyChanged(false));
     expect(history.at(-1)?.replace(/\?$/, "")).toBe("/atlas");
+  });
+
+  it("derives merged=true only when the URL subset is 'merged'", () => {
+    subsetValue = "merged";
+    const { result } = renderHook(() => usePreviewView(), { wrapper });
+    expect(result.current.merged).toBe(true);
+    expect(result.current.onlyChanged).toBe(false);
+  });
+
+  it("setMerged sets subset=merged and drops the change filters", () => {
+    const { Wrapper, history } = recordingWrapper("/atlas?id=x&subset=changed&change=new");
+    const { result } = renderHook(() => usePreviewView(), { wrapper: Wrapper });
+    act(() => result.current.setMerged());
+    expect(history.at(-1)).toBe("/atlas?id=x&subset=merged");
   });
 
   it("reads the change filters, dropping unknown ones", () => {
