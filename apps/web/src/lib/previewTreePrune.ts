@@ -1,5 +1,6 @@
 import type { AtlasBundle } from "./docs";
 import type { AtlasNode } from "@/types";
+import type { RemovedDoc } from "@/lib/previewPatch";
 
 /** The bundle without the hidden documents. A hidden document that still has
  *  a shown descendant stays, so the tree keeps its shape. The same bundle when
@@ -39,3 +40,18 @@ function droppedIds(bundle: AtlasBundle, hidden: ReadonlySet<string>): Set<strin
 }
 
 const pruned = new WeakMap<AtlasBundle, { key: string; out: AtlasBundle }>();
+
+/** The removed records the tree view shows. The same array for the same
+ *  shown ids, so withRemovedDocs's cache, keyed by the array, hits for both
+ *  the tree and the reader. */
+export function shownRemoved(removed: readonly RemovedDoc[] | undefined, hidden: ReadonlySet<string>): readonly RemovedDoc[] | undefined {
+  if (!removed) return removed;
+  const shown = removed.filter((d) => !hidden.has(d.id));
+  const key = shown.map((d) => d.id).join();
+  const hit = shownCache.get(removed);
+  if (hit?.key === key) return hit.out;
+  shownCache.set(removed, { key, out: shown });
+  return shown;
+}
+
+const shownCache = new WeakMap<readonly RemovedDoc[], { key: string; out: readonly RemovedDoc[] }>();

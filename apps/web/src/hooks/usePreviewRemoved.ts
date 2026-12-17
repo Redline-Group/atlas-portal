@@ -3,7 +3,7 @@ import { usePreviewDiff, type PreviewDiff } from "../lib/previewDiff";
 import { usePreviewView } from "../lib/previewView";
 import { withRemovedDocs } from "../lib/previewRemoved";
 import { treeHidden, treeShowsRemoved } from "../lib/previewTreeView";
-import { pruneHidden } from "../lib/previewTreePrune";
+import { pruneHidden, shownRemoved } from "../lib/previewTreePrune";
 import type { PreviewFilterId } from "../lib/previewFilters";
 import type { AtlasBundle } from "../lib/docs";
 import { flattenTree, type LoadedData } from "@/lib/atlasHelpers";
@@ -17,8 +17,7 @@ function previewBundle(bundle: AtlasBundle, diff: PreviewDiff, merged: boolean, 
   if (!merged) return withRemovedDocs(bundle, diff.removedDocs);
   // Only the removed docs the view shows go in, so its default is the bundle itself.
   const hidden = treeHidden(diff, filters);
-  const shown = diff.removedDocs?.filter((d) => !hidden.has(d.id));
-  return pruneHidden(withRemovedDocs(bundle, shown), hidden);
+  return pruneHidden(withRemovedDocs(bundle, shownRemoved(diff.removedDocs, hidden)), hidden);
 }
 
 export function useBundleWithRemoved(bundle: AtlasBundle | null): AtlasBundle | null {

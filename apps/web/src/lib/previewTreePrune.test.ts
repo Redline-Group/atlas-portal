@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { pruneHidden } from "./previewTreePrune";
+import { pruneHidden, shownRemoved } from "./previewTreePrune";
+import type { RemovedDoc } from "@/lib/previewPatch";
 import type { AtlasBundle } from "./docs";
 import type { AtlasNode } from "@/types";
 
@@ -41,5 +42,20 @@ describe("pruneHidden", () => {
     const out = pruneHidden(b, new Set(["newChild"]));
     expect(b.docs.newChild).toBeDefined();
     expect(pruneHidden(b, new Set(["newChild"]))).toBe(out);
+  });
+});
+
+describe("shownRemoved", () => {
+  const removed = [{ id: "x1" }, { id: "x2" }] as unknown as RemovedDoc[];
+
+  it("is the same array for the same shown ids, so the tree and reader share one bundle", () => {
+    const first = shownRemoved(removed, new Set(["x2"]));
+    expect(first?.map((d) => d.id)).toEqual(["x1"]);
+    expect(shownRemoved(removed, new Set(["x2", "elsewhere"]))).toBe(first);
+  });
+
+  it("is a new array when the shown ids change", () => {
+    const one = shownRemoved(removed, new Set(["x2"]));
+    expect(shownRemoved(removed, new Set())).not.toBe(one);
   });
 });
