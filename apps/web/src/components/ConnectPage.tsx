@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { loadTools, type ToolInfo } from "../lib/tools";
-import { ConnectClaude } from "./connect/ConnectClaude";
-import { ConnectDevelopers } from "./connect/ConnectDevelopers";
+import { ConnectClientPicker } from "./connect/ConnectClientPicker";
+import { CONNECT_CLIENTS } from "./connect/connectClients";
 import { ConnectTokens } from "./connect/ConnectTokens";
+import { ConnectTools } from "./connect/ConnectTools";
 import { ConnectUsage } from "./connect/ConnectUsage";
 
-// Ordered for someone with no coding background: three Claude steps first, protocol details last.
+// Every tool's step 2 is rendered; the picker's CSS hides all but the chosen one (see connectClients.ts).
 export function ConnectPage() {
   useDocumentTitle("Connect (MCP) — Redline Portal");
   const [tools, setTools] = useState<ToolInfo[] | null>(null);
@@ -18,18 +19,24 @@ export function ConnectPage() {
       <div className="max-w-3xl mx-auto">
         <p className="mono text-xs text-tan-3 mb-1">connect</p>
         <h1 className="text-xl font-semibold mb-4" style={{ color: "var(--tan)" }}>
-          Connect Claude to the Atlas
+          Connect your AI assistant to the Atlas
         </h1>
         <p className="text-sm mb-6" style={{ color: "var(--tan-2)" }}>
-          Give Claude direct access to the whole Sky Atlas: every document, how they relate, the named entities,
-          on-chain addresses, and the change history. Claude can then look things up and cite the exact sections
-          when it answers. Setup takes about five minutes and needs no coding: follow the three steps below.
-          Other AI assistants and developer tools are covered under <a href="#connect-developers" className="link-accent">For developers</a>.
+          Give your AI assistant direct access to the whole Sky Atlas: every document, how they relate, the named
+          entities, on-chain addresses, and the change history. It can then look things up and cite the exact sections
+          when it answers. Setup takes about five minutes and needs no coding.
         </p>
-        <ConnectTokens />
-        <ConnectClaude />
-        <ConnectUsage />
-        <ConnectDevelopers tools={tools} />
+        <div className="connect-clients">
+          <ConnectClientPicker />
+          <ConnectTokens />
+          {CONNECT_CLIENTS.map(({ id, Setup }) => (
+            <section key={id} data-client={id}>
+              <Setup />
+            </section>
+          ))}
+          <ConnectUsage />
+        </div>
+        <ConnectTools tools={tools} />
       </div>
     </div>
   );

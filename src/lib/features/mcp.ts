@@ -9,10 +9,10 @@ export const mcp: FeatureGroup = {
     features: [
       {
         name: "Connecting a client",
-        what: "Give Claude, or any MCP client such as Claude Code or Cursor, direct access to the Atlas.",
+        what: "Give your AI assistant (Claude Desktop, the Claude CLI, Antigravity, or any MCP client) direct access to the Atlas.",
         how: [
-          "Open the Connect page and follow its three steps: sign in with GitHub and press Create token, add Redline Atlas as a custom connector in Claude (Sign-in method: API key, paste the token), then switch it on in a chat from the + button under Connectors.",
-          "Developers: the For developers section has the Claude Code command and an `.mcp.json` snippet, which read the token from `REDLINE_TOKEN`.",
+          "Open the Connect page and pick your AI tool under “Which AI tool do you use?”; the page then shows only that tool's steps.",
+          "Step 1 is the same for every tool: sign in with GitHub and press Create token. Step 2 is the chosen tool's setup, ending with how to switch the connection on and check it.",
           "Ask your assistant to search, traverse, look up an address, or pull a report — it cites the Atlas directly.",
           "Monthly settlement dollar questions use `external_msc` (Soter Labs workbooks / Sky Forum) — that tool is labeled not-Atlas.",
           "Ask what open Atlas pull requests propose — `atlas_open_prs` lists them, and the preview tools read the changes of any whose public preview has been built on the Preview page.",

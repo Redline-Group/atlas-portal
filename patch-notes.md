@@ -35,7 +35,7 @@
 
 ## 2026-12-16
 
-- Let anyone signed in with GitHub create an MCP access token, and rewrote the Connect page as three plain steps for connecting Claude.
+- Let anyone signed in with GitHub create an MCP access token, and rewrote the Connect page as plain step-by-step setup for Claude Desktop, the Claude CLI, Antigravity and other AI tools.
 
 ## 2026-12-15
 

@@ -1,23 +1,21 @@
-import { CLAUDE_NOTES, ENDPOINT } from "../connectData";
-import { ConnectCodeBlock } from "./ConnectCodeBlock";
+import { CLAUDE_NOTES, ENDPOINT } from "../../connectData";
+import { ConnectCodeBlock } from "../ConnectCodeBlock";
+import { StepHeading, stepList, stepNotes } from "./steps";
 
 const CONNECTORS_URL = "https://claude.ai/customize/connectors";
-const text = { color: "var(--tan-2)" };
 
-/** Step 2, "Add Redline to Claude": the custom-connector form in claude.ai, field by field. */
-export function ConnectClaude() {
+/** Step 2 for Claude Desktop and claude.ai: the custom-connector form, field by field. */
+export function ClaudeDesktopSetup() {
   return (
-    <section aria-labelledby="connect-claude">
-      <h2 id="connect-claude" className="text-base font-semibold mt-8 mb-3" style={{ color: "var(--tan)" }}>
-        2. Add Redline to Claude
-      </h2>
-      <ol className="list-decimal pl-5 space-y-2 text-sm mb-4" style={text}>
+    <>
+      <StepHeading>2. Add Redline to Claude Desktop</StepHeading>
+      <ol className={stepList.className} style={stepList.style}>
         <li>
           Open{" "}
           <a href={CONNECTORS_URL} target="_blank" rel="noopener noreferrer" className="link-accent">
             claude.ai/customize/connectors
           </a>
-          . A connector you add there works in the Claude desktop app too.
+          . A connector you add there works in the Claude desktop app and on claude.ai.
         </li>
         <li>Click <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
         <li>
@@ -29,12 +27,17 @@ export function ConnectClaude() {
           Under <strong>Sign-in method</strong> choose <strong>API key</strong> and paste your token from step 1. Leave{" "}
           <strong>Send as</strong> on “Authorization: Bearer”, then click <strong>Add</strong>.
         </li>
+        <li>
+          In a new chat, click the <strong>+</strong> button at the bottom left, choose <strong>Connectors</strong>, and
+          switch on <strong>Redline Atlas</strong>. Do this in each chat where you want it, and allow it when Claude asks
+          to use a Redline tool.
+        </li>
       </ol>
-      <ul className="list-disc pl-5 space-y-1 text-xs" style={{ color: "var(--tan-3)" }}>
+      <ul className={stepNotes.className} style={stepNotes.style}>
         {CLAUDE_NOTES.map((n) => (
           <li key={n}>{n}</li>
         ))}
       </ul>
-    </section>
+    </>
   );
 }

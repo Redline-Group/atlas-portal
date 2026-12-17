@@ -19,12 +19,12 @@ function CreatedToken({ token, onDone }: { token: NewApiToken; onDone: () => voi
   return (
     <div className="mb-4" data-state="created">
       <p className="text-sm mb-2" style={{ color: "var(--tan-2)" }}>
-        Copy your token “{token.label}” now and keep it private: it is only shown once. You paste it into Claude in the next step.
+        Copy your token “{token.label}” now and keep it private: it is only shown once. You use it in step 2.
       </p>
       <ConnectCodeBlock code={token.token} />
       <details className="text-xs mb-3" style={{ color: "var(--tan-3)" }}>
-        <summary className="cursor-pointer">Using Claude Code or a terminal instead?</summary>
-        <p className="mt-2 mb-2">Add this line to your shell profile; the developer setup below reads it.</p>
+        <summary className="cursor-pointer">Want it as an environment variable instead?</summary>
+        <p className="mt-2 mb-2">For tools that read <span className="mono">REDLINE_TOKEN</span>, add this line to your shell profile.</p>
         <ConnectCodeBlock code={tokenExportLine(token.token)} />
       </details>
       <button type="button" onClick={onDone} className="mono text-xs px-2 py-1 rounded" style={control}>
