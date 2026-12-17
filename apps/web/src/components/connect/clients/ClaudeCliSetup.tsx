@@ -3,9 +3,14 @@ import { ConnectCodeBlock } from "../ConnectCodeBlock";
 import { StepHeading, stepList, stepNotes } from "./steps";
 
 const ADD = `claude mcp add --transport http --scope user redline-atlas ${ENDPOINT}`;
+// `mcp add` refuses a name that already exists, and a local-scope entry shadows the user one, so clear both first.
+const removeScopes = (quiet: string) =>
+  ["local", "user"].map((s) => `claude mcp remove redline-atlas --scope ${s} ${quiet}`).join("; ");
 // Both prompt for the token, so it never lands in shell history; --scope user makes it work in every folder.
-export const CLI_ADD_UNIX = `printf 'Paste your token, then press Enter: '; read -rs T; echo; ${ADD} --header "Authorization: Bearer $T"; unset T`;
-export const CLI_ADD_WINDOWS = `$t = Read-Host "Paste your token"; ${ADD} --header "Authorization: Bearer $t"`;
+export const CLI_ADD_UNIX = `${removeScopes("2>/dev/null")}
+printf 'Paste your token, then press Enter: '; read -rs T; echo; ${ADD} --header "Authorization: Bearer $T"; unset T`;
+export const CLI_ADD_WINDOWS = `${removeScopes("2>$null")}
+$t = Read-Host "Paste your token"; ${ADD} --header "Authorization: Bearer $t"`;
 
 /** Step 2 for Claude Code in a terminal: one command that asks for the token. */
 export function ClaudeCliSetup() {
@@ -17,7 +22,8 @@ export function ClaudeCliSetup() {
           Open a terminal: <strong>Terminal</strong> on a Mac or Linux, <strong>PowerShell</strong> on Windows.
         </li>
         <li>
-          Copy the command for your computer, paste it into the terminal, and press Enter. When it asks, paste your
+          Copy the commands for your computer, paste them into the terminal, and press Enter. The first line removes
+          any earlier Redline setup, so this works whether or not you have added it before. When it asks, paste your
           token from step 1 (nothing shows as you paste) and press Enter again.
           <p className="mt-2 mb-1 text-xs" style={{ color: "var(--tan-3)" }}>Mac or Linux:</p>
           <ConnectCodeBlock code={CLI_ADD_UNIX} />
@@ -35,8 +41,8 @@ export function ClaudeCliSetup() {
       </ol>
       <ul className={stepNotes.className} style={stepNotes.style}>
         <li>
-          To use a new token, run <span className="mono">claude mcp remove redline-atlas --scope user</span> and then
-          the command above again.
+          To use a new token, run the commands above again. If you once added Redline from inside a project folder,
+          run them from that folder too: a setup saved there takes priority over this one.
         </li>
       </ul>
     </>
