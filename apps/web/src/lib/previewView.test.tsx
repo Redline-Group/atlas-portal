@@ -95,10 +95,10 @@ describe("usePreviewView", () => {
     expect(result.current.onlyChanged).toBe(false);
   });
 
-  it("setMerged sets subset=merged and drops the change filters", () => {
+  it("setFilterView sets subset=merged and drops the change filters", () => {
     const { Wrapper, history } = recordingWrapper("/atlas?id=x&subset=changed&change=new");
     const { result } = renderHook(() => usePreviewView(), { wrapper: Wrapper });
-    act(() => result.current.setMerged());
+    act(() => result.current.setFilterView("merged", []));
     expect(history.at(-1)).toBe("/atlas?id=x&subset=merged");
   });
 

@@ -15,8 +15,6 @@ interface PreviewView {
   setOnlyChanged: (b: boolean) => void;
   /** The tree view: Unchanged ticked, unticked kinds hidden from the tree. */
   merged: boolean;
-  /** The tree view's default: every document but the removed ones. */
-  setMerged: () => void;
   /** Writes a view and its filters at once (previewTreeView.ts `viewFor`). */
   setFilterView: (subset: "changed" | "merged" | null, change: PreviewFilterId[]) => void;
   changeFilters: PreviewFilterId[];
@@ -38,7 +36,6 @@ const PreviewViewContext = createContext<PreviewView>({
   onlyChanged: false,
   setOnlyChanged: () => {},
   merged: false,
-  setMerged: () => {},
   setFilterView: () => {},
   changeFilters: [],
   setChangeFilters: () => {},
@@ -59,13 +56,12 @@ export function PreviewViewProvider({ children }: { children: ReactNode }) {
   // One URL write for both params: two setters in one event undo each other
   // (see useUrlPatch). Leaving the filtered view drops its filters with it.
   const setOnlyChanged = (next: boolean) => patchUrl(next ? { subset: "changed" } : { subset: null, change: null });
-  const setMerged = () => patchUrl({ subset: "merged", change: null });
   const setFilterView = (subset: "changed" | "merged" | null, change: PreviewFilterId[]) =>
     patchUrl({ subset, change: changeCodec.encode(change) });
-  const setChangeFilters = (next: PreviewFilterId[]) => patchUrl({ subset: "changed", change: changeCodec.encode(next) });
+  const setChangeFilters = (next: PreviewFilterId[]) => setFilterView("changed", next);
   const [baseKey, setBaseKey] = useUrlState("base", baseKeyCodec);
   return (
-    <PreviewViewContext.Provider value={{ onlyChanged, setOnlyChanged, merged, setMerged, setFilterView, changeFilters, setChangeFilters, baseKey, setBaseKey }}>
+    <PreviewViewContext.Provider value={{ onlyChanged, setOnlyChanged, merged, setFilterView, changeFilters, setChangeFilters, baseKey, setBaseKey }}>
       {children}
     </PreviewViewContext.Provider>
   );

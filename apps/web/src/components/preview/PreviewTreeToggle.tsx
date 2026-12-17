@@ -3,7 +3,7 @@ import { useDataSource } from "../../lib/dataSource";
 import { usePreviewView } from "../../lib/previewView";
 import { usePreviewDiff } from "../../lib/previewDiff";
 import { filterPreviewDocs } from "../../lib/previewFilters";
-import { filterButtonLabel } from "../../lib/previewPostEdit";
+import { filterButtonLabel } from "../../lib/previewTreeView";
 import { changedIds } from "../../lib/previewChangeKind";
 import { track } from "../../lib/analytics";
 import { useDismissiblePopover } from "../chat/useLightDismiss";

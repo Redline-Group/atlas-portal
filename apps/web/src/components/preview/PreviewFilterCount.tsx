@@ -18,7 +18,7 @@ export function PreviewFilterDeltaStyle() {
 }
 
 /** A filter row's count, with a hidden delta per refinement that would move it. */
-export function PreviewFilterCount({ count, deltas = {} }: Partial<KindCount> & { count: number | null }) {
+export function PreviewFilterCount({ count, deltas = {} }: { count: number | null; deltas?: KindCount["deltas"] }) {
   return (
     <span className="mono text-tan-3 shrink-0">
       {Object.entries(deltas).map(([id, d]) => (

@@ -27,15 +27,14 @@ const MENU_STYLE: CSSProperties = {
 
 // z-40 clears the hovered tree row and its split-view hint, both z-index 30
 // (index.css, .tree-row:hover).
-/** The preview filter menu: "Atlas Post-Edit" and the presets (pick one,
- *  menu closes), then each filter group as checkboxes (menu stays open). Every
- *  row carries the count it would show. Rows are read from the
+/** The preview filter menu: the Show rows (pick one, menu closes), then each
+ *  filter group as checkboxes (menu stays open). Rows come from the
  *  previewFilters.ts registry; where a selection lands is previewTreeView.ts. */
 export function PreviewFilterMenu({ onPicked, ...props }: ComponentProps<"div"> & { onPicked: () => void }) {
   const diff = useDiffWithUnchanged();
   const { onlyChanged, merged, changeFilters, setFilterView } = usePreviewView();
-  const ticked = viewSelection(onlyChanged ? "changed" : merged ? "tree" : "all", changeFilters);
-  const current = onlyChanged ? matchingPreset(ticked) : undefined;
+  const selected = viewSelection(onlyChanged ? "changed" : merged ? "tree" : "all", changeFilters);
+  const current = onlyChanged ? matchingPreset(selected) : undefined;
 
   const apply = (next: readonly PreviewFilterId[], via: string) => {
     const ordered = PREVIEW_FILTER_IDS.filter((id) => next.includes(id));
@@ -43,7 +42,7 @@ export function PreviewFilterMenu({ onPicked, ...props }: ComponentProps<"div"> 
     track("preview_filter_change", { filters: ordered, via, view: view.subset ?? "all", count: filterPreviewDocs(diff, ordered).size });
     setFilterView(view.subset, view.change);
   };
-  const toggle = (id: PreviewFilterId, on: boolean) => apply(toggleFilter(ticked, id, on, diff), id);
+  const toggle = (id: PreviewFilterId, on: boolean) => apply(toggleFilter(selected, id, on, diff), id);
   const pickPreset = (p: Preset) => (apply(p.filters, `preset:${p.label}`), onPicked());
 
   return (
@@ -61,7 +60,7 @@ export function PreviewFilterMenu({ onPicked, ...props }: ComponentProps<"div"> 
         />
       ))}
       {PREVIEW_FILTER_GROUPS.map((g) => (
-        <PreviewFilterGroup key={g.id} group={g.id} label={g.label} diff={diff} selected={ticked} onToggle={toggle} />
+        <PreviewFilterGroup key={g.id} group={g} diff={diff} selected={selected} onToggle={toggle} />
       ))}
     </div>
   );

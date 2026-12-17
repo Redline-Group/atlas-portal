@@ -1,49 +1,47 @@
 import type { PreviewDiff } from "./previewDiff";
 import { changedIds } from "./previewChangeKind";
-import { PREVIEW_FILTERS, filterPreviewDocs, type PreviewFilterId } from "./previewFilters";
+import {
+  PREVIEW_FILTERS,
+  describeFilters,
+  filterPreviewDocs,
+  sameFilters,
+  type PreviewFilterId,
+  type PreviewFilterPreset,
+} from "./previewFilters";
 
-// The preview's tree view: the Unchanged box ticked. The reader keeps the
-// whole tree and hides the changed documents whose kind (or flag) is not
-// ticked; one that still has a shown descendant stays as its parent
-// (previewTreePrune.ts). Unchanged documents are always shown, since a flag or
-// an exclusion only ever describes a change. In the URL it is
-// `subset=merged`, with `change=` holding the ticked filters, or absent for
-// Unchanged + New + Modified ("Atlas Post-Edit"). All four kinds and nothing
-// else ticked is the plain All view, which stores no subset at all.
+// Tree view (`subset=merged`, Unchanged ticked): keeps the whole tree and hides
+// unticked changes (previewTreePrune.ts). Unchanged docs always show, since a
+// flag or exclusion only describes a change. `change=` is omitted for the
+// default three kinds ("Atlas Post-Edit"); all four kinds alone is All (`subset=null`).
 
-export type PreviewViewKind = "all" | "tree" | "changed";
+export const ATLAS_POST_EDIT: PreviewFilterPreset = {
+  label: "Atlas Post-Edit",
+  description: "Every document as it reads once this edit lands, without the ones it removes",
+  filters: [],
+};
 
-const KIND_IDS = new Set(PREVIEW_FILTERS.filter((f) => f.group === "kind").map((f) => f.id));
+const ALL_KINDS = PREVIEW_FILTERS.filter((f) => f.group === "kind").map((f) => f.id);
+const KIND_IDS = new Set<PreviewFilterId>(ALL_KINDS);
 const WHOLE_ATLAS = PREVIEW_FILTERS.filter((f) => f.wholeAtlas).map((f) => f.id);
-export const TREE_DEFAULT: readonly PreviewFilterId[] = ["unchanged", "new", "edited"];
-const ALL_KINDS: readonly PreviewFilterId[] = ["unchanged", "new", "edited", "removed"];
+const TREE_DEFAULT: readonly PreviewFilterId[] = ["unchanged", "new", "edited"];
 
-/** The tree view's ticked filters: the stored ones, or the default kinds when none is stored. */
-export function treeSelection(stored: readonly PreviewFilterId[]): PreviewFilterId[] {
-  return stored.some((id) => KIND_IDS.has(id)) ? [...stored] : [...TREE_DEFAULT, ...stored];
-}
+const treeSelection = (stored: readonly PreviewFilterId[]): PreviewFilterId[] =>
+  stored.some((id) => KIND_IDS.has(id)) ? [...stored] : [...TREE_DEFAULT, ...stored];
 
-/** The boxes the menu starts from in each view, before the exhaustive fill. */
-export function viewSelection(view: PreviewViewKind, stored: readonly PreviewFilterId[]): PreviewFilterId[] {
+export function viewSelection(view: "all" | "tree" | "changed", stored: readonly PreviewFilterId[]): PreviewFilterId[] {
   if (view === "all") return [...ALL_KINDS];
   return view === "tree" ? treeSelection(stored) : [...stored];
 }
 
-const same = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id) => b.includes(id));
-
-/** Where a new selection lands: the changed list without Unchanged; with it,
- *  the All view when every available kind and nothing else is ticked, else
- *  the tree view, which stores its default as no `change=` at all. */
+/** Where a selection lands: the flat list without Unchanged; with it, All when
+ *  every available kind and nothing else is ticked, else the tree view. */
 export function viewFor(next: readonly PreviewFilterId[], diff: PreviewDiff): { subset: "changed" | "merged" | null; change: PreviewFilterId[] } {
   if (!next.some((id) => WHOLE_ATLAS.includes(id))) return { subset: "changed", change: [...next] };
   const available = PREVIEW_FILTERS.filter((f) => f.group === "kind" && f.ids(diff) !== null).map((f) => f.id);
-  const kindsOnly = next.every((id) => KIND_IDS.has(id));
-  if (kindsOnly && available.every((id) => next.includes(id))) return { subset: null, change: [] };
-  if (same(next, TREE_DEFAULT)) return { subset: "merged", change: [] };
-  return { subset: "merged", change: [...next] };
+  if (next.every((id) => KIND_IDS.has(id)) && available.every((id) => next.includes(id))) return { subset: null, change: [] };
+  return { subset: "merged", change: sameFilters(next, TREE_DEFAULT) ? [] : [...next] };
 }
 
-/** The changed documents the tree view hides: every change its ticked filters do not keep. */
 export function treeHidden(diff: PreviewDiff, stored: readonly PreviewFilterId[]): Set<string> {
   const kept = filterPreviewDocs(diff, treeSelection(stored));
   return new Set([...changedIds(diff)].filter((id) => !kept.has(id)));
@@ -53,4 +51,16 @@ export function treeHidden(diff: PreviewDiff, stored: readonly PreviewFilterId[]
 export function treeShowsRemoved(diff: PreviewDiff, stored: readonly PreviewFilterId[]): boolean {
   const kept = filterPreviewDocs(diff, treeSelection(stored));
   return [...(diff.removed ?? [])].some((id) => kept.has(id));
+}
+
+const short = (ids: readonly PreviewFilterId[]) =>
+  PREVIEW_FILTERS.filter((f) => ids.includes(f.id)).map((f) => f.short ?? f.label);
+
+export function filterButtonLabel(merged: boolean, onlyChanged: boolean, selected: readonly PreviewFilterId[]): string {
+  if (!merged) return onlyChanged ? describeFilters(selected) : "Filter";
+  const sel = treeSelection(selected);
+  const kinds = ALL_KINDS.filter((id) => sel.includes(id));
+  const rest = sel.filter((id) => !KIND_IDS.has(id));
+  const head = sameFilters(kinds, TREE_DEFAULT) ? ATLAS_POST_EDIT.label : kinds.length === ALL_KINDS.length ? "All" : short(kinds).join(" · ");
+  return [head, ...short(rest)].join(" · ");
 }

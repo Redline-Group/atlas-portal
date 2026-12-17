@@ -120,7 +120,7 @@ export const PREVIEW_FILTER_PRESETS: readonly PreviewFilterPreset[] = [
   { label: "Changed only", description: "Every document this preview adds, changes or removes", filters: [] },
 ];
 
-function sameFilters(a: readonly PreviewFilterId[], b: readonly PreviewFilterId[]): boolean {
+export function sameFilters(a: readonly PreviewFilterId[], b: readonly PreviewFilterId[]): boolean {
   return a.length === b.length && a.every((id) => b.includes(id));
 }
 

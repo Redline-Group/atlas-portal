@@ -1,35 +1,30 @@
 import { useMemo } from "react";
-import { usePreviewDiff, type PreviewDiff } from "../lib/previewDiff";
+import { usePreviewDiff } from "../lib/previewDiff";
 import { usePreviewView } from "../lib/previewView";
 import { withRemovedDocs } from "../lib/previewRemoved";
 import { treeHidden, treeShowsRemoved } from "../lib/previewTreeView";
 import { pruneHidden, shownRemoved } from "../lib/previewTreePrune";
-import type { PreviewFilterId } from "../lib/previewFilters";
 import type { AtlasBundle } from "../lib/docs";
 import { flattenTree, type LoadedData } from "@/lib/atlasHelpers";
 
-// The preview's removed documents, put back in place for the tree and the
-// reader (previewRemoved.ts). In the tree view (Unchanged ticked), the
-// documents its filters leave out are then pruned (previewTreeView.ts).
-// Outside preview, or with nothing to add or hide, each returns what it was given.
-
-function previewBundle(bundle: AtlasBundle, diff: PreviewDiff, merged: boolean, filters: readonly PreviewFilterId[]): AtlasBundle {
-  if (!merged) return withRemovedDocs(bundle, diff.removedDocs);
-  // Only the removed docs the view shows go in, so its default is the bundle itself.
-  const hidden = treeHidden(diff, filters);
-  return pruneHidden(withRemovedDocs(bundle, shownRemoved(diff.removedDocs, hidden)), hidden);
-}
+// Puts removed documents back in place for the tree and reader (previewRemoved.ts),
+// then prunes unticked changes in the tree view (previewTreeView.ts).
 
 export function useBundleWithRemoved(bundle: AtlasBundle | null): AtlasBundle | null {
   const diff = usePreviewDiff();
   const { merged, changeFilters } = usePreviewView();
-  return useMemo(() => (bundle ? previewBundle(bundle, diff, merged, changeFilters) : null), [bundle, diff, merged, changeFilters]);
+  return useMemo(() => {
+    if (!bundle) return null;
+    if (!merged) return withRemovedDocs(bundle, diff.removedDocs);
+    // Only the removed docs the view shows go in, so its default is the bundle itself.
+    const hidden = treeHidden(diff, changeFilters);
+    return pruneHidden(withRemovedDocs(bundle, shownRemoved(diff.removedDocs, hidden)), hidden);
+  }, [bundle, diff, merged, changeFilters]);
 }
 
-/** The reader's data with the removed documents in place. Until a preview's
- *  diff and the removed records it shows have loaded, the data does not count
- *  as complete: a link to a removed document would otherwise read "not found"
- *  for the moment before it arrives. */
+/** Reader data with removed documents in place; stays incomplete while a
+ *  preview's diff or shown removed records are still loading so links do not
+ *  flash "not found". */
 export function useDataWithRemoved(data: LoadedData | null): LoadedData | null {
   const diff = usePreviewDiff();
   const { merged, changeFilters } = usePreviewView();
