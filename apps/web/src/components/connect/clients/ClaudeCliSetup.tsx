@@ -41,11 +41,8 @@ export function ClaudeCliSetup() {
       </ol>
       <ul className={stepNotes.className} style={stepNotes.style}>
         <li>
-          To use a new token, run the commands above again.
-        </li>
-        <li>
-          If you once added Redline from inside a project folder, run them from that folder too: a setup saved there
-          takes priority over this one.
+          To use a new token, run the commands above again. If you once added Redline from inside a project folder,
+          run them from that folder too: a setup saved there takes priority over this one.
         </li>
       </ul>
     </>
