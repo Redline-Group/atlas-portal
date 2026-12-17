@@ -1,22 +1,16 @@
 import { ENDPOINT } from "../connectData";
-import type { ToolInfo } from "../../lib/tools";
 import { ConnectCodeBlock } from "./ConnectCodeBlock";
 
-export type ConnectVerifyProps = {
-  /** The live tool list; null while it loads. Its length is the count quoted. */
-  tools: ToolInfo[] | null;
-};
-
-/** "Verify the connection": a raw tools/list call to paste into a shell. */
-export function ConnectVerify({ tools }: ConnectVerifyProps) {
+/** "Check it from a terminal": a raw tools/list call, for tools that show no connection status. */
+export function ConnectVerify() {
   return (
     <>
-      <h2 className="text-base font-semibold mt-8 mb-3" style={{ color: "var(--tan)" }}>
-        Verify the connection
-      </h2>
+      <h3 className="text-sm font-semibold mt-6 mb-2" style={{ color: "var(--tan)" }}>
+        Check it from a terminal
+      </h3>
       <p className="text-xs mb-2" style={{ color: "var(--tan-3)" }}>
-        A raw <span className="mono">tools/list</span> call should return{" "}
-        {tools ? `the ${tools.length} tools` : "the tools"}:
+        With <span className="mono">REDLINE_TOKEN</span> set (the export line under step 1), this should list the
+        server's tools; an error mentioning authentication means the token is wrong or revoked:
       </p>
       <ConnectCodeBlock
         code={`curl -s ${ENDPOINT} \\

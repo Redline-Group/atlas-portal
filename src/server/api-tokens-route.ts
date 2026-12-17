@@ -1,18 +1,14 @@
-// /api/tokens: a signed-in team member lists, creates and revokes their personal
-// API tokens (api-tokens.ts). Anyone not on INTERNAL_GITHUB_LOGINS gets 403.
+// /api/tokens: anyone signed in with GitHub lists, creates and revokes their personal
+// API tokens (api-tokens.ts). Any other provider gets 403.
 import { sql } from "./db.ts";
 import { json, isNonEmptyString } from "./http.ts";
 import { getSessionUser } from "./session.ts";
-import { isInternalUser } from "./auth-me.ts";
 import { UUID_RE } from "../lib/patterns.ts";
 import { MAX_LABEL_LEN, createToken, listTokens, revokeToken } from "./api-tokens.ts";
 
-async function isInternal(userId: string): Promise<boolean> {
-  const rows = (await sql`SELECT provider, github_login FROM users WHERE id = ${userId}`) as {
-    provider: string;
-    github_login: string | null;
-  }[];
-  return rows[0] ? isInternalUser(rows[0]) : false;
+async function isGithubUser(userId: string): Promise<boolean> {
+  const rows = (await sql`SELECT provider FROM users WHERE id = ${userId}`) as { provider: string }[];
+  return rows[0]?.provider === "github";
 }
 
 async function readLabel(req: Request): Promise<string | null> {
@@ -32,7 +28,7 @@ export async function handleApiTokens(req: Request): Promise<Response> {
   const session = await getSessionUser(req);
   if (!session) return json({ error: "unauthenticated" }, 401);
   const userId = session.user.id;
-  if (!(await isInternal(userId))) return json({ error: "not_internal" }, 403);
+  if (!(await isGithubUser(userId))) return json({ error: "not_github" }, 403);
 
   const id = new URL(req.url).pathname.match(/^\/api\/tokens(?:\/([^/]+))?$/)?.[1];
   if (id && !UUID_RE.test(id)) return json({ error: "not_found" }, 404);

@@ -14,6 +14,8 @@ const TOUCH_EVERY_MS = 10 * 60_000;
 export interface TokenOwner {
   userId: string;
   tokenId: string;
+  /** The owner's login is on INTERNAL_GITHUB_LOGINS: required by team-only routes (the RPC proxy), not by /mcp. */
+  internal: boolean;
 }
 
 export interface TokenSummary {
@@ -90,8 +92,8 @@ interface LookupRow {
   github_login: string | null;
 }
 
-// The owner must still be on INTERNAL_GITHUB_LOGINS: dropping someone from the team
-// list stops their tokens without anyone having to revoke them.
+// Any GitHub account's token resolves. `internal` is read from the list on every lookup,
+// so dropping someone from INTERNAL_GITHUB_LOGINS ends their team-only access at once.
 export async function lookupToken(token: string): Promise<TokenOwner | null> {
   if (!isPersonalToken(token)) return null;
   const rows = (await sql`
@@ -100,9 +102,9 @@ export async function lookupToken(token: string): Promise<TokenOwner | null> {
     WHERE t.token_hash = ${hashToken(token)} AND t.revoked_at IS NULL
   `) as LookupRow[];
   const row = rows[0];
-  if (!row || !isInternalUser(row)) return null;
+  if (!row || row.provider !== "github") return null;
   if (!row.last_used_at || Date.now() - row.last_used_at.getTime() > TOUCH_EVERY_MS) {
     sql`UPDATE api_tokens SET last_used_at = now() WHERE id = ${row.id}`.catch(() => {});
   }
-  return { userId: row.user_id, tokenId: row.id };
+  return { userId: row.user_id, tokenId: row.id, internal: isInternalUser(row) };
 }
