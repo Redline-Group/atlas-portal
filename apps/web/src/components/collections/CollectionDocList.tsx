@@ -23,8 +23,8 @@ function DocRow({ node, mark, marked }: { node: AtlasNode; mark?: RowMark; marke
   );
 }
 
-// A collection's documents as doc_no + title rows, cut to `limit` with a
-// "+N more" tail. Renders nothing until `docs` (docs.json) has loaded, so a
+// A collection's documents in this atlas as doc_no + title rows, cut to `limit`
+// with a "+N more" tail. Renders nothing until `docs` (docs.json) has loaded, so a
 // caller shows its own bare count meanwhile. With `marks`, rows tagged add /
 // remove get a +/− and the diff colours (the save dialog's preview).
 export function CollectionDocList({
@@ -40,14 +40,12 @@ export function CollectionDocList({
   marks?: ReadonlyMap<string, RowMark>;
   className?: string;
 }) {
-  const items = docs
-    ? ids
-        .slice(0, limit)
-        .map((id) => docs[id])
-        .filter((n): n is AtlasNode => Boolean(n))
-    : [];
+  // Ids this atlas lacks are left out before the cut, so "+N more" counts only
+  // documents the reader can show (the caller says how many are missing).
+  const present = docs ? ids.map((id) => docs[id]).filter((n): n is AtlasNode => Boolean(n)) : [];
+  const items = present.slice(0, limit);
   if (items.length === 0) return null;
-  const extra = ids.length - items.length;
+  const extra = present.length - items.length;
 
   return (
     <ul className={`flex flex-col gap-0.5 ${className ?? ""}`}>

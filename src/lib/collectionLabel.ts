@@ -22,3 +22,6 @@ export function madeForLabel(id: string): string {
   const forkPr = ref.match(PULL_RE);
   return forkPr ? `${owner}#${forkPr[1]}` : `${owner}:${ref}`;
 }
+
+/** The Selected pill's name for a shared collection whose name the viewer may not see. */
+export const UNNAMED_COLLECTION = "Shared collection";
