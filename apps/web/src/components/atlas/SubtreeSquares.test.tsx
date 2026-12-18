@@ -26,7 +26,7 @@ describe("SubtreeSquares", () => {
     act(() => { vi.advanceTimersByTime(250); });
     const tip = screen.getByRole("tooltip");
     expect(tip).toHaveTextContent("Total: 1,203");
-    expect(tip).toHaveTextContent("5 squares × 5 levels of brightness");
+    expect(tip).toHaveTextContent("each square is worth 5× the last");
     expect(tip).toHaveTextContent("Level 2: 1,200");
     vi.useRealTimers();
   });
