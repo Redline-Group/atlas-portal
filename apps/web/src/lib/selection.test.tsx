@@ -4,7 +4,13 @@ import { renderHook, act, cleanup } from "@testing-library/react";
 import type { ReactNode } from "react";
 
 const setSubset = vi.fn();
-let subsetValue: "all" | "changed" | "selected" = "all";
+type Subset = "all" | "changed" | "selected";
+let subsetValue: Subset = "all";
+// The subset the last setSubset call writes when the URL currently holds `prev`.
+const subsetAfter = (prev: Subset): Subset => {
+  const next = setSubset.mock.lastCall?.[0];
+  return typeof next === "function" ? next(prev) : next;
+};
 
 vi.mock("./atlasSubset", () => ({
   useAtlasSubset: () => [subsetValue, setSubset],
@@ -113,9 +119,15 @@ describe("useSelection", () => {
   it("setSelectedOnly(true/false) drives the URL subset", () => {
     const { result } = renderHook(() => useSelection(), { wrapper });
     act(() => result.current.setSelectedOnly(true));
-    expect(setSubset).toHaveBeenCalledWith("selected");
+    expect(subsetAfter("all")).toBe("selected");
     act(() => result.current.setSelectedOnly(false));
-    expect(setSubset).toHaveBeenCalledWith("all");
+    expect(subsetAfter("selected")).toBe("all");
+  });
+
+  it("setSelectedOnly(false) leaves a preview change filter alone (it shares the param)", () => {
+    const { result } = renderHook(() => useSelection(), { wrapper });
+    act(() => result.current.setSelectedOnly(false));
+    expect(subsetAfter("changed")).toBe("changed");
   });
 
   it("setActiveCollectionId / setActiveCollectionName update state", () => {
@@ -152,7 +164,7 @@ describe("useSelection", () => {
     expect(result.current.activeCollectionId).toBe("col1");
 
     act(() => result.current.clear());
-    expect(setSubset).toHaveBeenCalledWith("all");
+    expect(subsetAfter("selected")).toBe("all");
     expect(result.current.activeCollectionId).toBeNull();
     expect(result.current.activeCollectionName).toBeNull();
   });
@@ -226,7 +238,7 @@ describe("useSelection", () => {
     act(() => result.current.toggleDoc("a"));
 
     expect(result.current.ids.size).toBe(0);
-    expect(setSubset).toHaveBeenCalledWith("all");
+    expect(subsetAfter("selected")).toBe("all");
     expect(result.current.activeCollectionId).toBeNull();
     expect(result.current.activeCollectionName).toBeNull();
   });

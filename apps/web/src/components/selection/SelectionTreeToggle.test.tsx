@@ -132,22 +132,12 @@ describe("SelectionTreeToggle interactions", () => {
 
   it("clear button clears selection, view mode, and active collection", () => {
     mocks.ids = new Set(["a"]);
-    mocks.selectedOnly = true;
     render(<SelectionTreeToggle />);
     fireEvent.click(screen.getByLabelText("Clear selection"));
     expect(mocks.clear).toHaveBeenCalled();
     expect(mocks.setSelectedOnly).toHaveBeenCalledWith(false);
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith(null);
     expect(mocks.setActiveCollectionName).toHaveBeenCalledWith(null);
-  });
-
-  it("clear button leaves the view alone outside the selected view (a preview change filter shares it)", () => {
-    mocks.preview = { id: "pr-1", sha: "s" };
-    mocks.ids = new Set(["a"]);
-    render(<SelectionTreeToggle />);
-    fireEvent.click(screen.getByLabelText("Clear selection"));
-    expect(mocks.clear).toHaveBeenCalled();
-    expect(mocks.setSelectedOnly).not.toHaveBeenCalled();
   });
 
   it("hides selected-pill/clear when count is 0", () => {

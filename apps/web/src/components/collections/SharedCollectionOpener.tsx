@@ -18,12 +18,11 @@ import { UNNAMED_COLLECTION } from "@/lib/collectionLabel";
 // never the viewer's to overwrite, and an empty replace() leaves a stale own id
 // in place (selection.tsx's empties-effect bails after a replace), so Save's
 // "Update" would otherwise PATCH the viewer's previous collection.
-//
+type Opened = { id: string; name: string | null; ids: string[]; hiddenCount?: number };
+
 // A /c/<id> link is either a saved collection or a conversation's auto
 // collection (a conversation's id is its share token). The two id spaces are
 // separate uuids, so trying the saved collection first can never shadow one.
-type Opened = { id: string; name: string | null; ids: string[]; hiddenCount?: number };
-
 const loadShared = (id: string, sha?: string): Promise<Opened> =>
   getSharedCollection(id, sha).catch(() => getSharedConversationCollection(id));
 

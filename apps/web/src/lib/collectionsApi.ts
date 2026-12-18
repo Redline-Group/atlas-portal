@@ -62,12 +62,12 @@ export function getCollection(id: string): Promise<Collection> {
   return request<Collection>(`collections/${id}`);
 }
 
-// `madeFor` is the preview the save happens in. On live it is left out of the
-// body: the server rejects any value that is not a preview id.
+// `madeFor` is the preview the save happens in. On live it is undefined, so
+// JSON.stringify drops it: the server rejects any value that is not a preview id.
 export function createCollection(name: string, ids: string[], madeFor?: string): Promise<Collection> {
   return request<Collection>("collections", {
     method: "POST",
-    body: JSON.stringify(madeFor ? { name, ids, madeFor } : { name, ids }),
+    body: JSON.stringify({ name, ids, madeFor }),
   });
 }
 
