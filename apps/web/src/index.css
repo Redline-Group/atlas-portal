@@ -3310,23 +3310,23 @@ a.atlas-annotates:focus-visible {
     color-mix(in srgb, var(--tan-2) 55%, transparent) calc(var(--turn) + 15%)
   );
 }
-/* Past eight levels the last two lines each sum half the deeper levels and end 1px left of a plus as tall as both.
-   Its 2px beams sit on the half pixel so they centre in 5px: sharp on 2x screens, slightly soft at 1x. */
+/* Past eight levels the last two lines each sum half the deeper levels and end 1px left of a 6×5 plus as tall as both.
+   Its 2px crossbar sits on the half pixel to centre in 5px: sharp on 2x screens, slightly soft at 1x. */
 .subtree-lines[data-folded] {
-  width: 26px;
+  width: 27px;
 }
 .subtree-line[data-folded] {
-  margin-right: 6px;
+  margin-right: 7px;
   border-radius: 1px 0 0 1px;
 }
 .subtree-more {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 5px;
+  width: 6px;
   height: 5px;
   background: var(--tan-2);
-  clip-path: polygon(1.5px 0, 3.5px 0, 3.5px 1.5px, 5px 1.5px, 5px 3.5px, 3.5px 3.5px, 3.5px 5px, 1.5px 5px, 1.5px 3.5px, 0 3.5px, 0 1.5px, 1.5px 1.5px);
+  clip-path: polygon(2px 0, 4px 0, 4px 1.5px, 6px 1.5px, 6px 3.5px, 4px 3.5px, 4px 5px, 2px 5px, 2px 3.5px, 0 3.5px, 0 1.5px, 2px 1.5px);
 }
 .atlas-node-gutter {
   display: flex;
