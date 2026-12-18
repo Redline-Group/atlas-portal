@@ -7,9 +7,9 @@ import { decadeFill, describeLevels, foldLevels, magnitude, type LevelCounts } f
 const MAX_LINES = 8;
 const MAX_MAGNITUDE = 4;
 
-/** Column width in px; must match .subtree-lines in index.css (a folded stack adds the 7px plus and its 1px gap). */
+/** Column width in px; must match .subtree-lines in index.css (a folded stack adds the 5px plus and its 1px gap). */
 export function subtreeLinesWidth(counts: LevelCounts): number {
-  return counts.length > MAX_LINES ? 28 : 20;
+  return counts.length > MAX_LINES ? 26 : 20;
 }
 
 // One line per level below the document, nearest level on top. Four lengths,
