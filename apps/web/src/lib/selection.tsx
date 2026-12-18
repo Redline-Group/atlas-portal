@@ -27,13 +27,15 @@ interface Selection {
   /** Name of the currently-open collection, if any — shown in the view pill
    *  ("NAME · n") in place of the generic "Selected · n". */
   activeCollectionName: string | null;
-  setActiveCollectionName: (name: string | null) => void;
+  /** Ids the shared read of the open collection left out: this atlas lacks them. */
+  activeCollectionHiddenCount: number;
+  /** Sets the name and, for a shared read, how many ids it left out (default 0). */
+  setActiveCollectionName: (name: string | null, hiddenCount?: number) => void;
 }
 
-// A stable no-op default so components rendered WITHOUT the provider (e.g. the
-// reader in preview mode, where SelectionProvider is intentionally not mounted)
-// don't crash — they just see an empty, inert selection. Mirrors the
-// non-throwing usePreviewView() pattern.
+// A stable no-op default so components rendered WITHOUT the provider (a test
+// harness, the preview index) don't crash — they just see an empty, inert
+// selection. Mirrors the non-throwing usePreviewView() pattern.
 const EMPTY_IDS: ReadonlySet<string> = new Set();
 const NOOP_SELECTION: Selection = {
   ids: EMPTY_IDS as Set<string>,
@@ -46,6 +48,7 @@ const NOOP_SELECTION: Selection = {
   activeCollectionId: null,
   setActiveCollectionId: () => {},
   activeCollectionName: null,
+  activeCollectionHiddenCount: 0,
   setActiveCollectionName: () => {},
 };
 

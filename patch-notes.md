@@ -35,6 +35,7 @@
 
 ## 2026-12-18
 
+- Added document selection and collections to previews, with a "made for" label and a Collections from agents tab.
 - Combined the preview All and Filter buttons into one menu with radio presets and live counts on every row.
 
 ## 2026-12-17

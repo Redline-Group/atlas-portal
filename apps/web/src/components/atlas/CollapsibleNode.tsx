@@ -51,7 +51,7 @@ export const CollapsibleNode = memo(function CollapsibleNode(props: CollapsibleN
       tabIndex={0}
       {...activation}
     >
-      {!isPreview && <NodeSelectBox nodeId={node.id} title={node.title} />}
+      <NodeSelectBox nodeId={node.id} title={node.title} />
       <NodeRowBar
         entry={entry}
         columns={columns}

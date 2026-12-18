@@ -18,6 +18,7 @@ const mocks = vi.hoisted(() => ({
   docs: null as Record<string, AtlasNode> | null,
   stashResumeSave: vi.fn(),
   track: vi.fn(),
+  preview: null as { id: string; sha: string } | null,
 }));
 
 vi.mock("../chat/auth", () => ({ useAuth: () => ({ user: mocks.user }) }));
@@ -36,6 +37,7 @@ vi.mock("../../lib/selection", () => ({
   }),
 }));
 vi.mock("../../hooks/useAtlasData", () => ({ useLoaded: () => mocks.docs }));
+vi.mock("../../lib/dataSource", () => ({ useDataSource: () => ({ base: "/", preview: mocks.preview }) }));
 vi.mock("../../lib/docs", () => ({ loadDocs: vi.fn() }));
 vi.mock("../../lib/collectionsApi", () => ({
   createCollection: mocks.createCollection,
@@ -69,6 +71,7 @@ afterEach(() => {
   mocks.activeCollectionId = null;
   mocks.activeCollectionName = null;
   mocks.docs = null;
+  mocks.preview = null;
 });
 
 describe("SaveCollectionModal — signed out", () => {
@@ -104,7 +107,7 @@ describe("SaveCollectionModal — signed in, no active collection", () => {
     expect(saveBtn).not.toBeDisabled();
     await user.click(saveBtn);
 
-    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Trip", ["a", "b"]));
+    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Trip", ["a", "b"], undefined));
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith("new1");
     expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Trip");
     expect(mocks.track).toHaveBeenCalledWith("collection_save", { count: 2 });
@@ -118,7 +121,18 @@ describe("SaveCollectionModal — signed in, no active collection", () => {
     const input = screen.getByPlaceholderText("Collection name");
     fireEvent.change(input, { target: { value: "Trip" } });
     fireEvent.keyDown(input, { key: "Enter" });
-    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Trip", ["a"]));
+    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Trip", ["a"], undefined));
+  });
+
+  it("inside a preview, sends the preview id as madeFor", async () => {
+    mocks.user = { id: "u1" };
+    mocks.preview = { id: "pull-256", sha: "f".repeat(40) };
+    mocks.createCollection.mockResolvedValue({ id: "new1", name: "Trip" });
+    render(<SaveCollectionModal ids={["a"]} onClose={() => {}} />);
+    const input = screen.getByPlaceholderText("Collection name");
+    fireEvent.change(input, { target: { value: "Trip" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Trip", ["a"], "pull-256"));
   });
 
   it("shows an error message and re-enables Save when create fails", async () => {
@@ -191,6 +205,17 @@ describe("SaveCollectionModal — signed in, with an active collection", () => {
     await waitFor(() => expect(mocks.updateCollectionItems).toHaveBeenCalledWith("existing1", ["a", "b"]));
     expect(mocks.track).toHaveBeenCalledWith("collection_update", { id: "existing1", count: 2 });
     await waitFor(() => expect(onClose).toHaveBeenCalled());
+  });
+
+  it("inside a preview, Update still sends only the id and the ids, never madeFor", async () => {
+    const user = userEvent.setup();
+    openOwnCollection([]);
+    mocks.preview = { id: "pull-256", sha: "f".repeat(40) };
+    mocks.updateCollectionItems.mockResolvedValue({ id: "existing1", name: "Existing" });
+    render(<SaveCollectionModal ids={["a"]} onClose={() => {}} />);
+    await user.click(screen.getByText("Update “Existing”"));
+    await waitFor(() => expect(mocks.updateCollectionItems).toHaveBeenCalled());
+    expect(mocks.updateCollectionItems.mock.calls[0]).toEqual(["existing1", ["a"]]);
   });
 
   it("Save as new collection reveals the naming form with the 'new' heading", async () => {
@@ -436,7 +461,7 @@ describe("SaveCollectionModal — saving as new", () => {
     await user.type(screen.getByPlaceholderText("Collection name"), "Extras");
     await user.click(screen.getByText("save"));
 
-    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Extras", ["c", "d"]));
+    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Extras", ["c", "d"], undefined));
     expect(mocks.replace).toHaveBeenCalledWith(["c", "d"]);
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith("new1");
     expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Extras");
@@ -452,7 +477,7 @@ describe("SaveCollectionModal — saving as new", () => {
     await user.click(screen.getByText("Save as new collection"));
     await user.type(screen.getByPlaceholderText("Collection name"), "Copy");
     await user.click(screen.getByText("save"));
-    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Copy", ["b", "c"]));
+    await waitFor(() => expect(mocks.createCollection).toHaveBeenCalledWith("Copy", ["b", "c"], undefined));
     expect(mocks.replace).not.toHaveBeenCalled();
     expect(mocks.track).toHaveBeenCalledWith("collection_save", { count: 2 });
   });

@@ -128,6 +128,19 @@ describe("useSelection", () => {
     expect(result.current.activeCollectionName).toBe("My Collection");
   });
 
+  it("keeps a shared read's hidden count with its name until the selection is edited", () => {
+    storedIds = ["a"];
+    const { result } = renderHook(() => useSelection(), { wrapper });
+    act(() => result.current.setActiveCollectionName("Shared", 3));
+    expect(result.current.activeCollectionHiddenCount).toBe(3);
+    act(() => result.current.setActiveCollectionName("Other"));
+    expect(result.current.activeCollectionHiddenCount).toBe(0);
+    act(() => result.current.setActiveCollectionName("Shared", 3));
+    act(() => result.current.toggleDoc("b"));
+    expect(result.current.activeCollectionName).toBeNull();
+    expect(result.current.activeCollectionHiddenCount).toBe(0);
+  });
+
   it("resets selectedOnly and the active collection once the selection empties", () => {
     subsetValue = "selected";
     storedIds = ["a"];

@@ -45,6 +45,8 @@ vi.mock("./SaveCollectionModal", () => ({
   ),
 }));
 
+vi.mock("./SelectionMissingNote", () => ({ SelectionMissingNote: () => null }));
+
 import { SelectionTreeToggle } from "./SelectionTreeToggle";
 
 afterEach(() => {
@@ -61,10 +63,23 @@ afterEach(() => {
 });
 
 describe("SelectionTreeToggle visibility", () => {
-  it("renders nothing in preview mode", () => {
-    mocks.preview = { id: "pr-1" };
-    const { container } = render(<SelectionTreeToggle />);
-    expect(container).toBeEmptyDOMElement();
+  it("in preview, shows the Selected pill, Save and the collections button, but no All pill outside the selected view", () => {
+    mocks.preview = { id: "pr-1", sha: "s" };
+    mocks.ids = new Set(["a", "b"]);
+    render(<SelectionTreeToggle />);
+    expect(screen.queryByText("All")).toBeNull();
+    expect(screen.getByText("Selected")).toBeInTheDocument();
+    expect(screen.getByLabelText("Save as collection")).toBeInTheDocument();
+    expect(screen.getByLabelText("Open collections")).toBeInTheDocument();
+  });
+
+  it("in preview's selected-only view, shows All as the way back", () => {
+    mocks.preview = { id: "pr-1", sha: "s" };
+    mocks.ids = new Set(["a"]);
+    mocks.selectedOnly = true;
+    render(<SelectionTreeToggle />);
+    fireEvent.click(screen.getByText("All"));
+    expect(mocks.setSelectedOnly).toHaveBeenCalledWith(false);
   });
 
   it("hides the bar off the reader route when nothing is selected", () => {
@@ -117,12 +132,22 @@ describe("SelectionTreeToggle interactions", () => {
 
   it("clear button clears selection, view mode, and active collection", () => {
     mocks.ids = new Set(["a"]);
+    mocks.selectedOnly = true;
     render(<SelectionTreeToggle />);
     fireEvent.click(screen.getByLabelText("Clear selection"));
     expect(mocks.clear).toHaveBeenCalled();
     expect(mocks.setSelectedOnly).toHaveBeenCalledWith(false);
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith(null);
     expect(mocks.setActiveCollectionName).toHaveBeenCalledWith(null);
+  });
+
+  it("clear button leaves the view alone outside the selected view (a preview change filter shares it)", () => {
+    mocks.preview = { id: "pr-1", sha: "s" };
+    mocks.ids = new Set(["a"]);
+    render(<SelectionTreeToggle />);
+    fireEvent.click(screen.getByLabelText("Clear selection"));
+    expect(mocks.clear).toHaveBeenCalled();
+    expect(mocks.setSelectedOnly).not.toHaveBeenCalled();
   });
 
   it("hides selected-pill/clear when count is 0", () => {

@@ -8,8 +8,9 @@ import { MyCollections } from "./MyCollections";
 
 const viewCodec = urlEnum<CollectionsView>("mine", COLLECTIONS_VIEWS);
 
-// /collections — a signed-in user's saved document selections, plus the auto
-// collections their conversations built (`?view=conversations`). Sign-in gated
+// /collections — a signed-in user's saved document selections, the auto
+// collections their conversations built (`?view=conversations`), and the ones
+// agents made for them (`?view=agents`). Sign-in gated
 // (this app has no route-level auth gate; every page gates itself).
 export function CollectionsPage() {
   useDocumentTitle("Collections");
@@ -36,7 +37,7 @@ export function CollectionsPage() {
         ) : (
           <>
             <CollectionsViewToggle active={view} onChange={setView} />
-            {view === "mine" ? <MyCollections /> : <ConversationCollections />}
+            {view === "conversations" ? <ConversationCollections /> : <MyCollections origin={view === "agents" ? "agent" : "user"} />}
           </>
         )}
       </div>
