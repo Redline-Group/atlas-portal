@@ -3338,11 +3338,13 @@ a.atlas-annotates:focus-visible {
   gap: 2px;
 }
 
+/* min-content makes the count grid set the width (one row however deep), and the text wraps to it. */
 .subtree-hint {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-width: 280px;
+  width: min-content;
+  min-width: 280px;
 }
 
 .subtree-hint-levels {
@@ -3363,9 +3365,6 @@ a.atlas-annotates:focus-visible {
 }
 .subtree-hint-levels th[scope="col"] {
   color: var(--tan-2);
-}
-.subtree-hint-levels tr[data-level-row] > * {
-  padding-top: 4px;
 }
 .subtree-hint-levels tr[data-total-row] > * {
   padding-top: 6px;
