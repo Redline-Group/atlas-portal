@@ -128,11 +128,6 @@ export function matchingPreset(selected: readonly PreviewFilterId[]): PreviewFil
   return PREVIEW_FILTER_PRESETS.find((p) => sameFilters(p.filters, selected));
 }
 
-/** Whether every filter the preset ticks can be answered by this bundle. */
-export function presetAvailable(preset: PreviewFilterPreset, diff: PreviewDiff): boolean {
-  return preset.filters.every((id) => PREVIEW_FILTERS.find((f) => f.id === id)?.ids(diff) !== null);
-}
-
 /** What the filter button says for the current selection. */
 export function describeFilters(selected: readonly PreviewFilterId[]): string {
   const preset = matchingPreset(selected);

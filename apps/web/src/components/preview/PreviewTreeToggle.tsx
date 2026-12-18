@@ -7,18 +7,18 @@ import { filterButtonLabel } from "../../lib/previewTreeView";
 import { changedIds } from "../../lib/previewChangeKind";
 import { track } from "../../lib/analytics";
 import { useDismissiblePopover } from "../chat/useLightDismiss";
-import { TREE_TOGGLE_BAR_CLASS, TREE_TOGGLE_PILL_CLASS, togglePillStyle, treeToggleBarStyle } from "../tree/togglePill";
+import { TREE_TOGGLE_BAR_CLASS, treeToggleBarStyle } from "../tree/togglePill";
 import { TreeBarClearButton } from "../tree/TreeBarClearButton";
 import { PreviewFilterTrigger } from "./PreviewFilterTrigger";
 import { PreviewFilterMenu } from "./PreviewFilterMenu";
 
 const MENU_ID = "preview-filter-menu";
 
-// Sits above the tree in preview mode: "All", then a Filter button whose menu
-// picks "Atlas Post-Edit" or which changes to show (previewFilters.ts),
-// then × to clear. The view is shared state, so it filters both this sidebar
-// AND the reader area. The menu hangs off the whole bar, so it spans the
-// sidebar's width.
+// Sits above the tree in preview mode: one Filter button, reading "All" in the
+// default view, whose menu picks a preset or which changes to show
+// (previewFilters.ts), then × back to All once filtered. The view is shared state, so it filters both this sidebar
+// AND the reader area. The menu hangs off the whole bar (index.css,
+// .preview-filter-menu), at least as wide as it.
 export function PreviewTreeToggle() {
   const { preview } = useDataSource();
   const { onlyChanged, setOnlyChanged, merged, changeFilters } = usePreviewView();
@@ -28,22 +28,14 @@ export function PreviewTreeToggle() {
   if (!preview) return null;
   const filtered = onlyChanged || merged;
 
-  const showAll = (via: "all" | "clear") => {
-    track("preview_view_toggle", { view: "all", changed_count: changedIds(diff).size, via });
+  const clear = () => {
+    track("preview_view_toggle", { view: "all", changed_count: changedIds(diff).size, via: "clear" });
     setOnlyChanged(false);
     setOpen(false);
   };
 
   return (
-    <div ref={barRef} className={TREE_TOGGLE_BAR_CLASS} style={treeToggleBarStyle(filtered)}>
-      <button
-        type="button"
-        className={`${TREE_TOGGLE_PILL_CLASS} shrink-0`}
-        style={togglePillStyle(!filtered, "var(--tan)")}
-        onClick={() => showAll("all")}
-      >
-        All
-      </button>
+    <div ref={barRef} className={`${TREE_TOGGLE_BAR_CLASS} preview-filter-bar`} style={treeToggleBarStyle(filtered)}>
       <PreviewFilterTrigger
         active={filtered}
         label={filterButtonLabel(merged, onlyChanged, changeFilters)}
@@ -52,8 +44,8 @@ export function PreviewTreeToggle() {
         menuId={MENU_ID}
         onClick={() => setOpen((v) => !v)}
       />
-      {filtered && <TreeBarClearButton label="Clear filter" onClick={() => showAll("clear")} />}
-      {open && <PreviewFilterMenu id={MENU_ID} onPicked={() => setOpen(false)} />}
+      {filtered && <TreeBarClearButton label="Clear filter" onClick={clear} />}
+      {open && <PreviewFilterMenu id={MENU_ID} />}
     </div>
   );
 }

@@ -35,6 +35,9 @@ const useSelectionMock = vi.fn(() => ({
 
 vi.mock("../../lib/previewFilter", () => ({
   usePreviewChangedSet: () => usePreviewChangedSetMock(),
+  usePreviewKeptForShape: () => false,
+  usePreviewShownTitle: (node: { title: string } | null | undefined) => node?.title ?? "",
+  KEPT_FOR_SHAPE_TITLE: "Hidden by filter",
 }));
 vi.mock("../../lib/selectionFilter", () => ({
   useSelectionSet: () => useSelectionSetMock(),

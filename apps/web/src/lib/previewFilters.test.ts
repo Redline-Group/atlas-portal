@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PreviewDiff } from "./previewDiff";
-import { describeFilters, filterPreviewDocs, presetAvailable, PREVIEW_FILTER_PRESETS, PREVIEW_FILTERS } from "./previewFilters";
+import { describeFilters, filterPreviewDocs, PREVIEW_FILTERS } from "./previewFilters";
 
 function diff(over: Partial<PreviewDiff> = {}): PreviewDiff {
   return {
@@ -47,7 +47,6 @@ describe("old bundles without renumberedOnly", () => {
   it("cannot hide renumber-only docs, and storing it removes nothing", () => {
     expect(PREVIEW_FILTERS.find((f) => f.id === "no-renumbered")!.ids(old)).toBeNull();
     expect(filterPreviewDocs(old, ["no-renumbered"]).size).toBe(5);
-    expect(presetAvailable(PREVIEW_FILTER_PRESETS[0], old)).toBe(true);
   });
 });
 

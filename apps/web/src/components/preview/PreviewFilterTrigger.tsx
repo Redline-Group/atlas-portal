@@ -3,7 +3,7 @@ import { TREE_TOGGLE_PILL_CLASS, togglePillStyle } from "../tree/togglePill";
 
 interface PreviewFilterTriggerProps extends Omit<ComponentProps<"button">, "children"> {
   active: boolean;
-  /** "Filter" when nothing is filtered, else what the filter keeps. */
+  /** "All" when nothing is filtered, else what the filter keeps. */
   label: string;
   /** Docs the filter keeps; null when nothing is filtered. */
   count: number | null;
@@ -22,7 +22,7 @@ export function PreviewFilterTrigger({ active, label, count, open, menuId, ...pr
       aria-expanded={open}
       aria-controls={open ? menuId : undefined}
       data-state={open ? "open" : "closed"}
-      title={active ? `Filter: ${label}` : "Filter which changes the tree and reader show"}
+      title={active ? `Filter: ${label}` : "Filter which documents the tree and reader show"}
       {...props}
     >
       <FunnelIcon />

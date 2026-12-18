@@ -42,10 +42,25 @@ export function viewFor(next: readonly PreviewFilterId[], diff: PreviewDiff): { 
   return { subset: "merged", change: sameFilters(next, TREE_DEFAULT) ? [] : [...next] };
 }
 
-export function treeHidden(diff: PreviewDiff, stored: readonly PreviewFilterId[]): Set<string> {
-  const kept = filterPreviewDocs(diff, treeSelection(stored));
-  return new Set([...changedIds(diff)].filter((id) => !kept.has(id)));
+/** The selection the menu shows for a stored one, once it has gone through the URL. */
+export function effectiveSelection(stored: readonly PreviewFilterId[], diff: PreviewDiff): PreviewFilterId[] {
+  const { subset, change } = viewFor(stored, diff);
+  return viewSelection(subset === null ? "all" : subset === "merged" ? "tree" : "changed", change);
 }
+
+/** The changes the tree view hides. Cached per diff and selection, since every
+ *  tree row and reader node asks whether it is one (previewFilter.ts). */
+export function treeHidden(diff: PreviewDiff, stored: readonly PreviewFilterId[]): Set<string> {
+  const key = stored.join();
+  const hit = hiddenCache.get(diff);
+  if (hit?.key === key) return hit.hidden;
+  const kept = filterPreviewDocs(diff, treeSelection(stored));
+  const hidden = new Set([...changedIds(diff)].filter((id) => !kept.has(id)));
+  hiddenCache.set(diff, { key, hidden });
+  return hidden;
+}
+
+const hiddenCache = new WeakMap<PreviewDiff, { key: string; hidden: Set<string> }>();
 
 /** Whether the tree view shows any removed document, so it must wait for removed.json. */
 export function treeShowsRemoved(diff: PreviewDiff, stored: readonly PreviewFilterId[]): boolean {
@@ -57,7 +72,7 @@ const short = (ids: readonly PreviewFilterId[]) =>
   PREVIEW_FILTERS.filter((f) => ids.includes(f.id)).map((f) => f.short ?? f.label);
 
 export function filterButtonLabel(merged: boolean, onlyChanged: boolean, selected: readonly PreviewFilterId[]): string {
-  if (!merged) return onlyChanged ? describeFilters(selected) : "Filter";
+  if (!merged) return onlyChanged ? describeFilters(selected) : "All";
   const sel = treeSelection(selected);
   const kinds = ALL_KINDS.filter((id) => sel.includes(id));
   const rest = sel.filter((id) => !KIND_IDS.has(id));

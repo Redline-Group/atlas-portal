@@ -7,7 +7,7 @@ import { truncateTitle } from "../../lib/treeUtils";
 import { DocNoChiclets } from "../DocNoChiclets";
 import { PreviewMark } from "../preview/PreviewMark";
 import { PreviewRollupBadge } from "../preview/PreviewRollupBadge";
-import { usePreviewFade } from "../../lib/previewFilter";
+import { KEPT_FOR_SHAPE_TITLE, usePreviewFade, usePreviewShownTitle } from "../../lib/previewFilter";
 
 export const ROW_HEIGHT = 29;
 const TOGGLE_WIDTH = 15;
@@ -92,7 +92,8 @@ export function TreeRow({
 }: RowComponentProps<TreeRowData>) {
   const item = visibleNodes[index];
   const node = item?.node;
-  const title = node?.title ?? "";
+  // A document kept only for the ones under it reads as an ellipsis.
+  const title = usePreviewShownTitle(node, "…");
   const docNo = node?.doc_no ?? "";
   const treeDepth = item?.treeDepth ?? 0;
   const parentDocNo = item?.parentDocNo;
@@ -168,7 +169,7 @@ export function TreeRow({
       data-node-id={node.id}
       // Full, untruncated title for the hover hint's `content: attr(data-hint)`
       // (index.css) — the visible span shows displayTitle, which is clipped.
-      data-hint={node.title}
+      data-hint={title === "…" ? KEPT_FOR_SHAPE_TITLE : node.title}
       role="treeitem"
       aria-selected={isSelected}
       aria-level={treeDepth}

@@ -10,7 +10,7 @@ vi.mock("./dataSource", () => ({ useDataSource: vi.fn() }));
 vi.mock("./previewDiff", () => ({ usePreviewDiff: vi.fn() }));
 vi.mock("./previewView", () => ({ usePreviewView: vi.fn() }));
 
-import { REMOVED_OPACITY, usePreviewChangedSet, usePreviewFade } from "./previewFilter";
+import { KEPT_FOR_SHAPE_TITLE, REMOVED_OPACITY, usePreviewChangedSet, usePreviewFade, usePreviewKeptForShape, usePreviewShownTitle } from "./previewFilter";
 import { useDataSource } from "./dataSource";
 import { usePreviewDiff } from "./previewDiff";
 import { usePreviewView } from "./previewView";
@@ -95,5 +95,27 @@ describe("usePreviewFade", () => {
   it("counts removed docs in the changed-only set", () => {
     configure({ preview: true, onlyChanged: true, added: ["a"], removed: ["r"] });
     expect([...renderHook(() => usePreviewChangedSet()).result.current!].sort()).toEqual(["a", "r"]);
+  });
+});
+
+describe("usePreviewKeptForShape", () => {
+  const tree = (changeFilters: string[]) => {
+    configure({ preview: true, added: ["n"], changed: ["m"] });
+    mockView.mockReturnValue({ onlyChanged: false, merged: true, changeFilters } as unknown as ReturnType<typeof usePreviewView>);
+  };
+
+  it("marks a change the tree view hides, and titles it Hidden by filter", () => {
+    tree(["unchanged", "new"]);
+    expect(renderHook(() => usePreviewKeptForShape("m")).result.current).toBe(true);
+    expect(renderHook(() => usePreviewKeptForShape("n")).result.current).toBe(false);
+    expect(renderHook(() => usePreviewShownTitle({ id: "m", title: "Params" })).result.current).toBe(KEPT_FOR_SHAPE_TITLE);
+    expect(renderHook(() => usePreviewShownTitle({ id: "m", title: "Params" }, "…")).result.current).toBe("…");
+    expect(renderHook(() => usePreviewShownTitle({ id: "n", title: "New doc" })).result.current).toBe("New doc");
+  });
+
+  it("marks nothing outside the tree view", () => {
+    configure({ preview: true, onlyChanged: true, added: ["n"], changed: ["m"] });
+    mockView.mockReturnValue({ onlyChanged: true, merged: false, changeFilters: ["new"] } as unknown as ReturnType<typeof usePreviewView>);
+    expect(renderHook(() => usePreviewKeptForShape("m")).result.current).toBe(false);
   });
 });

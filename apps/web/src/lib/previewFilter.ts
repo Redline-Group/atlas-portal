@@ -4,6 +4,7 @@ import { usePreviewDiff } from "./previewDiff";
 import { usePreviewView } from "./previewView";
 import { filterPreviewDocs } from "./previewFilters";
 import { changeKind } from "./previewChangeKind";
+import { treeHidden } from "./previewTreeView";
 
 export { changedIds } from "./previewChangeKind";
 
@@ -36,4 +37,23 @@ export function usePreviewChangedSet(): Set<string> | null {
     if (!preview || !onlyChanged || diff.pending) return null;
     return filterPreviewDocs(diff, changeFilters);
   }, [preview, onlyChanged, changeFilters, diff]);
+}
+
+/** Title the tree and reader give a document the filter hides but keeps in
+ *  place because a shown document sits under it (previewTreePrune.ts). */
+export const KEPT_FOR_SHAPE_TITLE = "Hidden by filter";
+
+/** Whether the tree view keeps this document only for the documents under it.
+ *  Any hidden document still drawn there is one, since pruning drops the rest. */
+export function usePreviewKeptForShape(nodeId: string): boolean {
+  const { preview } = useDataSource();
+  const { merged, changeFilters } = usePreviewView();
+  const diff = usePreviewDiff();
+  return !!preview && merged && !diff.pending && treeHidden(diff, changeFilters).has(nodeId);
+}
+
+/** The title to draw: KEPT_FOR_SHAPE_TITLE, or `short` where room is tight, for a
+ *  document kept only for the ones under it. */
+export function usePreviewShownTitle(node: { id: string; title: string } | null | undefined, short = KEPT_FOR_SHAPE_TITLE): string {
+  return usePreviewKeptForShape(node?.id ?? "") ? short : node?.title ?? "";
 }
