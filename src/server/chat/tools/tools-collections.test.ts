@@ -23,6 +23,8 @@ function fakes(over: Partial<CollectionToolDeps> = {}) {
     list: async () => [row()],
     update: async (...a) => (calls.update.push(a), null),
     remove: async (...a) => (calls.remove.push(a), false),
+    read: async () => null,
+    meta: () => null,
     ...over,
   };
   return { d, calls };
@@ -109,19 +111,22 @@ test("update and delete act only on the principal's agent rows; anything else is
   const { d, calls } = fakes();
   expect((await updateCollection({ id: COL, name: "y" }, MCP, d)).error).toBe("not-found");
   expect((await deleteCollection({ id: COL }, MCP, d)).error).toBe("not-found");
-  expect(calls.update[0]).toEqual(["u1", COL, { name: "y", ids: undefined }]);
+  expect(calls.update.length).toBe(0);
+  const owned = fakes({ read: async () => row(), update: async (...a) => (owned.calls.update.push(a), null) });
+  expect((await updateCollection({ id: COL, name: "y" }, MCP, owned.d)).error).toBe("not-found");
+  expect(owned.calls.update[0]).toEqual(["u1", COL, { name: "y", ids: undefined }]);
   expect(calls.remove[0]).toEqual(["u1", COL]);
   expect((await deleteCollection({ id: "not-a-uuid" }, MCP, d)).error).toBe("not-found");
   expect(calls.remove.length).toBe(1);
 });
 
 test("update's preview_id picks the link only, after the access check", async () => {
-  const { d, calls } = fakes({ update: async (...a) => row({ count: a[2].ids?.length ?? 1 }) });
+  const { d, calls } = fakes({ read: async () => row(), update: async (...a) => row({ count: a[2].ids?.length ?? 1 }) });
   const r = await updateCollection({ id: COL, ids: [DOC, DOC2], preview_id: 7 }, MCP, d);
   expect(calls.resolve[0]).toEqual(["u1", 7]);
   expect(r).toMatchObject({ madeFor: null, count: 2 });
   expect(String(r.url)).toContain("/preview/7/c/");
-  const denied = fakes({ resolve: async () => ({ status: 404 }) });
+  const denied = fakes({ read: async () => row(), resolve: async () => ({ status: 404 }) });
   expect((await updateCollection({ id: COL, name: "y", preview_id: "x:y:main" }, MCP, denied.d)).error).toBe("not-found");
   expect(denied.calls.update.length).toBe(0);
 });
@@ -133,4 +138,33 @@ test("list gives links and labels, never document ids", async () => {
   expect(c).toMatchObject({ id: COL, name: "Rates", count: 1, madeForLabel: "sky-ecosystem#3", updatedAt: new Date(0).toISOString() });
   expect(String(c.url)).toEndWith(`/preview/pull-3/c/${COL}`);
   expect("ids" in c).toBe(false);
+});
+
+const SHA = "a".repeat(40);
+const chat = (record: (repo: string) => Promise<void>): ToolCallContext => ({ surface: "chat", principal: { userId: "u1", tokenId: null }, onPrivateAccess: record });
+
+test("update records a private repo before writing; if it cannot, nothing is written", async () => {
+  const seen: string[] = [];
+  const priv = row({ made_for: "acme:secret:pull-1", made_for_repo: "acme/secret", made_for_private: true });
+  const { d, calls } = fakes({ read: async () => priv, update: async (...a) => (calls.update.push(a), priv) });
+  const r = await updateCollection({ id: COL, name: "Deal terms" }, chat(async (repo) => void seen.push(repo)), d);
+  expect(seen).toEqual(["acme/secret"]);
+  expect(r).toMatchObject({ private: true });
+  const failing = fakes({ read: async () => priv });
+  const out = await updateCollection({ id: COL, name: "Deal terms" }, chat(async () => { throw new Error("db"); }), failing.d);
+  expect(out.error).toBe("unavailable");
+  expect(failing.calls.update.length).toBe(0);
+});
+
+test("a commit-hash collection saved public is private once its bundle is, in list and update", async () => {
+  const seen: string[] = [];
+  const shaRow = row({ made_for: SHA, made_for_repo: "acme/stale" });
+  const meta = (sha: string) => (sha === SHA ? ({ private: true, repo: "acme/mirror" } as never) : null);
+  const { d } = fakes({ list: async () => [shaRow], read: async () => shaRow, update: async () => shaRow, meta });
+  const listed = await listCollections({}, chat(async (repo) => void seen.push(repo)), d);
+  expect((listed.collections as Record<string, unknown>[])[0]).toMatchObject({ private: true });
+  expect(await updateCollection({ id: COL, name: "y" }, chat(async (repo) => void seen.push(repo)), d)).toMatchObject({ private: true });
+  expect(seen).toEqual(["acme/mirror", "acme/mirror"]);
+  const blocked = await listCollections({}, chat(async () => { throw new Error("db"); }), d);
+  expect(blocked.error).toBe("unavailable");
 });
