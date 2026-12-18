@@ -4,12 +4,12 @@
 import type { BeforeSendFn } from "@posthog/mcp";
 import { COLLECTION_TOOL_NAMES } from "./chat/tools/registry-collections.ts";
 
-export interface CollectionCallSummary {
+interface CollectionCallSummary {
   id_count: number;
   private: boolean;
 }
 
-export function collectionCallSummary(args: Record<string, unknown>, result: Record<string, unknown> | null): CollectionCallSummary {
+function collectionCallSummary(args: Record<string, unknown>, result: Record<string, unknown> | null): CollectionCallSummary {
   return { id_count: Array.isArray(args.ids) ? args.ids.length : 0, private: result?.private === true };
 }
 

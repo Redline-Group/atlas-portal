@@ -4,7 +4,7 @@
 import { sql } from "./db.ts";
 import { getSessionUser } from "./session.ts";
 import { json, isStringArray, isNonEmptyString } from "./http.ts";
-import { MAX_COLLECTION_DOCS } from "../lib/collectionsLimits.ts";
+import { MAX_COLLECTION_DOCS, MAX_COLLECTION_NAME_LEN } from "../lib/collectionsLimits.ts";
 import { UUID_RE } from "../lib/patterns.ts";
 import { madeForLabel } from "../lib/collectionLabel.ts";
 import { resolveMadeFor, type MadeFor } from "./collections-made-for.ts";
@@ -54,20 +54,9 @@ function toOut(row: CollectionRow, ids: string[]): CollectionOut {
   };
 }
 
-// Server-side safety caps (these guard a direct authenticated POST/PATCH from
-// inserting a giant name or a huge ids array). MAX_NAME_LEN matches
-// MAX_COLLECTION_NAME_LEN in src/lib/collectionsApi.ts (the UI's maxLength) so
-// a name the UI would let you type is never rejected server-side and a rename
-// can't sneak past the UI cap by deleting a character out of an old, longer
-// name — single source of truth is the number 32 itself; it's kept as a
-// literal here (not imported) because collectionsApi.ts pulls in browser-only
-// chat/api types. If that constant ever moves to the zero-import
-// src/lib/collectionsLimits.ts (mirroring MAX_COLLECTION_DOCS below), switch
-// this to a real shared import. MAX_IDS is the shared MAX_COLLECTION_DOCS so
-// the limit shown in the UI matches what the server accepts; items are
-// inserted in batches (insertItems) so even a full-atlas save is a few
-// statements, not one per doc.
-const MAX_NAME_LEN = 32;
+// Server-side safety caps against a direct POST/PATCH with a giant name or ids
+// array; they are the shared limits, so the server accepts what the UI allows.
+const MAX_NAME_LEN = MAX_COLLECTION_NAME_LEN;
 const MAX_IDS = MAX_COLLECTION_DOCS;
 
 async function listCollections(userId: string): Promise<CollectionOut[]> {

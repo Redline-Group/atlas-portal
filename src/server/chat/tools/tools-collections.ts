@@ -4,9 +4,8 @@
 import { SHA_RE, UUID_RE } from "../../../lib/patterns.ts";
 import { madeForLabel } from "../../../lib/collectionLabel.ts";
 import { config } from "../../config.ts";
-import { resolveMadeFor, type MadeFor } from "../../collections-made-for.ts";
+import { readyMeta, resolveMadeFor, type MadeFor } from "../../collections-made-for.ts";
 import * as store from "../../agent-collections.ts";
-import { bundleReady, readMeta, type PreviewMeta } from "../../preview/cache.ts";
 import { ANON_MCP_CTX, type ToolCallContext } from "./tool-context.ts";
 import type { ToolResult } from "./tools.ts";
 import { checkIds, checkName, fail, failed, NO_PRINCIPAL, NOT_FOUND, UNAVAILABLE, type Args, type Failure } from "./tools-collections-args.ts";
@@ -18,8 +17,7 @@ const DEFAULT_DEPS = {
   update: store.updateAgentCollection,
   remove: store.deleteAgentCollection,
   read: store.readAgentPrivacy,
-  /** The built bundle's meta, or null when none is ready. */
-  meta: (sha: string): PreviewMeta | null => (bundleReady(sha) ? readMeta(sha) : null),
+  meta: readyMeta,
 };
 export type CollectionToolDeps = typeof DEFAULT_DEPS;
 
@@ -45,7 +43,8 @@ function privateRepo(r: store.AgentPrivacy, d: CollectionToolDeps): string | nul
 
 const PRIVATE_NOTE = "Made for a private repository: only people with access to that repository can open the link and see its name.";
 
-function present(row: store.AgentCollectionRow, link: string | null, linkPrivate: boolean): ToolResult {
+/** `link` picks the preview the url opens; it defaults to the one the collection was made for. */
+function present(row: store.AgentCollectionRow, linkPrivate = false, link: string | null = row.made_for): ToolResult {
   const isPrivate = row.made_for_private || linkPrivate;
   return {
     id: row.id,
@@ -76,7 +75,7 @@ export async function createCollection(a: Args, ctx: ToolCallContext = ANON_MCP_
       `This person already has ${store.MAX_AGENT_COLLECTIONS} collections made by agents. Nothing was saved. Ask them to delete some on ${config.appUrl}/collections, or update an existing one with atlas_collection_update.`,
     );
   }
-  return present(row, made?.madeFor ?? null, false);
+  return present(row);
 }
 
 export async function listCollections(_a: Args, ctx: ToolCallContext = ANON_MCP_CTX, d = DEFAULT_DEPS): Promise<ToolResult> {
@@ -86,7 +85,7 @@ export async function listCollections(_a: Args, ctx: ToolCallContext = ANON_MCP_
   const repos = rows.map((r) => privateRepo(r, d));
   for (const repo of new Set(repos)) if (repo && !(await admit(ctx, repo))) return UNAVAILABLE();
   const collections = rows.map((r, i) => {
-    const { madeFor: _m, note: _n, ...rest } = present(r, r.made_for, repos[i] !== null);
+    const { madeFor: _m, note: _n, ...rest } = present(r, repos[i] !== null);
     return { ...rest, updatedAt: new Date(r.updated_at).toISOString() };
   });
   return { total: collections.length, limit: store.MAX_AGENT_COLLECTIONS, collections };
@@ -109,7 +108,7 @@ export async function updateCollection(a: Args, ctx: ToolCallContext = ANON_MCP_
   if (failed(link)) return link;
   const row = await d.update(p.userId, a.id, { name, ids });
   if (!row) return NOT_FOUND(a.id);
-  return present(row, link?.madeFor ?? row.made_for, repo !== null || (link?.private ?? false));
+  return present(row, repo !== null || (link?.private ?? false), link?.madeFor);
 }
 
 export async function deleteCollection(a: Args, ctx: ToolCallContext = ANON_MCP_CTX, d = DEFAULT_DEPS): Promise<ToolResult> {
