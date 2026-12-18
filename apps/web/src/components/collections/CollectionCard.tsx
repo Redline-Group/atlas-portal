@@ -3,6 +3,9 @@ import { type Collection, MAX_COLLECTION_NAME_LEN } from "../../lib/collectionsA
 import type { AtlasNode } from "@/types";
 import { CollectionBlurb } from "./CollectionBlurb";
 import { CollectionDocList } from "./CollectionDocList";
+import { CollectionMeta } from "./CollectionMeta";
+import { MissingDocsNote } from "./MissingDocsNote";
+import { countMissing } from "../../lib/missingDocs";
 import { ShareLinkButton } from "./ShareLinkButton";
 import { ActionButton } from "../ActionButton";
 import { InlineRenameInput } from "../InlineRenameInput";
@@ -10,8 +13,9 @@ import { formatCardDate } from "../../lib/timeAgo";
 
 const PREVIEW_COUNT = 10;
 
-// Single collection card: name (inline-editable), doc count + a vertical list of
-// the first documents (doc_no + title), updated date, and Open/Rename/Delete.
+// Single collection card: name (inline-editable), doc count with where it was
+// made, a vertical list of the first documents (doc_no + title), how many this
+// atlas lacks, updated date, and Open/Rename/Share/Delete.
 export function CollectionCard({
   collection,
   docs,
@@ -25,7 +29,6 @@ export function CollectionCard({
   onRename: (name: string) => void;
   onDelete: () => void;
 }) {
-  const count = collection.ids.length;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(collection.name);
 
@@ -68,9 +71,10 @@ export function CollectionCard({
         </p>
       </div>
 
-      <p className="text-xs text-tan-3 mb-2">{count} {count === 1 ? "document" : "documents"}</p>
+      <CollectionMeta collection={collection} />
       <CollectionBlurb id={collection.id} updatedAt={collection.updatedAt} />
       <CollectionDocList ids={collection.ids} docs={docs} limit={PREVIEW_COUNT} className="mb-3" />
+      <MissingDocsNote count={countMissing(collection.ids, docs)} className="mb-3" />
 
       <div className="flex gap-2">
         <ActionButton color="var(--accent)" onClick={onOpen}>Open</ActionButton>

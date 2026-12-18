@@ -46,8 +46,7 @@ vi.mock("../../lib/previewDiff", () => ({ usePreviewDiff: () => mocks.diff }));
 vi.mock("../../lib/selectionFilter", () => ({ useSelectionSet: () => mocks.selectionSet }));
 vi.mock("../../lib/dataSource", () => ({ useDataSource: () => mocks.dataSource }));
 vi.mock("../../lib/analytics", () => ({ track: (...args: unknown[]) => mocks.track(...args) }));
-vi.mock("../preview/PreviewTreeToggle", () => ({ PreviewTreeToggle: () => null }));
-vi.mock("../selection/SelectionTreeToggle", () => ({ SelectionTreeToggle: () => null }));
+vi.mock("./TreeFilterBar", () => ({ TreeFilterBar: () => null }));
 // truncateTitle measures via @chenglou/pretext, which needs a real canvas
 // (unavailable in jsdom) — stub it so rows render without the width math.
 vi.mock("../../lib/treeUtils", () => ({ truncateTitle: (title: string) => title }));

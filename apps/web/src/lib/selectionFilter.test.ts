@@ -4,9 +4,10 @@ import { renderHook, cleanup } from "@testing-library/react";
 
 let selectedOnly = false;
 let ids = new Set<string>();
+let activeCollectionName: string | null = null;
 
 vi.mock("./selection", () => ({
-  useSelection: () => ({ selectedOnly, ids }),
+  useSelection: () => ({ selectedOnly, ids, activeCollectionName }),
 }));
 
 import { useSelectionSet } from "./selectionFilter";
@@ -15,6 +16,7 @@ afterEach(() => {
   cleanup();
   selectedOnly = false;
   ids = new Set();
+  activeCollectionName = null;
 });
 
 describe("useSelectionSet", () => {
@@ -25,7 +27,15 @@ describe("useSelectionSet", () => {
     expect(result.current).toBeNull();
   });
 
-  it("returns null when selectedOnly is on but the selection is empty", () => {
+  it("returns an empty set (show nothing) for an open collection this atlas holds none of", () => {
+    selectedOnly = true;
+    ids = new Set();
+    activeCollectionName = "Shared collection";
+    const { result } = renderHook(() => useSelectionSet());
+    expect(result.current).toEqual(new Set());
+  });
+
+  it("returns null when selectedOnly is on but the selection is empty and no collection is open", () => {
     selectedOnly = true;
     ids = new Set();
     const { result } = renderHook(() => useSelectionSet());

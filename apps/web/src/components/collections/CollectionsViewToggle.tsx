@@ -1,13 +1,15 @@
-export type CollectionsView = "mine" | "conversations";
-export const COLLECTIONS_VIEWS: readonly CollectionsView[] = ["mine", "conversations"];
+export type CollectionsView = "mine" | "conversations" | "agents";
+export const COLLECTIONS_VIEWS: readonly CollectionsView[] = ["mine", "conversations", "agents"];
 
 const VIEW_LABEL: Record<CollectionsView, string> = {
   mine: "My collections",
   conversations: "Collections from conversations",
+  agents: "Collections from agents",
 };
 
-// Exclusive tabs: the user's saved collections vs the auto collections each
-// conversation builds from the docs it cited.
+// Exclusive tabs: the collections the user saved, the auto collections each
+// conversation builds from the docs it cited, and the ones agents made for the
+// user over MCP or chat.
 export function CollectionsViewToggle({
   active,
   onChange,

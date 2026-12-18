@@ -1,22 +1,29 @@
 // @vitest-environment jsdom
-// PreviewTreeToggle sits above the tree in preview mode: "All", then a Filter
-// button whose menu picks which changes to show. It renders nothing outside
-// preview mode; the menu's counts come from PreviewDiffProvider (diff.json).
+// The bar above the tree in preview mode: the Filter button, whose menu picks
+// a preset or which changes to show, above the Collections section. The menu's
+// counts come from PreviewDiffProvider (diff.json).
 
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { PreviewTreeToggle } from "./PreviewTreeToggle";
+
+vi.mock("../../lib/usersEnabled", () => ({ usersEnabled: () => false }));
+vi.mock("../chat/auth", () => ({ useAuth: () => ({ user: null }) }));
+vi.mock("../selection/SelectionMissingNote", () => ({ SelectionMissingNote: () => null }));
+const docs = vi.hoisted(() => ({ current: null as Record<string, unknown> | null }));
+vi.mock("../../hooks/useCurrentDocs", () => ({ useCurrentDocs: () => docs.current }));
+
+import { TreeFilterBar } from "./TreeFilterBar";
 import { DataSourceContext, type DataSource } from "../../lib/dataSource";
 import { PreviewDiffProvider } from "../../lib/previewDiff";
 import { PreviewViewProvider } from "../../lib/previewView";
+import { SelectionProvider, useSelection } from "../../lib/selection";
 
 // jsdom hides a [popover] but has no showPopover(); dropping the attribute stands in for opening it.
 HTMLElement.prototype.showPopover ??= function (this: HTMLElement) {
   this.removeAttribute("popover");
 };
 
-const LIVE_SOURCE: DataSource = { base: "/live/", preview: null };
 const PREVIEW_SOURCE: DataSource = { base: "/api/preview/abc/", preview: { id: "pr-88", sha: "abc" } };
 
 function mockDiff(diff: Record<string, unknown> | null) {
@@ -26,14 +33,23 @@ function mockDiff(diff: Record<string, unknown> | null) {
   } as Response);
 }
 
+let sel: ReturnType<typeof useSelection>;
+function Probe() {
+  sel = useSelection();
+  return null;
+}
+
 function renderToggle(source: DataSource) {
   return render(
     <DataSourceContext.Provider value={source}>
-      <PreviewDiffProvider>
-        <PreviewViewProvider>
-          <PreviewTreeToggle />
-        </PreviewViewProvider>
-      </PreviewDiffProvider>
+      <PreviewViewProvider>
+        <PreviewDiffProvider>
+          <SelectionProvider>
+            <Probe />
+            <TreeFilterBar />
+          </SelectionProvider>
+        </PreviewDiffProvider>
+      </PreviewViewProvider>
     </DataSourceContext.Provider>,
   );
 }
@@ -42,25 +58,82 @@ function renderToggle(source: DataSource) {
 const openMenu = async () => fireEvent.click(await screen.findByTitle(/^Filter/));
 // By label, not role: jsdom throws cloning the trigger's style while computing roles.
 const radio = (name: RegExp) => screen.getByLabelText(name, { selector: "input[type=radio]" });
+const presets = () => screen.getAllByRole("radio").filter((r) => r.getAttribute("name") === "preview-preset");
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  localStorage.clear();
+  docs.current = null;
   window.history.replaceState(null, "", "/");
 });
 
-describe("PreviewTreeToggle", () => {
-  it("renders nothing outside preview mode", () => {
-    mockDiff(null);
-    const { container } = renderToggle(LIVE_SOURCE);
-    expect(container.firstChild).toBeNull();
-  });
-
+describe("TreeFilterBar in preview", () => {
   it("renders one filter button reading All in preview mode", async () => {
     mockDiff({ added: [], changed: [] });
     renderToggle(PREVIEW_SOURCE);
     expect((await screen.findByTitle(/^Filter/)).textContent).toContain("All");
     expect(screen.getAllByRole("button")).toHaveLength(1);
+  });
+
+  it("the menu puts Collections just below Presets, above the change filters", async () => {
+    mockDiff({ added: ["a"], changed: [] });
+    renderToggle(PREVIEW_SOURCE);
+    await openMenu();
+    const legends = [...document.querySelectorAll("[data-tree-filter-menu] legend")].map((l) => l.textContent);
+    expect(legends.slice(0, 2)).toEqual(["Presets", "Collections"]);
+    expect(legends.length).toBeGreaterThan(2);
+  });
+
+  it("the selected view reads Selected, checks no preset, and All leaves it", async () => {
+    mockDiff({ added: ["a"], changed: [] });
+    localStorage.setItem("redline-sky-atlas:selection", JSON.stringify({ v: 1, ids: ["a"] }));
+    window.history.replaceState(null, "", "?subset=selected");
+    renderToggle(PREVIEW_SOURCE);
+    expect((await screen.findByTitle(/^Filter/)).textContent).toContain("Selected");
+    await openMenu();
+    expect(presets().some((r) => (r as HTMLInputElement).checked)).toBe(false);
+    expect(radio(/^Selected/)).toBeChecked();
+    fireEvent.click(radio(/^All/));
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get("subset")).toBeNull());
+  });
+
+  it("an open collection's view reads its name and checks no preset", async () => {
+    mockDiff({ added: ["a"], changed: [] });
+    localStorage.setItem("redline-sky-atlas:selection", JSON.stringify({ v: 1, ids: ["a"] }));
+    window.history.replaceState(null, "", "?subset=selected");
+    renderToggle(PREVIEW_SOURCE);
+    act(() => sel.setActiveCollectionName("Shared collection", 0, "c9"));
+    expect((await screen.findByTitle(/^Filter/)).textContent).toContain("Shared collection");
+    await openMenu();
+    expect(presets().some((r) => (r as HTMLInputElement).checked)).toBe(false);
+  });
+
+  it("the All preset leaves a change filter and keeps the selection; no × sits beside the button", async () => {
+    mockDiff({ added: ["a"], changed: ["c"] });
+    localStorage.setItem("redline-sky-atlas:selection", JSON.stringify({ v: 1, ids: ["a"] }));
+    window.history.replaceState(null, "", "?subset=changed");
+    renderToggle(PREVIEW_SOURCE);
+    expect((await screen.findByTitle(/^Filter/)).textContent).toContain("Changed only");
+    expect(screen.queryByLabelText("Clear filter")).toBeNull();
+    expect(screen.getByLabelText("Clear selection").closest("[data-selection-chip]")).not.toBeNull();
+    await openMenu();
+    fireEvent.click(radio(/^All/));
+    await waitFor(() => expect(window.location.search).toBe(""));
+    expect(sel.ids.size).toBe(1);
+  });
+
+  it("counts Selected as (visible) total under a change filter", async () => {
+    mockDiff({ added: ["a"], changed: ["c"] });
+    localStorage.setItem("redline-sky-atlas:selection", JSON.stringify({ v: 1, ids: ["a", "u", "gone"] }));
+    window.history.replaceState(null, "", "?subset=changed");
+    docs.current = { a: {}, c: {}, u: {} };
+    renderToggle(PREVIEW_SOURCE);
+    expect(await screen.findByLabelText("3 selected: open the Filter menu")).toBeTruthy();
+    await openMenu();
+    const shown = () => radio(/^Selected/).closest("label")!.querySelector("[data-filter-shown]")!;
+    await waitFor(() => expect(shown().textContent).toBe("(1)"));
+    expect(shown().parentElement?.lastChild?.textContent).toBe("2");
   });
 
   it("opens the menu with each row's count", async () => {
@@ -81,7 +154,7 @@ describe("PreviewTreeToggle", () => {
     expect(delta?.textContent).toBe("(−1)");
     expect(delta?.parentElement?.lastChild?.textContent).toBe("2");
     expect(screen.getByLabelText(/Renumber-only changes/).closest("label")).toHaveAttribute("data-refine", "no-renumbered");
-    expect(document.querySelector("[data-preview-filter-menu] style")?.textContent).toContain('[data-filter-delta="no-renumbered"],[data-filter-hint="no-renumbered"]');
+    expect(document.querySelector("[data-tree-filter-menu] style")?.textContent).toContain('[data-filter-delta="no-renumbered"],[data-filter-hint="no-renumbered"]');
     expect(document.querySelector('[data-filter-hint="no-renumbered"]')?.textContent).toBe("Ticking Renumber-only changes hides 1 document.");
   });
 
@@ -160,7 +233,8 @@ describe("PreviewTreeToggle", () => {
     mockDiff({ added: ["a"], changed: ["c"], removed: ["r"] });
     renderToggle(PREVIEW_SOURCE);
     await openMenu();
-    const radios = await screen.findAllByRole("radio");
+    await screen.findAllByRole("radio");
+    const radios = presets();
     expect(radios.map((r) => r.closest("label")?.textContent?.replace(/[()\d–−+]+$/, ""))).toEqual(["All", "Atlas Post-Edit", "Changed only"]);
     expect(radios[0].closest("fieldset")?.querySelector("legend")?.textContent).toBe("Presets");
     expect(radio(/^All/)).toBeChecked();
@@ -202,10 +276,10 @@ describe("PreviewTreeToggle", () => {
     fireEvent.click(box);
     await waitFor(() => expect(window.location.search).toContain("subset=merged"));
     expect(screen.getByText("All · No renumbers")).toBeTruthy();
-    expect(screen.getAllByRole("radio").some((r) => (r as HTMLInputElement).checked)).toBe(false);
+    expect(presets().some((r) => (r as HTMLInputElement).checked)).toBe(false);
   });
 
-  it("ticking Hide changes › Renumber-only changes hides those docs and keeps the menu open; × clears back to All", async () => {
+  it("ticking Hide changes › Renumber-only changes hides those docs and keeps the menu open; the All preset clears it", async () => {
     window.history.replaceState(null, "", "/?subset=changed");
     mockDiff({ added: ["a"], changed: ["c", "d"], renumberedOnly: ["d"] });
     renderToggle(PREVIEW_SOURCE);
@@ -217,22 +291,22 @@ describe("PreviewTreeToggle", () => {
     expect(screen.getByText("Changed only · No renumbers")).toBeTruthy();
     expect(screen.getByText("· 2")).toBeTruthy();
     expect(window.location.search).toContain("change=no-renumbered");
-    fireEvent.click(screen.getByLabelText("Clear filter"));
+    fireEvent.click(radio(/^All/));
     await waitFor(() => expect(window.location.search).not.toContain("subset"));
     expect(window.location.search).not.toContain("change");
   });
 
-  it("Atlas Post-Edit sets subset=merged and names itself; × clears it back to All", async () => {
+  it("Atlas Post-Edit sets subset=merged and names itself; the All preset clears it", async () => {
     mockDiff({ added: ["a"], changed: ["c"], removed: ["r"] });
     renderToggle(PREVIEW_SOURCE);
     await openMenu();
     fireEvent.click(radio(/Atlas Post-Edit/));
     await waitFor(() => expect(window.location.search).toBe("?subset=merged"));
     expect(screen.getByTitle(/^Filter/).textContent).toContain("Atlas Post-Edit");
-    fireEvent.click(screen.getByLabelText("Clear filter"));
+    fireEvent.click(radio(/^All/));
     await waitFor(() => expect(window.location.search).toBe(""));
-    await openMenu();
     expect(radio(/^All/)).toBeChecked();
+    expect(screen.getByTitle(/^Filter/).textContent).toContain("All");
   });
 
   it("greys out the rows an older bundle cannot answer", async () => {

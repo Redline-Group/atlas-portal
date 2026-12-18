@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
-import { TREE_TOGGLE_PILL_CLASS, togglePillStyle } from "../tree/togglePill";
+import { TREE_TOGGLE_PILL_CLASS, togglePillStyle } from "./togglePill";
 
-interface PreviewFilterTriggerProps extends Omit<ComponentProps<"button">, "children"> {
+export interface TreeFilterTriggerProps extends Omit<ComponentProps<"button">, "children"> {
   active: boolean;
   /** "All" when nothing is filtered, else what the filter keeps. */
   label: string;
@@ -11,9 +11,9 @@ interface PreviewFilterTriggerProps extends Omit<ComponentProps<"button">, "chil
   menuId: string;
 }
 
-/** The button that opens the preview filter menu. The label yields first
- *  (truncates) when the sidebar is narrow; the count and caret stay. */
-export function PreviewFilterTrigger({ active, label, count, open, menuId, ...props }: PreviewFilterTriggerProps) {
+/** The Filter button above the tree, which opens the Filter menu. The label
+ *  yields first (truncates) when the sidebar is narrow; the count and caret stay. */
+export function TreeFilterTrigger({ active, label, count, open, menuId, ...props }: TreeFilterTriggerProps) {
   return (
     <button
       type="button"
@@ -26,7 +26,7 @@ export function PreviewFilterTrigger({ active, label, count, open, menuId, ...pr
       {...props}
     >
       <FunnelIcon />
-      <span className="truncate min-w-0">{label}</span>
+      <span className="truncate min-w-0" data-tree-filter-label="">{label}</span>
       {count !== null && <span className="shrink-0">· {count}</span>}
       <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" className="shrink-0">
         <path d={open ? "M1 5.5 L4 2.5 L7 5.5" : "M1 2.5 L4 5.5 L7 2.5"} />

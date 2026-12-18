@@ -50,6 +50,16 @@ describe("createCollection", () => {
     expect(init?.method).toBe("POST");
     expect(JSON.parse(init?.body as string)).toEqual({ name: "New", ids: ["a", "b"] });
   });
+
+  it("sends madeFor only when saving inside a preview", async () => {
+    const fn = vi.fn(() => Promise.resolve(jsonResponse({ id: "2", name: "New", ids: [], updatedAt: "t" })));
+    vi.stubGlobal("fetch", fn);
+    await createCollection("New", ["a"], "owner:repo:pull-12");
+    const calls = fn.mock.calls as unknown as [string, RequestInit][];
+    expect(JSON.parse(calls[0][1].body as string)).toEqual({ name: "New", ids: ["a"], madeFor: "owner:repo:pull-12" });
+    await createCollection("New", ["a"], undefined);
+    expect(calls[1][1].body).toBe(JSON.stringify({ name: "New", ids: ["a"] }));
+  });
 });
 
 describe("renameCollection", () => {
@@ -80,6 +90,13 @@ describe("getSharedCollection", () => {
     await getSharedCollection("1");
     const [url] = fn.mock.calls[0];
     expect(url).toBe("/api/collections/1/shared");
+  });
+
+  it("adds the preview's sha so the ids are filtered to that preview", async () => {
+    const fn = mockFetch(jsonResponse({ id: "1", name: null, ids: [], updatedAt: "t", hiddenCount: 2 }));
+    const result = await getSharedCollection("1", "abc123");
+    expect(fn.mock.calls[0][0]).toBe("/api/collections/1/shared?sha=abc123");
+    expect(result.hiddenCount).toBe(2);
   });
 });
 

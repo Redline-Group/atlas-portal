@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   track: vi.fn(),
   getSharedCollection: vi.fn(),
   getSharedConversationCollection: vi.fn(),
+  preview: null as { id: string; sha: string } | null,
 }));
 
 vi.mock("../../lib/selection", () => ({
@@ -28,6 +29,7 @@ vi.mock("wouter", () => ({
   ),
 }));
 vi.mock("../../lib/analytics", () => ({ track: mocks.track }));
+vi.mock("../../lib/dataSource", () => ({ useDataSource: () => ({ base: "/", preview: mocks.preview }) }));
 vi.mock("../../lib/collectionsApi", () => ({ getSharedCollection: mocks.getSharedCollection }));
 vi.mock("../../lib/conversationsApi", () => ({ getSharedConversationCollection: mocks.getSharedConversationCollection }));
 
@@ -36,6 +38,7 @@ import { SharedCollectionOpener } from "./SharedCollectionOpener";
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  mocks.preview = null;
 });
 
 describe("SharedCollectionOpener", () => {
@@ -49,12 +52,13 @@ describe("SharedCollectionOpener", () => {
     mocks.getSharedCollection.mockResolvedValue({ id: "abc", name: "Shared", ids: ["x", "y"], updatedAt: "" });
     render(<SharedCollectionOpener id="abc" />);
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalled());
-    expect(mocks.getSharedCollection).toHaveBeenCalledWith("abc");
+    expect(mocks.getSharedCollection).toHaveBeenCalledWith("abc", undefined);
     expect(mocks.replace).toHaveBeenCalledWith(["x", "y"]);
     // P1 (PR #230): a shared collection must clear any stale own-collection id,
     // else the save modal would PATCH the viewer's previous collection.
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith(null);
-    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Shared");
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Shared", 0, "abc");
+    expect(JSON.parse(localStorage.getItem("redline-sky-atlas:recent-collections") ?? "[]")[0]).toEqual({ id: "abc", name: "Shared", kind: "shared" });
     expect(mocks.track).toHaveBeenCalledWith("collection_open_shared", { id: "abc", count: 2 });
     expect(mocks.navigate).toHaveBeenCalledWith("/atlas?subset=selected", { replace: true });
   });
@@ -79,8 +83,27 @@ describe("SharedCollectionOpener", () => {
     expect(mocks.replace).toHaveBeenCalledWith(["x", "y", "z"]);
     // Same rule as a saved shared collection: never the viewer's to overwrite.
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith(null);
-    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Spark rates");
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Spark rates", 0, "abc");
     expect(mocks.navigate).toHaveBeenCalledWith("/atlas?subset=selected", { replace: true });
+  });
+
+  it("inside a preview, reads the collection filtered to that preview's sha", async () => {
+    mocks.preview = { id: "pull-256", sha: "f".repeat(40) };
+    mocks.getSharedCollection.mockResolvedValue({ id: "abc", name: "Shared", ids: ["x"], updatedAt: "", hiddenCount: 0, madeFor: null, madeForLabel: null });
+    render(<SharedCollectionOpener id="abc" />);
+    await waitFor(() => expect(mocks.navigate).toHaveBeenCalled());
+    expect(mocks.getSharedCollection).toHaveBeenCalledWith("abc", "f".repeat(40));
+    // A relative path: wouter resolves it under the preview's router base.
+    expect(mocks.navigate).toHaveBeenCalledWith("/atlas?subset=selected", { replace: true });
+  });
+
+  it("names a collection whose name is withheld 'Shared collection' and carries the hidden count", async () => {
+    mocks.getSharedCollection.mockResolvedValue({ id: "abc", name: null, ids: ["x"], updatedAt: "", hiddenCount: 3, madeFor: null, madeForLabel: "Private" });
+    render(<SharedCollectionOpener id="abc" />);
+    await waitFor(() => expect(mocks.navigate).toHaveBeenCalled());
+    expect(mocks.replace).toHaveBeenCalledWith(["x"]);
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Shared collection", 3, "abc");
+    expect(JSON.parse(localStorage.getItem("redline-sky-atlas:recent-collections") ?? "[]")[0].name).toBe("Shared collection");
   });
 
   it("does not ask for a conversation when the saved collection is found", async () => {

@@ -2,8 +2,7 @@ import { useState } from "react";
 import { useSelection } from "../../lib/selection";
 import { diffIds, previewFor, type SaveOption } from "@/lib/collectionDiff";
 import { MAX_COLLECTION_DOCS } from "@/lib/collectionsLimits";
-import { loadDocs } from "../../lib/docs";
-import { useLoaded } from "../../hooks/useAtlasData";
+import { useCurrentDocs } from "../../hooks/useCurrentDocs";
 import { useCollectionBaseline } from "./useCollectionBaseline";
 import { useSaveActions } from "./useSaveActions";
 
@@ -32,7 +31,7 @@ function useRun(onClose: () => void) {
 // What the dialog compares against: the atlas docs (for titles) and the open
 // collection's saved docs, loaded when the dialog opens.
 function useSaveSource(collectionId: string | null) {
-  const docs = useLoaded(loadDocs, { soft: true });
+  const docs = useCurrentDocs();
   const baseline = useCollectionBaseline(collectionId);
   return { docs, baseline, saved: baseline.status === "ready" ? baseline.ids : null };
 }

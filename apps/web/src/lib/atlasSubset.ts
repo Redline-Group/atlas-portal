@@ -5,9 +5,9 @@ export type AtlasSubset = "all" | "merged" | "changed" | "selected";
 const subsetCodec = urlEnum<AtlasSubset>("all", ["all", "merged", "changed", "selected"] as const);
 
 // Shared URL state for atlas subset filters. Preview uses `subset=changed`
-// and `subset=merged` (every doc minus the ones it removes); live selection
-// uses `subset=selected`. Keeping one general param leaves room for selection
-// in preview without minting another URL shape.
+// and `subset=merged` (every doc minus the ones it removes); the selection, on
+// live and in preview, uses `subset=selected`. One param, so picking one view
+// replaces the other and the selection itself stays.
 export function useAtlasSubset() {
   return useUrlState("subset", subsetCodec);
 }

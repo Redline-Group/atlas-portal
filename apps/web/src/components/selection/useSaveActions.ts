@@ -1,6 +1,7 @@
 import { createCollection, updateCollectionItems, type Collection } from "../../lib/collectionsApi";
 import { track } from "../../lib/analytics";
 import { useSelection } from "../../lib/selection";
+import { useDataSource } from "../../lib/dataSource";
 
 interface SaveActionsInput {
   /** The whole selection: what Update writes. */
@@ -15,7 +16,7 @@ interface SaveActionsInput {
   run: (fn: () => Promise<void>) => Promise<void>;
 }
 
-// A save sets the active collection so its name shows in the pill; a save
+// A save sets the active collection so its name shows on the Filter button; a save
 // without the opened collection's docs also moves the selection onto the new,
 // smaller set.
 function adoptSaved(sel: ReturnType<typeof useSelection>, created: Collection, saveIds: string[], without: boolean) {
@@ -27,11 +28,12 @@ function adoptSaved(sel: ReturnType<typeof useSelection>, created: Collection, s
 // The two writes the save dialog can make.
 export function useSaveActions({ ids, saveIds, naming, name, over, run }: SaveActionsInput) {
   const sel = useSelection();
+  const madeFor = useDataSource().preview?.id;
 
   const create = () => {
     if (!name.trim() || over || !naming) return;
     return run(async () => {
-      const created = await createCollection(name.trim(), saveIds);
+      const created = await createCollection(name.trim(), saveIds, madeFor);
       adoptSaved(sel, created, saveIds, naming === "without");
       track("collection_save", { count: saveIds.length, ...(naming === "without" && { without_opened: true }) });
     });

@@ -1,13 +1,16 @@
 import { useCopyState } from "../../hooks/useCopyState";
+import { useDataSource } from "../../lib/dataSource";
+import { collectionShareUrl } from "../../lib/shareLink";
 
-// Copies the public /c/<id> link — a saved collection's id, or a conversation's
-// (see SharedCollectionOpener) — and says so for a moment. Falls back to a
-// prompt when the clipboard is unavailable.
+// Copies the public link — a saved collection's id, or a conversation's (see
+// SharedCollectionOpener) — for the atlas the viewer is in, and says so for a
+// moment. Falls back to a prompt when the clipboard is unavailable.
 export function ShareLinkButton({ id }: { id: string }) {
   const { copied, copy } = useCopyState(1500);
+  const { preview } = useDataSource();
 
   const share = async () => {
-    const url = `${window.location.origin}/c/${id}`;
+    const url = collectionShareUrl(id, preview);
     if (!(await copy(url))) window.prompt("Copy this share link:", url);
   };
 

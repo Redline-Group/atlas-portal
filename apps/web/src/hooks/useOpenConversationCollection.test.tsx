@@ -39,7 +39,8 @@ describe("useOpenConversationCollection", () => {
     expect(mocks.replace).toHaveBeenCalledWith(["d1", "d2"]);
     // Cleared so Save can never "Update" a collection the conversation owns.
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith(null);
-    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Spark rates");
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Spark rates", 0, "c1");
+    expect(JSON.parse(localStorage.getItem("redline-sky-atlas:recent-collections") ?? "[]")[0]).toEqual({ id: "c1", name: "Spark rates", kind: "conversation" });
     expect(mocks.navigate).toHaveBeenCalledWith("/atlas?subset=selected");
     expect(mocks.track).toHaveBeenCalledWith("conversation_collection_open", { id: "c1", count: 2 });
     expect(result.current.failed).toBe(false);
