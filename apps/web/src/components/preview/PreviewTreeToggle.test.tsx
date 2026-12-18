@@ -63,6 +63,18 @@ describe("PreviewTreeToggle", () => {
     expect(screen.getAllByRole("button")).toHaveLength(1);
   });
 
+  it("an open collection is its own view: the button says Collection, no preset is checked, and All leaves it", async () => {
+    mockDiff({ added: ["a"], changed: [] });
+    window.history.replaceState(null, "", "?subset=selected");
+    renderToggle(PREVIEW_SOURCE);
+    expect((await screen.findByTitle(/^Filter/)).textContent).toContain("Collection");
+    await openMenu();
+    const all = radio(/^All/);
+    expect(all).not.toBeChecked();
+    fireEvent.click(all);
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get("subset")).toBeNull());
+  });
+
   it("opens the menu with each row's count", async () => {
     mockDiff({ added: ["a", "b"], changed: ["c", "d"], renumberedOnly: ["d"] });
     renderToggle(PREVIEW_SOURCE);
