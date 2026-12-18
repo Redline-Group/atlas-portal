@@ -7,10 +7,12 @@ import { truncateTitle } from "../../lib/treeUtils";
 import { DocNoChiclets } from "../DocNoChiclets";
 import { PreviewMark } from "../preview/PreviewMark";
 import { PreviewRollupBadge } from "../preview/PreviewRollupBadge";
+import type { LevelCounts } from "../../lib/subtreeLevels";
+import { TreeToggle, TOGGLE_WIDTH } from "./TreeToggle";
+import { SubtreeLines, subtreeLinesWidth } from "./SubtreeLines";
 import { usePreviewFade } from "../../lib/previewFilter";
 
 export const ROW_HEIGHT = 29;
-const TOGGLE_WIDTH = 15;
 const PAD_X = 3;
 // Sidebar scrollbar width — keep in sync with the 8px ::-webkit-scrollbar in
 // index.css. Reserved from the title budget so long titles and their ellipsis
@@ -37,6 +39,7 @@ export interface TreeRowData {
   focusedIndex: number;
   expandedIds: Set<string>;
   rollup: Map<string, { count: number; depth: number }>;
+  levels: Map<string, LevelCounts> | null;
   flashing: ReadonlySet<string>;
   isPreview: boolean;
   sidebarWidth: number;
@@ -49,13 +52,6 @@ export interface TreeRowData {
   onShiftNavigate?: (id: string) => void;
 }
 
-const TOGGLE_BASE: React.CSSProperties = {
-  width: TOGGLE_WIDTH,
-  textAlign: "center",
-  flexShrink: 0,
-  fontSize: 20,
-  userSelect: "none",
-};
 const TITLE_BASE: React.CSSProperties = {
   flex: 1,
   marginLeft: 5,
@@ -80,6 +76,7 @@ export function TreeRow({
   focusedIndex,
   expandedIds,
   rollup,
+  levels,
   flashing,
   isPreview,
   sidebarWidth,
@@ -136,11 +133,13 @@ export function TreeRow({
   // the title instead — claim them only when the toggle is really there, or the
   // title truncates 15px early. Keyed off hasChildren rather than isAnnotation
   // alone so an annotation that ever did gain children keeps its budget honest.
+  const counts = node ? levels?.get(node.id) : undefined;
   const reserveToggle = (item?.hasChildren ?? false) || !isAnnotation;
   const availableWidth =
     sidebarWidth - SCROLLBAR_W - 5 - docNoSegments.width - PAD_X - 6 - 5 -
     (reserveToggle ? TOGGLE_WIDTH : 0) -
-    (showRollup ? rollupBadgeWidth(rollupEntry?.count ?? 0) : 0);
+    (showRollup ? rollupBadgeWidth(rollupEntry?.count ?? 0) : 0) -
+    (counts ? subtreeLinesWidth(counts) + 2 : 0);
 
   const displayTitle = useMemo(
     () => (title ? truncateTitle(title, Math.max(availableWidth, 20)) : ""),
@@ -196,30 +195,14 @@ export function TreeRow({
         gradients={docNoSegments.gradients}
         minorFrom={isAnnotation ? docNoSegments.parts.length - ANNOTATION_TAIL_SEGMENTS : undefined}
       />
-      {hasChildren ? (
-        // No Tooltip: it advertised the tree's arrow-key navigation from the
-        // chevron, after an 800ms delay, whether or not the tree was focused.
-        // The footer now says that when the keys actually work, and says what
-        // THIS control's shift-click does instead (see useContextHints).
-        <button
-          type="button"
-          className="tree-toggle"
-          data-mod-hint={
-            canCascade ? (isExpanded ? "cascade-collapse" : "cascade") : undefined
-          }
-          style={{ ...TOGGLE_BASE, color: isExpanded ? titleColor : "var(--tan-3)" }}
-          onClick={(e) => onToggle(node.id, e)}
-        >
-          {isExpanded ? "\u25BE" : "\u25B8"}
-        </button>
-      ) : isAnnotation ? null : (
-        <span
-          className="tree-toggle tree-toggle-empty"
-          style={{ ...TOGGLE_BASE, color: "transparent" }}
-        >
-          {"\u00B7"}
-        </span>
-      )}
+      <TreeToggle
+        hasChildren={hasChildren}
+        isExpanded={isExpanded}
+        hidden={isAnnotation}
+        cascades={canCascade}
+        color={titleColor}
+        onClick={(e) => onToggle(node.id, e)}
+      />
       {isPreview && (
         <>
           <PreviewMark nodeId={node.id} className="text-[13px] ml-0.5" />
@@ -243,6 +226,7 @@ export function TreeRow({
       <span data-mod-hint="split" style={{ ...TITLE_BASE, color: `var(--node-title, ${titleColor})` }}>
         {displayTitle}
       </span>
+      <SubtreeLines counts={counts} />
     </div>
   );
 }

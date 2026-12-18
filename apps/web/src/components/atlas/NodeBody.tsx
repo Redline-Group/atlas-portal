@@ -1,5 +1,7 @@
 import type { FlatEntry } from "@/lib/atlasHelpers";
 import { NodeContent } from "../NodeContent";
+import { useAtlasActions } from "./AtlasActionsContext";
+import { SubtreeSquares } from "./SubtreeSquares";
 import { bodyGutter, type RowColumns } from "./nodeRowLayout";
 
 export interface NodeBodyProps {
@@ -10,12 +12,14 @@ export interface NodeBodyProps {
 }
 
 export function NodeBody({ entry, agentName, columns, onNavigate }: NodeBodyProps) {
-  if (!entry.hasContent && !agentName) return null;
+  const counts = useAtlasActions().levels?.get(entry.node.id);
+  if (!entry.hasContent && !agentName && !counts) return null;
   const gutter = bodyGutter(columns);
   return (
     <div className="flex items-start">
       {/* Reserves the full doc-number indent so the body's left edge is the same with or without a pill. */}
-      <div className="shrink-0 pl-3" style={{ width: gutter.width, marginTop: 4.5 }}>
+      <div className="atlas-node-gutter shrink-0 pl-3" style={{ width: gutter.width, marginTop: 4.5 }}>
+        {counts && <SubtreeSquares counts={counts} />}
         {agentName && (
           <span className="atlas-agent-pill" style={{ maxWidth: gutter.pillMaxWidth }}>
             {agentName}

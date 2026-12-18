@@ -42,6 +42,7 @@ function node(over: Partial<AtlasNode> = {}): AtlasNode {
 function baseData(visibleNodes: VisibleNode[]): TreeRowData {
   return {
     visibleNodes,
+    levels: null,
     selectedIndex: -1,
     focusedIndex: -1,
     expandedIds: new Set(),
@@ -225,5 +226,36 @@ describe("TreeRow annotation rows", () => {
       <TreeRow index={0} style={{}} ariaAttributes={aria} {...baseData(visibleNodes)} />,
     );
     expect(container.querySelectorAll(".atlas-chiclet-minor")).toHaveLength(0);
+  });
+});
+
+describe("TreeRow subtree lines", () => {
+  it("draws one line per level below the document, and none for a leaf", () => {
+    const parent = node({ id: "p", doc_no: "A.1", title: "Parent" });
+    const leaf = node({ id: "l", doc_no: "A.2", title: "Leaf" });
+    const data = { ...baseData([
+      { node: parent, hasChildren: true, treeDepth: 1 },
+      { node: leaf, hasChildren: false, treeDepth: 1 },
+    ]), levels: new Map([["p", [3, 50]]]) };
+    const first = render(<TreeRow index={0} style={{}} ariaAttributes={aria} {...data} />);
+    expect(first.container.querySelectorAll(".subtree-line")).toHaveLength(2);
+    const fills = [...first.container.querySelectorAll<HTMLElement>(".subtree-line")].map((el) => el.style.getPropertyValue("--fill"));
+    expect(fills).toEqual(["0.3", "0.5"]);
+    first.unmount();
+    const second = render(<TreeRow index={1} style={{}} ariaAttributes={aria} {...data} />);
+    expect(second.container.querySelector(".subtree-lines")).toBeNull();
+  });
+  it("splits deeper levels across the last two lines and marks them", () => {
+    const parent = node({ id: "p", doc_no: "A.1", title: "Parent" });
+    const rows = [{ node: parent, hasChildren: true, treeDepth: 1 }];
+    const deep = { ...baseData(rows), levels: new Map([["p", [1, 1, 1, 1, 1, 1, 1, 1, 1]]]) };
+    const folded = render(<TreeRow index={0} style={{}} ariaAttributes={aria} {...deep} />);
+    expect(folded.container.querySelectorAll(".subtree-line")).toHaveLength(8);
+    expect(folded.container.querySelector(".subtree-more")).not.toBeNull();
+    expect(folded.container.querySelectorAll(".subtree-line[data-folded]")).toHaveLength(2);
+    folded.unmount();
+    const flat = { ...baseData(rows), levels: new Map([["p", [1, 1, 1, 1, 1, 1, 1, 1]]]) };
+    const exact = render(<TreeRow index={0} style={{}} ariaAttributes={aria} {...flat} />);
+    expect(exact.container.querySelector(".subtree-more")).toBeNull();
   });
 });

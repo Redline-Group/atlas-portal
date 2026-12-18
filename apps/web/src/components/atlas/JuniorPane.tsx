@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo, type ReactElement } from "re
 import { buildAncestors, type FlatEntry, type LoadedData } from "@/lib/atlasHelpers";
 import { CollapsibleNode } from "./CollapsibleNode";
 import { AtlasActionsContext } from "./AtlasActionsContext";
+import { useReaderLevels } from "./useReaderActions";
 import { useSplitHeight } from "./useSplitHeight";
 import { JuniorPaneHeader } from "./JuniorPaneHeader";
 import type { SplitOpenVia } from "../../hooks/useSplitPane";
@@ -106,13 +107,13 @@ export function JuniorPane({
 
   const { paneRef, scrollerRef, contentRef, height, startResize } = useSplitHeight();
 
+  const levels = useReaderLevels(data.atlas);
   const ctxValue = useMemo(
     () => ({
       navigate: onReroot, toggle: handleToggle, splitNavigate: onShowInMain,
-      docNoToId: data.atlas.docNoToId,
-      docs: data.atlas.docs,
+      docNoToId: data.atlas.docNoToId, docs: data.atlas.docs, levels,
     }),
-    [onReroot, onShowInMain, handleToggle, data.atlas.docNoToId, data.atlas.docs],
+    [onReroot, onShowInMain, handleToggle, data.atlas.docNoToId, data.atlas.docs, levels],
   );
 
   const items = useMemo(() => {

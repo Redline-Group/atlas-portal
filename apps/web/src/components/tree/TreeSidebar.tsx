@@ -9,6 +9,7 @@ import { useTreeCursor } from "../../hooks/useTreeCursor";
 import { useChevronActions } from "../../hooks/useChevronActions";
 import { PreviewTreeToggle } from "../preview/PreviewTreeToggle";
 import { SelectionTreeToggle } from "../selection/SelectionTreeToggle";
+import { subtreeLevels } from "../../lib/subtreeLevels";
 import { TreeRow, ROW_HEIGHT, type TreeRowData } from "./TreeRow";
 
 const INITIAL_WIDTH = 242;
@@ -53,13 +54,15 @@ export function TreeSidebar({ nodeId, onNavigate, onShiftNavigate }: Props) {
   });
   const chevrons = useChevronActions({ bundle, expandedIds, setExpandedIds, rollup: marks.rollup, canCascade });
 
+  const levels = useMemo(() => (bundle && !bundle.partial ? subtreeLevels(bundle.byParent) : null), [bundle]);
+
   // TreeRow has no selectionSet, so it needs canCascade to avoid advertising a cascade that won't happen.
   const rowProps: TreeRowData = useMemo(
     () => ({
-      ...rows, ...marks, ...chevrons, expandedIds, focusedIndex, sidebarWidth, canCascade,
+      ...rows, ...marks, ...chevrons, levels, expandedIds, focusedIndex, sidebarWidth, canCascade,
       onNavigate: navigateTo, onShiftNavigate,
     }),
-    [rows, marks, chevrons, expandedIds, focusedIndex, sidebarWidth, canCascade, navigateTo, onShiftNavigate],
+    [rows, marks, chevrons, levels, expandedIds, focusedIndex, sidebarWidth, canCascade, navigateTo, onShiftNavigate],
   );
 
   if (!bundle) return <div className="tree-sidebar" ref={containerRef} />;

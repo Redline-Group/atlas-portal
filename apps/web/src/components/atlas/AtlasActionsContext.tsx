@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, type MouseEvent } from "react";
 import type { AtlasNode } from "@/types";
 import type { SplitOpenVia } from "../../hooks/useSplitPane";
 import { isShiftClick } from "../../lib/clickKind";
+import type { LevelCounts } from "../../lib/subtreeLevels";
 
 interface AtlasActions {
   navigate: (id: string) => void;
@@ -25,6 +26,8 @@ interface AtlasActions {
   docNoToId?: Map<string, string>;
   /** Every loaded doc by id, for naming a row's citers. Same identity contract as docNoToId. */
   docs?: Record<string, AtlasNode>;
+  /** Documents per level below each doc, once the whole atlas has loaded. Same identity contract as docNoToId. */
+  levels?: Map<string, LevelCounts> | null;
 }
 
 export const AtlasActionsContext = createContext<AtlasActions | null>(null);
