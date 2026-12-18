@@ -3310,8 +3310,7 @@ a.atlas-annotates:focus-visible {
     color-mix(in srgb, var(--tan-2) 55%, transparent) calc(var(--turn) + 15%)
   );
 }
-/* Past eight levels the last two lines each sum half the deeper levels and end 1px left of a 6×5 plus as tall as both.
-   Its 2px crossbar sits on the half pixel to centre in 5px: sharp on 2x screens, slightly soft at 1x. */
+/* Past eight levels the last two lines each sum half the deeper levels and end 1px left of a 6×6 plus, which hangs 1px below line eight so it keeps a 1px gap under line six. */
 .subtree-lines[data-folded] {
   width: 27px;
 }
@@ -3322,11 +3321,11 @@ a.atlas-annotates:focus-visible {
 .subtree-more {
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: -1px;
   width: 6px;
-  height: 5px;
+  height: 6px;
   background: var(--tan-2);
-  clip-path: polygon(2px 0, 4px 0, 4px 1.5px, 6px 1.5px, 6px 3.5px, 4px 3.5px, 4px 5px, 2px 5px, 2px 3.5px, 0 3.5px, 0 1.5px, 2px 1.5px);
+  clip-path: polygon(2px 0, 4px 0, 4px 2px, 6px 2px, 6px 4px, 4px 4px, 4px 6px, 2px 6px, 2px 4px, 0 4px, 0 2px, 2px 2px);
 }
 .atlas-node-gutter {
   display: flex;
