@@ -96,6 +96,23 @@ describe("PreviewTreeToggle", () => {
     expect(screen.getByLabelText(/Modified/).closest("label")?.querySelector('[data-filter-delta="no-renumbered"]')?.textContent).toBe("(+1)");
   });
 
+  it("an empty refinement cannot be ticked, and a ticked one says why nothing shows", async () => {
+    mockDiff({ added: ["a"], changed: ["c"] });
+    renderToggle(PREVIEW_SOURCE);
+    await openMenu();
+    const box = () => screen.getByLabelText(/Reused doc number/, { selector: "input" });
+    await waitFor(() => expect(box()).toBeDisabled());
+    window.history.replaceState(null, "", "?subset=changed&change=reused-slot");
+    cleanup();
+    renderToggle(PREVIEW_SOURCE);
+    await openMenu();
+    await waitFor(() => expect(box()).toBeChecked());
+    expect(box()).toBeEnabled();
+    expect(document.querySelector('[data-filter-hint="reused-slot"]')?.textContent).toBe(
+      "Reused doc number matches no document in this preview, so it hides every change. Unticking it brings back 2 documents.",
+    );
+  });
+
   it("every row shows (visible) total", async () => {
     mockDiff({ added: ["a", "b"], changed: ["c", "d"], renumberedOnly: ["d"] });
     renderToggle(PREVIEW_SOURCE);
@@ -206,7 +223,7 @@ describe("PreviewTreeToggle", () => {
   });
 
   it("greys out the rows an older bundle cannot answer", async () => {
-    mockDiff({ added: ["a"], changed: ["c"] });
+    mockDiff({ added: ["a"], changed: ["c"], retitled: { c: ["Old", "New"] } });
     renderToggle(PREVIEW_SOURCE);
     await openMenu();
     await waitFor(() => expect(screen.getByLabelText(/Retitled/)).not.toBeDisabled());

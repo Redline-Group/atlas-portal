@@ -53,10 +53,11 @@ interface RowProps {
 }
 
 // A filter that matches nothing stays listed (greyed) so the menu keeps its
-// shape from one preview to the next, and stays clickable so a kind unticked
-// at zero can be ticked back.
+// shape from one preview to the next. A kind stays clickable so one unticked at
+// zero can be ticked back; a refinement can only be unticked, since ticking one
+// that matches nothing would hide every change.
 function FilterRow({ filter, ids, counted, refines, checked, locked, onToggle }: RowProps) {
-  const disabled = !ids || locked;
+  const disabled = !ids || locked || (refines && !checked && ids.size === 0);
   // A ticked kind the refinements narrow shows a dash; a click unticks it.
   const partial = !refines && checked && counted?.visible != null && counted.total !== null && counted.visible < counted.total;
   return (
