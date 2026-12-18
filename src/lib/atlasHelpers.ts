@@ -87,16 +87,19 @@ export function collectSubtree(byParent: AtlasBundle["byParent"], rootId: string
 
 export function flattenTree(byParent: Map<string | null, AtlasNode[]>): FlatEntry[] {
   const result: FlatEntry[] = [];
-  function walk(parentId: string | null, parentDocNo?: string) {
+  function walk(parentId: string | null, parentDocNo?: string, parentDepth = 0) {
     for (const node of byParent.get(parentId) ?? []) {
-      const depth = realDepth(node.doc_no, parentDocNo);
+      // A removed document keeps its old doc_no, which can sit at another depth once
+      // its parent is renumbered; it nests where it was placed, so the reader's
+      // depth-run tree does not make it adopt its later siblings.
+      const depth = node.removed && parentDepth ? parentDepth + 1 : realDepth(node.doc_no, parentDocNo);
       result.push({
         node,
         depth,
         color: depthColor(depth),
         hasContent: !!node.content,
       });
-      walk(node.id, node.doc_no);
+      walk(node.id, node.doc_no, depth);
     }
   }
   walk(null);

@@ -25,6 +25,14 @@ function indexFor(d: RemovedDoc, siblings: AtlasNode[]): number {
   return next < 0 ? siblings.length : next;
 }
 
+/** The order of the last document under `node` (itself when it has no children),
+ *  so a removed document that follows it sorts after its children, not among them. */
+function subtreeEndOrder(node: AtlasNode, byParent: AtlasBundle["byParent"]): number {
+  let last = node;
+  for (let kids = byParent.get(last.id); kids?.length; kids = byParent.get(last.id)) last = kids[kids.length - 1];
+  return last.order;
+}
+
 /** Insert one removed document. False when its parent is not in the bundle yet.
  *  A parent's sibling list is copied once (`copied`), then spliced in place. */
 function place(d: RemovedDoc, docs: AtlasBundle["docs"], byParent: AtlasBundle["byParent"], copied: Set<string | null>): boolean {
@@ -33,7 +41,7 @@ function place(d: RemovedDoc, docs: AtlasBundle["docs"], byParent: AtlasBundle["
   copied.add(d.parentId);
   const siblings = byParent.get(d.parentId)!;
   const at = indexFor(d, siblings);
-  const order = at > 0 ? siblings[at - 1].order : d.parentId ? docs[d.parentId].order : -1;
+  const order = at > 0 ? subtreeEndOrder(siblings[at - 1], byParent) : d.parentId ? docs[d.parentId].order : -1;
   const node = removedDocNode(d, order);
   siblings.splice(at, 0, node);
   docs[d.id] = node;
