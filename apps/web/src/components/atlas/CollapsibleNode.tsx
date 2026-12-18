@@ -41,7 +41,8 @@ export const CollapsibleNode = memo(function CollapsibleNode(props: CollapsibleN
   const columns = useRowColumns(node, depth, hasChildren && !!pendulum);
   const fade = usePreviewFade(node.id, 0.92, isSelected);
   // A document the filter hides but keeps for the ones under it shows only its number.
-  const showBody = isExpanded && !usePreviewKeptForShape(node.id);
+  const keptForShape = usePreviewKeptForShape(node.id);
+  const showBody = isExpanded && !keptForShape;
   const activation = useRowActivation({ nodeId: node.id, isSelected, isExpanded, hasContent });
   return (
     <article
