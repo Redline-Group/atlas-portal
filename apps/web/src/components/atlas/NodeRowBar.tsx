@@ -1,5 +1,6 @@
 import type { FlatEntry } from "@/lib/atlasHelpers";
 import { PreviewMark } from "../preview/PreviewMark";
+import { KEPT_FOR_SHAPE_TITLE, usePreviewShownTitle } from "../../lib/previewFilter";
 import { NodeDocNo } from "./NodeDocNo";
 import { PendulumChevron } from "./PendulumChevron";
 import type { RowColumns } from "./nodeRowLayout";
@@ -15,7 +16,7 @@ function NodeTitle({ depth, heading, inSplit }: { depth: number; heading: string
       data-mod-hint={inSplit ? "split-main" : "split"}
       className="atlas-node-title flex items-center gap-2 py-1.5 flex-1 min-w-0"
     >
-      <HeadingTag className={TITLE_CLASS}>{heading}</HeadingTag>
+      <HeadingTag className={heading === KEPT_FOR_SHAPE_TITLE ? `${TITLE_CLASS} italic text-tan-3` : TITLE_CLASS}>{heading}</HeadingTag>
     </div>
   );
 }
@@ -42,7 +43,7 @@ export function NodeRowBar({ entry, columns, rung, flat, inSplit, isPreview }: N
         </span>
       )}
       {isPreview && <PreviewMark nodeId={node.id} className="text-lg" />}
-      <NodeTitle depth={depth} heading={node.title} inSplit={inSplit} />
+      <NodeTitle depth={depth} heading={usePreviewShownTitle(node)} inSplit={inSplit} />
     </div>
   );
 }

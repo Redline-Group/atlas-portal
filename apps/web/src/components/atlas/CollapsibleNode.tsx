@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { type FlatEntry } from "@/lib/atlasHelpers";
 import { useAtlasActions } from "./AtlasActionsContext";
-import { usePreviewFade } from "../../lib/previewFilter";
+import { usePreviewFade, usePreviewKeptForShape } from "../../lib/previewFilter";
 import { useDataSource } from "../../lib/dataSource";
 import { NodeSelectBox } from "./NodeSelectBox";
 import { NodeRowBar } from "./NodeRowBar";
@@ -40,6 +40,8 @@ export const CollapsibleNode = memo(function CollapsibleNode(props: CollapsibleN
   const isPreview = !!useDataSource().preview;
   const columns = useRowColumns(node, depth, hasChildren && !!pendulum);
   const fade = usePreviewFade(node.id, 0.92, isSelected);
+  // A document the filter hides but keeps for the ones under it shows only its number.
+  const showBody = isExpanded && !usePreviewKeptForShape(node.id);
   const activation = useRowActivation({ nodeId: node.id, isSelected, isExpanded, hasContent });
   return (
     <article
@@ -62,8 +64,8 @@ export const CollapsibleNode = memo(function CollapsibleNode(props: CollapsibleN
       {gatedCount > 0 && onExpandChildren && !inSelectedOnly && (
         <HiddenChildrenTab nodeId={node.id} docNo={node.doc_no} count={gatedCount} onReveal={onExpandChildren} />
       )}
-      {isExpanded && <NodeBody entry={entry} agentName={agentName} columns={columns} onNavigate={navigate} />}
-      {isExpanded && <NodeFoot node={node} columns={columns} showMeta={isSelected} showCitedBy={hasContent} />}
+      {showBody && <NodeBody entry={entry} agentName={agentName} columns={columns} onNavigate={navigate} />}
+      {showBody && <NodeFoot node={node} columns={columns} showMeta={isSelected} showCitedBy={hasContent} />}
     </article>
   );
 });

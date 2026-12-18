@@ -38,6 +38,9 @@ vi.mock("../../lib/previewFilter", async () => ({
   changedIds: (await import("../../lib/previewChangeKind")).changedIds,
   usePreviewChangedSet: () => mocks.changedSet,
   usePreviewFade: () => undefined,
+  usePreviewKeptForShape: () => false,
+  usePreviewShownTitle: (node: { title: string } | null | undefined) => node?.title ?? "",
+  KEPT_FOR_SHAPE_TITLE: "Hidden by filter",
 }));
 vi.mock("../../lib/previewDiff", () => ({ usePreviewDiff: () => mocks.diff }));
 vi.mock("../../lib/selectionFilter", () => ({ useSelectionSet: () => mocks.selectionSet }));

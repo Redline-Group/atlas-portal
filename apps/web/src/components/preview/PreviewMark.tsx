@@ -1,6 +1,7 @@
 import { usePreviewDiff } from "../../lib/previewDiff";
 import { isReassigned } from "../../lib/identitySwap";
 import { changeKind } from "../../lib/previewChangeKind";
+import { usePreviewKeptForShape } from "../../lib/previewFilter";
 import { PreviewMainAlsoChangedMark } from "./PreviewMainAlsoChanged";
 import { Tooltip } from "../Tooltip";
 import { AtlasLink } from "../AtlasLink";
@@ -43,7 +44,9 @@ function DocLink({ id, label }: { id: string; label: string }) {
   );
 }
 
+// A document the filter hides but keeps for the ones under it gets no mark.
 export function PreviewMark(props: { nodeId: string; className?: string }) {
+  if (usePreviewKeptForShape(props.nodeId)) return null;
   return (
     <>
       <ChangeMark {...props} />

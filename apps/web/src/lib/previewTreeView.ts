@@ -48,10 +48,19 @@ export function effectiveSelection(stored: readonly PreviewFilterId[], diff: Pre
   return viewSelection(subset === null ? "all" : subset === "merged" ? "tree" : "changed", change);
 }
 
+/** The changes the tree view hides. Cached per diff and selection, since every
+ *  tree row and reader node asks whether it is one (previewFilter.ts). */
 export function treeHidden(diff: PreviewDiff, stored: readonly PreviewFilterId[]): Set<string> {
+  const key = stored.join();
+  const hit = hiddenCache.get(diff);
+  if (hit?.key === key) return hit.hidden;
   const kept = filterPreviewDocs(diff, treeSelection(stored));
-  return new Set([...changedIds(diff)].filter((id) => !kept.has(id)));
+  const hidden = new Set([...changedIds(diff)].filter((id) => !kept.has(id)));
+  hiddenCache.set(diff, { key, hidden });
+  return hidden;
 }
+
+const hiddenCache = new WeakMap<PreviewDiff, { key: string; hidden: Set<string> }>();
 
 /** Whether the tree view shows any removed document, so it must wait for removed.json. */
 export function treeShowsRemoved(diff: PreviewDiff, stored: readonly PreviewFilterId[]): boolean {

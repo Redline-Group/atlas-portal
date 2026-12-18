@@ -38,6 +38,9 @@ beforeAll(() => {
 vi.mock("../../lib/previewFilter", () => ({
   usePreviewChangedSet: () => null,
   usePreviewFade: () => undefined,
+  usePreviewKeptForShape: () => false,
+  usePreviewShownTitle: (node: { title: string } | null | undefined) => node?.title ?? "",
+  KEPT_FOR_SHAPE_TITLE: "Hidden by filter",
 }));
 vi.mock("../../lib/selectionFilter", () => ({ useSelectionSet: () => null }));
 vi.mock("../../lib/selection", () => ({
