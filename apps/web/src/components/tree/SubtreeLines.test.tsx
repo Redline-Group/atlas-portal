@@ -17,9 +17,9 @@ const hover = (counts: number[]) => {
 describe("SubtreeLines tooltip", () => {
   it("explains the lines and lists each level's count", () => {
     const tip = hover([4, 30]);
-    expect(tip).toHaveTextContent("Total: 34");
+    expect(tip).toHaveTextContent("Total34");
     expect(tip).toHaveTextContent("Each line is a level");
-    expect(tip).toHaveTextContent("Level 1: 4Level 2: 30");
+    expect([...tip.querySelectorAll("td")].map((c) => c.textContent)).toEqual(["4", "30", "34"]);
     expect(tip).not.toHaveTextContent("The plus");
   });
 

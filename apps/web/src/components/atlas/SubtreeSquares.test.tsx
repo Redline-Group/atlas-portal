@@ -25,9 +25,9 @@ describe("SubtreeSquares", () => {
     fireEvent.mouseEnter(container.querySelector(".subtree-squares")!);
     act(() => { vi.advanceTimersByTime(250); });
     const tip = screen.getByRole("tooltip");
-    expect(tip).toHaveTextContent("Total: 1,203");
+    expect(tip).toHaveTextContent("Total1,203");
     expect(tip).toHaveTextContent("each square is worth 5× the last");
-    expect(tip).toHaveTextContent("Level 2: 1,200");
+    expect(tip.querySelectorAll("td")[1]).toHaveTextContent("1,200");
     vi.useRealTimers();
   });
 });

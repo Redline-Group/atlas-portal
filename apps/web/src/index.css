@@ -3346,11 +3346,33 @@ a.atlas-annotates:focus-visible {
 }
 
 .subtree-hint-levels {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 10px;
-  color: var(--tan-2);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+.subtree-hint-levels th,
+.subtree-hint-levels td {
+  padding: 0 0 0 10px;
+  text-align: right;
+  font-weight: normal;
+}
+.subtree-hint-levels th[scope="row"] {
+  padding-left: 0;
+  text-align: left;
+  color: var(--tan-2);
+}
+.subtree-hint-levels th[scope="col"] {
+  color: var(--tan-2);
+}
+.subtree-hint-levels tr[data-level-row] > * {
+  padding-top: 4px;
+}
+.subtree-hint-levels tr[data-total-row] > * {
+  padding-top: 6px;
+}
+.subtree-hint-levels tr[data-total-row] td {
+  text-align: left;
+  font-weight: 600;
 }
 .subtree-square {
   box-sizing: border-box;
