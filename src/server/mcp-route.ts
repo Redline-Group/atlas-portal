@@ -9,7 +9,7 @@ import { createMcpServer } from "./mcp.ts";
 // sessionIdGenerator stays undefined because the SDK's session validation needs a
 // persistent transport per session.
 export async function handleMcp(req: Request, peer?: string | null): Promise<Response> {
-  const { denied } = await authorize(bearerToken(req), clientIp(req, peer));
+  const { denied, principal } = await authorize(bearerToken(req), clientIp(req, peer));
   if (denied) return denied;
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: CORS });
   const sessionId = req.headers.get("mcp-session-id") || crypto.randomUUID();
@@ -18,6 +18,7 @@ export async function handleMcp(req: Request, peer?: string | null): Promise<Res
     userAgent: req.headers.get("user-agent"),
     protocolVersion: req.headers.get("mcp-protocol-version"),
     sessionId,
+    principal: principal.kind === "user" ? { userId: principal.userId, tokenId: principal.tokenId } : undefined,
   });
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   await mcp.connect(transport);

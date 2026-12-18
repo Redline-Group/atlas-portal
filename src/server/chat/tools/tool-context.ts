@@ -6,10 +6,21 @@
 
 import type { LargeRead } from "../large-read.ts";
 
+/** The person a write acts for: a personal token's owner on MCP, the signed-in user in chat (tokenId null). */
+export interface ToolPrincipal {
+  userId: string;
+  tokenId: string | null;
+}
+
 export interface ToolCallContext {
   surface: "chat" | "mcp";
-  /** users.id of the signed-in chat user. Never set on MCP. */
+  /** users.id of the signed-in chat user. Never set on MCP: the preview tools read it to open private bundles. */
   userId?: string;
+  /** Who the collection tools write for. Set on MCP for a personal token and in chat; a service token has none.
+   *  Only the collection tools read it, so it grants no preview access. */
+  principal?: ToolPrincipal;
+  /** Chat only: the /preview id the page is inside, which a new collection is made for by default. */
+  pagePreviewId?: string;
   /** Bounds how long a handler waits (a preview build); chat passes the request's. */
   signal?: AbortSignal;
   /** Chat only. A handler awaits this before returning private-repo content, and

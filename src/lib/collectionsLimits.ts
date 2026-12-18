@@ -9,3 +9,7 @@
 // number of item rows). Below the full atlas size (~10.8k docs), so selecting
 // literally everything is intentionally not saveable as one collection.
 export const MAX_COLLECTION_DOCS = 8000;
+
+// Max characters in a collection name. apps/web/src/lib/collectionsApi.ts keeps the
+// same number for the reader's input maxLength.
+export const MAX_COLLECTION_NAME_LEN = 32;

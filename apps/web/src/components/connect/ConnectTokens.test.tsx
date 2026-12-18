@@ -46,6 +46,13 @@ describe("ConnectTokens", () => {
     expect(await screen.findByText("No tokens yet.")).toBeInTheDocument();
   });
 
+  it("warns that anyone with a token can save collections to the account", async () => {
+    auth.user = { ...member, internal: undefined };
+    fetchMock.mockResolvedValueOnce(reply([]));
+    render(<ConnectTokens />);
+    expect(await screen.findByText(/Anyone who has one of your tokens can save collections to your account/)).toBeInTheDocument();
+  });
+
   it("offers GitHub sign-in to a Google account, and loads nothing", () => {
     auth.user = { ...member, provider: "google", internal: undefined };
     render(<ConnectTokens />);
