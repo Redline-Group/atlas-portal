@@ -1,9 +1,9 @@
 // Argument checks and failure answers shared by the agent collection tool handlers.
 import { UUID_RE } from "../../../lib/patterns.ts";
-import { MAX_COLLECTION_DOCS } from "../../../lib/collectionsLimits.ts";
+import { MAX_COLLECTION_DOCS, MAX_COLLECTION_NAME_LEN as MAX_NAME_LEN } from "../../../lib/collectionsLimits.ts";
+import { dedupe } from "../../collection-items.ts";
 import { config } from "../../config.ts";
 
-const MAX_NAME_LEN = 32;
 export type Args = Record<string, unknown>;
 export type Failure = { error: string; message: string };
 export const fail = (error: string, message: string): Failure => ({ error, message });
@@ -29,5 +29,5 @@ export function checkIds(raw: unknown): string[] | Failure {
   }
   const bad = raw.filter((v) => typeof v !== "string" || !UUID_RE.test(v));
   if (bad.length) return fail("invalid_ids", `ids must be document UUIDs; ${bad.length} are not, for example ${String(bad[0]).slice(0, 60)}.`);
-  return [...new Set(raw as string[])];
+  return dedupe(raw as string[]);
 }

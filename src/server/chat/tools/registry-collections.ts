@@ -5,7 +5,7 @@
 // person made in the reader.
 import { z } from "zod";
 import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
-import type { AtlasTool } from "./tool-types.ts";
+import { readOnlyAtlasTool, type AtlasTool } from "./tool-types.ts";
 import { MAX_COLLECTION_DOCS } from "../../../lib/collectionsLimits.ts";
 import { MAX_AGENT_COLLECTIONS } from "../../agent-collections.ts";
 import { createCollection, deleteCollection, listCollections, updateCollection } from "./tools-collections.ts";
@@ -64,7 +64,7 @@ export const COLLECTION_TOOLS: AtlasTool[] = [
       `Gives no document ids or titles; url opens the collection. Collections the person made in the reader are not listed. ${NEEDS_TOKEN}`,
     whenToUse: "Before updating or deleting a collection, to find its id, or when the person asks which collections exist.",
     shape: {},
-    annotations: annotations("List collections", { readOnlyHint: true, idempotentHint: true }),
+    annotations: readOnlyAtlasTool("List collections"),
     handler: (_ix, a, ctx) => listCollections(a, ctx),
   },
   {

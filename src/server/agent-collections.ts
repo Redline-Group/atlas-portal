@@ -18,7 +18,7 @@ export interface AgentCollectionRow {
   count: number;
 }
 
-export interface AgentCreate {
+interface AgentCreate {
   name: string;
   ids: string[];
   surface: "mcp" | "chat";
@@ -73,14 +73,15 @@ export async function updateAgentCollection(
       RETURNING id, name, made_for, made_for_repo, made_for_private, updated_at
     `) as Omit<AgentCollectionRow, "count">[];
     if (!rows.length) return null;
-    if (change.ids) {
-      await tx`DELETE FROM collection_items WHERE collection_id = ${id}`;
-      await insertItems(tx, id, change.ids);
+    if (!change.ids) {
+      const [{ n }] = (await tx`
+        SELECT count(*)::int AS n FROM collection_items WHERE collection_id = ${id}
+      `) as { n: number }[];
+      return { ...rows[0], count: n };
     }
-    const [{ n }] = (await tx`
-      SELECT count(*)::int AS n FROM collection_items WHERE collection_id = ${id}
-    `) as { n: number }[];
-    return { ...rows[0], count: n };
+    await tx`DELETE FROM collection_items WHERE collection_id = ${id}`;
+    await insertItems(tx, id, change.ids);
+    return { ...rows[0], count: change.ids.length };
   });
 }
 
