@@ -84,6 +84,17 @@ export async function updateAgentCollection(
   });
 }
 
+export type AgentPrivacy = Pick<AgentCollectionRow, "made_for" | "made_for_repo" | "made_for_private">;
+
+/** The privacy fields of one of the person's agent collections, or null when it is not theirs. */
+export async function readAgentPrivacy(userId: string, id: string): Promise<AgentPrivacy | null> {
+  const rows = (await sql`
+    SELECT made_for, made_for_repo, made_for_private FROM collections
+    WHERE id = ${id} AND user_id = ${userId} AND origin = 'agent'
+  `) as AgentPrivacy[];
+  return rows[0] ?? null;
+}
+
 export async function deleteAgentCollection(userId: string, id: string): Promise<boolean> {
   const rows = await sql`
     DELETE FROM collections WHERE id = ${id} AND user_id = ${userId} AND origin = 'agent' RETURNING id

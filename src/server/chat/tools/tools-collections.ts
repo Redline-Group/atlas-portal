@@ -1,14 +1,15 @@
 // Handlers for the agent collection tools (registry-collections.ts). Each acts
 // for ctx.principal only, writes nothing without one, and treats any row that
 // is not that person's agent collection as not-found.
-import { UUID_RE } from "../../../lib/patterns.ts";
-import { MAX_COLLECTION_DOCS } from "../../../lib/collectionsLimits.ts";
+import { SHA_RE, UUID_RE } from "../../../lib/patterns.ts";
 import { madeForLabel } from "../../../lib/collectionLabel.ts";
 import { config } from "../../config.ts";
 import { resolveMadeFor, type MadeFor } from "../../collections-made-for.ts";
 import * as store from "../../agent-collections.ts";
+import { bundleReady, readMeta, type PreviewMeta } from "../../preview/cache.ts";
 import { ANON_MCP_CTX, type ToolCallContext } from "./tool-context.ts";
 import type { ToolResult } from "./tools.ts";
+import { checkIds, checkName, fail, failed, NO_PRINCIPAL, NOT_FOUND, UNAVAILABLE, type Args, type Failure } from "./tools-collections-args.ts";
 
 const DEFAULT_DEPS = {
   resolve: resolveMadeFor,
@@ -16,37 +17,11 @@ const DEFAULT_DEPS = {
   list: store.listAgentCollections,
   update: store.updateAgentCollection,
   remove: store.deleteAgentCollection,
+  read: store.readAgentPrivacy,
+  /** The built bundle's meta, or null when none is ready. */
+  meta: (sha: string): PreviewMeta | null => (bundleReady(sha) ? readMeta(sha) : null),
 };
 export type CollectionToolDeps = typeof DEFAULT_DEPS;
-
-const MAX_NAME_LEN = 32;
-type Args = Record<string, unknown>;
-type Failure = { error: string; message: string };
-const fail = (error: string, message: string): Failure => ({ error, message });
-const failed = (v: unknown): v is Failure => typeof v === "object" && v !== null && "error" in v;
-
-const NO_PRINCIPAL = () =>
-  fail(
-    "personal_token_required",
-    `Collections belong to one person. Connect with a personal access token from ${config.appUrl}/connect; a shared service token cannot own collections. Nothing was saved.`,
-  );
-const NOT_FOUND = (id: unknown) => fail("not-found", `No collection ${String(id)} made by an agent for this person.`);
-const UNAVAILABLE = () => fail("unavailable", "The preview access check did not answer. Nothing was saved. Try again shortly.");
-
-function checkName(raw: unknown): string | Failure {
-  const name = typeof raw === "string" ? raw.trim() : "";
-  if (name.length < 1 || name.length > MAX_NAME_LEN) return fail("invalid_name", `name must be 1 to ${MAX_NAME_LEN} characters.`);
-  return name;
-}
-
-function checkIds(raw: unknown): string[] | Failure {
-  if (!Array.isArray(raw) || raw.length < 1 || raw.length > MAX_COLLECTION_DOCS) {
-    return fail("invalid_ids", `ids must be a list of 1 to ${MAX_COLLECTION_DOCS} document UUIDs.`);
-  }
-  const bad = raw.filter((v) => typeof v !== "string" || !UUID_RE.test(v));
-  if (bad.length) return fail("invalid_ids", `ids must be document UUIDs; ${bad.length} are not, for example ${String(bad[0]).slice(0, 60)}.`);
-  return [...new Set(raw as string[])];
-}
 
 /** Resolves a preview as the principal's user. In chat, a private one turns the turn's content capture off first. */
 async function resolvePreview(userId: string, raw: unknown, ctx: ToolCallContext, d: CollectionToolDeps): Promise<MadeFor | Failure> {
@@ -59,6 +34,14 @@ async function resolvePreview(userId: string, raw: unknown, ctx: ToolCallContext
 /** Chat records a private repo before its collection's name or label reaches the model; false when that fails. */
 const admit = (ctx: ToolCallContext, repo: string): Promise<boolean> =>
   ctx.onPrivateAccess ? ctx.onPrivateAccess(repo).then(() => true, () => false) : Promise.resolve(true);
+
+/** The private repo a collection belongs to: the stored flag, or a commit-hash preview whose
+ *  bundle is private now (it may have been saved while the bundle was evicted). */
+function privateRepo(r: store.AgentPrivacy, d: CollectionToolDeps): string | null {
+  if (r.made_for_private) return r.made_for_repo;
+  const meta = r.made_for && SHA_RE.test(r.made_for) ? d.meta(r.made_for.toLowerCase()) : null;
+  return meta?.private ? meta.repo : null;
+}
 
 const PRIVATE_NOTE = "Made for a private repository: only people with access to that repository can open the link and see its name.";
 
@@ -100,10 +83,10 @@ export async function listCollections(_a: Args, ctx: ToolCallContext = ANON_MCP_
   const p = ctx.principal;
   if (!p) return NO_PRINCIPAL();
   const rows = await d.list(p.userId);
-  const privateRepos = new Set(rows.flatMap((r) => (r.made_for_private && r.made_for_repo ? [r.made_for_repo] : [])));
-  for (const repo of privateRepos) if (!(await admit(ctx, repo))) return UNAVAILABLE();
-  const collections = rows.map((r) => {
-    const { madeFor: _m, note: _n, ...rest } = present(r, r.made_for, false);
+  const repos = rows.map((r) => privateRepo(r, d));
+  for (const repo of new Set(repos)) if (repo && !(await admit(ctx, repo))) return UNAVAILABLE();
+  const collections = rows.map((r, i) => {
+    const { madeFor: _m, note: _n, ...rest } = present(r, r.made_for, repos[i] !== null);
     return { ...rest, updatedAt: new Date(r.updated_at).toISOString() };
   });
   return { total: collections.length, limit: store.MAX_AGENT_COLLECTIONS, collections };
@@ -117,14 +100,16 @@ export async function updateCollection(a: Args, ctx: ToolCallContext = ANON_MCP_
   if (failed(name)) return name;
   const ids = a.ids === undefined ? undefined : checkIds(a.ids);
   if (failed(ids)) return ids;
+  const before = await d.read(p.userId, a.id);
+  if (!before) return NOT_FOUND(a.id);
+  // Chat records a private repo before anything about the collection is written or returned.
+  const repo = privateRepo(before, d);
+  if (repo && !(await admit(ctx, repo))) return UNAVAILABLE();
   const link = a.preview_id === undefined ? null : await resolvePreview(p.userId, a.preview_id, ctx, d);
   if (failed(link)) return link;
   const row = await d.update(p.userId, a.id, { name, ids });
   if (!row) return NOT_FOUND(a.id);
-  if (row.made_for_private && row.made_for_repo && !(await admit(ctx, row.made_for_repo))) {
-    return { id: row.id, updated: true, private: true, note: PRIVATE_NOTE };
-  }
-  return present(row, link?.madeFor ?? row.made_for, link?.private ?? false);
+  return present(row, link?.madeFor ?? row.made_for, repo !== null || (link?.private ?? false));
 }
 
 export async function deleteCollection(a: Args, ctx: ToolCallContext = ANON_MCP_CTX, d = DEFAULT_DEPS): Promise<ToolResult> {
