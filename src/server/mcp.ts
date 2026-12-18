@@ -6,7 +6,8 @@ import { instrument } from "@posthog/mcp";
 import { getIndexes } from "./retrieval/indexes.ts";
 import type { ToolResult } from "./chat/tools/tools.ts";
 import { ATLAS_TOOLS, invokeTool, toolDescription } from "./chat/tools/tool-registry.ts";
-import { ANON_MCP_CTX } from "./chat/tools/tool-context.ts";
+import { ANON_MCP_CTX, type ToolCallContext, type ToolPrincipal } from "./chat/tools/tool-context.ts";
+import { collectionParams, redactCollectionEvent } from "./mcp-collection-telemetry.ts";
 import { EXTERNAL_TOOLS } from "./chat/tools/external-tools.ts";
 import { captureServerEvent } from "./posthog-capture.ts";
 import { getPosthog } from "./posthog-node.ts";
@@ -47,6 +48,8 @@ export interface McpRequestContext {
   // one) — NOT the SDK's session concept (sessionIdGenerator stays undefined).
   // Clusters repeat calls from one agent run without tracking IP; see index.ts.
   sessionId: string;
+  /** A personal token's owner; absent for a service token. Only the collection tools read it. */
+  principal?: ToolPrincipal;
 }
 
 type ToolDef = (typeof ATLAS_TOOLS)[number] | (typeof EXTERNAL_TOOLS)[number];
@@ -58,8 +61,11 @@ function makeToolHandler(server: McpServer, ix: ReturnType<typeof getIndexes>, t
     let resultText = "";
     let toolOk = true;
     let errorMessage: string | undefined;
+    let payload: ToolResult | null = null;
+    const ctx: ToolCallContext = reqCtx?.principal ? { surface: "mcp", principal: reqCtx.principal } : ANON_MCP_CTX;
     try {
-      const res = ok(ix.meta, await invokeTool(ix, t, args, ANON_MCP_CTX));
+      payload = await invokeTool(ix, t, args, ctx);
+      const res = ok(ix.meta, payload);
       resultText = res.content[0].text;
       return res;
     } catch (e) {
@@ -82,7 +88,7 @@ function makeToolHandler(server: McpServer, ix: ReturnType<typeof getIndexes>, t
         {
           product: "mcp",
           tool: t.name,
-          params: safeParams(args),
+          params: collectionParams(t.name, args, payload) ?? safeParams(args),
           ok: toolOk,
           error: errorMessage,
           duration_ms: Math.round(performance.now() - t0),
@@ -108,7 +114,7 @@ export function createMcpServer(reqCtx?: McpRequestContext): McpServer {
     version: "2.0.0-railway",
   });
   const posthog = getPosthog();
-  if (posthog) instrument(server, posthog);
+  if (posthog) instrument(server, posthog, { beforeSend: redactCollectionEvent });
   const ix = getIndexes();
 
   // registerTool is generic over each tool's zod input shape. Letting tsc infer

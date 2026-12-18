@@ -17,6 +17,7 @@ import { isReviewRound } from "../review-round.ts";
 import { SUMMARY_ACK } from "../context-compact.ts";
 import { isRecallToolId } from "../tool-recall.ts";
 import { TOOLS_BY_NAME } from "../tools/tool-registry.ts";
+import { COLLECTION_TOOL_NAMES } from "../tools/registry-collections.ts";
 
 type Msg = OpenAI.Chat.Completions.ChatCompletionMessageParam;
 
@@ -194,6 +195,8 @@ export function classifyToolSource(tool: string): SourceClass {
   if (HISTORY_TOOLS.has(tool)) return "history";
   if (PREVIEW_TOOLS.has(tool)) return "preview";
   if (CHAIN_TOOLS.has(tool)) return "chain";
+  // A saved collection's name and link are the person's, not Atlas text.
+  if (COLLECTION_TOOL_NAMES.has(tool)) return "unknown";
   return TOOLS_BY_NAME.has(tool) ? "atlas" : "unknown";
 }
 

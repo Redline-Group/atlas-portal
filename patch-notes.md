@@ -35,6 +35,7 @@
 
 ## 2026-12-18
 
+- Let MCP assistants and the chat save, list, update and delete document collections, each with a link that opens the reader.
 - Combined the preview All and Filter buttons into one menu with radio presets and live counts on every row.
 
 ## 2026-12-17
