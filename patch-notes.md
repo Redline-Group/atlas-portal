@@ -35,7 +35,7 @@
 
 ## 2026-12-18
 
-- Added document selection and collections to previews, with a "made for" label and a Collections from agents tab.
+- Added collections to previews, and let MCP assistants and the chat save collections with a link, shown on a new Collections from agents tab.
 - Combined the preview All and Filter buttons into one menu with radio presets and live counts on every row.
 - Fixed removed documents in previews showing at the wrong level and splitting their parent's list of children.
 
