@@ -6,11 +6,18 @@ import { getSessionUser } from "./session.ts";
 import { json, isStringArray, isNonEmptyString } from "./http.ts";
 import { MAX_COLLECTION_DOCS } from "../lib/collectionsLimits.ts";
 import { UUID_RE } from "../lib/patterns.ts";
+import { madeForLabel } from "../lib/collectionLabel.ts";
+import { resolveMadeFor, type MadeFor } from "./collections-made-for.ts";
+import { dedupe, insertItems, itemsFor } from "./collection-items.ts";
 
 interface CollectionRow {
   id: string;
   name: string;
   updated_at: string | Date;
+  origin: "user" | "agent";
+  agent_surface: "mcp" | "chat" | null;
+  made_for: string | null;
+  token_label: string | null;
 }
 
 interface CollectionOut {
@@ -18,11 +25,33 @@ interface CollectionOut {
   name: string;
   updatedAt: string;
   ids: string[];
+  origin: "user" | "agent";
+  agentSurface: "mcp" | "chat" | null;
+  madeFor: string | null;
+  madeForLabel: string | null;
+  tokenLabel: string | null;
 }
 
 interface CollectionBody {
   name?: string;
   ids?: string[];
+  /** The preview the collection is made in. A create stores it; an update checks its shape and ignores it. */
+  madeFor?: string;
+}
+
+// The owner sees every field of their own collection, private label included.
+function toOut(row: CollectionRow, ids: string[]): CollectionOut {
+  return {
+    id: row.id,
+    name: row.name,
+    updatedAt: new Date(row.updated_at).toISOString(),
+    ids,
+    origin: row.origin,
+    agentSurface: row.agent_surface,
+    madeFor: row.made_for,
+    madeForLabel: row.made_for ? madeForLabel(row.made_for) : null,
+    tokenLabel: row.token_label,
+  };
 }
 
 // Server-side safety caps (these guard a direct authenticated POST/PATCH from
@@ -41,67 +70,32 @@ interface CollectionBody {
 const MAX_NAME_LEN = 32;
 const MAX_IDS = MAX_COLLECTION_DOCS;
 
-export async function itemsFor(collectionId: string): Promise<string[]> {
-  const rows = (await sql`
-    SELECT doc_id FROM collection_items WHERE collection_id = ${collectionId} ORDER BY position
-  `) as { doc_id: string }[];
-  return rows.map((r) => r.doc_id);
-}
-
-// Drop duplicate doc ids (keeping first-seen order): the caller-supplied list
-// can repeat, and (collection_id, doc_id) is a primary key — an unfiltered
-// re-insert would throw mid-loop and, for a PATCH, leave the collection emptied.
-function dedupe(ids: string[]): string[] {
-  return [...new Set(ids)];
-}
-
-// `exec` is either the pooled `sql` or a transaction handle from sql.begin().
-// Batched multi-row insert: at MAX_COLLECTION_DOCS this is a handful of
-// statements instead of thousands of round-trips. Chunked so bind-param count
-// stays well under Postgres' ~65k limit (3000 rows × 2 params + 1 shared = ~6k).
-const INSERT_CHUNK = 3000;
-async function insertItems(exec: typeof sql, collectionId: string, ids: string[]): Promise<void> {
-  for (let i = 0; i < ids.length; i += INSERT_CHUNK) {
-    const chunk = ids.slice(i, i + INSERT_CHUNK);
-    const params: unknown[] = [collectionId]; // $1, reused for every row
-    const valuesSql = chunk
-      .map((docId, j) => {
-        params.push(docId, i + j);
-        return `($1, $${params.length - 1}, $${params.length})`;
-      })
-      .join(",");
-    await exec.unsafe(
-      `INSERT INTO collection_items (collection_id, doc_id, position) VALUES ${valuesSql}`,
-      params,
-    );
-  }
-}
-
 async function listCollections(userId: string): Promise<CollectionOut[]> {
   const rows = (await sql`
-    SELECT id, name, updated_at FROM collections WHERE user_id = ${userId} ORDER BY updated_at DESC
+    SELECT c.id, c.name, c.updated_at, c.origin, c.agent_surface, c.made_for, t.label AS token_label
+    FROM collections c LEFT JOIN api_tokens t ON t.id = c.api_token_id
+    WHERE c.user_id = ${userId} ORDER BY c.updated_at DESC
   `) as CollectionRow[];
   const out: CollectionOut[] = [];
-  for (const row of rows) {
-    const ids = await itemsFor(row.id);
-    out.push({ id: row.id, name: row.name, updatedAt: new Date(row.updated_at).toISOString(), ids });
-  }
+  for (const row of rows) out.push(toOut(row, await itemsFor(row.id)));
   return out;
 }
 
-async function createCollection(userId: string, body: CollectionBody): Promise<CollectionOut> {
+async function createCollection(userId: string, body: CollectionBody, made: MadeFor | null): Promise<CollectionOut> {
   const name = body.name!.trim();
   const ids = dedupe(body.ids ?? []);
   // Insert the collection and its items in one transaction so a failed item
   // insert can't leave an empty collection behind.
   const row = await sql.begin(async (tx) => {
     const created = (await tx`
-      INSERT INTO collections (user_id, name) VALUES (${userId}, ${name}) RETURNING id, name, updated_at
+      INSERT INTO collections (user_id, name, made_for, made_for_repo, made_for_private)
+      VALUES (${userId}, ${name}, ${made?.madeFor ?? null}, ${made?.repo ?? null}, ${made?.private ?? false})
+      RETURNING id, name, updated_at, origin, agent_surface, made_for, NULL AS token_label
     `) as CollectionRow[];
     await insertItems(tx, created[0].id, ids);
     return created[0];
   });
-  return { id: row.id, name: row.name, updatedAt: new Date(row.updated_at).toISOString(), ids };
+  return toOut(row, ids);
 }
 
 async function updateCollection(userId: string, id: string, body: CollectionBody): Promise<CollectionOut | null> {
@@ -128,6 +122,16 @@ async function updateCollection(userId: string, id: string, body: CollectionBody
   return readCollection(userId, id);
 }
 
+// The checks a create and an update share; a create also requires a name.
+function invalidBody(body: CollectionBody): string | null {
+  if (body.name !== undefined && !isNonEmptyString(body.name)) return "empty_name";
+  if (body.ids !== undefined && !isStringArray(body.ids)) return "invalid_ids";
+  if (body.name !== undefined && body.name.trim().length > MAX_NAME_LEN) return "name_too_long";
+  if (body.ids !== undefined && body.ids.length > MAX_IDS) return "too_many_ids";
+  if (body.madeFor !== undefined && !isNonEmptyString(body.madeFor)) return "invalid_made_for";
+  return null;
+}
+
 async function readBody(req: Request): Promise<CollectionBody | null> {
   try {
     return (await req.json()) as CollectionBody;
@@ -138,11 +142,11 @@ async function readBody(req: Request): Promise<CollectionBody | null> {
 
 async function readCollection(userId: string, id: string): Promise<CollectionOut | null> {
   const rows = (await sql`
-    SELECT id, name, updated_at FROM collections WHERE id = ${id} AND user_id = ${userId}
+    SELECT c.id, c.name, c.updated_at, c.origin, c.agent_surface, c.made_for, t.label AS token_label
+    FROM collections c LEFT JOIN api_tokens t ON t.id = c.api_token_id
+    WHERE c.id = ${id} AND c.user_id = ${userId}
   `) as CollectionRow[];
-  if (!rows.length) return null;
-  const row = rows[0];
-  return { id: row.id, name: row.name, updatedAt: new Date(row.updated_at).toISOString(), ids: await itemsFor(id) };
+  return rows.length ? toOut(rows[0], await itemsFor(id)) : null;
 }
 
 async function deleteCollection(userId: string, id: string): Promise<boolean> {
@@ -152,36 +156,13 @@ async function deleteCollection(userId: string, id: string): Promise<boolean> {
   return deleted.length > 0;
 }
 
-// Public, unauthenticated read of a single collection by id — backs shared
-// /c/<id> links. Anyone with the (unguessable) id can view it; no user scoping,
-// and only name + ids are returned. Feature-gated (config.usersEnabled) at the
-// route, so it 404s where collections don't exist.
-export async function handleSharedCollection(req: Request): Promise<Response> {
-  if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
-  const { pathname } = new URL(req.url);
-  const id = pathname.match(/^\/api\/collections\/([^/]+)\/shared$/)?.[1];
-  // `id` is a bare uuid column (migrations/014_collections.sql) — an id that
-  // isn't even shaped like a UUID would otherwise reach Postgres as a bad
-  // ::uuid cast and throw, surfacing as an unhandled 500 with an HTML body
-  // instead of the 404 a merely-unknown (but well-formed) id gets below.
-  if (!id || !UUID_RE.test(id)) return json({ error: "not_found" }, 404);
-  try {
-    const rows = (await sql`SELECT id, name, updated_at FROM collections WHERE id = ${id}`) as CollectionRow[];
-    if (!rows.length) return json({ error: "not_found" }, 404);
-    const row = rows[0];
-    return json({ id: row.id, name: row.name, updatedAt: new Date(row.updated_at).toISOString(), ids: await itemsFor(id) });
-  } catch {
-    return json({ error: "server_error" }, 500);
-  }
-}
-
-export async function handleCollections(req: Request): Promise<Response> {
+export async function handleCollections(req: Request, resolveMade: typeof resolveMadeFor = resolveMadeFor): Promise<Response> {
   const session = await getSessionUser(req);
   if (!session) return json({ error: "unauthenticated" }, 401);
   const userId = session.user.id;
 
   const id = new URL(req.url).pathname.match(/^\/api\/collections(?:\/([^/]+))?$/)?.[1];
-  // Same bad-::uuid-cast concern as handleSharedCollection above — reject a
+  // A non-UUID id would reach Postgres as a bad ::uuid cast (see collections-shared.ts) — reject a
   // malformed id before it ever reaches the PATCH/DELETE queries below. A
   // well-formed id that just doesn't exist (or isn't owned) still 404s further
   // down via the normal ownership checks.
@@ -195,10 +176,11 @@ export async function handleCollections(req: Request): Promise<Response> {
     const body = await readBody(req);
     if (!body) return json({ error: "invalid_json" }, 400);
     if (!isNonEmptyString(body.name)) return json({ error: "empty_name" }, 400);
-    if (body.ids !== undefined && !isStringArray(body.ids)) return json({ error: "invalid_ids" }, 400);
-    if (body.name.trim().length > MAX_NAME_LEN) return json({ error: "name_too_long" }, 400);
-    if ((body.ids?.length ?? 0) > MAX_IDS) return json({ error: "too_many_ids" }, 400);
-    return json(await createCollection(userId, body), 201, session.refresh);
+    const invalid = invalidBody(body);
+    if (invalid) return json({ error: invalid }, 400);
+    const made = body.madeFor === undefined ? null : await resolveMade(userId, body.madeFor).catch(() => ({ status: 503 as const }));
+    if (made && "status" in made) return json({ error: made.status === 404 ? "not_found" : "unavailable" }, made.status);
+    return json(await createCollection(userId, body, made), 201, session.refresh);
   }
 
   // One of the user's own collections with its doc ids — what the save dialog
@@ -213,10 +195,8 @@ export async function handleCollections(req: Request): Promise<Response> {
   if (id && req.method === "PATCH") {
     const body = await readBody(req);
     if (!body) return json({ error: "invalid_json" }, 400);
-    if (body.name !== undefined && !isNonEmptyString(body.name)) return json({ error: "empty_name" }, 400);
-    if (body.ids !== undefined && !isStringArray(body.ids)) return json({ error: "invalid_ids" }, 400);
-    if (body.name !== undefined && body.name.trim().length > MAX_NAME_LEN) return json({ error: "name_too_long" }, 400);
-    if (body.ids !== undefined && body.ids.length > MAX_IDS) return json({ error: "too_many_ids" }, 400);
+    const invalid = invalidBody(body);
+    if (invalid) return json({ error: invalid }, 400);
     try {
       const updated = await updateCollection(userId, id, body);
       if (!updated) return json({ error: "not_found" }, 404);
