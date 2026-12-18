@@ -3322,8 +3322,15 @@ a.atlas-annotates:focus-visible {
   gap: 2px;
 }
 .subtree-square {
+  box-sizing: border-box;
   width: 8px;
   height: 8px;
   border-radius: 1px;
-  background: color-mix(in srgb, var(--tan-2) calc(var(--step) * 20%), transparent);
 }
+/* Unlit slot: a thin outline. Lit steps run from a faint accent to the accent pushed toward the text colour, so the top step stands out in every theme. */
+.subtree-square[data-step="0"] { border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.subtree-square[data-step="1"] { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+.subtree-square[data-step="2"] { background: color-mix(in srgb, var(--accent) 56%, transparent); }
+.subtree-square[data-step="3"] { background: color-mix(in srgb, var(--accent) 80%, transparent); }
+.subtree-square[data-step="4"] { background: var(--accent); }
+.subtree-square[data-step="5"] { background: color-mix(in srgb, var(--accent) 55%, var(--tan)); }
