@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import "@testing-library/jest-dom/vitest";
 import { SubtreeSquares } from "./SubtreeSquares";
 
 const steps = (counts: number[]) => {
@@ -16,5 +17,17 @@ describe("SubtreeSquares", () => {
 
   it("adds a sixth square past the fifth", () => {
     expect(steps([4000])).toHaveLength(6);
+  });
+
+  it("explains the squares and gives the counts on hover", () => {
+    vi.useFakeTimers();
+    const { container } = render(<SubtreeSquares counts={[3, 1200]} />);
+    fireEvent.mouseEnter(container.querySelector(".subtree-squares")!);
+    act(() => { vi.advanceTimersByTime(250); });
+    const tip = screen.getByRole("tooltip");
+    expect(tip).toHaveTextContent("1,203 documents inside");
+    expect(tip).toHaveTextContent("brightens in five steps");
+    expect(tip).toHaveTextContent("Level 2: 1,200");
+    vi.useRealTimers();
   });
 });

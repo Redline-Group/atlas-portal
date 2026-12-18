@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { FOLDED_HINT, LINES_HINT, SubtreeHint } from "../SubtreeHint";
+import { Tooltip } from "../Tooltip";
 import { decadeFill, describeLevels, foldLevels, magnitude, type LevelCounts } from "../../lib/subtreeLevels";
 
 // 2px lines on a 3px pitch: eight fit a tree row.
@@ -17,18 +19,21 @@ export function subtreeLinesWidth(counts: LevelCounts): number {
 export function SubtreeLines({ counts }: { counts: LevelCounts | undefined }) {
   if (!counts) return null;
   const { levels, folded } = foldLevels(counts, MAX_LINES);
+  const hint = <SubtreeHint counts={counts} explain={folded ? [LINES_HINT, FOLDED_HINT] : [LINES_HINT]} />;
   return (
-    <span className="subtree-lines" data-folded={folded || undefined} role="img" aria-label={describeLevels(counts)}>
-      {levels.map((count, i) => {
-        const capped = magnitude(count) > MAX_MAGNITUDE;
-        const style = {
-          "--mag": Math.min(magnitude(count), MAX_MAGNITUDE),
-          "--fill": capped ? 1 : decadeFill(count),
-        } as CSSProperties;
-        const sums = folded && i >= levels.length - 2;
-        return <span key={i} className="subtree-line" data-folded={sums || undefined} style={style} />;
-      })}
-      {folded && <span className="subtree-more" />}
-    </span>
+    <Tooltip content={hint}>
+      <span className="subtree-lines" data-folded={folded || undefined} role="img" aria-label={describeLevels(counts)}>
+        {levels.map((count, i) => {
+          const capped = magnitude(count) > MAX_MAGNITUDE;
+          const style = {
+            "--mag": Math.min(magnitude(count), MAX_MAGNITUDE),
+            "--fill": capped ? 1 : decadeFill(count),
+          } as CSSProperties;
+          const sums = folded && i >= levels.length - 2;
+          return <span key={i} className="subtree-line" data-folded={sums || undefined} style={style} />;
+        })}
+        {folded && <span className="subtree-more" />}
+      </span>
+    </Tooltip>
   );
 }

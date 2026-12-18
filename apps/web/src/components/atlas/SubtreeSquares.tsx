@@ -1,3 +1,5 @@
+import { SQUARES_HINT, SubtreeHint } from "../SubtreeHint";
+import { Tooltip } from "../Tooltip";
 import { describeLevels, meterSteps, type LevelCounts } from "../../lib/subtreeLevels";
 
 const STEPS = 5;
@@ -12,10 +14,12 @@ export function SubtreeSquares({ counts }: { counts: LevelCounts }) {
   const steps = meterSteps(total, STEPS);
   const slots = [...steps, ...Array<number>(Math.max(0, SLOTS - steps.length)).fill(0)];
   return (
-    <span className="subtree-squares" role="img" aria-label={label} title={label}>
-      {slots.map((step, i) => (
-        <span key={i} className="subtree-square" data-step={step} />
-      ))}
-    </span>
+    <Tooltip content={<SubtreeHint counts={counts} explain={[SQUARES_HINT]} />}>
+      <span className="subtree-squares" role="img" aria-label={label}>
+        {slots.map((step, i) => (
+          <span key={i} className="subtree-square" data-step={step} />
+        ))}
+      </span>
+    </Tooltip>
   );
 }
