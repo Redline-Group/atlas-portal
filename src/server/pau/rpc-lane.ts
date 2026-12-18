@@ -2,13 +2,13 @@
 // entry (src/server/sync-pau-rpc.ts) so tests drive them with fakes.
 import type { PauRegistry } from "../../lib/pauRegistry.ts";
 import type { SqlTag } from "../sql-types.ts";
+import { withAdvisoryLock, type Reserved } from "../advisory-lock.ts";
 import { syncPauRpc, type RpcSyncDeps } from "./rpc-sync.ts";
 import { syncSvmHistory, type SvmSyncDeps } from "./svm-sync.ts";
 
 type Log = (line: string) => void;
 
-/** A reserved connection: the tag a lock must be taken and released on, and its release. */
-export type Reserved = SqlTag & { release(): void };
+export type { Reserved };
 
 /** The lane's time budget (declared in env/integrations.ts), read here because only this lane reads it. */
 export const deadlineMs = (env: NodeJS.ProcessEnv = process.env): number => Number(env.PAU_RPC_DEADLINE_MS ?? 480_000);
@@ -27,17 +27,5 @@ export async function runPauRpc(db: SqlTag, reg: PauRegistry, deps: LaneDeps, lo
 }
 
 /** Runs `fn` under a session advisory lock, so two runs never crawl at once; skips when another run holds it. */
-export async function withLock(reserve: () => Promise<Reserved>, key: number, fn: () => Promise<void>, log: Log = console.log): Promise<void> {
-  const reserved = await reserve();
-  try {
-    const rows = (await reserved`SELECT pg_try_advisory_lock(${key}) AS ok`) as { ok: boolean }[];
-    if (!rows[0]?.ok) return log("sync:pau-rpc — another run holds the lock; skipping");
-    try {
-      await fn();
-    } finally {
-      await reserved`SELECT pg_advisory_unlock(${key})`.catch(() => {});
-    }
-  } finally {
-    reserved.release();
-  }
-}
+export const withLock = (reserve: () => Promise<Reserved>, key: number, fn: () => Promise<void>, log: Log = console.log): Promise<void> =>
+  withAdvisoryLock(reserve, key, fn, "sync:pau-rpc", log);

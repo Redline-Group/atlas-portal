@@ -36,7 +36,7 @@ describe("worker step registry", () => {
 
   it("runs the tick steps and tail lanes in their declared order", () => {
     expect(stepsIn(WORKER_STEPS, "tick").map((s) => s.id)).toEqual(["pr-env-copy", "pr-state", "chain-state", "balances", "pau", "pau-origin", "pau-spell-sources", "vote-archive", "pr-spells", "forum"]);
-    expect(stepsIn(WORKER_STEPS, "tail").map((s) => s.id)).toEqual(["embeddings", "history", "doc-versions", "briefings", "pau-rpc", "vote-evidence", "edit-candidates"]);
+    expect(stepsIn(WORKER_STEPS, "tail").map((s) => s.id)).toEqual(["embeddings", "history", "doc-versions", "briefings", "pau-rpc", "vote-evidence", "edit-candidates", "feedback-triage"]);
   });
 
   it("every tick step has a failure label; only network steps skip under --no-fetch", () => {
@@ -94,6 +94,7 @@ describe("in a PR environment", () => {
       "atlas-worker: embeddings skipped (PR environment) — they call OpenRouter",
       "atlas-worker: briefings skipped (PR environment) — the embed pass calls OpenRouter even under --no-fetch",
       "atlas-worker: edit candidates skipped (PR environment) — the sweep calls OpenRouter",
+      "atlas-worker: feedback triage skipped (PR environment) — it calls OpenRouter and GitHub",
       "atlas-worker: history finished (0.0s)",
       "atlas-worker: doc-versions finished (0.0s)",
       "atlas-worker: pau-rpc finished (0.0s)",

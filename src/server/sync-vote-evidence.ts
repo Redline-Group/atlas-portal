@@ -22,10 +22,11 @@ import { cachedFirstPr, cachedJudge } from "./vote-evidence/caches.ts";
 import { computeOverlay, type ComputeInput } from "./vote-evidence/compute.ts";
 import { readVoteEvidence, writeVoteEvidence } from "./vote-evidence/store.ts";
 import { readVoteRecord } from "../../scripts/lib/votes/record.ts";
+import { LOCK_KEYS } from "./advisory-lock.ts";
+import { envCount } from "./env/number.ts";
 
-// One run at a time across callers. Arbitrary fixed key; it only has to differ
-// from the others (sync-briefings.ts lists them).
-const LOCK_KEY = 4711_2057;
+// One run at a time across callers; the keys are listed in advisory-lock.ts.
+const LOCK_KEY = LOCK_KEYS.voteEvidence;
 // The worker stops its tails 11 minutes after it starts; no new model request after this.
 const DEADLINE_MS = 6 * 60_000;
 const ATLAS_DIR = resolve(import.meta.dir, "../..", process.env.ATLAS_SRC_DIR ?? "vendor/next-gen-atlas");
@@ -50,14 +51,7 @@ export function laneSettings(env: NodeJS.ProcessEnv = process.env) {
   };
 }
 
-/** A non-negative number setting; anything else falls back to the default, loudly, so a typo neither turns judging off nor stops refreshes. */
-function count(name: string, raw: string | undefined, fallback: number): number {
-  if (raw === undefined || raw.trim() === "") return fallback;
-  const n = Number(raw);
-  if (Number.isFinite(n) && n >= 0) return n;
-  console.warn(`sync:vote-evidence — ${name}=${JSON.stringify(raw)} is not a non-negative number; using ${fallback}`);
-  return fallback;
-}
+const count = (name: string, raw: string | undefined, fallback: number) => envCount(name, raw, fallback, "sync:vote-evidence");
 
 /** Why a run is due, or null while the stored evidence is fresh. */
 export async function dueReason(db: SqlTag, atlasSha: string, refreshSeconds: number, now = Date.now()): Promise<string | null> {

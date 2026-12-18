@@ -8,6 +8,7 @@ import { chatFacts } from "./chat-facts.ts";
 import { chatVerify } from "./chat-verify.ts";
 import { analytics, auth, onchain } from "./integrations.ts";
 import { chatLimits, dev, feedback } from "./limits.ts";
+import { feedbackTriage } from "./feedback-triage.ts";
 import { previews } from "./previews.ts";
 import { openrouter } from "./search.ts";
 import { platform, server } from "./server.ts";
@@ -27,6 +28,7 @@ export const ENV_GROUPS: EnvGroup[] = [
   chatVerify,
   chatLimits,
   feedback,
+  feedbackTriage,
   dev,
   platform,
 ];

@@ -18,6 +18,7 @@ import { realStore } from "./edit-candidates/store-pg.ts";
 import { sweepPass } from "./edit-candidates/sweep.ts";
 import { runMigrations } from "./migrate.ts";
 import { shutdownPosthog } from "./posthog-node.ts";
+import { LOCK_KEYS } from "./advisory-lock.ts";
 
 // Measured numbers are in edit-candidates/CLAUDE.md. One request holds about
 // 40 KB of documents and context and costs about $0.06 on Gemini 4 Carbon; the
@@ -26,8 +27,8 @@ import { shutdownPosthog } from "./posthog-node.ts";
 const env = process.env;
 const MODEL = env.EDIT_CANDIDATES_MODEL ?? "google/gemini-4-carbon";
 
-// One run at a time across callers. Any fixed key no other lock uses; see sync-briefings.ts.
-const LOCK_KEY = 4711_2063;
+// One run at a time across callers; the keys are listed in advisory-lock.ts.
+const LOCK_KEY = LOCK_KEYS.editCandidates;
 
 /** Runs `fn` unless another run holds the lock. A database that cannot be asked runs unlocked: a doubled run is bounded by the budget. */
 export async function withLock(fn: () => Promise<void>): Promise<void> {
