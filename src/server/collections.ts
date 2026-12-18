@@ -156,65 +156,72 @@ async function deleteCollection(userId: string, id: string): Promise<boolean> {
   return deleted.length > 0;
 }
 
+// One request to a collection route, after the session and id checks.
+interface Call {
+  req: Request;
+  userId: string;
+  /** The session's refreshed Set-Cookie, when it was renewed. */
+  refresh?: string;
+  /** A well-formed collection id; empty on the list routes. */
+  id: string;
+  resolveMade: typeof resolveMadeFor;
+}
+type Route = (c: Call) => Promise<Response>;
+
+const list: Route = async (c) => json(await listCollections(c.userId), 200, c.refresh);
+
+const create: Route = async (c) => {
+  const body = await readBody(c.req);
+  if (!body) return json({ error: "invalid_json" }, 400);
+  if (!isNonEmptyString(body.name)) return json({ error: "empty_name" }, 400);
+  const invalid = invalidBody(body);
+  if (invalid) return json({ error: invalid }, 400);
+  const made = body.madeFor === undefined ? null : await c.resolveMade(c.userId, body.madeFor).catch(() => ({ status: 503 as const }));
+  if (made && "status" in made) return json({ error: made.status === 404 ? "not_found" : "unavailable" }, made.status);
+  return json(await createCollection(c.userId, body, made), 201, c.refresh);
+};
+
+// One of the user's own collections with its doc ids — what the save dialog
+// diffs the selection against. The public read is handleSharedCollection.
+const read: Route = (c) =>
+  readCollection(c.userId, c.id).then(
+    (found) => (found ? json(found, 200, c.refresh) : json({ error: "not_found" }, 404)),
+    () => json({ error: "server_error" }, 500),
+  );
+
+const update: Route = async (c) => {
+  const body = await readBody(c.req);
+  if (!body) return json({ error: "invalid_json" }, 400);
+  const invalid = invalidBody(body);
+  if (invalid) return json({ error: invalid }, 400);
+  try {
+    const updated = await updateCollection(c.userId, c.id, body);
+    return updated ? json(updated, 200, c.refresh) : json({ error: "not_found" }, 404);
+  } catch {
+    return json({ error: "server_error" }, 500);
+  }
+};
+
+const remove: Route = async (c) => {
+  try {
+    const ok = await deleteCollection(c.userId, c.id);
+    return ok ? json({ ok: true }, 200, c.refresh) : json({ error: "not_found" }, 404);
+  } catch {
+    return json({ error: "server_error" }, 500);
+  }
+};
+
+const LIST_ROUTES: Record<string, Route> = { GET: list, POST: create };
+const ITEM_ROUTES: Record<string, Route> = { GET: read, PATCH: update, DELETE: remove };
+
 export async function handleCollections(req: Request, resolveMade: typeof resolveMadeFor = resolveMadeFor): Promise<Response> {
   const session = await getSessionUser(req);
   if (!session) return json({ error: "unauthenticated" }, 401);
-  const userId = session.user.id;
-
   const id = new URL(req.url).pathname.match(/^\/api\/collections(?:\/([^/]+))?$/)?.[1];
-  // A non-UUID id would reach Postgres as a bad ::uuid cast (see collections-shared.ts) — reject a
-  // malformed id before it ever reaches the PATCH/DELETE queries below. A
-  // well-formed id that just doesn't exist (or isn't owned) still 404s further
-  // down via the normal ownership checks.
+  // A non-UUID id would reach Postgres as a bad ::uuid cast (see collections-shared.ts).
+  // A well-formed id that does not exist, or is not owned, 404s in its route.
   if (id && !UUID_RE.test(id)) return json({ error: "not_found" }, 404);
-
-  if (!id && req.method === "GET") {
-    return json(await listCollections(userId), 200, session.refresh);
-  }
-
-  if (!id && req.method === "POST") {
-    const body = await readBody(req);
-    if (!body) return json({ error: "invalid_json" }, 400);
-    if (!isNonEmptyString(body.name)) return json({ error: "empty_name" }, 400);
-    const invalid = invalidBody(body);
-    if (invalid) return json({ error: invalid }, 400);
-    const made = body.madeFor === undefined ? null : await resolveMade(userId, body.madeFor).catch(() => ({ status: 503 as const }));
-    if (made && "status" in made) return json({ error: made.status === 404 ? "not_found" : "unavailable" }, made.status);
-    return json(await createCollection(userId, body, made), 201, session.refresh);
-  }
-
-  // One of the user's own collections with its doc ids — what the save dialog
-  // diffs the selection against. The public read is handleSharedCollection.
-  if (id && req.method === "GET") {
-    return readCollection(userId, id).then(
-      (c) => (c ? json(c, 200, session.refresh) : json({ error: "not_found" }, 404)),
-      () => json({ error: "server_error" }, 500),
-    );
-  }
-
-  if (id && req.method === "PATCH") {
-    const body = await readBody(req);
-    if (!body) return json({ error: "invalid_json" }, 400);
-    const invalid = invalidBody(body);
-    if (invalid) return json({ error: invalid }, 400);
-    try {
-      const updated = await updateCollection(userId, id, body);
-      if (!updated) return json({ error: "not_found" }, 404);
-      return json(updated, 200, session.refresh);
-    } catch {
-      return json({ error: "server_error" }, 500);
-    }
-  }
-
-  if (id && req.method === "DELETE") {
-    try {
-      const ok = await deleteCollection(userId, id);
-      if (!ok) return json({ error: "not_found" }, 404);
-      return json({ ok: true }, 200, session.refresh);
-    } catch {
-      return json({ error: "server_error" }, 500);
-    }
-  }
-
-  return json({ error: "method_not_allowed" }, 405);
+  const route = (id ? ITEM_ROUTES : LIST_ROUTES)[req.method];
+  if (!route) return json({ error: "method_not_allowed" }, 405);
+  return route({ req, userId: session.user.id, refresh: session.refresh, id: id ?? "", resolveMade });
 }
