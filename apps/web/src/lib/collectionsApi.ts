@@ -29,7 +29,7 @@ export type SharedCollection = {
   madeForLabel: string | null;
 };
 
-// Max length for a collection name. The "NAME · n" sidebar pill shows the full
+// Max length for a collection name. The Filter button above the tree shows the full
 // name when there's room and truncates (CSS) only when the row is cramped.
 // Enforced on both the create + rename inputs.
 export const MAX_COLLECTION_NAME_LEN = 32;

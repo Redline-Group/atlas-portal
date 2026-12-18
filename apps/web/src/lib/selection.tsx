@@ -24,13 +24,15 @@ interface Selection {
   setSelectedOnly: (v: boolean) => void;
   activeCollectionId: string | null;
   setActiveCollectionId: (id: string | null) => void;
-  /** Name of the currently-open collection, if any — shown in the view pill
-   *  ("NAME · n") in place of the generic "Selected · n". */
+  /** Name of the currently-open collection, if any — the tree bar's Filter
+   *  button reads it in place of "Selected". */
   activeCollectionName: string | null;
   /** Ids the shared read of the open collection left out: this atlas lacks them. */
   activeCollectionHiddenCount: number;
-  /** Sets the name and, for a shared read, how many ids it left out (default 0). */
-  setActiveCollectionName: (name: string | null, hiddenCount?: number) => void;
+  /** The id the open collection was opened by, owned or not (recentCollections.ts). */
+  activeCollectionOpenedFrom: string | null;
+  /** Sets the name, how many ids a shared read left out (default 0), and the id it was opened by (default null). */
+  setActiveCollectionName: (name: string | null, hiddenCount?: number, openedFrom?: string | null) => void;
 }
 
 // A stable no-op default so components rendered WITHOUT the provider (a test
@@ -49,6 +51,7 @@ const NOOP_SELECTION: Selection = {
   setActiveCollectionId: () => {},
   activeCollectionName: null,
   activeCollectionHiddenCount: 0,
+  activeCollectionOpenedFrom: null,
   setActiveCollectionName: () => {},
 };
 
@@ -87,7 +90,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   // the filter doesn't stay armed and snap the next checked doc into a hidden
   // selected-only view, and forget any active collection — an empty set is no
   // longer "that collection", so the next docs picked start fresh/unnamed
-  // (otherwise the pill keeps the old name and Save offers a stale "Update").
+  // (otherwise the Filter button keeps the old name and Save offers a stale "Update").
   //
   // Deliberately opening an EMPTY collection also drives ids to size 0 (via
   // replace([]), from CollectionsPage's openCollection or the /c/:id opener)

@@ -35,7 +35,7 @@
 
 ## 2026-12-18
 
-- Added collections to previews, and let MCP assistants and the chat save collections with a link, shown on a new Collections from agents tab.
+- Added collections to previews, a Filter dropdown above the tree that holds your selection and your two most recent collections, and let MCP assistants and the chat save collections with a link, shown on a new Collections from agents tab.
 - Combined the preview All and Filter buttons into one menu with radio presets and live counts on every row.
 
 ## 2026-12-17

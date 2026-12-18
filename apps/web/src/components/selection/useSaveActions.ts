@@ -16,7 +16,7 @@ interface SaveActionsInput {
   run: (fn: () => Promise<void>) => Promise<void>;
 }
 
-// A save sets the active collection so its name shows in the pill; a save
+// A save sets the active collection so its name shows on the Filter button; a save
 // without the opened collection's docs also moves the selection onto the new,
 // smaller set.
 function adoptSaved(sel: ReturnType<typeof useSelection>, created: Collection, saveIds: string[], without: boolean) {

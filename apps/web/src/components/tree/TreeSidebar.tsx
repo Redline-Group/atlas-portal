@@ -7,8 +7,7 @@ import { useTreeView } from "../../hooks/useTreeView";
 import { useTreeChangeMarks } from "../../hooks/useTreeChangeMarks";
 import { useTreeCursor } from "../../hooks/useTreeCursor";
 import { useChevronActions } from "../../hooks/useChevronActions";
-import { PreviewTreeToggle } from "../preview/PreviewTreeToggle";
-import { SelectionTreeToggle } from "../selection/SelectionTreeToggle";
+import { TreeFilterBar } from "./TreeFilterBar";
 import { TreeRow, ROW_HEIGHT, type TreeRowData } from "./TreeRow";
 
 const INITIAL_WIDTH = 242;
@@ -75,8 +74,7 @@ export function TreeSidebar({ nodeId, onNavigate, onShiftNavigate }: Props) {
       // useContextHints reads this on focusin/focusout; arrow keys only work while focused.
       data-focus-hint="tree"
     >
-      <PreviewTreeToggle />
-      <SelectionTreeToggle />
+      <TreeFilterBar />
       <TreeRows listRef={listRef} rowProps={rowProps} />
     </div>
   );

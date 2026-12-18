@@ -57,7 +57,8 @@ describe("SharedCollectionOpener", () => {
     // P1 (PR #230): a shared collection must clear any stale own-collection id,
     // else the save modal would PATCH the viewer's previous collection.
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith(null);
-    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Shared", 0);
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Shared", 0, "abc");
+    expect(JSON.parse(localStorage.getItem("redline-sky-atlas:recent-collections") ?? "[]")[0]).toEqual({ id: "abc", name: "Shared", kind: "shared" });
     expect(mocks.track).toHaveBeenCalledWith("collection_open_shared", { id: "abc", count: 2 });
     expect(mocks.navigate).toHaveBeenCalledWith("/atlas?subset=selected", { replace: true });
   });
@@ -82,7 +83,7 @@ describe("SharedCollectionOpener", () => {
     expect(mocks.replace).toHaveBeenCalledWith(["x", "y", "z"]);
     // Same rule as a saved shared collection: never the viewer's to overwrite.
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith(null);
-    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Spark rates", 0);
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Spark rates", 0, "abc");
     expect(mocks.navigate).toHaveBeenCalledWith("/atlas?subset=selected", { replace: true });
   });
 
@@ -101,7 +102,8 @@ describe("SharedCollectionOpener", () => {
     render(<SharedCollectionOpener id="abc" />);
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalled());
     expect(mocks.replace).toHaveBeenCalledWith(["x"]);
-    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Shared collection", 3);
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Shared collection", 3, "abc");
+    expect(JSON.parse(localStorage.getItem("redline-sky-atlas:recent-collections") ?? "[]")[0].name).toBe("Shared collection");
   });
 
   it("does not ask for a conversation when the saved collection is found", async () => {

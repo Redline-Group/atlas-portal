@@ -4,7 +4,7 @@ import { REFINE_FILTERS, type RowCount } from "../../lib/previewFilterCounts";
 // toggling it would move the row's visible count. The delta floats left of the
 // counts, over the label's end, so it neither shifts the counts nor widens the menu: red (−N) for documents that would go, green (+N) for ones that would
 // come back. CSS shows the spans, so hovering re-renders nothing.
-const MENU = "[data-preview-filter-menu]";
+const MENU = "[data-tree-filter-menu]";
 // Hover wins over keyboard focus, so only one row's numbers show at a time.
 const NOT_HOVERING = ":not(:has([data-refine]:hover))";
 const DELTA_CSS = [
