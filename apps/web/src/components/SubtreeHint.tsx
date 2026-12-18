@@ -1,7 +1,7 @@
 import type { LevelCounts } from "../lib/subtreeLevels";
 
 export const LINES_HINT = "Each line is a level; longer means more docs.";
-export const FOLDED_HINT = "The square marks the last two lines as holding all deeper levels.";
+export const FOLDED_HINT = "The plus marks the last two lines as holding all deeper levels.";
 export const SQUARES_HINT = "Squares fill left to right; each square is worth 5× the last.";
 
 /** Tooltip body for the subtree indicators: what the symbol means, then the counts it draws. */

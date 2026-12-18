@@ -20,10 +20,10 @@ describe("SubtreeLines tooltip", () => {
     expect(tip).toHaveTextContent("Total: 34");
     expect(tip).toHaveTextContent("Each line is a level");
     expect(tip).toHaveTextContent("Level 1: 4Level 2: 30");
-    expect(tip).not.toHaveTextContent("The square");
+    expect(tip).not.toHaveTextContent("The plus");
   });
 
   it("explains the square when the deeper levels are folded", () => {
-    expect(hover([1, 1, 1, 1, 1, 1, 1, 1, 1])).toHaveTextContent("The square");
+    expect(hover([1, 1, 1, 1, 1, 1, 1, 1, 1])).toHaveTextContent("The plus");
   });
 });
