@@ -37,6 +37,13 @@ describe("SelectionMissingNote", () => {
     expect(screen.getByText("3 documents are not in this atlas.")).toBeInTheDocument();
   });
 
+  it("counts a shared collection whose ids this atlas lacks entirely", () => {
+    mocks.hidden = 5;
+    mocks.docs = DOCS;
+    render(<SelectionMissingNote />);
+    expect(screen.getByText("5 documents are not in this atlas.")).toBeInTheDocument();
+  });
+
   it("says nothing outside the selected-only view or when every id is here", () => {
     mocks.ids = new Set(["a", "gone"]);
     mocks.docs = DOCS;

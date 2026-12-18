@@ -13,6 +13,6 @@ function MissingCount({ ids, hiddenCount }: { ids: ReadonlySet<string>; hiddenCo
  *  Docs load only once that view is on. */
 export function SelectionMissingNote() {
   const { ids, selectedOnly, activeCollectionHiddenCount } = useSelection();
-  if (!selectedOnly || ids.size === 0) return null;
+  if (!selectedOnly || (ids.size === 0 && activeCollectionHiddenCount === 0)) return null;
   return <MissingCount ids={ids} hiddenCount={activeCollectionHiddenCount} />;
 }

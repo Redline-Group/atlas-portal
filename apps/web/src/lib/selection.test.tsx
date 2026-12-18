@@ -353,6 +353,23 @@ describe("useSelection", () => {
     expect(result.current.ids).toEqual(new Set(["z"]));
   });
 
+  it("a cross-tab change ends this tab's tie to its open collection, so Update cannot write the other tab's ids", () => {
+    const { result } = renderHook(() => useSelection(), { wrapper });
+    act(() => {
+      result.current.replace(["a"]);
+      result.current.setActiveCollectionId("alpha");
+      result.current.setActiveCollectionName("Alpha", 3);
+    });
+    storedIds = ["b1", "b2"];
+    act(() => {
+      window.dispatchEvent(new StorageEvent("storage", { key: "redline-sky-atlas:selection" }));
+    });
+    expect(result.current.ids).toEqual(new Set(["b1", "b2"]));
+    expect(result.current.activeCollectionId).toBeNull();
+    expect(result.current.activeCollectionName).toBeNull();
+    expect(result.current.activeCollectionHiddenCount).toBe(0);
+  });
+
   it("ignores storage events for unrelated keys", () => {
     const { result } = renderHook(() => useSelection(), { wrapper });
     storedIds = ["should-not-apply"];

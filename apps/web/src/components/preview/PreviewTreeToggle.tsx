@@ -13,6 +13,7 @@ import { PreviewFilterTrigger } from "./PreviewFilterTrigger";
 import { PreviewFilterMenu } from "./PreviewFilterMenu";
 
 const MENU_ID = "preview-filter-menu";
+const COLLECTION_VIEW_LABEL = "Collection";
 
 // Sits above the tree in preview mode: one Filter button, reading "All" in the
 // default view, whose menu picks a preset or which changes to show
@@ -21,12 +22,12 @@ const MENU_ID = "preview-filter-menu";
 // .preview-filter-menu), at least as wide as it.
 export function PreviewTreeToggle() {
   const { preview } = useDataSource();
-  const { onlyChanged, setOnlyChanged, merged, changeFilters } = usePreviewView();
+  const { onlyChanged, setOnlyChanged, merged, collectionView, changeFilters } = usePreviewView();
   const diff = usePreviewDiff();
   const barRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useDismissiblePopover(barRef, { claimEscape: true });
   if (!preview) return null;
-  const filtered = onlyChanged || merged;
+  const filtered = onlyChanged || merged || collectionView;
 
   const clear = () => {
     track("preview_view_toggle", { view: "all", changed_count: changedIds(diff).size, via: "clear" });
@@ -38,7 +39,7 @@ export function PreviewTreeToggle() {
     <div ref={barRef} className={`${TREE_TOGGLE_BAR_CLASS} preview-filter-bar`} style={treeToggleBarStyle(filtered)}>
       <PreviewFilterTrigger
         active={filtered}
-        label={filterButtonLabel(merged, onlyChanged, changeFilters)}
+        label={collectionView ? COLLECTION_VIEW_LABEL : filterButtonLabel(merged, onlyChanged, changeFilters)}
         count={onlyChanged ? filterPreviewDocs(diff, changeFilters).size : null}
         open={open}
         menuId={MENU_ID}

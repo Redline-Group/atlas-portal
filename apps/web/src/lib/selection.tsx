@@ -113,13 +113,18 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     resetCollection();
   }, [selectedOnly, ids, setSelectedOnly, resetCollection]);
 
+  // Another tab (live or any preview) changed the shared ids. They are no longer this
+  // tab's open collection, so Update must not write them onto it.
   useEffect(() => {
     const handler = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) setIds(new Set(loadSelection()));
+      if (e.key !== STORAGE_KEY) return;
+      openedFromReplaceRef.current = false;
+      resetCollection();
+      setIds(new Set(loadSelection()));
     };
     window.addEventListener("storage", handler);
     return () => window.removeEventListener("storage", handler);
-  }, []);
+  }, [resetCollection]);
 
   const toggleDoc = useCallback((id: string) => {
     openedFromReplaceRef.current = false;
