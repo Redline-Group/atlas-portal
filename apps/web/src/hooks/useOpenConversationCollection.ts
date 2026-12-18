@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { getConversationCollection } from "../lib/conversationsApi";
 import { useSelection } from "../lib/selection";
 import { track } from "../lib/analytics";
+import { recordRecentCollection } from "../lib/recentCollections";
 import { ROUTES } from "@/lib/routes";
 
 type Selection = Pick<ReturnType<typeof useSelection>, "replace" | "setActiveCollectionId" | "setActiveCollectionName">;
@@ -11,11 +12,12 @@ type Selection = Pick<ReturnType<typeof useSelection>, "replace" | "setActiveCol
 // collection and opens the reader's selected-only view. The active collection id
 // is cleared, so Save can only offer "save as new" and never writes back to a
 // conversation, which has no editable collection to write to.
-async function openInReader(id: string, sel: Selection, navigate: (to: string) => void): Promise<void> {
+export async function openInReader(id: string, sel: Selection, navigate: (to: string) => void): Promise<void> {
   const c = await getConversationCollection(id);
   sel.replace(c.ids);
   sel.setActiveCollectionId(null);
-  sel.setActiveCollectionName(c.name);
+  sel.setActiveCollectionName(c.name, 0, id);
+  recordRecentCollection({ id, name: c.name, kind: "conversation" });
   track("conversation_collection_open", { id, count: c.ids.length });
   // subset=selected is read from the destination URL by SelectionProvider.
   navigate(`${ROUTES.ATLAS}?subset=selected`);

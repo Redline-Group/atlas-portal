@@ -951,14 +951,27 @@ mark {
 
 /* webkit search chrome stripped per-input — see .search-input below */
 
-/* The preview filter menu is a popover: it sits in the top layer, so the
-   sidebar's overflow:hidden cannot clip it, and anchors under the filter bar.
+/* The Filter menu above the tree is a popover: it sits in the top layer, so
+   the sidebar's overflow:hidden cannot clip it, and anchors under the tree bar.
    It is as wide as its rows need, never narrower than the bar. */
-.preview-filter-bar {
-  anchor-name: --preview-filter-bar;
+.tree-filter-bar {
+  anchor-name: --tree-filter-bar;
 }
-.preview-filter-menu {
-  position-anchor: --preview-filter-bar;
+/* Opened from the "N selected" chip: the selection's row flashes once, on mount. */
+.tree-filter-menu[data-opened-from="chip"] [data-current-selection-row] {
+  animation: tree-filter-row-flash 900ms ease-out;
+}
+@keyframes tree-filter-row-flash {
+  0%,
+  35% {
+    background-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.tree-filter-menu {
+  position-anchor: --tree-filter-bar;
   inset: auto;
   top: anchor(bottom);
   left: anchor(left);
@@ -1414,6 +1427,9 @@ mark {
     animation: none;
   }
   .tree-row.is-pulse {
+    animation: none;
+  }
+  .tree-filter-menu[data-opened-from="chip"] [data-current-selection-row] {
     animation: none;
   }
   .atlas-node-toggle {

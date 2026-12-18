@@ -51,7 +51,7 @@ function saveTitle(naming: Naming, hasCollection: boolean, collectionName: strin
 // Update it, save as new, or save as new minus the docs it already holds. The
 // doc list shows what the last hovered or focused option would save, and stays
 // on it until another is. A successful save sets the active collection so its
-// name shows in the pill. State and data live in useSaveFlow.
+// name shows on the Filter button. State and data live in useSaveFlow.
 function SaveBody({ ids, onClose }: SaveCollectionModalProps) {
   const f = useSaveFlow(ids, onClose);
   return (
