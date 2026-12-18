@@ -102,6 +102,8 @@ describe("PreviewTreeToggle", () => {
     await openMenu();
     const box = () => screen.getByLabelText(/Reused doc number/, { selector: "input" });
     await waitFor(() => expect(box()).toBeDisabled());
+    expect(box().closest("label")).toHaveAttribute("title", "Disabled as no docs match.");
+    expect(document.querySelector('[data-filter-hint="reused-slot"]')?.textContent).toBe("Reused doc number is disabled as no docs match.");
     window.history.replaceState(null, "", "?subset=changed&change=reused-slot");
     cleanup();
     renderToggle(PREVIEW_SOURCE);

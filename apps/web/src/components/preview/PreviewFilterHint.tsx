@@ -2,11 +2,12 @@ import { REFINE_FILTERS, type FilterCounts } from "../../lib/previewFilterCounts
 
 const docs = (n: number) => `${n} document${n === 1 ? "" : "s"}`;
 
-// A ticked refinement that matches nothing here keeps no change at all, which
-// the bare numbers do not explain, so its sentence says so.
+// A refinement that matches nothing here is disabled, or, if already ticked,
+// keeps no change at all; the bare numbers explain neither, so its sentence does.
 function sentence(label: string, n: number, empty: boolean): string {
   if (n < 0 && empty) return `${label} matches no document in this preview, so it hides every change. Unticking it brings back ${docs(-n)}.`;
   if (n < 0) return `Unticking ${label} brings back ${docs(-n)}.`;
+  if (empty) return `${label} is disabled as no docs match.`;
   return n > 0 ? `Ticking ${label} hides ${docs(n)}.` : `${label} moves no count right now.`;
 }
 
