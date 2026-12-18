@@ -115,6 +115,17 @@ describe("PreviewTreeToggle", () => {
     );
   });
 
+  it("a ticked empty refinement that hides nothing is enabled and does not claim to be disabled", async () => {
+    window.history.replaceState(null, "", "?subset=changed&change=no-renumbered");
+    mockDiff({ added: ["a"], changed: ["c"], renumberedOnly: [] });
+    renderToggle(PREVIEW_SOURCE);
+    await openMenu();
+    const box = await screen.findByLabelText(/Renumber-only changes/, { selector: "input" });
+    await waitFor(() => expect(box).toBeChecked());
+    expect(box).toBeEnabled();
+    expect(document.querySelector('[data-filter-hint="no-renumbered"]')?.textContent).toBe("Renumber-only changes moves no count right now.");
+  });
+
   it("every row shows (visible) total", async () => {
     mockDiff({ added: ["a", "b"], changed: ["c", "d"], renumberedOnly: ["d"] });
     renderToggle(PREVIEW_SOURCE);
@@ -231,5 +242,7 @@ describe("PreviewTreeToggle", () => {
     await waitFor(() => expect(screen.getByLabelText(/Retitled/)).not.toBeDisabled());
     expect(screen.getByLabelText(/Renumber-only changes/)).toBeDisabled();
     expect(screen.getByLabelText(/Modified/)).not.toBeDisabled();
+    expect(document.querySelector('[data-filter-hint="no-renumbered"]')?.textContent).toBe("This preview was built before this filter existed.");
+    expect(document.querySelector('[data-filter-hint="main-also-changed"]')?.textContent).toBe("This preview was built before this filter existed.");
   });
 });

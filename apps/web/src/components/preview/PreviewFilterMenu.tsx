@@ -47,7 +47,7 @@ export function PreviewFilterMenu(props: ComponentProps<"div">) {
       {PREVIEW_FILTER_GROUPS.map((g) => (
         <PreviewFilterGroup key={g.id} group={g} diff={diff} selected={selected} counts={counts.rows} onToggle={toggle} />
       ))}
-      <PreviewFilterHint counts={counts} />
+      <PreviewFilterHint counts={counts} selected={selected} />
     </div>
   );
 }
