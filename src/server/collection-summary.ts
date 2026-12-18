@@ -7,7 +7,7 @@ import { config } from "./config.ts";
 import { getSessionUser } from "./session.ts";
 import { json } from "./http.ts";
 import { UUID_RE } from "../lib/patterns.ts";
-import { itemsFor } from "./collections.ts";
+import { itemsFor } from "./collection-items.ts";
 import { getIndexes, type Indexes } from "./retrieval/indexes.ts";
 import { callWithTimeout, makeOpenrouterJson, type JsonCall } from "./chat/llm.ts";
 import { captureError } from "./posthog-node.ts";
