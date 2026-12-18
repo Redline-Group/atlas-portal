@@ -3,7 +3,7 @@ import { useDataSource } from "../../lib/dataSource";
 import { SOURCE_CLASSES } from "@/lib/provenance/sources";
 import { SourceMark } from "../SourceMark";
 import { LinkMark } from "./LinkMark";
-import { extractOtherLinks, toolClassesUsed } from "./otherSources";
+import { extractOtherLinks, toolClassesUsed } from "./otherSourceLinks";
 
 /**
  * The row under the Atlas citations for everything else the answer drew on: a

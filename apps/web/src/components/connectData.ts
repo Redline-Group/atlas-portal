@@ -3,34 +3,13 @@
 
 export const ENDPOINT = "https://atlas.redline.support/mcp";
 
-// Setup snippets, one per common MCP client. `code` is copyable verbatim.
-export const CLIENTS: { name: string; note: string; code: string }[] = [
-  {
-    name: "Claude Code (CLI)",
-    note: "One command adds it as an HTTP server. Export `REDLINE_TOKEN` first: your shell fills the token in when the command runs, so after you change tokens run `claude mcp remove redline-atlas` and add it again. Check it with `claude mcp list`: a failed connection usually means the token is missing or revoked.",
-    code: `claude mcp add --transport http redline-atlas ${ENDPOINT} --header "Authorization: Bearer $REDLINE_TOKEN"`,
-  },
-  {
-    name: "Claude Desktop / claude.ai",
-    note: "Settings → Connectors → Add custom connector with the endpoint URL. For sign-in choose API key, paste your token, and send it as `Authorization: Bearer`: the form adds the word Bearer itself, so paste the token alone.",
-    code: ENDPOINT,
-  },
-  {
-    name: "Project config (.mcp.json, Cursor, Windsurf, …)",
-    note: "Claude Code reads this from `.mcp.json` and fills in `${REDLINE_TOKEN}` from your environment. Other editors use a similar shape but their own syntax for environment variables, or none: check your editor's MCP docs, or paste the token in place of `${REDLINE_TOKEN}`.",
-    code: `{
-  "mcpServers": {
-    "redline-atlas": {
-      "type": "http",
-      "url": "${ENDPOINT}",
-      "headers": { "Authorization": "Bearer \${REDLINE_TOKEN}" }
-    }
-  }
-}`,
-  },
+// Caveats under the Claude Desktop steps (clients/ClaudeDesktopSetup.tsx), from Claude's custom-connector help page.
+export const CLAUDE_NOTES: string[] = [
+  "On the Free plan Claude allows one custom connector.",
+  "Claude cannot edit a connector. To use a new token, remove Redline Atlas in the same settings page and add it again.",
 ];
 
-// Example prompts for the "Using it" section — natural-language asks paired
+// Example prompts for step 3, "Ask about the Atlas" — natural-language asks paired
 // with the tool(s) an assistant typically reaches for. Illustrative, not exact.
 export const USAGE_EXAMPLES: { ask: string; tools: string[] }[] = [
   { ask: "What are the Operational Facilitator's responsibilities?", tools: ["atlas_entity", "atlas_search"] },

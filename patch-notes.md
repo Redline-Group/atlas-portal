@@ -33,9 +33,14 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
-## 2026-12-16
+## 2026-12-18
 
 - Added indicators of how many documents sit inside a document: a stack of lines on each tree row and a row of squares under an open document's number.
+
+## 2026-12-17
+
+- Added an Unchanged filter and an Atlas Post-Edit view to previews, which shows every document except the ones the edit removes.
+- Let anyone signed in with GitHub create an MCP access token, and rewrote the Connect page as plain step-by-step setup for Claude Desktop, the Claude CLI, Antigravity and other AI tools.
 
 ## 2026-12-15
 
