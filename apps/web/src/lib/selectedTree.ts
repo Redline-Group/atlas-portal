@@ -1,4 +1,4 @@
-import { realDepth } from "@/lib/depth";
+import { placedDepth } from "@/lib/depth";
 import type { AtlasNode } from "@/types";
 import type { VisibleNode } from "../components/tree/TreeRow";
 import { ancestorsOf } from "./treeExpansion";
@@ -43,20 +43,21 @@ export function buildSelectedOnlyNodes(
 ): VisibleNode[] {
   const selHasDesc = selectedDescendantSet(byParent, selectionSet);
   const result: VisibleNode[] = [];
-  const walk = (parentId: string | null, parentDocNo: string | undefined, reveal: boolean) => {
+  const walk = (parentId: string | null, parentDocNo: string | undefined, reveal: boolean, parentDepth = 0) => {
     for (const node of byParent.get(parentId) ?? []) {
+      const treeDepth = placedDepth(node, parentDocNo, parentDepth);
       if (selectionSet.has(node.id)) {
         const hasChildren = selHasDesc.has(node.id);
         if (reveal) {
-          result.push({ node, hasChildren, treeDepth: realDepth(node.doc_no, parentDocNo), parentDocNo });
+          result.push({ node, hasChildren, treeDepth, parentDocNo });
         }
         // This node is now the nearest selected ancestor for its subtree; its
         // selected descendants show only while it's shown AND expanded.
-        walk(node.id, node.doc_no, reveal && hasChildren && expandedIds.has(node.id));
+        walk(node.id, node.doc_no, reveal && hasChildren && expandedIds.has(node.id), treeDepth);
       } else {
         // Unselected intermediate: never a row; keep the same reveal so a deeper
         // selected node still tracks the selected ancestor above it.
-        walk(node.id, node.doc_no, reveal);
+        walk(node.id, node.doc_no, reveal, treeDepth);
       }
     }
   };

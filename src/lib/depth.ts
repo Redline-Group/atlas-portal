@@ -140,6 +140,12 @@ export function nrSidebarChiclets(
   return { parts, depths, slots, gradients };
 }
 
+/** Depth of a node where the tree placed it. A removed preview document keeps its old
+ *  doc_no, which a renumbered parent leaves at the wrong depth, so it nests one below its parent. */
+export function placedDepth(node: { doc_no: string; removed?: true }, parentDocNo: string | undefined, parentDepth: number): number {
+  return node.removed && parentDepth ? parentDepth + 1 : realDepth(node.doc_no, parentDocNo);
+}
+
 export function depthColor(depth: number): string {
   return `var(--depth-${Math.min(Math.max(depth, 1), 17)})`;
 }

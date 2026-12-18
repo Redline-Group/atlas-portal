@@ -6,7 +6,7 @@ import type { AtlasNode, AddressInfo } from "../types";
 import type { ChainValue } from "./chainstateTypes";
 import type { AtlasBundle } from "./docsTypes";
 import type { Glossary } from "./glossaryLookup";
-import { realDepth, depthColor } from "./depth";
+import { depthColor, placedDepth } from "./depth";
 
 // Re-exported from its own DOM-free module so server-side report derivation can
 // import it without pulling this hub's browser-coupled type imports along.
@@ -87,16 +87,16 @@ export function collectSubtree(byParent: AtlasBundle["byParent"], rootId: string
 
 export function flattenTree(byParent: Map<string | null, AtlasNode[]>): FlatEntry[] {
   const result: FlatEntry[] = [];
-  function walk(parentId: string | null, parentDocNo?: string) {
+  function walk(parentId: string | null, parentDocNo?: string, parentDepth = 0) {
     for (const node of byParent.get(parentId) ?? []) {
-      const depth = realDepth(node.doc_no, parentDocNo);
+      const depth = placedDepth(node, parentDocNo, parentDepth);
       result.push({
         node,
         depth,
         color: depthColor(depth),
         hasContent: !!node.content,
       });
-      walk(node.id, node.doc_no);
+      walk(node.id, node.doc_no, depth);
     }
   }
   walk(null);
