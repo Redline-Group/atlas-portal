@@ -28,6 +28,7 @@ export const chat: FeatureGroup = {
           "Dock the panel to the side with the dock icon in the header — drag its left edge to widen it, up to 55% of the window — or pop it out to a floating window. A wide docked chat folds the tree and notes sidebars so the open document stays readable.",
           'Past chats live under "Conversations" in the profile menu, and as "continue a previous chat" in an empty panel.',
           'Click "view all docs from this conversation" next to "atlas citations · N" under an answer to open the reader with only the documents that chat has cited. The collection builds itself from the conversation, so it cannot be edited and grows as the chat cites more. Each row on the Conversations page shows its citation count and a "View Doc Collection" button.',
+          "Ask the chat to save documents as a named collection, for example “save these as a collection called Rates”. It answers with a link to the reader filtered to them. Asked inside a PR preview, the collection is made for that preview and the link opens it there. The collection appears in your saved collections at /collections.",
           "Earlier questions in the same chat stay in the thread. A very long chat is condensed on its own when the conversation is close to the model's context limit.",
         ],
         note: "Asking a question requires signing in — use the sign-in control at the right of the top bar, or the Sign in buttons in the panel.",

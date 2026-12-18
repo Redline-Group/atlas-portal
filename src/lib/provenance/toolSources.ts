@@ -46,6 +46,11 @@ const TOOL_SOURCES: Record<string, readonly SourceClass[]> = {
   // chat's own `ask_external_msc`, a sub-agent over the same views.
   external_msc: ["external"],
   ask_external_msc: ["external"],
+  // The person's own saved collections: ids, names and links, no Atlas text.
+  atlas_collection_create: NONE,
+  atlas_collection_list: NONE,
+  atlas_collection_update: NONE,
+  atlas_collection_delete: NONE,
   // Chat-only: writes a file from what the answer already holds.
   export_findings: NONE,
   // Report tools with no page in the reports registry.

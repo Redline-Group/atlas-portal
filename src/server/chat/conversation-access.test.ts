@@ -61,7 +61,7 @@ test("chatToolContext: reading private text records it, then flips the turn's ob
   const scope = { privacyMode: false, onPrivateAccess: async (repo: string) => void order.push(`record ${repo}`) };
   const obs: { privacyMode?: boolean } = { privacyMode: false };
   const ctx = chatToolContext("u1", new AbortController().signal, scope, obs);
-  expect(ctx).toMatchObject({ surface: "chat", userId: "u1" });
+  expect(ctx).toMatchObject({ surface: "chat", userId: "u1", principal: { userId: "u1", tokenId: null } });
   await ctx.onPrivateAccess!("a/b");
   expect(order).toEqual(["record a/b"]);
   expect(obs.privacyMode).toBe(true);

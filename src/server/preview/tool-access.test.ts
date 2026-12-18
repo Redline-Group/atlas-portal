@@ -91,6 +91,17 @@ test("MCP: an unanswered open-PR list is unavailable, not not-found", async () =
   expect((await openPreviewForTool(7, { surface: "mcp" }, {}, d)).status).toBe("unavailable");
 });
 
+test("MCP with a collection principal keeps the anonymous preview rules: no private bundle, no fork, no build", async () => {
+  const ctx = { surface: "mcp" as const, principal: { userId: "u1", tokenId: "t1" } };
+  expect((await openPreviewForTool(7, ctx, {}, deps({ meta: () => meta({ private: true }) }).d)).status).toBe("not-found");
+  const fork = deps();
+  expect((await openPreviewForTool("acme:secret:pull-1", ctx, {}, fork.d)).status).toBe("not-found");
+  const unbuilt = deps({ ready: () => false });
+  expect((await openPreviewForTool(7, ctx, {}, unbuilt.d)).status).toBe("not-built");
+  for (const { calls } of [fork, unbuilt]) expect(calls).toEqual({ build: 0, open: 0, authorize: [] });
+  expect(await admitPrivate(ctx, meta({ private: true }))).toBe(false);
+});
+
 test("no context is the anonymous MCP caller", async () => {
   const { d, calls } = deps({ ready: () => false });
   expect((await openPreviewForTool(7, undefined, {}, d)).status).toBe("not-built");
