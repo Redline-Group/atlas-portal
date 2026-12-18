@@ -57,7 +57,7 @@ const short = (ids: readonly PreviewFilterId[]) =>
   PREVIEW_FILTERS.filter((f) => ids.includes(f.id)).map((f) => f.short ?? f.label);
 
 export function filterButtonLabel(merged: boolean, onlyChanged: boolean, selected: readonly PreviewFilterId[]): string {
-  if (!merged) return onlyChanged ? describeFilters(selected) : "Filter";
+  if (!merged) return onlyChanged ? describeFilters(selected) : "All";
   const sel = treeSelection(selected);
   const kinds = ALL_KINDS.filter((id) => sel.includes(id));
   const rest = sel.filter((id) => !KIND_IDS.has(id));
