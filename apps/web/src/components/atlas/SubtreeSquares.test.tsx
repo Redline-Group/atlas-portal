@@ -25,8 +25,8 @@ describe("SubtreeSquares", () => {
     fireEvent.mouseEnter(container.querySelector(".subtree-squares")!);
     act(() => { vi.advanceTimersByTime(250); });
     const tip = screen.getByRole("tooltip");
-    expect(tip).toHaveTextContent("1,203 documents inside");
-    expect(tip).toHaveTextContent("brightens in five steps");
+    expect(tip).toHaveTextContent("Total: 1,203");
+    expect(tip).toHaveTextContent("5 squares × 5 levels of brightness");
     expect(tip).toHaveTextContent("Level 2: 1,200");
     vi.useRealTimers();
   });

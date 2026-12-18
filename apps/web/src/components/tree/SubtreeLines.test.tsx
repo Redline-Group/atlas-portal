@@ -17,13 +17,13 @@ const hover = (counts: number[]) => {
 describe("SubtreeLines tooltip", () => {
   it("explains the lines and lists each level's count", () => {
     const tip = hover([4, 30]);
-    expect(tip).toHaveTextContent("34 documents inside");
-    expect(tip).toHaveTextContent("Each line is one level below this document");
+    expect(tip).toHaveTextContent("Total: 34");
+    expect(tip).toHaveTextContent("Each line is a level");
     expect(tip).toHaveTextContent("Level 1: 4Level 2: 30");
-    expect(tip).not.toHaveTextContent("small square");
+    expect(tip).not.toHaveTextContent("The square");
   });
 
   it("explains the square when the deeper levels are folded", () => {
-    expect(hover([1, 1, 1, 1, 1, 1, 1, 1, 1])).toHaveTextContent("small square");
+    expect(hover([1, 1, 1, 1, 1, 1, 1, 1, 1])).toHaveTextContent("The square");
   });
 });
