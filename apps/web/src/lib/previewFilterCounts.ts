@@ -1,20 +1,39 @@
 import type { PreviewDiff } from "./previewDiff";
-import { PREVIEW_FILTER_GROUPS, PREVIEW_FILTERS, dropsUnchanged, filterPreviewDocs, type PreviewFilterId } from "./previewFilters";
+import { PREVIEW_FILTER_GROUPS, PREVIEW_FILTERS, filterPreviewDocs, type PreviewFilterId } from "./previewFilters";
+import { tickedFilters, toggleFilter } from "./previewFilterTicks";
+import { effectiveSelection } from "./previewTreeView";
+import { PREVIEW_PRESETS } from "./previewPresets";
 
-// Change-kind counts under ticked refinements, plus per-refinement hover deltas
-// (positive subtracts, negative adds). Unchanged loses its full count to any
-// unticked refinement that drops it (previewFilterTicks.ts).
+// Every menu row shows how many of its documents are visible now and how many
+// it holds, plus per-refinement hover deltas: how the visible count moves if
+// that refinement is toggled (positive takes away, negative brings back). A
+// toggle is read through toggleFilter, so its side effects (a Changed Only
+// Filters tick unticking Unchanged) count too.
 
 const KIND_GROUPS = new Set<string>(PREVIEW_FILTER_GROUPS.filter((g) => g.exhaustive).map((g) => g.id));
-const KIND_FILTERS = PREVIEW_FILTERS.filter((f) => KIND_GROUPS.has(f.group));
 export const REFINE_FILTERS = PREVIEW_FILTERS.filter((f) => !KIND_GROUPS.has(f.group));
-const REFINE_IDS = new Set<PreviewFilterId>(REFINE_FILTERS.map((f) => f.id));
 
-export interface KindCount {
-  /** Docs of this kind the ticked refinements keep; null for an old bundle. */
-  count: number | null;
-  /** Per refinement: the count it would subtract if toggled (negative adds). */
+export interface RowCount {
+  /** Documents in the row's set; null for an old bundle or an unknown unchanged set. */
+  total: number | null;
+  visible: number | null;
   deltas: Partial<Record<PreviewFilterId, number>>;
+}
+
+export interface FilterCounts {
+  /** Keyed by filter id, or by presetKey() for a preset. */
+  rows: Map<string, RowCount>;
+  /** Per refinement: the visible documents toggling it takes away (negative brings back). */
+  totals: Map<PreviewFilterId, number>;
+}
+
+export const presetKey = (label: string) => `preset:${label}`;
+
+/** The documents a selection shows: its changes, plus every unchanged one while Unchanged is ticked. */
+export function visibleDocs(diff: PreviewDiff, selected: readonly PreviewFilterId[]): Set<string> {
+  const kept = filterPreviewDocs(diff, selected);
+  for (const f of PREVIEW_FILTERS) if (f.wholeAtlas && selected.includes(f.id)) for (const id of f.ids(diff) ?? []) kept.add(id);
+  return kept;
 }
 
 function countIn(ids: ReadonlySet<string>, kept: ReadonlySet<string>): number {
@@ -23,25 +42,30 @@ function countIn(ids: ReadonlySet<string>, kept: ReadonlySet<string>): number {
   return n;
 }
 
-export function kindCounts(diff: PreviewDiff, ticked: readonly PreviewFilterId[]): Map<PreviewFilterId, KindCount> {
-  const refined = ticked.filter((id) => REFINE_IDS.has(id));
-  const kept = filterPreviewDocs(diff, refined);
+type Flip = readonly [PreviewFilterId, Set<string>];
+
+function rowCount(ids: ReadonlySet<string> | null, now: ReadonlySet<string>, flips: readonly Flip[]): RowCount {
+  const deltas: RowCount["deltas"] = {};
+  if (!ids) return { total: null, visible: null, deltas };
+  const visible = countIn(ids, now);
+  for (const [id, next] of flips) {
+    const d = visible - countIn(ids, next);
+    if (d) deltas[id] = d;
+  }
+  return { total: ids.size, visible, deltas };
+}
+
+/** Counts for every row of the menu under `selected`, the selection the menu shows. */
+export function filterCounts(diff: PreviewDiff, selected: readonly PreviewFilterId[]): FilterCounts {
+  const ticked = tickedFilters(selected);
+  const now = visibleDocs(diff, selected);
   // A refinement this bundle cannot answer cannot be ticked, so it moves nothing.
-  const flipped = REFINE_FILTERS.filter((f) => f.ids(diff) !== null).map((f) => {
-    const next = refined.includes(f.id) ? refined.filter((id) => id !== f.id) : [...refined, f.id];
-    return [f.id, filterPreviewDocs(diff, next)] as const;
+  const flips: Flip[] = REFINE_FILTERS.filter((f) => f.ids(diff) !== null).map((f) => {
+    const stored = toggleFilter(selected, f.id, !ticked.includes(f.id), diff);
+    return [f.id, visibleDocs(diff, effectiveSelection(stored, diff))];
   });
-  return new Map<PreviewFilterId, KindCount>(KIND_FILTERS.map((k) => {
-    const ids = k.ids(diff);
-    const deltas: KindCount["deltas"] = {};
-    if (!ids) return [k.id, { count: null, deltas }];
-    const count = k.wholeAtlas ? ids.size : countIn(ids, kept);
-    for (const [id, next] of flipped) {
-      const d = k.wholeAtlas
-        ? ticked.includes(k.id) && dropsUnchanged(id) && !refined.includes(id) ? count : 0
-        : count - countIn(ids, next);
-      if (d) deltas[id] = d;
-    }
-    return [k.id, { count, deltas }];
-  }));
+  const rows = new Map<string, RowCount>();
+  for (const f of PREVIEW_FILTERS) rows.set(f.id, rowCount(f.ids(diff), now, flips));
+  for (const p of PREVIEW_PRESETS) rows.set(presetKey(p.label), rowCount(p.docs(diff), now, flips));
+  return { rows, totals: new Map(flips.map(([id, next]) => [id, now.size - next.size])) };
 }

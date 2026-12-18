@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PreviewDiff } from "./previewDiff";
 import { isLastTicked, tickedFilters, toggleFilter } from "./previewFilterTicks";
-import { filterPreviewDocs } from "./previewFilters";
+import { filterPreviewDocs, type PreviewFilterId } from "./previewFilters";
 
 function diff(over: Partial<PreviewDiff> = {}): PreviewDiff {
   return {
@@ -34,6 +34,16 @@ describe("preview filter ticks", () => {
     expect(toggleFilter([], "no-renumbered", true, diff())).toEqual(["no-renumbered"]);
     expect(toggleFilter(["no-renumbered"], "no-renumbered", false, diff())).toEqual([]);
     expect(tickedFilters(["no-renumbered"])).toEqual(["new", "edited", "removed", "no-renumbered"]);
+  });
+
+  it("ticking a kind back unticks the refinements that narrowed it, and only those", () => {
+    // Modified is dashed: Renumber-only hides r1, Retitled keeps only e1. Click once to untick, once to tick.
+    const dashed: PreviewFilterId[] = ["no-renumbered", "retitled"];
+    const off = toggleFilter(dashed, "edited", false, diff());
+    expect(off).toEqual(["new", "removed", "no-renumbered", "retitled"]);
+    expect(toggleFilter(off, "edited", true, diff())).toEqual([]);
+    // Renumber-only touches no New document, so ticking New keeps it.
+    expect(toggleFilter(["edited", "removed", "no-renumbered"], "new", true, diff())).toEqual(["no-renumbered"]);
   });
 
   it("unticking a kind stores the others; ticking it back stores Changed only", () => {

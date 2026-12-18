@@ -1,7 +1,7 @@
 import type { PreviewDiff } from "../../lib/previewDiff";
 import { PREVIEW_FILTERS, PREVIEW_FILTER_GROUPS, type PreviewFilterDef, type PreviewFilterId } from "../../lib/previewFilters";
 import { isLastTicked, tickedFilters } from "../../lib/previewFilterTicks";
-import { kindCounts, type KindCount } from "../../lib/previewFilterCounts";
+import type { FilterCounts, RowCount } from "../../lib/previewFilterCounts";
 import { PreviewFilterCount } from "./PreviewFilterCount";
 
 export const FILTER_HEADING_CLASS = "px-2 pt-1.5 pb-0.5 text-[10.5px] uppercase tracking-wider text-tan-3";
@@ -14,13 +14,13 @@ interface GroupProps {
   diff: PreviewDiff;
   /** The stored selection; which boxes show ticked derives from it. */
   selected: readonly PreviewFilterId[];
+  counts: FilterCounts["rows"];
   onToggle: (id: PreviewFilterId, on: boolean) => void;
 }
 
 /** One filter group in the preview filter menu: a checkbox per filter. */
-export function PreviewFilterGroup({ group, diff, selected, onToggle }: GroupProps) {
+export function PreviewFilterGroup({ group, diff, selected, counts, onToggle }: GroupProps) {
   const ticked = tickedFilters(selected);
-  const counts = group.exhaustive ? kindCounts(diff, ticked) : null;
   return (
     <fieldset className="mt-1 pt-1" style={{ borderTop: "1px solid var(--border)" }}>
       <legend className={`${FILTER_HEADING_CLASS} float-left w-full`}>{group.label}</legend>
@@ -29,7 +29,7 @@ export function PreviewFilterGroup({ group, diff, selected, onToggle }: GroupPro
           key={f.id}
           filter={f}
           ids={f.ids(diff)}
-          counted={counts?.get(f.id)}
+          counted={counts.get(f.id)}
           refines={!group.exhaustive}
           checked={ticked.includes(f.id)}
           locked={isLastTicked(f.id, selected, diff)}
@@ -43,8 +43,7 @@ export function PreviewFilterGroup({ group, diff, selected, onToggle }: GroupPro
 interface RowProps {
   filter: PreviewFilterDef;
   ids: ReadonlySet<string> | null;
-  /** A change kind's count under the ticked refinements, and its hover deltas. */
-  counted?: KindCount;
+  counted?: RowCount;
   /** Marks the row for the hover-delta CSS (PreviewFilterCount.tsx). */
   refines: boolean;
   checked: boolean;
@@ -58,6 +57,8 @@ interface RowProps {
 // at zero can be ticked back.
 function FilterRow({ filter, ids, counted, refines, checked, locked, onToggle }: RowProps) {
   const disabled = !ids || locked;
+  // A ticked kind the refinements narrow shows a dash; a click unticks it.
+  const partial = !refines && checked && counted?.visible != null && counted.total !== null && counted.visible < counted.total;
   return (
     <label
       data-refine={refines ? filter.id : undefined}
@@ -68,6 +69,9 @@ function FilterRow({ filter, ids, counted, refines, checked, locked, onToggle }:
         type="checkbox"
         className="shrink-0 accent-accent"
         checked={checked}
+        ref={(el) => {
+          if (el) el.indeterminate = partial;
+        }}
         disabled={disabled}
         onChange={(e) => onToggle(filter.id, e.target.checked)}
       />
@@ -75,7 +79,7 @@ function FilterRow({ filter, ids, counted, refines, checked, locked, onToggle }:
         {filter.glyph}
       </span>
       <span className="flex-1 truncate">{filter.label}</span>
-      <PreviewFilterCount count={counted ? counted.count : ids ? ids.size : null} deltas={counted?.deltas} />
+      <PreviewFilterCount count={counted} />
     </label>
   );
 }

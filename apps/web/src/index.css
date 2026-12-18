@@ -951,6 +951,26 @@ mark {
 
 /* webkit search chrome stripped per-input — see .search-input below */
 
+/* The preview filter menu is a popover: it sits in the top layer, so the
+   sidebar's overflow:hidden cannot clip it, and anchors under the filter bar.
+   It is as wide as its rows need, never narrower than the bar. */
+.preview-filter-bar {
+  anchor-name: --preview-filter-bar;
+}
+.preview-filter-menu {
+  position-anchor: --preview-filter-bar;
+  inset: auto;
+  top: anchor(bottom);
+  left: anchor(left);
+  margin: 4px 0 0 8px;
+  width: max-content;
+  min-width: calc(anchor-size(width) - 16px);
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 8rem);
+  overflow-y: auto;
+  color: var(--tan);
+}
+
 /* Tree sidebar — Drawer controls visibility/width */
 .tree-sidebar {
   display: flex;

@@ -14,21 +14,20 @@ export interface PreviewPreset {
   description: string;
   subset: PresetSubset;
   /** Docs the view shows; null until the menu knows the unchanged set. */
-  count: (diff: PreviewDiff) => number | null;
+  docs: (diff: PreviewDiff) => ReadonlySet<string> | null;
 }
 
-const unchanged = (d: PreviewDiff) => d.unchanged?.size ?? null;
-const plus = (a: number | null, b: number) => (a === null ? null : a + b);
+const withUnchanged = (d: PreviewDiff, ids: Iterable<string>) => (d.unchanged ? new Set([...d.unchanged, ...ids]) : null);
 
 export const PREVIEW_PRESETS: readonly PreviewPreset[] = [
   {
     label: "All",
     description: "Every document, with the ones this preview removes shown faint where they stood",
     subset: null,
-    count: (d) => plus(unchanged(d), changedIds(d).size),
+    docs: (d) => withUnchanged(d, changedIds(d)),
   },
-  { ...ATLAS_POST_EDIT, subset: "merged", count: (d) => plus(unchanged(d), d.added.size + d.changed.size) },
-  { ...PREVIEW_FILTER_PRESETS[0], subset: "changed", count: (d) => changedIds(d).size },
+  { ...ATLAS_POST_EDIT, subset: "merged", docs: (d) => withUnchanged(d, [...d.added, ...d.changed]) },
+  { ...PREVIEW_FILTER_PRESETS[0], subset: "changed", docs: changedIds },
 ];
 
 /** The preset the URL state is on, if it is on one. */

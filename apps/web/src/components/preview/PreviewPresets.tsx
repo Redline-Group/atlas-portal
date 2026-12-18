@@ -2,13 +2,14 @@ import type { PreviewDiff } from "../../lib/previewDiff";
 import { usePreviewView } from "../../lib/previewView";
 import { changedIds } from "../../lib/previewChangeKind";
 import { PREVIEW_PRESETS, currentPreset, type PreviewPreset } from "../../lib/previewPresets";
+import { presetKey, type FilterCounts } from "../../lib/previewFilterCounts";
 import { track } from "../../lib/analytics";
 import { FILTER_HEADING_CLASS } from "./PreviewFilterGroup";
 import { PreviewFilterPreset } from "./PreviewFilterPreset";
 
 /** The Presets radio group at the top of the preview filter menu. Picking one
  *  writes its view and clears the boxes below; the menu stays open. */
-export function PreviewPresets({ diff }: { diff: PreviewDiff }) {
+export function PreviewPresets({ diff, counts }: { diff: PreviewDiff; counts: FilterCounts["rows"] }) {
   const { onlyChanged, merged, changeFilters, setFilterView } = usePreviewView();
   const current = currentPreset(onlyChanged ? "changed" : merged ? "merged" : null, changeFilters);
   const pick = (p: PreviewPreset) => {
@@ -23,7 +24,7 @@ export function PreviewPresets({ diff }: { diff: PreviewDiff }) {
           key={p.label}
           name="preview-preset"
           preset={p}
-          count={p.count(diff)}
+          count={counts.get(presetKey(p.label))}
           checked={current === p}
           onChange={() => pick(p)}
         />

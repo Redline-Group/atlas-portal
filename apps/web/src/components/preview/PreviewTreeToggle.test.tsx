@@ -11,6 +11,11 @@ import { DataSourceContext, type DataSource } from "../../lib/dataSource";
 import { PreviewDiffProvider } from "../../lib/previewDiff";
 import { PreviewViewProvider } from "../../lib/previewView";
 
+// jsdom hides a [popover] but has no showPopover(); dropping the attribute stands in for opening it.
+HTMLElement.prototype.showPopover ??= function (this: HTMLElement) {
+  this.removeAttribute("popover");
+};
+
 const LIVE_SOURCE: DataSource = { base: "/live/", preview: null };
 const PREVIEW_SOURCE: DataSource = { base: "/api/preview/abc/", preview: { id: "pr-88", sha: "abc" } };
 
@@ -76,7 +81,49 @@ describe("PreviewTreeToggle", () => {
     expect(delta?.textContent).toBe("(−1)");
     expect(delta?.parentElement?.lastChild?.textContent).toBe("2");
     expect(screen.getByLabelText(/Renumber-only changes/).closest("label")).toHaveAttribute("data-refine", "no-renumbered");
-    expect(document.querySelector("[data-preview-filter-menu] style")?.textContent).toContain('[data-filter-delta="no-renumbered"]{display:inline}');
+    expect(document.querySelector("[data-preview-filter-menu] style")?.textContent).toContain('[data-filter-delta="no-renumbered"],[data-filter-hint="no-renumbered"]');
+    expect(document.querySelector('[data-filter-hint="no-renumbered"]')?.textContent).toBe("Ticking Renumber-only changes hides 1 document.");
+  });
+
+  it("a ticked refinement's hint says unticking brings documents back", async () => {
+    mockDiff({ added: ["a", "b"], changed: ["c", "d"], renumberedOnly: ["d"] });
+    renderToggle(PREVIEW_SOURCE);
+    await openMenu();
+    fireEvent.click(await screen.findByLabelText(/Renumber-only changes/));
+    await waitFor(() =>
+      expect(document.querySelector('[data-filter-hint="no-renumbered"]')?.textContent).toBe("Unticking Renumber-only changes brings back 1 document."),
+    );
+    expect(screen.getByLabelText(/Modified/).closest("label")?.querySelector('[data-filter-delta="no-renumbered"]')?.textContent).toBe("(+1)");
+  });
+
+  it("every row shows (visible) total", async () => {
+    mockDiff({ added: ["a", "b"], changed: ["c", "d"], renumberedOnly: ["d"] });
+    renderToggle(PREVIEW_SOURCE);
+    await openMenu();
+    const modified = () => screen.getByLabelText(/Modified/).closest("label")!;
+    expect(modified().querySelector("[data-filter-shown]")?.textContent).toBe("(2)");
+    expect(radio(/Changed only/).closest("label")?.querySelector("[data-filter-shown]")?.textContent).toBe("(4)");
+    fireEvent.click(await screen.findByLabelText(/Renumber-only changes/));
+    await waitFor(() => expect(modified().querySelector("[data-filter-shown]")?.textContent).toBe("(1)"));
+    expect(modified().querySelector("[data-filter-shown]")?.parentElement?.lastChild?.textContent).toBe("2");
+  });
+
+  it("a narrowed kind shows a dash; one click unticks it, a second ticks it whole and unticks what narrowed it", async () => {
+    mockDiff({ added: ["a", "b"], changed: ["c", "d"], renumberedOnly: ["d"] });
+    renderToggle(PREVIEW_SOURCE);
+    await openMenu();
+    const box = () => screen.getByLabelText(/Modified/, { selector: "input" }) as HTMLInputElement;
+    expect(box().indeterminate).toBe(false);
+    fireEvent.click(await screen.findByLabelText(/Renumber-only changes/));
+    await waitFor(() => expect(box().indeterminate).toBe(true));
+    expect(screen.getByLabelText(/^\W*New/, { selector: "input" })).toHaveProperty("indeterminate", false);
+    fireEvent.click(box());
+    await waitFor(() => expect(box()).not.toBeChecked());
+    expect(box().indeterminate).toBe(false);
+    fireEvent.click(box());
+    await waitFor(() => expect(box()).toBeChecked());
+    expect(box().indeterminate).toBe(false);
+    expect(screen.getByLabelText(/Renumber-only changes/, { selector: "input" })).not.toBeChecked();
   });
 
   it("Presets are radios: All, Atlas Post-Edit, Changed only, with All picked by default", async () => {
@@ -84,7 +131,7 @@ describe("PreviewTreeToggle", () => {
     renderToggle(PREVIEW_SOURCE);
     await openMenu();
     const radios = await screen.findAllByRole("radio");
-    expect(radios.map((r) => r.closest("label")?.textContent?.replace(/[\d–]+$/, ""))).toEqual(["All", "Atlas Post-Edit", "Changed only"]);
+    expect(radios.map((r) => r.closest("label")?.textContent?.replace(/[()\d–−+]+$/, ""))).toEqual(["All", "Atlas Post-Edit", "Changed only"]);
     expect(radios[0].closest("fieldset")?.querySelector("legend")?.textContent).toBe("Presets");
     expect(radio(/^All/)).toBeChecked();
   });

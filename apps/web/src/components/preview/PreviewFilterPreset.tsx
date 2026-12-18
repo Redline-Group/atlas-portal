@@ -1,12 +1,12 @@
 import type { ComponentProps } from "react";
 import type { PreviewPreset } from "../../lib/previewPresets";
+import type { RowCount } from "../../lib/previewFilterCounts";
 import { FILTER_ROW_CLASS } from "./PreviewFilterGroup";
 import { PreviewFilterCount } from "./PreviewFilterCount";
 
 interface PresetProps extends Omit<ComponentProps<"input">, "type" | "children"> {
   preset: PreviewPreset;
-  /** Docs the preset shows; null while the count is not known. */
-  count: number | null;
+  count?: RowCount;
 }
 
 /** One preset row in the preview filter menu: a radio, its name, and the

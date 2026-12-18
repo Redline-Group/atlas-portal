@@ -17,8 +17,8 @@ const MENU_ID = "preview-filter-menu";
 // Sits above the tree in preview mode: one Filter button, reading "All" in the
 // default view, whose menu picks a preset or which changes to show
 // (previewFilters.ts), then × back to All once filtered. The view is shared state, so it filters both this sidebar
-// AND the reader area. The menu hangs off the whole bar, so it spans the
-// sidebar's width.
+// AND the reader area. The menu hangs off the whole bar (index.css,
+// .preview-filter-menu), at least as wide as it.
 export function PreviewTreeToggle() {
   const { preview } = useDataSource();
   const { onlyChanged, setOnlyChanged, merged, changeFilters } = usePreviewView();
@@ -35,7 +35,7 @@ export function PreviewTreeToggle() {
   };
 
   return (
-    <div ref={barRef} className={TREE_TOGGLE_BAR_CLASS} style={treeToggleBarStyle(filtered)}>
+    <div ref={barRef} className={`${TREE_TOGGLE_BAR_CLASS} preview-filter-bar`} style={treeToggleBarStyle(filtered)}>
       <PreviewFilterTrigger
         active={filtered}
         label={filterButtonLabel(merged, onlyChanged, changeFilters)}

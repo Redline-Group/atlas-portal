@@ -42,6 +42,12 @@ export function viewFor(next: readonly PreviewFilterId[], diff: PreviewDiff): { 
   return { subset: "merged", change: sameFilters(next, TREE_DEFAULT) ? [] : [...next] };
 }
 
+/** The selection the menu shows for a stored one, once it has gone through the URL. */
+export function effectiveSelection(stored: readonly PreviewFilterId[], diff: PreviewDiff): PreviewFilterId[] {
+  const { subset, change } = viewFor(stored, diff);
+  return viewSelection(subset === null ? "all" : subset === "merged" ? "tree" : "changed", change);
+}
+
 export function treeHidden(diff: PreviewDiff, stored: readonly PreviewFilterId[]): Set<string> {
   const kept = filterPreviewDocs(diff, treeSelection(stored));
   return new Set([...changedIds(diff)].filter((id) => !kept.has(id)));

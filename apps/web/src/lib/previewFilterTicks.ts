@@ -1,5 +1,5 @@
 import type { PreviewDiff } from "./previewDiff";
-import { PREVIEW_FILTER_GROUPS, PREVIEW_FILTER_IDS, PREVIEW_FILTERS, dropsUnchanged, type PreviewFilterId } from "./previewFilters";
+import { PREVIEW_FILTER_GROUPS, PREVIEW_FILTER_IDS, PREVIEW_FILTERS, dropsUnchanged, filterPreviewDocs, type PreviewFilterId } from "./previewFilters";
 
 // Which boxes the preview filter menu shows ticked, and what a click on one
 // writes to the URL. An exhaustive group (the change kinds) covers every
@@ -9,11 +9,21 @@ import { PREVIEW_FILTER_GROUPS, PREVIEW_FILTER_IDS, PREVIEW_FILTERS, dropsUnchan
 // reached. Every other box is ticked exactly when it is stored. Unchanged
 // (`wholeAtlas`) is never filled in or collapsed: a selection holding it is
 // stored as ticked, and decides the view (previewTreeView.ts). Ticking a
-// `dropsUnchanged` filter unticks it, once; it can be ticked back.
+// `dropsUnchanged` filter unticks it, once; it can be ticked back. Ticking a
+// change kind unticks each refinement that would narrow it, so it shows whole.
 
 const EXHAUSTIVE = PREVIEW_FILTER_GROUPS.filter((g) => g.exhaustive).map((g) => g.id as string);
 const inGroup = (group: string) => PREVIEW_FILTERS.filter((f) => f.group === group);
 const changeKinds = (group: string) => inGroup(group).filter((f) => !f.wholeAtlas);
+const isRefinement = (id: PreviewFilterId) => !EXHAUSTIVE.includes(PREVIEW_FILTERS.find((f) => f.id === id)!.group);
+
+/** Whether refinement `ref` on its own hides any document of change kind `kind`. */
+function narrows(diff: PreviewDiff, ref: PreviewFilterId, kind: PreviewFilterId): boolean {
+  const def = PREVIEW_FILTERS.find((f) => f.id === kind)!;
+  if (def.wholeAtlas || !EXHAUSTIVE.includes(def.group)) return false;
+  const kept = filterPreviewDocs(diff, [ref]);
+  return [...(def.ids(diff) ?? [])].some((id) => !kept.has(id));
+}
 
 /** The boxes to show ticked for this selection. */
 export function tickedFilters(selected: readonly PreviewFilterId[]): PreviewFilterId[] {
@@ -30,6 +40,7 @@ export function toggleFilter(selected: readonly PreviewFilterId[], id: PreviewFi
   const shown = tickedFilters(selected);
   const next = new Set(on ? [...shown, id] : shown.filter((f) => f !== id));
   if (on && dropsUnchanged(id)) for (const f of PREVIEW_FILTERS) if (f.wholeAtlas) next.delete(f.id);
+  if (on) for (const f of [...next]) if (isRefinement(f) && narrows(diff, f, id)) next.delete(f);
   for (const group of EXHAUSTIVE) {
     if (inGroup(group).some((f) => f.wholeAtlas && next.has(f.id))) continue;
     const available = changeKinds(group).filter((f) => f.ids(diff) !== null);
