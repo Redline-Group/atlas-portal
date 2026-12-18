@@ -10,6 +10,7 @@ import { viewerCleared } from "./collections-made-for.ts";
 import { getIndexes } from "./retrieval/indexes.ts";
 import { gateSha, PRIVATE_HEADERS, type ShaGate } from "./preview/sha-gate.ts";
 import { loadPreviewDocs } from "./preview/bundle-read.ts";
+import { bundleReady, readMeta, type PreviewMeta } from "./preview/cache.ts";
 import { madeForLabel, PRIVATE_MADE_FOR_LABEL } from "../lib/collectionLabel.ts";
 import { SHA_RE, UUID_RE } from "../lib/patterns.ts";
 
@@ -27,6 +28,8 @@ export interface SharedDeps {
   previewIds: (sha: string) => { has: (id: string) => boolean };
   liveIds: () => { has: (id: string) => boolean };
   cleared: (req: Request, repo: string | null) => Promise<boolean>;
+  /** The built bundle's meta, or null when none is ready. */
+  meta: (sha: string) => PreviewMeta | null;
 }
 
 const DEFAULT_DEPS: SharedDeps = {
@@ -34,7 +37,18 @@ const DEFAULT_DEPS: SharedDeps = {
   previewIds: (sha) => loadPreviewDocs(sha).byId,
   liveIds: () => getIndexes().docMap,
   cleared: viewerCleared,
+  meta: (sha) => (bundleReady(sha) ? readMeta(sha) : null),
 };
+
+type Privacy = { private: boolean; repo: string | null };
+
+// The stored flag, or a bundle that is private now: a SHA saved while its bundle was
+// evicted took its privacy from the previews row, which a private rebuild can overturn.
+function privacyOf(row: SharedRow, d: SharedDeps): Privacy {
+  if (row.made_for_private) return { private: true, repo: row.made_for_repo };
+  const meta = row.made_for && SHA_RE.test(row.made_for) ? d.meta(row.made_for.toLowerCase()) : null;
+  return meta?.private ? { private: true, repo: meta.repo } : { private: false, repo: null };
+}
 
 type Atlas = { keep: { has: (id: string) => boolean }; headers: Record<string, string>; repo: string | null };
 
@@ -48,12 +62,11 @@ async function atlasFor(req: Request, sha: string | null, d: SharedDeps): Promis
   return { keep: d.previewIds(sha), headers: g.headers, repo: g.meta.private ? g.meta.repo : null };
 }
 
-async function body(req: Request, row: SharedRow, atlas: Atlas, d: SharedDeps) {
+async function body(req: Request, row: SharedRow, atlas: Atlas, p: Privacy, d: SharedDeps) {
   const ids = await itemsFor(row.id);
   const visible = ids.filter((id) => atlas.keep.has(id));
   // A viewer already inside the same private preview passed its gate.
-  const cleared =
-    !row.made_for_private || (atlas.repo !== null && atlas.repo === row.made_for_repo) || (await d.cleared(req, row.made_for_repo));
+  const cleared = !p.private || (atlas.repo !== null && atlas.repo === p.repo) || (await d.cleared(req, p.repo));
   const label = row.made_for ? (cleared ? madeForLabel(row.made_for) : PRIVATE_MADE_FOR_LABEL) : null;
   return {
     id: row.id,
@@ -80,8 +93,9 @@ export async function handleSharedCollection(req: Request, d: SharedDeps = DEFAU
     `) as SharedRow[];
     if (!rows.length) return json({ error: "not_found" }, 404, { headers: atlas.headers });
     // The answer depends on who asks: no shared cache may keep it, and no other origin may read it.
-    const headers = rows[0].made_for_private ? PRIVATE_HEADERS : atlas.headers;
-    return json(await body(req, rows[0], atlas, d), 200, { headers });
+    const p = privacyOf(rows[0], d);
+    const headers = p.private ? PRIVATE_HEADERS : atlas.headers;
+    return json(await body(req, rows[0], atlas, p, d), 200, { headers });
   } catch {
     return json({ error: "server_error" }, 500);
   }

@@ -574,6 +574,9 @@ describe("handleSharedCollection", () => {
   const OTHER_SHA = "b".repeat(40);
   let clearedCalls = 0;
   let clearedAnswer = false;
+  let clearedRepo: string | null = null;
+  const EVICTED_SHA = "d".repeat(40);
+  let metaNow: { private: boolean; repo: string } | null = null;
   const meta = (priv: boolean, repo = "acme/mirror") => ({ private: priv, repo }) as never;
   const deps = {
     gate: async (_req: Request, sha: string) =>
@@ -584,16 +587,20 @@ describe("handleSharedCollection", () => {
           : { deny: Response.json({ error: "forbidden" }, { status: 403 }) },
     previewIds: () => new Set(["p1", "pr-only"]),
     liveIds: () => new Set(["p1", "live-only"]),
-    cleared: async () => {
+    cleared: async (_req: Request, repo: string | null) => {
       clearedCalls++;
+      clearedRepo = repo;
       return clearedAnswer;
     },
+    meta: (sha: string) => (sha === EVICTED_SHA ? (metaNow as never) : null),
   };
   const shared = (path: string, init?: RequestInit) => handleSharedCollection(new Request(`http://x${path}`, init), deps);
 
   beforeEach(() => {
     clearedCalls = 0;
     clearedAnswer = false;
+    clearedRepo = null;
+    metaNow = null;
   });
 
   async function seed(made?: { madeFor: string; repo: string; private: boolean }): Promise<string> {
@@ -676,5 +683,14 @@ describe("handleSharedCollection", () => {
     expect(res.headers.get("cache-control")).toBeNull();
     expect(await res.json()).toMatchObject({ name: "rates", madeForLabel: "sky-ecosystem#256" });
     expect(clearedCalls).toBe(0);
+  });
+
+  it("treats a SHA collection as private once its bundle says so, though it was saved public", async () => {
+    const id = await seed({ madeFor: EVICTED_SHA, repo: "acme/stale", private: false });
+    metaNow = { private: true, repo: "acme/mirror" };
+    const res = await shared(`/api/collections/${id}/shared`);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(await res.json()).toMatchObject({ name: null, madeFor: null, madeForLabel: "Private" });
+    expect(clearedRepo).toBe("acme/mirror");
   });
 });
