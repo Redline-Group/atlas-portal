@@ -62,7 +62,8 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const [ids, setIds] = useState<Set<string>>(() => new Set(loadSelection()));
   const [subset, setSubset] = useAtlasSubset();
   const selectedOnly = subset === "selected";
-  const setSelectedOnly = useCallback((v: boolean) => setSubset(v ? "selected" : "all"), [setSubset]);
+  // Turning the view off leaves any other subset alone: a preview's change filter shares the param.
+  const setSelectedOnly = useCallback((v: boolean) => setSubset((prev) => (v ? "selected" : prev === "selected" ? "all" : prev)), [setSubset]);
   const { collection, dropUnownedName, resetCollection } = useActiveCollection();
   // True when the most recent mutation to `ids` was a bulk replace() (loading a
   // collection wholesale) rather than an interactive add/remove/clear. Read by
