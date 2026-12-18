@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { withRemovedDocs } from "./previewRemoved";
 import { flattenTree } from "@/lib/atlasHelpers";
+import { visibleTreeRows } from "./treeRows";
 import type { AtlasBundle } from "./docs";
 import type { AtlasNode } from "@/types";
 import type { RemovedDoc } from "@/lib/previewPatch";
@@ -78,5 +79,9 @@ describe("withRemovedDocs", () => {
     const out = withRemovedDocs(head, [{ ...gone("burn", "eth", "mint"), doc_no: "A.1.1.2" }]);
     const rows = flattenTree(out.byParent).map((e) => [e.node.id, e.depth]);
     expect(rows).toEqual([["p", 1], ["eth", 3], ["mint", 4], ["burn", 4], ["swap", 4]]);
+    const expanded = new Set(["p", "eth"]);
+    const sidebar = (sel: Set<string> | null) => visibleTreeRows(out, expanded, null, sel).map((r) => [r.node.id, r.treeDepth]);
+    expect(sidebar(null)).toEqual(rows);
+    expect(sidebar(new Set(["eth", "burn"]))).toEqual([["eth", 3], ["burn", 4]]);
   });
 });

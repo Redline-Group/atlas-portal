@@ -1,4 +1,4 @@
-import { realDepth, depthColor } from "@/lib/depth";
+import { placedDepth, depthColor } from "@/lib/depth";
 import type { AtlasBundle } from "./docs";
 import type { ParentIndex } from "./treeExpansion";
 import { descendantRun } from "./visualTree";
@@ -15,11 +15,12 @@ function changedOnlyRows(docs: AtlasBundle["docs"], changedSet: Set<string>): Vi
 
 function expandedRows(byParent: AtlasBundle["byParent"], expandedIds: Set<string>): VisibleNode[] {
   const result: VisibleNode[] = [];
-  function walk(parentId: string | null, parentDocNo?: string) {
+  function walk(parentId: string | null, parentDocNo?: string, parentDepth = 0) {
     for (const node of byParent.get(parentId) ?? []) {
       const hasChildren = byParent.has(node.id);
-      result.push({ node, hasChildren, treeDepth: realDepth(node.doc_no, parentDocNo), parentDocNo });
-      if (hasChildren && expandedIds.has(node.id)) walk(node.id, node.doc_no);
+      const treeDepth = placedDepth(node, parentDocNo, parentDepth);
+      result.push({ node, hasChildren, treeDepth, parentDocNo });
+      if (hasChildren && expandedIds.has(node.id)) walk(node.id, node.doc_no, treeDepth);
     }
   }
   walk(null);

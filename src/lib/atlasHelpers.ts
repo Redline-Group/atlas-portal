@@ -6,7 +6,7 @@ import type { AtlasNode, AddressInfo } from "../types";
 import type { ChainValue } from "./chainstateTypes";
 import type { AtlasBundle } from "./docsTypes";
 import type { Glossary } from "./glossaryLookup";
-import { realDepth, depthColor } from "./depth";
+import { depthColor, placedDepth } from "./depth";
 
 // Re-exported from its own DOM-free module so server-side report derivation can
 // import it without pulling this hub's browser-coupled type imports along.
@@ -89,10 +89,7 @@ export function flattenTree(byParent: Map<string | null, AtlasNode[]>): FlatEntr
   const result: FlatEntry[] = [];
   function walk(parentId: string | null, parentDocNo?: string, parentDepth = 0) {
     for (const node of byParent.get(parentId) ?? []) {
-      // A removed document keeps its old doc_no, which can sit at another depth once
-      // its parent is renumbered; it nests where it was placed, so the reader's
-      // depth-run tree does not make it adopt its later siblings.
-      const depth = node.removed && parentDepth ? parentDepth + 1 : realDepth(node.doc_no, parentDocNo);
+      const depth = placedDepth(node, parentDocNo, parentDepth);
       result.push({
         node,
         depth,
