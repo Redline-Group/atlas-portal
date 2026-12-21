@@ -1,6 +1,7 @@
 // The sync:pau-rpc lane's settings, run and lock with fakes. What matters: the
 // deadline defaults to 8 minutes; a run logs one line per chain and names its
-// error; the lock skips when another run holds it, always unlocks after a run,
+// error; a token HyperSync refused is logged and every source reads the
+// environment without it; the lock skips when another run holds it, always unlocks after a run,
 // and always releases the connection, even when the run throws.
 import { describe, expect, it } from "bun:test";
 import type { PauRegistry } from "../../lib/pauRegistry.ts";
@@ -36,8 +37,23 @@ describe("runPauRpc", () => {
       deployBlock: async () => 1,
       logs: async (_a: string[], _t: string[], _f: number, to: number) => ({ logs: [], to }),
     };
-    await runPauRpc(db, reg, { sources: () => [source], deadline: Infinity }, (l) => lines.push(l));
+    const checkToken = async () => ({ env: {}, refusal: null });
+    await runPauRpc(db, reg, { sources: () => [source], deadline: Infinity, checkToken }, (l) => lines.push(l));
     expect(lines).toEqual(["sync:pau-rpc base — 0 windows, 0 new events, 0 blocks behind, error: rpc eth_blockNumber: HTTP 503"]);
+  });
+  it("reads every source from the environment left after a refused token, and says so", async () => {
+    const reg = { shared: [], ignored: [], deployments: [{ prime: "p", primeName: "P", chain: "base", kind: "monolithic", members: [{ role: "rateLimits", address: "0x" + "a".repeat(40), provenance: [] }] }] } as unknown as PauRegistry;
+    const db = (async () => []) as never;
+    const lines: string[] = [];
+    const asked: (string | undefined)[] = [];
+    const env = { OTHER: "kept" };
+    const checkToken = async () => ({ env, refusal: "hypersync: HTTP 401 token expired" });
+    const sources = (_c: string, e?: NodeJS.ProcessEnv) => (asked.push(e?.ENVIO_API_TOKEN ?? e?.OTHER), []);
+    const svmSource = (_c: string, e?: NodeJS.ProcessEnv) => (asked.push(e?.ENVIO_API_TOKEN ?? e?.OTHER), null);
+    await runPauRpc(db, reg, { sources, svmSource, deadline: Infinity, checkToken }, (l) => lines.push(l));
+    expect(lines[0]).toBe("sync:pau-rpc — ENVIO_API_TOKEN refused by HyperSync (hypersync: HTTP 401 token expired): reading PAU history from explorers and logsRpcs, Solana history paused. Replace the token or unset it.");
+    expect(asked).toContain("kept");
+    expect(asked.every((a) => a === "kept")).toBe(true);
   });
 });
 
