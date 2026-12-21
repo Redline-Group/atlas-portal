@@ -71,7 +71,7 @@ describe("CollectionCard", () => {
     expect(screen.getByText("+2 more")).toBeInTheDocument();
   });
 
-  it("filters out ids missing from the docs map", () => {
+  it("lists only docs this atlas has, and says how many it lacks", () => {
     const docs = { a: node("a", "A.1", "Alpha") };
     render(
       <CollectionCard
@@ -83,7 +83,8 @@ describe("CollectionCard", () => {
       />,
     );
     expect(screen.getByText("Alpha")).toBeInTheDocument();
-    expect(screen.getByText("+1 more")).toBeInTheDocument();
+    expect(screen.queryByText("+1 more")).toBeNull();
+    expect(screen.getByText("1 document is not in this atlas.")).toBeInTheDocument();
   });
 
   // C5: an unbroken 200-char name (API-creatable pre-fix, or grandfathered

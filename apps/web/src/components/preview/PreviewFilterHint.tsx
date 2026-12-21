@@ -17,8 +17,8 @@ function sentence(label: string, n: number, total: number | null, ticked: boolea
 
 /** Says in words what the (−N) and (+N) beside the counts mean for the filter
  *  being pointed at; PreviewFilterCount.tsx's CSS picks which sentence shows.
- *  It sits last in the menu so a sentence that wraps moves no row, and
- *  w-0 min-w-full keeps it from widening the menu. */
+ *  It sits last in the preview sections and holds two lines, so a sentence
+ *  that wraps moves no row; w-0 min-w-full keeps it from widening the menu. */
 export function PreviewFilterHint({ counts, selected }: { counts: FilterCounts; selected: readonly PreviewFilterId[] }) {
   return (
     <p className="w-0 min-w-full mt-1 px-2 pt-1.5 pb-1 min-h-[calc(2lh+0.625rem)] text-[11.5px] text-tan-3" style={{ borderTop: "1px solid var(--border)" }}>

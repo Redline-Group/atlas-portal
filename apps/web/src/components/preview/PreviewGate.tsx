@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Router } from "wouter";
 import App from "../../App";
 import { AuthProvider } from "../chat/auth";
+import { SelectionProvider } from "../../lib/selection";
 import { DataSourceContext } from "../../lib/dataSource";
 import { PreviewDiffProvider } from "../../lib/previewDiff";
 import { PreviewViewProvider } from "../../lib/previewView";
@@ -185,6 +186,7 @@ export function PreviewGate({ id, routerBase }: { id: string; routerBase: string
     );
   }
 
+  // SelectionProvider keeps the live storage key: live and every preview share one selection.
   const base = `${import.meta.env.BASE_URL}api/preview/${sha}/`;
   return (
     <PreviewInterstitial sha={sha} base={base}>
@@ -196,7 +198,7 @@ export function PreviewGate({ id, routerBase }: { id: string; routerBase: string
           <PreviewViewProvider>
             <PreviewDiffProvider>
               <AuthProvider>
-                <App />
+                <SelectionProvider><App /></SelectionProvider>
               </AuthProvider>
             </PreviewDiffProvider>
           </PreviewViewProvider>
@@ -208,10 +210,7 @@ export function PreviewGate({ id, routerBase }: { id: string; routerBase: string
 
 function Centered({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className="flex flex-col items-center justify-center gap-3"
-      style={{ height: "100vh", textAlign: "center", background: "var(--bg)" }}
-    >
+    <div className="flex flex-col items-center justify-center gap-3" style={{ height: "100vh", textAlign: "center", background: "var(--bg)" }}>
       {children}
     </div>
   );

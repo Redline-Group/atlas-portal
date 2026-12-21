@@ -7,9 +7,29 @@ export type Collection = {
   name: string;
   ids: string[];
   updatedAt: string;
+  /** Who made it: the user in the app, or an agent over MCP or chat. */
+  origin?: "user" | "agent";
+  agentSurface?: "mcp" | "chat" | null;
+  /** The preview id it was made in; null when made on live. */
+  madeFor?: string | null;
+  madeForLabel?: string | null;
+  /** The label of the API token an MCP agent used. */
+  tokenLabel?: string | null;
 };
 
-// Max length for a collection name. The "NAME · n" sidebar pill shows the full
+// The public read: ids filtered to the atlas the request names. `name` is null
+// for a viewer who may not see a private preview collection's name.
+export type SharedCollection = {
+  id: string;
+  name: string | null;
+  ids: string[];
+  updatedAt: string;
+  hiddenCount: number;
+  madeFor: string | null;
+  madeForLabel: string | null;
+};
+
+// Max length for a collection name. The Filter button above the tree shows the full
 // name when there's room and truncates (CSS) only when the row is cramped.
 // Enforced on both the create + rename inputs.
 export const MAX_COLLECTION_NAME_LEN = 32;
@@ -42,10 +62,12 @@ export function getCollection(id: string): Promise<Collection> {
   return request<Collection>(`collections/${id}`);
 }
 
-export function createCollection(name: string, ids: string[]): Promise<Collection> {
+// `madeFor` is the preview the save happens in. On live it is undefined, so
+// JSON.stringify drops it: the server rejects any value that is not a preview id.
+export function createCollection(name: string, ids: string[], madeFor?: string): Promise<Collection> {
   return request<Collection>("collections", {
     method: "POST",
-    body: JSON.stringify({ name, ids }),
+    body: JSON.stringify({ name, ids, madeFor }),
   });
 }
 
@@ -66,8 +88,10 @@ export function updateCollectionItems(id: string, ids: string[]): Promise<Collec
 }
 
 // Public read-by-id — no auth, so a shared /c/<id> link opens for anyone.
-export function getSharedCollection(id: string): Promise<Collection> {
-  return request<Collection>(`collections/${id}/shared`);
+// With a preview's sha the ids are filtered to that preview, else to live.
+export function getSharedCollection(id: string, sha?: string): Promise<SharedCollection> {
+  const query = sha ? `?sha=${encodeURIComponent(sha)}` : "";
+  return request<SharedCollection>(`collections/${id}/shared${query}`);
 }
 
 export async function deleteCollection(id: string): Promise<void> {

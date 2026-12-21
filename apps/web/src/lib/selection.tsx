@@ -24,16 +24,20 @@ interface Selection {
   setSelectedOnly: (v: boolean) => void;
   activeCollectionId: string | null;
   setActiveCollectionId: (id: string | null) => void;
-  /** Name of the currently-open collection, if any — shown in the view pill
-   *  ("NAME · n") in place of the generic "Selected · n". */
+  /** Name of the currently-open collection, if any — the tree bar's Filter
+   *  button reads it in place of "Selected". */
   activeCollectionName: string | null;
-  setActiveCollectionName: (name: string | null) => void;
+  /** Ids the shared read of the open collection left out: this atlas lacks them. */
+  activeCollectionHiddenCount: number;
+  /** The id the open collection was opened by, owned or not (recentCollections.ts). */
+  activeCollectionOpenedFrom: string | null;
+  /** Sets the name, how many ids a shared read left out (default 0), and the id it was opened by (default null). */
+  setActiveCollectionName: (name: string | null, hiddenCount?: number, openedFrom?: string | null) => void;
 }
 
-// A stable no-op default so components rendered WITHOUT the provider (e.g. the
-// reader in preview mode, where SelectionProvider is intentionally not mounted)
-// don't crash — they just see an empty, inert selection. Mirrors the
-// non-throwing usePreviewView() pattern.
+// A stable no-op default so components rendered WITHOUT the provider (a test
+// harness, the preview index) don't crash — they just see an empty, inert
+// selection. Mirrors the non-throwing usePreviewView() pattern.
 const EMPTY_IDS: ReadonlySet<string> = new Set();
 const NOOP_SELECTION: Selection = {
   ids: EMPTY_IDS as Set<string>,
@@ -46,6 +50,8 @@ const NOOP_SELECTION: Selection = {
   activeCollectionId: null,
   setActiveCollectionId: () => {},
   activeCollectionName: null,
+  activeCollectionHiddenCount: 0,
+  activeCollectionOpenedFrom: null,
   setActiveCollectionName: () => {},
 };
 
@@ -59,7 +65,8 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   const [ids, setIds] = useState<Set<string>>(() => new Set(loadSelection()));
   const [subset, setSubset] = useAtlasSubset();
   const selectedOnly = subset === "selected";
-  const setSelectedOnly = useCallback((v: boolean) => setSubset(v ? "selected" : "all"), [setSubset]);
+  // Turning the view off leaves any other subset alone: a preview's change filter shares the param.
+  const setSelectedOnly = useCallback((v: boolean) => setSubset((prev) => (v ? "selected" : prev === "selected" ? "all" : prev)), [setSubset]);
   const { collection, dropUnownedName, resetCollection } = useActiveCollection();
   // True when the most recent mutation to `ids` was a bulk replace() (loading a
   // collection wholesale) rather than an interactive add/remove/clear. Read by
@@ -83,7 +90,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   // the filter doesn't stay armed and snap the next checked doc into a hidden
   // selected-only view, and forget any active collection — an empty set is no
   // longer "that collection", so the next docs picked start fresh/unnamed
-  // (otherwise the pill keeps the old name and Save offers a stale "Update").
+  // (otherwise the Filter button keeps the old name and Save offers a stale "Update").
   //
   // Deliberately opening an EMPTY collection also drives ids to size 0 (via
   // replace([]), from CollectionsPage's openCollection or the /c/:id opener)
@@ -110,13 +117,18 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     resetCollection();
   }, [selectedOnly, ids, setSelectedOnly, resetCollection]);
 
+  // Another tab (live or any preview) changed the shared ids. They are no longer this
+  // tab's open collection, so Update must not write them onto it.
   useEffect(() => {
     const handler = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) setIds(new Set(loadSelection()));
+      if (e.key !== STORAGE_KEY) return;
+      openedFromReplaceRef.current = false;
+      resetCollection();
+      setIds(new Set(loadSelection()));
     };
     window.addEventListener("storage", handler);
     return () => window.removeEventListener("storage", handler);
-  }, []);
+  }, [resetCollection]);
 
   const toggleDoc = useCallback((id: string) => {
     openedFromReplaceRef.current = false;

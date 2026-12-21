@@ -137,7 +137,8 @@ describe("CollectionsPage — signed in", () => {
     fireEvent.click(screen.getByText("Open"));
     expect(mocks.replace).toHaveBeenCalledWith(["a", "b"]);
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith("c1");
-    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Mine");
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Mine", 0, "c1");
+    expect(JSON.parse(localStorage.getItem("redline-sky-atlas:recent-collections") ?? "[]")[0]).toEqual({ id: "c1", name: "Mine", kind: "own" });
     expect(mocks.track).toHaveBeenCalledWith("collection_open", { id: "c1", count: 2 });
     expect(mocks.navigate).toHaveBeenCalledWith("/atlas?subset=selected");
   });
@@ -156,7 +157,7 @@ describe("CollectionsPage — signed in", () => {
     fireEvent.click(screen.getByText("Open"));
     expect(mocks.replace).toHaveBeenCalledWith([]);
     expect(mocks.setActiveCollectionId).toHaveBeenCalledWith("c1");
-    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Empty");
+    expect(mocks.setActiveCollectionName).toHaveBeenCalledWith("Empty", 0, "c1");
     expect(mocks.track).toHaveBeenCalledWith("collection_open", { id: "c1", count: 0 });
     expect(mocks.navigate).toHaveBeenCalledWith("/atlas?subset=selected");
   });
@@ -257,6 +258,36 @@ describe("CollectionsPage — collections from conversations", () => {
     render(<CollectionsPage />);
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn't open that collection");
   });
+  it("lists agent collections on their own tab, each with where it came from", () => {
+    mocks.user = { id: "u1" };
+    const at = "2026-01-01T00:00:00.000Z";
+    mocks.collections = [
+      { id: "c1", name: "Mine", ids: ["a"], updatedAt: at, origin: "user", madeFor: "pull-256", madeForLabel: "sky-ecosystem#256" },
+      { id: "c2", name: "From chat", ids: ["a"], updatedAt: at, origin: "agent", agentSurface: "chat" },
+      { id: "c3", name: "From Claude", ids: ["a"], updatedAt: at, origin: "agent", agentSurface: "mcp", tokenLabel: "Claude Desktop" },
+      { id: "c4", name: "From MCP", ids: ["a"], updatedAt: at, origin: "agent", agentSurface: "mcp", tokenLabel: null },
+    ];
+    render(<CollectionsPage />);
+    expect(screen.getByText("Mine")).toBeInTheDocument();
+    expect(screen.getByText("sky-ecosystem#256")).toBeInTheDocument();
+    expect(screen.queryByText("From chat")).toBeNull();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Collections from agents" }));
+    expect(screen.queryByText("Mine")).toBeNull();
+    expect(screen.getByText("From chat")).toBeInTheDocument();
+    expect(screen.getByText("· via chat")).toBeInTheDocument();
+    expect(screen.getByText("· via Claude Desktop")).toBeInTheDocument();
+    expect(screen.getByText("· via MCP")).toBeInTheDocument();
+  });
+
+  it("explains an empty agents tab", () => {
+    mocks.user = { id: "u1" };
+    mocks.search = "view=agents";
+    mocks.collections = [{ id: "c1", name: "Mine", ids: ["a"], updatedAt: "2026-01-01T00:00:00.000Z", origin: "user" }];
+    render(<CollectionsPage />);
+    expect(screen.getByText("No collections from agents yet.")).toBeInTheDocument();
+  });
+
   it("Share on a conversation card copies a /c/<conversation id> link", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
