@@ -147,7 +147,7 @@ describe("loadHistory", () => {
     expect(getSpy).toHaveBeenCalledTimes(1);
   });
 
-  it("an explicit 404 (no backend, e.g. GitHub Pages) IS cached as null — no refetch", async () => {
+  it("an explicit 404 (no backend) IS cached as null — no refetch", async () => {
     const a = freshId();
     const getSpy = installFetch(() => jsonRes(null, 404));
     expect(await loadHistory(a)).toBeNull();

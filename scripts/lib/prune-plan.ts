@@ -24,7 +24,6 @@ export interface PruneArgs {
  * long: an entry can only ever protect, never delete.
  */
 export const PROTECTED_ENVIRONMENTS: readonly string[] = Object.freeze([
-  "github-pages",
   "CI",
   "atlas-update-main-bypass",
   "production",

@@ -37,9 +37,7 @@ const repoUrl = (() => {
 const buildTime = new Date().toISOString();
 
 
-// The app is served from the domain root ("/") on Railway. GitHub Pages is now
-// only a redirect stub (gh-pages-redirect/), so there is no longer a base-path
-// variant to opt into.
+// The app is served from the domain root ("/") on Railway.
 const base = "/";
 
 export default defineConfig(() => {
@@ -49,8 +47,8 @@ export default defineConfig(() => {
   //   VITE_USERS_ENABLED=1 → login-required UI (profile button, save-collection)
   //   VITE_CHAT_ENABLED=1  → the chat widget
   // Chat needs a logged-in session, so chat is AND-gated by users: enabling chat
-  // without users leaves chat off. Both default off everywhere (GH Pages, CF
-  // Pages, Railway, dev) — a missing var never breaks the build.
+  // without users leaves chat off. Both default off everywhere (CF Pages,
+  // Railway, dev) — a missing var never breaks the build.
   const truthy = (v: string | undefined) => v === "1" || v === "true";
   const usersEnabled = truthy(process.env.VITE_USERS_ENABLED);
   const chatEnabled = truthy(process.env.VITE_CHAT_ENABLED) && usersEnabled;

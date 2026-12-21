@@ -106,7 +106,7 @@ Behaviour:
 
 ## Base path
 
-`apps/web/vite.config.ts` sets `base: '/'`. The app is served from the domain root on Railway. GitHub Pages is only a redirect stub (`gh-pages-redirect/`, the one place `/redlens/` survives), not a deployment target, so there is no non-root base variant anymore.
+`apps/web/vite.config.ts` sets `base: '/'`. The app is served from the domain root on Railway. There is no non-root base variant.
 
 `import.meta.env.BASE_URL` is therefore always `"/"`. Existing references still work (they evaluate to `"/"`) and don't need stripping, but new code can use root-relative paths directly.
 

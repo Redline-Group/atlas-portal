@@ -3,7 +3,7 @@
 // from health; this module-level promise cache collapses them into ONE request.
 // Subsequent live updates are pushed over the /api/atlas-events SSE, so a single
 // mount-time snapshot is the right granularity — no polling. Returns null on any
-// failure (offline / GH Pages with no backend) so callers degrade silently.
+// failure (offline / no backend) so callers degrade silently.
 //
 // useBuildBehind needs a fresh read on tab-resume (the mount snapshot can be
 // hours stale by then), so the un-memoized fetchHealthFresh() is exported
