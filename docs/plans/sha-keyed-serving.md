@@ -177,8 +177,7 @@ files exist — the question from earlier ("will dev have the SHA dirs?") is now
   `public/atlas` — so dev serves from real per-SHA dirs through the real handler.
 
 **Empty-SHA fallback to flat `BASE_URL`** is retained for the cases where the SHA
-isn't injected or indexes aren't ready — **not** for GH Pages (now only a redirect
-stub to Railway, `deploy.yml`):
+isn't injected or indexes aren't ready:
 
 - **`DEV_NO_DB=1`**: reader serves flat disk artifacts, no updater.
 - **Cold boot on Railway**: indexes not yet loaded → `atlasCommit` empty → inject

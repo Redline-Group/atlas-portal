@@ -48,7 +48,7 @@ function sessionActions(setUser: (u: AuthUser | null) => void) {
   };
 }
 
-// No /api backend on static deploys (GH Pages / CF Pages) or when logins are
+// No /api backend on static deploys (CF Pages) or when logins are
 // off / not fully configured (no JWT secret) — the boot probe is skipped
 // entirely; the profile button + chat UI aren't mounted there anyway.
 // usersEnabled() combines the build flag with the server's injected runtime

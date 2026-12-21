@@ -116,7 +116,7 @@ export const BATCH_MAX = 2000;
 /** Fetch history for many docs in one round-trip via POST /api/history/batch,
  *  keyed by docId. Used by the radar actor view so it doesn't fan out into
  *  hundreds of per-doc `/api/history/:id` requests. Docs with no history map to
- *  `[]`. On a backend-less deploy (GitHub Pages) the fetch fails and every id
+ *  `[]`. On a backend-less deploy the fetch fails and every id
  *  resolves to `[]`, matching `loadHistory`'s graceful-null behaviour.
  *
  *  Successful responses also seed the per-doc `cache` so a later single-doc

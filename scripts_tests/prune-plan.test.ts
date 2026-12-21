@@ -12,7 +12,6 @@ const envs = (...names: string[]) => names.map((name) => ({ name }));
 
 // The live list as of 2026-09-28, trimmed to one of each shape.
 const LIVE = envs(
-  "github-pages",
   "CI",
   "atlas-update-main-bypass",
   "Redline Atlas / production",
@@ -75,7 +74,7 @@ describe("isProtected", () => {
   });
 
   it("is case-insensitive and honours --keep additions", () => {
-    expect(isProtected("GITHUB-PAGES")).toBe(true);
+    expect(isProtected("PRODUCTION")).toBe(true);
     expect(isProtected("Redline Atlas / redlens-pr-401")).toBe(false);
     expect(isProtected("Redline Atlas / redlens-pr-401", ["Redline Atlas / redlens-pr-401"])).toBe(true);
   });
@@ -98,7 +97,7 @@ describe("selectCandidates", () => {
 
   it("never selects a protected environment even if it would parse", () => {
     // A hypothetical future regex loosening must still not reach these.
-    const { candidates } = selectCandidates(envs("production", "CI", "github-pages"));
+    const { candidates } = selectCandidates(envs("production", "CI", "env-prune"));
     expect(candidates).toEqual([]);
   });
 });

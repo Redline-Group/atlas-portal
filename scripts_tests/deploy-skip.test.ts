@@ -99,7 +99,6 @@ describe("prNumberFromRailwayEnv", () => {
     expect(prNumberFromRailwayEnv("my-pr-review-env")).toBeNull();
     // The environments this repo actually relies on, none of which may parse.
     for (const keep of [
-      "github-pages",
       "CI",
       "atlas-update-main-bypass",
       "Redline Atlas / redlens-development",

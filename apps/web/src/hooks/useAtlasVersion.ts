@@ -10,7 +10,7 @@ import { loadHealth } from "../lib/health";
 //   emitted only after refreshInPlaceFromDisk completes. Catches atlas updates
 //   that happen while the page is open.
 //
-// Both channels no-op silently on GH Pages (no backend → fetch/EventSource fail).
+// Both channels no-op silently without a backend (fetch/EventSource fail).
 // `loadedCommit` is the atlas sha this page was served/pinned with (Footer
 // passes liveAtlasSha() — the injected window.__ATLAS_SHA__ — not a value read
 // back from health, or the mount check below would just compare it to itself).

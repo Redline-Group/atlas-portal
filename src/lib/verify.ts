@@ -1,6 +1,6 @@
 // Thin fetch wrappers that turn a non-2xx response into a thrown error carrying
 // a stable artifact name for diagnostics. Artifacts are served same-origin by
-// the Bun backend (or GitHub Pages), so no content-integrity check is done here.
+// the Bun backend, so no content-integrity check is done here.
 
 // A 404 on a sha-keyed live-atlas URL (/api/atlas/<sha>/…) means our pinned sha
 // was pruned (the atlas moved on). Callers force-forward: reload to pick up the

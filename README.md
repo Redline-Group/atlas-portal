@@ -120,8 +120,6 @@ This is not part of `pnpm build` — it's slow and requires GitHub API access fo
 
 The live app is **Railway**: a web service plus an atlas worker cron, with managed Postgres. The web service serves the reader SPA, the MCP endpoint, `api/health`, and the chat/OAuth endpoints, and hot-swaps in-memory indexes when the worker advances `sync_state.atlas_sha` (no restart). It builds from a `Dockerfile` — the Dockerfile clones the atlas itself, because Railway strips `.git` and doesn't recurse submodules. Step-by-step runbook: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-**GitHub Pages** is only a redirect stub (`gh-pages-redirect/`, published by `.github/workflows/deploy.yml` when that folder or the workflow changes). Old `anscharo.github.io/redlens/*` links forward to `https://atlas.redline.support/`. It is not a second copy of the app.
-
 ## Keeping the atlas up to date
 
 The Sky Atlas is a git submodule at `vendor/next-gen-atlas/`. When the upstream atlas gets a new commit, trigger the **Atlas Update** GitHub Actions workflow (`.github/workflows/atlas-update.yml`) — it pulls the submodule, rebuilds all artifacts, and opens a PR.
