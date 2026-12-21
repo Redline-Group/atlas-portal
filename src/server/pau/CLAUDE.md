@@ -105,6 +105,7 @@ Where each chain's history comes from, on Etherscan's free plan:
 - During the overlap both paths write the same `pau_events` rows (`ON CONFLICT DO NOTHING`), and `markRead` never moves a `pau_cursor` back (`GREATEST`), so the overlap costs only requests.
 - A chain with no `pau_rpc_cursor` row starts its crawl at block 0 (HyperSync) or its deploy block (`logsRpcs`) and reads its whole history again. A chain that already has crawl cursors (Base, from mainnet.base.org) resumes from them when the token is set, because `eth_getLogs` answered every window it advanced past in full.
 - Clearing the token gives a HyperSync chain back to the explorer on the next worker run, which resumes from its own cursors.
+- A token HyperSync refuses (expired or revoked; free tokens last 14 days) counts as cleared. `scripts/lib/hypersync-token.ts` asks one query per process before the `pau` step and the `sync:pau-rpc` tail pick their sources, drops the token on a 401/403 or a 4xx naming the token, and warns. A rate limit, a busy queue or a network error keeps it. Without the check a dead token would stop every HyperSync chain, since a set token makes HyperSync the only source. Solana has no other source, so its history pauses until a working token is set.
 
 The crawl itself:
 

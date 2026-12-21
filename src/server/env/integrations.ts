@@ -38,7 +38,7 @@ export const onchain: EnvGroup = {
     },
     {
       name: "ENVIO_API_TOKEN",
-      doc: "Envio HyperSync API token (https://envio.dev/app/api-tokens). Set: the sync:pau-rpc worker tail reads PAU event history for every chain the chain registry flags `hypersync` from HyperSync, instead of a block explorer or logsRpcs. Unset: those chains stay on the explorers and logsRpcs.",
+      doc: "Envio HyperSync API token (https://envio.dev/app/api-tokens). Set: the sync:pau-rpc worker tail reads PAU event history for every chain the chain registry flags `hypersync` from HyperSync, instead of a block explorer or logsRpcs. Unset, or refused by HyperSync (expired, revoked): those chains stay on the explorers and logsRpcs, and Solana history pauses.",
       example: "",
     },
     {

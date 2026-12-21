@@ -14,6 +14,7 @@ import reg from "../data/pau-registry.json" with { type: "json" };
 import type { PauRegistry } from "../lib/pauRegistry.ts";
 import { logSourcesFor } from "../../scripts/lib/log-sources.ts";
 import { svmSourceFor } from "./pau/svm-hypersync.ts";
+import { hypersyncEnv, refusalLine } from "../../scripts/lib/hypersync-token.ts";
 
 // One run at a time across callers. Arbitrary fixed key; it only has to differ
 // from the others (sync-briefings.ts lists them).
@@ -23,7 +24,9 @@ const T0 = Date.now();
 async function run(): Promise<void> {
   await runMigrations();
   useDbCooldowns(sql);
-  const deps = { sources: logSourcesFor, svmSource: svmSourceFor, deadline: T0 + deadlineMs() };
+  const { env, refusal } = await hypersyncEnv();
+  if (refusal) console.warn(`sync:pau-rpc — ${refusalLine(refusal)}`);
+  const deps = { sources: (c: string) => logSourcesFor(c, env), svmSource: (c: string) => svmSourceFor(c, env), deadline: T0 + deadlineMs() };
   await runPauRpc(sql, reg as unknown as PauRegistry, deps);
 }
 
