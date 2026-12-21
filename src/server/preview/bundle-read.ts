@@ -1,5 +1,5 @@
 // Reads a ready preview bundle's artifacts for the chat/MCP preview tools. The
-// caller has already opened the bundle through tool-access.ts — nothing here
+// caller has already opened the bundle through tool-access.ts or gateSha — nothing here
 // checks access, so never call it with a sha that did not come from there.
 
 import fs from "node:fs";

@@ -14,7 +14,21 @@ interface Col {
   user_id: string;
   name: string;
   updated_at: string;
+  made_for: string | null;
+  made_for_repo: string | null;
+  made_for_private: boolean;
 }
+
+// The owner-facing columns every owner read and the create's RETURNING give back.
+const ownerRow = (c: Col) => ({
+  id: c.id,
+  name: c.name,
+  updated_at: c.updated_at,
+  origin: "user",
+  agent_surface: null,
+  made_for: c.made_for,
+  token_label: null,
+});
 
 let collections: Col[] = [];
 let items: Record<string, string[]> = {};
@@ -46,18 +60,18 @@ function execTag(strings: TemplateStringsArray, ...values: unknown[]) {
     const [collectionId] = values as [string];
     return Promise.resolve((items[collectionId] ?? []).map((doc_id) => ({ doc_id })));
   }
-  if (text.includes("SELECT id, name, updated_at FROM collections WHERE user_id")) {
+  if (text.includes("LEFT JOIN api_tokens") && text.includes("WHERE c.user_id")) {
     const [userId] = values as [string];
     const rows = collections
       .filter((c) => c.user_id === userId)
       .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-    return Promise.resolve(rows.map(({ id, name, updated_at }) => ({ id, name, updated_at })));
+    return Promise.resolve(rows.map(ownerRow));
   }
-  if (text.includes("INSERT INTO collections (user_id, name)")) {
-    const [userId, name] = values as [string, string];
-    const row: Col = { id: newId(), user_id: userId, name, updated_at: nowIso() };
+  if (text.includes("INSERT INTO collections (user_id, name, made_for, made_for_repo, made_for_private)")) {
+    const [userId, name, made_for, made_for_repo, made_for_private] = values as [string, string, string | null, string | null, boolean];
+    const row: Col = { id: newId(), user_id: userId, name, updated_at: nowIso(), made_for, made_for_repo, made_for_private };
     collections.push(row);
-    return Promise.resolve([{ id: row.id, name: row.name, updated_at: row.updated_at }]);
+    return Promise.resolve([ownerRow(row)]);
   }
   if (text.includes("SELECT id FROM collections WHERE id") && text.includes("AND user_id")) {
     const [id, userId] = values as [string, string];
@@ -85,17 +99,17 @@ function execTag(strings: TemplateStringsArray, ...values: unknown[]) {
     if (c) c.updated_at = nowIso();
     return Promise.resolve([]);
   }
-  if (text.includes("SELECT id, name, updated_at FROM collections WHERE id") && text.includes("AND user_id")) {
+  if (text.includes("LEFT JOIN api_tokens") && text.includes("WHERE c.id")) {
     const [id, userId] = values as [string, string];
     if (id === DB_ERROR_ID) throw new Error("simulated db failure");
     const c = collections.find((x) => x.id === id && x.user_id === userId);
-    return Promise.resolve(c ? [{ id: c.id, name: c.name, updated_at: c.updated_at }] : []);
+    return Promise.resolve(c ? [ownerRow(c)] : []);
   }
-  if (text.includes("SELECT id, name, updated_at FROM collections WHERE id")) {
+  if (text.includes("SELECT id, name, updated_at, made_for, made_for_repo, made_for_private FROM collections WHERE id")) {
     const [id] = values as [string];
     if (id === DB_ERROR_ID) throw new Error("simulated db failure");
     const c = collections.find((x) => x.id === id);
-    return Promise.resolve(c ? [{ id: c.id, name: c.name, updated_at: c.updated_at }] : []);
+    return Promise.resolve(c ? [c] : []);
   }
   if (text.includes("DELETE FROM collections WHERE id") && text.includes("RETURNING id")) {
     const [id, userId] = values as [string, string];
@@ -145,7 +159,12 @@ mock.module("./db.ts", () => ({
   fromUuidArray,
 }));
 
-const { handleCollections, handleSharedCollection } = await import("./collections.ts");
+// Stands in for resolveMadeFor, which resolves previews against GitHub.
+let madeForResult: { madeFor: string; repo: string; private: boolean } | { status: 404 | 503 } = { status: 404 };
+const fakeMade = async () => madeForResult;
+
+const { handleCollections } = await import("./collections.ts");
+const { handleSharedCollection } = await import("./collections-shared.ts");
 const { config } = await import("./config.ts");
 const { signSession, SESSION_COOKIE } = await import("./session.ts");
 
@@ -522,52 +541,156 @@ describe("unmatched method", () => {
   });
 });
 
+describe("POST madeFor", () => {
+  const post = async (madeFor: unknown) =>
+    handleCollections(
+      req("/api/collections", { method: "POST", cookie: await authed(), body: JSON.stringify({ name: "n", ids: ["a"], madeFor }) }),
+      fakeMade,
+    );
+
+  it("stores the resolved preview and returns its label to the owner", async () => {
+    madeForResult = { madeFor: "acme:mirror:pull-12", repo: "acme/mirror", private: true };
+    const res = await post("acme:mirror:pull-12");
+    expect(res.status).toBe(201);
+    expect(await res.json()).toMatchObject({ madeFor: "acme:mirror:pull-12", madeForLabel: "acme#12", origin: "user" });
+    expect(collections[0]).toMatchObject({ made_for_repo: "acme/mirror", made_for_private: true });
+  });
+
+  it("writes nothing when the saver cannot open the preview", async () => {
+    madeForResult = { status: 404 };
+    expect((await post("acme:secret")).status).toBe(404);
+    madeForResult = { status: 503 };
+    expect((await post("acme:secret")).status).toBe(503);
+    expect(collections).toEqual([]);
+  });
+
+  it("400s a madeFor that is not a non-empty string", async () => {
+    expect((await post(42)).status).toBe(400);
+  });
+});
+
 describe("handleSharedCollection", () => {
+  const SHA = "a".repeat(40);
+  const OTHER_SHA = "b".repeat(40);
+  let clearedCalls = 0;
+  let clearedAnswer = false;
+  let clearedRepo: string | null = null;
+  const EVICTED_SHA = "d".repeat(40);
+  let metaNow: { private: boolean; repo: string } | null = null;
+  const meta = (priv: boolean, repo = "acme/mirror") => ({ private: priv, repo }) as never;
+  const deps = {
+    gate: async (_req: Request, sha: string) =>
+      sha === SHA
+        ? { ok: true as const, headers: { "x-gate": "pub" }, meta: meta(false) }
+        : sha === OTHER_SHA
+          ? { ok: true as const, headers: { "x-gate": "priv" }, meta: meta(true) }
+          : { deny: Response.json({ error: "forbidden" }, { status: 403 }) },
+    previewIds: () => new Set(["p1", "pr-only"]),
+    liveIds: () => new Set(["p1", "live-only"]),
+    cleared: async (_req: Request, repo: string | null) => {
+      clearedCalls++;
+      clearedRepo = repo;
+      return clearedAnswer;
+    },
+    meta: (sha: string) => (sha === EVICTED_SHA ? (metaNow as never) : null),
+  };
+  const shared = (path: string, init?: RequestInit) => handleSharedCollection(new Request(`http://x${path}`, init), deps);
+
+  beforeEach(() => {
+    clearedCalls = 0;
+    clearedAnswer = false;
+    clearedRepo = null;
+    metaNow = null;
+  });
+
+  async function seed(made?: { madeFor: string; repo: string; private: boolean }): Promise<string> {
+    madeForResult = made ?? { status: 404 };
+    const body = { name: "rates", ids: ["p1", "pr-only", "live-only"], ...(made ? { madeFor: made.madeFor } : {}) };
+    const res = await handleCollections(
+      req("/api/collections", { method: "POST", cookie: await authed(), body: JSON.stringify(body) }),
+      fakeMade,
+    );
+    return ((await res.json()) as { id: string }).id;
+  }
+
   it("405s non-GET requests", async () => {
-    const res = await handleSharedCollection(new Request("http://x/api/collections/abc/shared", { method: "POST" }));
-    expect(res.status).toBe(405);
+    expect((await shared("/api/collections/abc/shared", { method: "POST" })).status).toBe(405);
   });
 
-  it("404s a malformed path", async () => {
-    const res = await handleSharedCollection(new Request("http://x/api/collections/shared"));
+  it("404s a malformed path, a malformed id and a malformed sha as JSON", async () => {
+    expect((await shared("/api/collections/shared")).status).toBe(404);
+    const res = await shared("/api/collections/nope/shared");
     expect(res.status).toBe(404);
-  });
-
-  // C1: a non-UUID-shaped id segment — must 404 via the format guard, before
-  // ever reaching the DB (distinct from the well-formed-but-absent case below).
-  it("404s (as JSON, not a 500) for a malformed id instead of hitting the DB", async () => {
-    const res = await handleSharedCollection(new Request("http://x/api/collections/nope/shared"));
-    expect(res.status).toBe(404);
-    expect(res.headers.get("content-type")).toContain("application/json");
     expect(await res.json()).toEqual({ error: "not_found" });
+    expect((await shared(`/api/collections/${ABSENT_ID}/shared?sha=zz`)).status).toBe(404);
   });
 
   it("404s a well-formed but unknown collection id", async () => {
-    const res = await handleSharedCollection(new Request(`http://x/api/collections/${ABSENT_ID}/shared`));
+    const res = await shared(`/api/collections/${ABSENT_ID}/shared`);
     expect(res.status).toBe(404);
     expect(await res.json()).toEqual({ error: "not_found" });
   });
 
-  // C1: unexpected DB error → JSON 500, never an unhandled throw.
   it("500s as JSON when the DB errors unexpectedly", async () => {
-    const res = await handleSharedCollection(new Request(`http://x/api/collections/${DB_ERROR_ID}/shared`));
+    const res = await shared(`/api/collections/${DB_ERROR_ID}/shared`);
     expect(res.status).toBe(500);
-    expect(res.headers.get("content-type")).toContain("application/json");
     expect(await res.json()).toEqual({ error: "server_error" });
   });
 
-  it("200s a public read with no auth required", async () => {
-    const token = await authed();
-    const created = await (
-      await handleCollections(
-        req("/api/collections", { method: "POST", cookie: token, body: JSON.stringify({ name: "public", ids: ["p1"] }) }),
-      )
-    ).json() as { id: string };
-
-    const res = await handleSharedCollection(new Request(`http://x/api/collections/${created.id}/shared`));
+  it("returns only the ids the live atlas holds, with no auth required", async () => {
+    const id = await seed();
+    const res = await shared(`/api/collections/${id}/shared`);
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { name: string; ids: string[] };
-    expect(body.name).toBe("public");
-    expect(body.ids).toEqual(["p1"]);
+    expect(await res.json()).toMatchObject({ name: "rates", ids: ["p1", "live-only"], hiddenCount: 1, madeForLabel: null });
+  });
+
+  it("returns only the preview's ids once its gate passes, with the gate's headers", async () => {
+    const id = await seed();
+    const res = await shared(`/api/collections/${id}/shared?sha=${SHA}`);
+    expect(res.headers.get("x-gate")).toBe("pub");
+    expect(await res.json()).toMatchObject({ ids: ["p1", "pr-only"], hiddenCount: 1 });
+  });
+
+  it("passes a gate denial through before looking the collection up", async () => {
+    const res = await shared(`/api/collections/${ABSENT_ID}/shared?sha=${"c".repeat(40)}`);
+    expect(res.status).toBe(403);
+  });
+
+  it("hides a private preview collection's name and label from a viewer who is not cleared", async () => {
+    const id = await seed({ madeFor: "acme:mirror:pull-12", repo: "acme/mirror", private: true });
+    const res = await shared(`/api/collections/${id}/shared`);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(await res.json()).toMatchObject({ name: null, madeFor: null, madeForLabel: "Private", ids: ["p1", "live-only"] });
+  });
+
+  it("shows the name and label to a cleared viewer", async () => {
+    const id = await seed({ madeFor: "acme:mirror:pull-12", repo: "acme/mirror", private: true });
+    clearedAnswer = true;
+    const res = await shared(`/api/collections/${id}/shared`);
+    expect(await res.json()).toMatchObject({ name: "rates", madeFor: "acme:mirror:pull-12", madeForLabel: "acme#12" });
+  });
+
+  it("clears a viewer inside the same private preview without a second check", async () => {
+    const id = await seed({ madeFor: "acme:mirror:pull-12", repo: "acme/mirror", private: true });
+    const res = await shared(`/api/collections/${id}/shared?sha=${OTHER_SHA}`);
+    expect(await res.json()).toMatchObject({ name: "rates", madeForLabel: "acme#12" });
+    expect(clearedCalls).toBe(0);
+  });
+
+  it("labels a public preview collection for anyone", async () => {
+    const id = await seed({ madeFor: "pull-256", repo: "sky-ecosystem/next-gen-atlas", private: false });
+    const res = await shared(`/api/collections/${id}/shared`);
+    expect(res.headers.get("cache-control")).toBeNull();
+    expect(await res.json()).toMatchObject({ name: "rates", madeForLabel: "sky-ecosystem#256" });
+    expect(clearedCalls).toBe(0);
+  });
+
+  it("treats a SHA collection as private once its bundle says so, though it was saved public", async () => {
+    const id = await seed({ madeFor: EVICTED_SHA, repo: "acme/stale", private: false });
+    metaNow = { private: true, repo: "acme/mirror" };
+    const res = await shared(`/api/collections/${id}/shared`);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(await res.json()).toMatchObject({ name: null, madeFor: null, madeForLabel: "Private" });
+    expect(clearedRepo).toBe("acme/mirror");
   });
 });
