@@ -2,8 +2,10 @@
 // entry (src/server/sync-pau-rpc.ts) so tests drive them with fakes.
 import type { PauRegistry } from "../../lib/pauRegistry.ts";
 import type { SqlTag } from "../sql-types.ts";
-import { syncPauRpc, type RpcSyncDeps } from "./rpc-sync.ts";
-import { syncSvmHistory, type SvmSyncDeps } from "./svm-sync.ts";
+import { syncPauRpc, type LogSource, type RpcSyncDeps } from "./rpc-sync.ts";
+import { syncSvmHistory } from "./svm-sync.ts";
+import type { SvmEventSource } from "./svm-hypersync.ts";
+import { hypersyncEnv, refusalLine, type HypersyncEnv } from "../../../scripts/lib/hypersync-token.ts";
 
 type Log = (line: string) => void;
 
@@ -13,16 +15,29 @@ export type Reserved = SqlTag & { release(): void };
 /** The lane's time budget (declared in env/integrations.ts), read here because only this lane reads it. */
 export const deadlineMs = (env: NodeJS.ProcessEnv = process.env): number => Number(env.PAU_RPC_DEADLINE_MS ?? 480_000);
 
-/** The lane's sources: the EVM log sources, and the svm programs' HyperSync source (svm-sync.ts), absent without a token. */
-export type LaneDeps = RpcSyncDeps & { svmSource?: SvmSyncDeps["source"] };
+type FromEnv<T> = (chain: string, env?: NodeJS.ProcessEnv) => T;
+
+/**
+ * The lane's sources, each read from the environment `checkToken` (default
+ * hypersync-token.ts) leaves: the EVM log sources, and the svm programs'
+ * HyperSync source (svm-sync.ts), null without a token.
+ */
+export type LaneDeps = Omit<RpcSyncDeps, "sources"> & {
+  sources: FromEnv<LogSource[]>;
+  svmSource?: FromEnv<SvmEventSource | null>;
+  checkToken?: () => Promise<HypersyncEnv>;
+};
 
 /** Reads every EVM chain the registry needs that has a log source, then every svm program, and logs one line per chain and program. */
 export async function runPauRpc(db: SqlTag, reg: PauRegistry, deps: LaneDeps, log: Log = console.log): Promise<void> {
-  const out = await syncPauRpc(db, reg, deps);
+  const { env, refusal } = await (deps.checkToken ?? hypersyncEnv)();
+  if (refusal) log(`sync:pau-rpc — ${refusalLine(refusal)}`);
+  const out = await syncPauRpc(db, reg, { ...deps, sources: (c) => deps.sources(c, env) });
   const error = (e: string | null) => (e ? `, error: ${e}` : "");
   for (const [chain, r] of Object.entries(out)) log(`sync:pau-rpc ${chain} — ${r.windows} windows, ${r.events} new events, ${r.behind} blocks behind${error(r.error)}`);
-  if (!deps.svmSource) return;
-  const svm = await syncSvmHistory(db, reg, { source: deps.svmSource, deadline: deps.deadline, now: deps.now });
+  const svmSource = deps.svmSource;
+  if (!svmSource) return;
+  const svm = await syncSvmHistory(db, reg, { source: (c) => svmSource(c, env), deadline: deps.deadline, now: deps.now });
   for (const [program, r] of Object.entries(svm)) log(`sync:pau-rpc ${program} — ${r.queries} queries, ${r.events} new events, ${r.behind} slots behind${error(r.error)}`);
 }
 

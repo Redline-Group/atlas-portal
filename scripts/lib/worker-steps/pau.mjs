@@ -136,8 +136,11 @@ export default {
     const { explorerLogs } = await import("../explorer-logs.ts");
     const { logSourcesFor } = await import("../log-sources.ts");
     const { crawlOwnedChains } = await import("../../../src/server/pau/handover.ts");
+    const { hypersyncEnv, refusalLine } = await import("../hypersync-token.ts");
+    const { env, refusal } = await hypersyncEnv();
+    if (refusal) warn(`atlas-worker: ${refusalLine(refusal)}`);
     // Chains the sync:pau-rpc tail owns (handover.ts); this step leaves their cursors alone.
-    const skipChains = await crawlOwnedChains(db, reg, logSourcesFor);
+    const skipChains = await crawlOwnedChains(db, reg, (chain) => logSourcesFor(chain, env));
     const ev = await syncPauEvents(db, reg, { logs: explorerLogs, head: rpcHead, budgetMs: config.pauEventBudgetSeconds * 1000, skipChains });
     const lazy = await rebuildInputs(db, warn, reg);
     const st = await maybeRefreshPauState(db, reg, rpcChainReader(), { refreshSeconds: config.pauRefreshSeconds, ...lazy });
