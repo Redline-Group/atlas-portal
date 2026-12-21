@@ -18,6 +18,7 @@ import { z } from "zod";
 import { toUuidArrayLiteral, fromUuidArray } from "../../pg-array.ts";
 import { ATLAS_TOOLS, TOOLS_BY_NAME, invokeTool, omitEmptyArgs, toolDescription, type AtlasTool } from "./tool-registry.ts";
 import { PREVIEW_TOOLS } from "./tools-preview.ts";
+import { COLLECTION_TOOL_NAMES } from "./registry-collections.ts";
 import { execToolDetailed, CHAT_TOOLS } from "./llm-tools.ts";
 import { buildIndexes, type AtlasNode, type Entity, type Edge, type Indexes } from "../../retrieval/indexes.ts";
 import { REPORT_CHAT_TOOLS } from "../../../lib/routes.ts";
@@ -151,12 +152,25 @@ test("REPORT_TOOLS is exactly the atlas_report_* set, registered last in its own
 // live PR state, not only the served atlas.
 const OPEN_WORLD = new Set(PREVIEW_TOOLS.map((t) => t.name));
 
-test("every tool is read-only/non-destructive/idempotent, and closed-world unless it reads GitHub", () => {
-  for (const t of ATLAS_TOOLS) {
+test("every tool but the collection writers is read-only/non-destructive/idempotent, and closed-world unless it reads GitHub", () => {
+  for (const t of ATLAS_TOOLS.filter((x) => !COLLECTION_TOOL_NAMES.has(x.name))) {
     expect(t.annotations?.readOnlyHint).toBe(true);
     expect(t.annotations?.destructiveHint).toBe(false);
     expect(t.annotations?.idempotentHint).toBe(true);
     expect(t.annotations?.openWorldHint).toBe(OPEN_WORLD.has(t.name));
+    expect(t.annotations?.title).toBeTruthy();
+  }
+});
+
+// The collection tools other than list are the only writers, and only delete destroys.
+test("the collection tools say whether they write, and only delete is destructive", () => {
+  const writers = ATLAS_TOOLS.filter((t) => COLLECTION_TOOL_NAMES.has(t.name));
+  expect(writers.map((t) => t.name)).toEqual([
+    "atlas_collection_create", "atlas_collection_list", "atlas_collection_update", "atlas_collection_delete",
+  ]);
+  for (const t of writers) {
+    expect(t.annotations).toMatchObject({ readOnlyHint: t.name === "atlas_collection_list", openWorldHint: false });
+    expect(t.annotations?.destructiveHint).toBe(t.name === "atlas_collection_delete");
     expect(t.annotations?.title).toBeTruthy();
   }
 });
@@ -187,6 +201,11 @@ const ARGS: Record<string, Record<string, unknown>> = {
   atlas_preview_get: { preview_id: "pull-1", ids: ["D1"] },
   redline_onchain: { query: "deposit" },
   redline_liquidity_changes: { limit: 1 },
+  // No principal here, so each answers personal_token_required without a query.
+  atlas_collection_create: { name: "x", ids: ["11111111-2222-4333-8444-555555555555"] },
+  atlas_collection_list: {},
+  atlas_collection_update: { id: "11111111-2222-4333-8444-555555555555" },
+  atlas_collection_delete: { id: "11111111-2222-4333-8444-555555555555" },
   ...Object.fromEntries(REPORT_TOOLS.map((t) => [t.name, {}])),
 };
 
@@ -259,6 +278,8 @@ test("omitEmptyArgs drops blank strings, null, empty arrays and blank array elem
 test("the opt-in list is exactly this, and changing it is a deliberate act", () => {
   expect(ATLAS_TOOLS.filter((t) => t.emptyArgsAbsent).map((t) => t.name).sort()).toEqual([
     "atlas_changed_between",
+    "atlas_collection_create",
+    "atlas_collection_update",
     "atlas_edges",
     "atlas_filter",
     "atlas_first_seen",

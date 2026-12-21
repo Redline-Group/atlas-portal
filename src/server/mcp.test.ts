@@ -41,6 +41,13 @@ mock.module("./posthog-node.ts", () => ({
   shutdownPosthog: async () => {},
 }));
 
+// Records each mcp_tool_call so the logged params can be asserted.
+const captured: { event: string; props: Record<string, unknown> }[] = [];
+mock.module("./posthog-capture.ts", () => ({
+  serverAnalyticsEnabled: true,
+  captureServerEvent: (event: string, _id: string, props: Record<string, unknown> = {}) => void captured.push({ event, props }),
+}));
+
 const { createMcpServer } = await import("./mcp.ts");
 const { ATLAS_TOOLS } = await import("./chat/tools/tool-registry.ts");
 
@@ -132,6 +139,55 @@ describe("createMcpServer", () => {
       await expect(boom.cb({})).rejects.toThrow("handler exploded");
     } finally {
       ATLAS_TOOLS.pop();
+    }
+  });
+});
+
+describe("collection tools over MCP", () => {
+  const reqCtx = (principal?: { userId: string; tokenId: string }) => ({
+    host: "localhost", userAgent: null, protocolVersion: null, sessionId: "s", principal,
+  });
+  const callText = async (name: string, args: Record<string, unknown>) => {
+    const res = (await registeredTools.find((t) => t.name === name)!.cb(args)) as { content: { text: string }[] };
+    return JSON.parse(res.content[0].text) as Record<string, unknown>;
+  };
+
+  it("a service token (no principal) is refused and nothing is written", async () => {
+    createMcpServer(reqCtx());
+    const body = await callText("atlas_collection_create", { name: "Rates", ids: ["11111111-2222-4333-8444-555555555555"] });
+    expect(body.error).toBe("personal_token_required");
+  });
+
+  it("hands a personal token's owner to the tool as principal, never as userId", async () => {
+    const i = ATLAS_TOOLS.findIndex((t) => t.name === "atlas_collection_list");
+    const original = ATLAS_TOOLS[i];
+    let seen: unknown;
+    ATLAS_TOOLS[i] = { ...original, handler: (_ix, _a, ctx) => ((seen = ctx), {}) };
+    try {
+      createMcpServer(reqCtx({ userId: "u1", tokenId: "t1" }));
+      await callText("atlas_collection_list", {});
+      expect(seen).toEqual({ surface: "mcp", principal: { userId: "u1", tokenId: "t1" } });
+    } finally {
+      ATLAS_TOOLS[i] = original;
+    }
+  });
+
+  it("logs a private create as its tool, id count and privacy only", async () => {
+    const i = ATLAS_TOOLS.findIndex((t) => t.name === "atlas_collection_create");
+    const original = ATLAS_TOOLS[i];
+    ATLAS_TOOLS[i] = { ...original, handler: () => ({ id: "c1", name: "Secret plan", url: "https://x/preview/acme:secret:pull-1/c/c1", private: true }) };
+    captured.length = 0;
+    try {
+      createMcpServer(reqCtx({ userId: "u1", tokenId: "t1" }));
+      const args = { name: "Secret plan", ids: ["11111111-2222-4333-8444-555555555555"], preview_id: "acme:secret:pull-1" };
+      await callText("atlas_collection_create", args);
+      const ev = captured.find((c) => c.event === "mcp_tool_call")!;
+      expect(ev.props.tool).toBe("atlas_collection_create");
+      expect(ev.props.params).toEqual({ id_count: 1, private: true });
+      const json = JSON.stringify(ev.props);
+      for (const leak of ["Secret plan", "11111111-2222", "acme:secret"]) expect(json).not.toContain(leak);
+    } finally {
+      ATLAS_TOOLS[i] = original;
     }
   });
 });

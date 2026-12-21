@@ -143,6 +143,7 @@ export function chatToolContext(
   return {
     surface: "chat",
     userId,
+    principal: { userId, tokenId: null },
     signal,
     onPrivateAccess: async (repo) => {
       await scope.onPrivateAccess(repo);

@@ -17,6 +17,7 @@ import { LOOKUP_TOOLS } from "./registry-lookup.ts";
 import { HISTORY_TOOLS } from "./registry-history.ts";
 import { QUERY_TOOLS } from "./registry-query.ts";
 import { ONCHAIN_TOOLS } from "./registry-onchain.ts";
+import { COLLECTION_TOOLS } from "./registry-collections.ts";
 import { REPORT_TOOLS } from "../../reports/index.ts";
 import { PREVIEW_TOOL_NAMES, toolSources } from "../../../lib/provenance/toolSources.ts";
 
@@ -125,6 +126,7 @@ export const ATLAS_TOOLS: AtlasTool[] = [
   ...QUERY_TOOLS,
   ...PREVIEW_TOOLS,
   ...ONCHAIN_TOOLS,
+  ...COLLECTION_TOOLS,
   ...REPORT_TOOLS,
 ];
 

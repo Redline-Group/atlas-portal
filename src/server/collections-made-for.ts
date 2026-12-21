@@ -21,11 +21,10 @@ export interface MadeForDeps {
   meta: (sha: string) => PreviewMeta | null;
 }
 
-const DEFAULT_DEPS: MadeForDeps = {
-  open: resolveAuthorized,
-  authorize: authorizeUserRepoAccess,
-  meta: (sha) => (bundleReady(sha) ? readMeta(sha) : null),
-};
+/** The built bundle's meta, or null when none is ready. */
+export const readyMeta = (sha: string): PreviewMeta | null => (bundleReady(sha) ? readMeta(sha) : null);
+
+const DEFAULT_DEPS: MadeForDeps = { open: resolveAuthorized, authorize: authorizeUserRepoAccess, meta: readyMeta };
 
 /** Resolves `raw` as `userId` would open it. A private repo the user cannot read,
  *  and an id that does not resolve, both answer 404 so a save cannot probe either. */

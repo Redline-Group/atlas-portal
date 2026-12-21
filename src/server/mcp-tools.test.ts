@@ -100,17 +100,27 @@ test("external_msc is MCP-only, description leads with Rule 1, and is not in ATL
   expect(EXTERNAL_TOOLS.find((t) => t.name === "external_msc")!.description).toMatch(/\baggregate\b/);
 });
 
-test("tool registry is well-formed: 35 unique tools, valid shapes + handlers", () => {
-  expect(ATLAS_TOOLS.length).toBe(35);
+test("tool registry is well-formed: 39 unique tools, valid shapes + handlers", () => {
+  expect(ATLAS_TOOLS.length).toBe(39);
   const names = ATLAS_TOOLS.map((t) => t.name);
   expect(new Set(names).size).toBe(names.length); // unique
-  expect(TOOLS_BY_NAME.size).toBe(35);
+  expect(TOOLS_BY_NAME.size).toBe(39);
   for (const t of ATLAS_TOOLS) {
     // atlas_ reads the Atlas. redline_ reads chain values this portal stored.
     expect(t.name).toMatch(/^(atlas_|redline_)/);
     expect(typeof t.description).toBe("string");
     expect(t.description.length).toBeGreaterThan(20);
     expect(typeof t.handler).toBe("function");
+    // shape must be a valid ZodRawShape (z.object accepts it without throwing).
+    expect(() => z.object(t.shape)).not.toThrow();
+    // The collection tools other than list write the caller's own collections (registry-collections.ts).
+    if (t.name.startsWith("atlas_collection_")) {
+      expect(t.annotations).toMatchObject({
+        readOnlyHint: t.name === "atlas_collection_list",
+        destructiveHint: t.name === "atlas_collection_delete",
+      });
+      continue;
+    }
     expect(t.annotations).toMatchObject({
       readOnlyHint: true,
       destructiveHint: false,
@@ -119,8 +129,6 @@ test("tool registry is well-formed: 35 unique tools, valid shapes + handlers", (
       openWorldHint: t.name === "atlas_open_prs" || t.name.startsWith("atlas_preview_"),
     });
     expect(typeof t.annotations?.title).toBe("string");
-    // shape must be a valid ZodRawShape (z.object accepts it without throwing).
-    expect(() => z.object(t.shape)).not.toThrow();
   }
 });
 
