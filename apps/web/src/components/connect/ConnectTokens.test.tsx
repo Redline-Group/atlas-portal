@@ -51,6 +51,7 @@ describe("ConnectTokens", () => {
     fetchMock.mockResolvedValueOnce(reply([]));
     render(<ConnectTokens />);
     expect(await screen.findByText(/Anyone who has one of your tokens can save collections to your account/)).toBeInTheDocument();
+    expect(screen.getByText(/A token cannot read the documents in a private pull request/)).toBeInTheDocument();
   });
 
   it("offers GitHub sign-in to a Google account, and loads nothing", () => {

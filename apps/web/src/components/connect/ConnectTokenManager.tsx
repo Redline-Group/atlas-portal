@@ -49,9 +49,10 @@ export function ConnectTokenManager() {
         connect, so you can turn off just that one later with revoke.
       </p>
       <p className="text-sm mb-3" style={{ color: "var(--tan-2)" }}>
-        Anyone who has one of your tokens can save collections to your account. They appear under Collections from
-        agents, and the token holder can also rename, change or delete them. If you think someone else has a token,
-        revoke it.
+        Anyone who has one of your tokens can save collections to your account. They can also see, rename, change or
+        delete everything under Collections from agents. This includes collections for private pull requests you have
+        access to, with their names and pull request numbers. A token cannot read the documents in a private pull
+        request. If you think someone else has a token, revoke it.
       </p>
       {created && <CreatedToken token={created} onDone={dismissCreated} />}
       <form onSubmit={submit} className="flex gap-2 mb-2">
