@@ -9,6 +9,7 @@ import { ATLAS_TOOLS, invokeTool, toolDescription } from "./chat/tools/tool-regi
 import { ANON_MCP_CTX, type ToolCallContext, type ToolPrincipal } from "./chat/tools/tool-context.ts";
 import { collectionParams, redactCollectionEvent } from "./mcp-collection-telemetry.ts";
 import { EXTERNAL_TOOLS } from "./chat/tools/external-tools.ts";
+import { RPC_TOOLS, redactRpcEvent } from "./rpc-proxy/tools.ts";
 import { captureServerEvent } from "./posthog-capture.ts";
 import { getPosthog } from "./posthog-node.ts";
 import { config } from "./config.ts";
@@ -48,8 +49,10 @@ export interface McpRequestContext {
   // one) — NOT the SDK's session concept (sessionIdGenerator stays undefined).
   // Clusters repeat calls from one agent run without tracking IP; see index.ts.
   sessionId: string;
-  /** A personal token's owner; absent for a service token. Only the collection tools read it. */
+  /** A personal token's owner; absent for a service token. Only the collection and RPC tools read it. */
   principal?: ToolPrincipal;
+  /** The principal is on the team list: the RPC tools are registered only then. */
+  internal?: boolean;
 }
 
 type ToolDef = (typeof ATLAS_TOOLS)[number] | (typeof EXTERNAL_TOOLS)[number];
@@ -114,7 +117,7 @@ export function createMcpServer(reqCtx?: McpRequestContext): McpServer {
     version: "2.0.0-railway",
   });
   const posthog = getPosthog();
-  if (posthog) instrument(server, posthog, { beforeSend: redactCollectionEvent });
+  if (posthog) instrument(server, posthog, { beforeSend: (e) => redactCollectionEvent(redactRpcEvent(e)) });
   const ix = getIndexes();
 
   // registerTool is generic over each tool's zod input shape. Letting tsc infer
@@ -138,7 +141,7 @@ export function createMcpServer(reqCtx?: McpRequestContext): McpServer {
   };
   const registerTool = registerServer.registerTool.bind(registerServer);
 
-  for (const t of [...ATLAS_TOOLS, ...EXTERNAL_TOOLS]) {
+  for (const t of [...ATLAS_TOOLS, ...EXTERNAL_TOOLS, ...(reqCtx?.internal ? RPC_TOOLS : [])]) {
     registerTool(
       t.name,
       {

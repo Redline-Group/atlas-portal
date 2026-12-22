@@ -99,6 +99,14 @@ describe("politeFetch", () => {
     expect(coolingDown("https://wide.example/")).toBe(false);
   });
 
+  it("takes a revert whose reason names a rate limit as the contract's answer", async () => {
+    for (const error of [{ code: 3, message: "RateLimits/rate-limit-exceeded" }, { code: -32000, message: "execution reverted: RateLimits/rate-limit-exceeded" }]) {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ jsonrpc: "2.0", id: 1, error })));
+      await politeFetch(URL_A);
+      expect(coolingDown(URL_A)).toBe(false);
+    }
+  });
+
   it("backs off from GitHub's spent rate limit until three times its reset, and its secondary limit, but not another 403", async () => {
     const reset = String(Math.floor(Date.now() / 1000) + 600);
     vi.stubGlobal("fetch", vi.fn(async () => json({ message: "API rate limit exceeded for 1.2.3.4." }, 403, { "x-ratelimit-remaining": "0", "x-ratelimit-reset": reset })));
@@ -167,7 +175,7 @@ describe("politeFetch", () => {
 describe("isRateLimited", () => {
   it("takes a status or code only when the error labels it, never a bare number", () => {
     const limited = ["explorer logs: HTTP 429", "HTTP request failed.\n\nStatus: 429\nURL: https://rpc.example", "rpc eth_getLogs: code -32005 limit exceeded", "Too Many Requests", "Max calls per sec rate limit reached"];
-    const not = ["rpc eth_getBlockByNumber: no block 429", 'Request body: {"params":["0x1",429]}', "rpc eth_call: code -32000 execution reverted", "rpc eth_getLogs: code -32005 query returned more than 10000 results"];
+    const not = ["rpc eth_getBlockByNumber: no block 429", 'Request body: {"params":["0x1",429]}', "rpc eth_call: code -32000 execution reverted", "The contract function \"swap\" reverted with the following reason:\nRateLimits/rate-limit-exceeded", "rpc eth_getLogs: code -32005 query returned more than 10000 results"];
     expect(limited.map(isRateLimited)).toEqual(limited.map(() => true));
     expect(not.map(isRateLimited)).toEqual(not.map(() => false));
   });

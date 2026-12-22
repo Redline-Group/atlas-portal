@@ -21,6 +21,7 @@ Rules that matter only inside one subsystem live in a CLAUDE.md in that director
 - `src/server/pau/CLAUDE.md`: PAU admin-event history and live snapshots (`GET /api/pau`), the worker's `pau` step, and when to move it to an indexer.
 - `src/server/onchain/CLAUDE.md`: on-chain facts for chat and MCP (`redline_onchain`, `redline_liquidity_changes`, the `onchain` block on the param and address tools) and how a new source plugs in.
 - `apps/web/src/components/reports/CLAUDE.md`: building a report page.
+- `src/server/rpc-proxy/CLAUDE.md`: the team's read-only RPC endpoint (`POST /api/rpc/<chain>`), its short-lived tokens, the two MCP tools that hand them out, and how to add a provider.
 - `scripts/eval/CLAUDE.md`: the `eval:*` bakeoffs.
 
 ## Commands

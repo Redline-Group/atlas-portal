@@ -8,6 +8,7 @@ import { handlePreview } from "./preview/handler.ts";
 import { handleHealth, handleFreshness, handleAtlasEvents } from "./status-routes.ts";
 import { handleOgCard, handleOgImage } from "./og-routes.ts";
 import { handleMcp } from "./mcp-route.ts";
+import { RPC_PREFIX, handleRpc } from "./rpc-proxy/route.ts";
 import { serveStaticFile } from "./static-files.ts";
 import { serveSpaHtml } from "./spa-html.ts";
 
@@ -36,7 +37,7 @@ export async function handleRequest(req: Request, server: Server<unknown>): Prom
   return (await routeService(req, server, pathname)) ?? serveFrontend(req, pathname);
 }
 
-// Preview, atlas artifacts, OG images, MCP and the PostHog proxy; null for anything else.
+// Preview, atlas artifacts, OG images, the team RPC proxy, MCP and the PostHog proxy; null for anything else.
 async function routeService(req: Request, server: Server<unknown>, pathname: string): Promise<Response | null> {
   // First-party PostHog reverse proxy; lazy-imported to stay off the static hot path.
   if (pathname === "/z" || pathname.startsWith("/z/")) {
@@ -48,6 +49,7 @@ async function routeService(req: Request, server: Server<unknown>, pathname: str
   if (pathname.startsWith("/api/atlas/")) return handleAtlasStatic(req, pathname, getArtifacts);
   if (pathname === "/api/og.png") return handleOgCard(new URL(req.url));
   if (pathname.startsWith("/api/og/")) return handleOgImage(new URL(req.url));
+  if (pathname.startsWith(RPC_PREFIX)) return handleRpc(req, server.requestIP(req)?.address);
   if (pathname === config.mcpPath) return handleMcp(req, server.requestIP(req)?.address);
   return null;
 }

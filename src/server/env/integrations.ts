@@ -64,6 +64,16 @@ export const onchain: EnvGroup = {
   ],
 };
 
+export const rpcProxy: EnvGroup = {
+  title: "Team RPC proxy (/api/rpc/<chain>)",
+  note: "For the logins on INTERNAL_GITHUB_LOGINS, with a token their agent creates over MCP. Needs logins on. src/server/rpc-proxy/CLAUDE.md.",
+  vars: [
+    { name: "ALCHEMY_API_KEY", doc: "Alchemy key, tried first on the chains Alchemy serves. Unset: every chain uses the public endpoint in the chain registry.", example: "" },
+    { name: "RPC_PROXY_CALLS_PER_MINUTE", doc: "Calls one person may make a minute, over all their tokens. Each call in a batch counts.", default: "60" },
+    { name: "RPC_PROXY_CALLS_PER_DAY", doc: "Calls one person may make a UTC day, over all their tokens.", default: "20000" },
+  ],
+};
+
 export const analytics: EnvGroup = {
   title: "Analytics (PostHog)",
   note: "Cookieless and IP-free, through the first-party /z proxy. One PostHog project serves dev and production; every event carries host and environment properties.",
