@@ -78,6 +78,11 @@ export async function isKnownSha(sha: string): Promise<boolean> {
   return rows.length > 0;
 }
 
+/** Settles a tier that was stored while GitHub did not answer (trust-recheck.ts). */
+export async function setPreviewTrustTier(sha: string, tier: string): Promise<void> {
+  await sql`UPDATE previews SET trust_tier = ${tier} WHERE sha = ${sha}`;
+}
+
 export async function touchPreview(sha: string): Promise<void> {
   await sql`UPDATE previews SET last_access = now() WHERE sha = ${sha}`;
 }

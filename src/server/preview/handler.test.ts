@@ -771,6 +771,32 @@ test("/events: an authorized private sha resolution with an already-ready bundle
   expect(accessCalls.some((c) => c.repo === TEST_REPO)).toBe(true); // the private+ok path really ran authorizePreviewAccess
 });
 
+test("/events: opening a ready bundle whose author check failed serves it and checks the author again", async () => {
+  const { handlePreview, previewPaths, writeMeta } = await freshHandler();
+  const { readMeta } = await import("./cache.ts");
+  const sha = "7e6c".repeat(10);
+  const p = previewPaths(sha);
+  fs.mkdirSync(p.outDir, { recursive: true });
+  fs.writeFileSync(path.join(p.outDir, "docs.json"), JSON.stringify({ atlasCommit: sha, nodes: {} }));
+  const repo = "handler-recheck-owner/next-gen-atlas";
+  writeMeta(sha, { sha, repo, ref: "wip", kind: "branch", resolvedAt: "t", docCount: 0, buildMs: 1, trustTier: "unknown", trustCheckFailed: true });
+  dbQueued = [[{ sha, repo, ref: "wip", kind: "branch", blocked_at: null, trust_tier: "unknown", private: false }]];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (url: string) =>
+    url.includes("/users/") ? Response.json({ created_at: "2015-01-01T00:00:00Z" }) : Response.json({ total_count: 2 })) as unknown as typeof fetch;
+  try {
+    const pathname = `/api/preview/${sha}/events`;
+    const events = await readSSE(handlePreview(new Request("http://x" + pathname), stubServer, pathname) as Response);
+    expect(events).toContainEqual({ phase: "ready", sha });
+    expect(await settles(() => readMeta(sha)?.trustTier === "trusted")).toBe(true);
+    expect(readMeta(sha)?.trustCheckFailed).toBeUndefined();
+    expect(dbCalls.some((c) => c.sql.startsWith("UPDATE previews SET trust_tier"))).toBe(true);
+  } finally {
+    globalThis.fetch = realFetch;
+    fs.rmSync(p.dir, { recursive: true, force: true });
+  }
+});
+
 test("/events: a ready private-PR bundle built without a PR base rebuilds once resolve now has one", async () => {
   const { handlePreview, previewPaths, writeMeta } = await freshHandler();
   const { inflightShas } = await import("./build.ts");

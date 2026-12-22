@@ -6,6 +6,7 @@ import { getOrStartBuild, subscribeBuild, type PreviewEvent } from "./build.ts";
 import { bundleReady, readMeta, writeMeta, touch } from "./cache.ts";
 import { touchPreview } from "./db.ts";
 import { fillPrivateDiffBaseOnOpen } from "./diff-base-on-open.ts";
+import { recheckTrustOnOpen } from "./trust-recheck.ts";
 import { authorizePreviewAccess } from "./access.ts";
 import { appInstallUrl } from "./github-app.ts";
 import { rateLimited } from "./rate-limit.ts";
@@ -68,6 +69,7 @@ function serveReadyBundle({ r, viaPrivateResolve }: GateOpened, sendRecording: S
   // Disk wiped → a rebuild records the diff base. Disk still here and the
   // row predates the columns → fill it without making this open wait.
   if (r.private) fillPrivateDiffBaseOnOpen(r, meta);
+  void recheckTrustOnOpen(sha, meta);
   sendRecording({ phase: "ready", sha });
   return noop;
 }

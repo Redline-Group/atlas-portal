@@ -24,20 +24,19 @@ import {
   upsertPreview,
   isKnownSha,
   isBlockedSha,
-  previewsTodayCount,
-  previewsTodayCountForOwner,
   previewsTodayCountForRepo,
 } from "./db.ts";
-import { isFork, repoOwner, makeGhClient, type Resolved } from "./resolve.ts";
+import { isFork, repoOwner, type Resolved } from "./resolve.ts";
 import { installationToken, appInstallUrl } from "./github-app.ts";
-import { computeTrust, effectivePrTier, isUnmeteredRepo, type TrustTier } from "./trust.ts";
+import { isUnmeteredRepo } from "./trust.ts";
+import { forkGate, type Gate, type GateRefusal } from "./trust-gate.ts";
 
 export type PreviewErrorCode =
   | "gate-rejected"
   | "not-found"
   | "not-a-fork"
   | "not-derived"
-  | "fork-not-trusted"
+  | GateRefusal
   | "source-gone"
   | "cap-exceeded"
   | "build-failed"
@@ -208,47 +207,6 @@ export function isForkPreview(resolved: Resolved): boolean {
   return resolved.kind !== "pr" && isFork(resolved.repo);
 }
 
-// Trust screening + quota pool selection. Treatment follows the EFFECTIVE tier
-// of whoever is responsible for the content:
-//   canonical branch → no author to score, canonical pool
-//   PR → score the PR AUTHOR; PR-ness only un-refuses (never upgrades).
-//        trusted-author PRs draw from the canonical pool; known/unknown PRs
-//        share those fork pools — burner-PR spam can only drain the 2/day pool.
-//   bare fork branch → score the fork OWNER; refused tier rejects the build;
-//        trusted owners get their own per-owner pool.
-// Exported for direct unit testing: it's already a BuildDeps field (so runBuild
-// call sites can fake it), but that DI seam only lets tests SWAP it out — the
-// real implementation's own branches (this function's body) are only exercised
-// by calling it directly, stubbing globalThis.fetch beneath computeTrust.
-export async function forkGate(
-  resolved: Resolved,
-): Promise<{ tier?: TrustTier; count: () => Promise<number>; quota: number } | "fork-not-trusted"> {
-  if (resolved.kind !== "pr" && !isFork(resolved.repo))
-    return { count: () => previewsTodayCount("canonical"), quota: config.previewDailyQuota };
-  const gh = makeGhClient(config.githubToken);
-  // `kind`, not the presence of `pr`, is the discriminator: a fork's own
-  // owner:repo:pull-N preview carries `pr` metadata too (see isForkPreview),
-  // but it's screened by fork-OWNER trust below, not by the PR author.
-  if (resolved.kind === "pr") {
-    const tier = effectivePrTier((await computeTrust(resolved.pr?.author ?? "", gh)).tier);
-    if (tier === "trusted")
-      return { tier, count: () => previewsTodayCount("canonical"), quota: config.previewDailyQuota };
-    if (tier === "known")
-      return { tier, count: () => previewsTodayCount("known"), quota: config.previewForkDailyQuota };
-    return { tier, count: () => previewsTodayCount("unknown"), quota: config.previewUnknownForkDailyQuota };
-  }
-  // An unmetered repo is trusted and never counted (see trust.ts).
-  if (isUnmeteredRepo(resolved.repo)) return { tier: "trusted", count: async () => 0, quota: Infinity };
-  const owner = repoOwner(resolved.repo);
-  const trust = await computeTrust(owner, gh);
-  if (trust.tier === "refused") return "fork-not-trusted";
-  if (trust.tier === "trusted")
-    return { tier: "trusted", count: () => previewsTodayCountForOwner(owner), quota: config.previewTrustedForkDailyQuota };
-  if (trust.tier === "known")
-    return { tier: "known", count: () => previewsTodayCount("known"), quota: config.previewForkDailyQuota };
-  return { tier: "unknown", count: () => previewsTodayCount("unknown"), quota: config.previewUnknownForkDailyQuota };
-}
-
 /** The base PreviewMeta fields that map straight off the resolved ref (the
  *  build then layers on baseAtlasCommit, trust tier, fork/diff stats). Split out
  *  of runBuild so this field mapping — notably headCommitAt from the head commit
@@ -337,7 +295,7 @@ async function runBuild(f: Inflight, resolved: Resolved, deps: BuildDeps = realB
       fail(f, sha, "not-found");
       return;
     }
-    let gate: { tier?: TrustTier; count: () => Promise<number>; quota: number } | undefined;
+    let gate: Gate | undefined;
     if (priv) {
       // Quota gates only NEW analyses; re-builds of a known sha and every
       // build of an unmetered repo (see trust.ts) are free.
@@ -347,14 +305,15 @@ async function runBuild(f: Inflight, resolved: Resolved, deps: BuildDeps = realB
       }
     } else {
       const g = await deps.forkGate(resolved);
-      if (g === "fork-not-trusted") {
-        fail(f, sha, "fork-not-trusted");
+      if (typeof g === "string") {
+        fail(f, sha, g);
         return;
       }
       gate = g;
       // Quota gates only NEW analyses; re-builds of a known sha are free.
       if (!(await deps.isKnownSha(sha)) && (await gate.count()) >= gate.quota) {
-        fail(f, sha, "quota-exceeded");
+        // The author may belong in a larger pool once GitHub answers.
+        fail(f, sha, gate.trustCheckFailed ? "trust-check-failed" : "quota-exceeded");
         return;
       }
     }
@@ -455,7 +414,7 @@ async function runBuild(f: Inflight, resolved: Resolved, deps: BuildDeps = realB
       // banner warnings, interstitial, and pool accounting. forkOwner stays
       // fork-only (a PR with a fork head is still a PR preview). Private
       // previews were never trust/fork-screened above, so neither applies.
-      if (!priv) meta.trustTier = gate!.tier;
+      if (!priv) ({ tier: meta.trustTier, trustCheckFailed: meta.trustCheckFailed } = gate!);
       if (fork) {
         meta.forkOwner = repoOwner(resolved.repo);
         const newAddrs = await countNewAddresses(paths.outDir);

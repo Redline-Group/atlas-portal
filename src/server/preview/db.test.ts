@@ -28,6 +28,7 @@ const {
   getPreviewRow,
   isKnownSha,
   touchPreview,
+  setPreviewTrustTier,
   previewsTodayCount,
   previewsTodayCountForOwner,
   previewsTodayCountForRepo,
@@ -187,6 +188,12 @@ test("isKnownSha true/false from row presence", async () => {
   expect(await isKnownSha("s1")).toBe(true);
   queued.push([]);
   expect(await isKnownSha("nope")).toBe(false);
+});
+
+test("setPreviewTrustTier updates only the tier of one row", async () => {
+  await setPreviewTrustTier("s1", "trusted");
+  expect(calls[0]!.strings.join("?")).toBe("UPDATE previews SET trust_tier = ? WHERE sha = ?");
+  expect(calls[0]!.values).toEqual(["trusted", "s1"]);
 });
 
 test("touchPreview issues an UPDATE", async () => {

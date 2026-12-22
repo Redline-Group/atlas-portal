@@ -113,6 +113,13 @@ describe("PreviewBanner", () => {
     expect(screen.getByText(/3 new on-chain addresses/)).toBeTruthy();
   });
 
+  it("says the author check failed instead of claiming no accepted PRs", async () => {
+    mockMeta({ sha: "def", repo: "mallory/next-gen-atlas", ref: "x", kind: "branch", forkOwner: "mallory", trustTier: "unknown", trustCheckFailed: true });
+    renderBanner(PREVIEW_SOURCE);
+    expect(await screen.findByText("couldn't check the author's accepted PRs")).toBeTruthy();
+    expect(screen.queryByText("author has no PRs accepted into the atlas")).toBeNull();
+  });
+
   it("leads with a back link to the preview index", () => {
     renderBanner(PREVIEW_SOURCE);
     const back = screen.getByRole("link", { name: "← back" });

@@ -49,6 +49,9 @@ export interface PreviewMeta {
   // Trust screening: effective tier of the PR author / fork owner (absent only
   // for canonical-branch previews). forkOwner is set for fork previews only.
   trustTier?: "trusted" | "known" | "unknown" | "refused";
+  /** The author's merged-PR history could not be read, so it is unknown, not
+   *  empty. Cleared on a later open once GitHub answers (trust-recheck.ts). */
+  trustCheckFailed?: boolean;
   // Fork previews only (bare branch/sha of a non-canonical repo):
   forkOwner?: string;
   aheadBy?: number;

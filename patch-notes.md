@@ -33,6 +33,10 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-12-22
+
+- Fixed previews saying an author has no accepted PRs when GitHub could not be asked, and refusing a contributor's fork for the same reason.
+
 ## 2026-12-21
 
 - Added collections to previews, a Filter dropdown above the tree that holds your selection and your two most recent collections, and let MCP assistants and the chat save collections with a link, shown on a new Collections from agents tab.
