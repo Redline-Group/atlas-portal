@@ -20,7 +20,11 @@ export async function createRpcToken(userId: string, apiTokenId: string, now = D
   const expiresAt = new Date(now + RPC_TOKEN_TTL_HOURS * 3_600_000);
   return sql.begin(async (tx) => {
     await tx`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
-    await tx`DELETE FROM rpc_tokens WHERE user_id = ${userId} AND expires_at <= now()`;
+    // A token whose personal token is revoked is as dead as an expired one, and must not count against the cap.
+    await tx`
+      DELETE FROM rpc_tokens t USING api_tokens p
+      WHERE p.id = t.api_token_id AND t.user_id = ${userId} AND (t.expires_at <= now() OR p.revoked_at IS NOT NULL)
+    `;
     const [{ n }] = (await tx`SELECT count(*)::int AS n FROM rpc_tokens WHERE user_id = ${userId}`) as { n: number }[];
     if (n >= MAX_ACTIVE_RPC_TOKENS) return null;
     await tx`

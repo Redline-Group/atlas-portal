@@ -8,12 +8,16 @@ let users: Record<string, { provider: string; github_login: string | null }> = {
 let revoked = new Set<string>();
 let tokens: Tok[] = [];
 let today = 0;
+let usageDown = false;
 let recorded: unknown[][] = [];
 
 function execTag(strings: TemplateStringsArray, ...v: unknown[]): Promise<unknown[]> {
   const text = strings.join("?").replace(/\s+/g, " ").trim();
   if (text.startsWith("SELECT id FROM users")) return Promise.resolve([]);
-  if (text.startsWith("DELETE FROM rpc_tokens")) return Promise.resolve([]);
+  if (text.startsWith("DELETE FROM rpc_tokens")) {
+    tokens = tokens.filter((t) => t.user_id !== v[0] || (t.expires > new Date() && !revoked.has(t.api_token_id)));
+    return Promise.resolve([]);
+  }
   if (text.startsWith("SELECT count(*)::int AS n FROM rpc_tokens")) return Promise.resolve([{ n: tokens.filter((t) => t.user_id === v[0]).length }]);
   if (text.startsWith("INSERT INTO rpc_tokens")) {
     tokens.push({ id: `r${tokens.length}`, user_id: v[0] as string, api_token_id: v[1] as string, hash: v[2] as string, expires: v[3] as Date });
@@ -23,7 +27,7 @@ function execTag(strings: TemplateStringsArray, ...v: unknown[]): Promise<unknow
     const t = tokens.find((x) => x.hash === v[0] && x.expires > new Date() && !revoked.has(x.api_token_id));
     return Promise.resolve(t ? [{ id: t.id, user_id: t.user_id, ...users[t.user_id] }] : []);
   }
-  if (text.startsWith("SELECT COALESCE(sum(calls), 0)")) return Promise.resolve([{ n: today }]);
+  if (text.startsWith("SELECT COALESCE(sum(calls), 0)")) return usageDown ? Promise.reject(new Error("connection closed")) : Promise.resolve([{ n: today }]);
   if (text.startsWith("INSERT INTO rpc_usage")) return recorded.push(v), Promise.resolve([]);
   return Promise.reject(new Error(`unmocked SQL: ${text}`));
 }
@@ -63,6 +67,7 @@ beforeEach(() => {
   revoked = new Set();
   tokens = [];
   today = 0;
+  usageDown = false;
   recorded = [];
   upstreamCalls = 0;
   globalThis.fetch = (async () => (upstreamCalls++, Response.json({ jsonrpc: "2.0", id: 1, result: "0x1" }))) as unknown as typeof fetch;
@@ -135,6 +140,18 @@ describe("what may be asked", () => {
     expect((await rpc(await mint())).status).toBe(429);
   });
 
+  it("answers a JSON-RPC 503 when the usage cannot be read", async () => {
+    const t = await mint();
+    usageDown = true;
+    const warn = console.warn;
+    console.warn = () => {};
+    const res = await rpc(t).finally(() => (console.warn = warn));
+    expect(res.status).toBe(503);
+    expect(res.headers.get("retry-after")).toBe("30");
+    expect(await res.json()).toMatchObject({ jsonrpc: "2.0", error: { code: -32000 } });
+    expect(upstreamCalls).toBe(0);
+  });
+
   it("answers 503 with a wait when no provider can", async () => {
     globalThis.fetch = (async () => new Response("", { status: 502 })) as unknown as typeof fetch;
     const res = await rpc(await mint());
@@ -159,6 +176,13 @@ describe("the MCP tools", () => {
     for (let i = 0; i < MAX_ACTIVE_RPC_TOKENS; i++) await mint();
     expect(await run("rpc_token_create", { userId: member, tokenId: "parent" })).toMatchObject({ error: "rpc_token_limit" });
     for (const name of ["rpc_token_create", "rpc_info"]) expect(await run(name)).toEqual({ error: "team_personal_token_required" });
+  });
+
+  it("frees the cap once the personal token behind the RPC tokens is revoked", async () => {
+    for (let i = 0; i < MAX_ACTIVE_RPC_TOKENS; i++) await mint();
+    revoked.add("parent");
+    expect(await run("rpc_token_create", { userId: member, tokenId: "fresh" })).toHaveProperty("token");
+    expect(tokens).toHaveLength(1);
   });
 
   it("reports the chains, limits and today's calls", async () => {

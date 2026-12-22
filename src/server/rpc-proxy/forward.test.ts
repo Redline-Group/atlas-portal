@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-import { resetBackoff } from "../../lib/upstreamBackoff.ts";
+import { coolingDown, resetBackoff } from "../../lib/upstreamBackoff.ts";
+import { bodyText } from "./answer.ts";
 import { forward } from "./forward.ts";
 import { RPC_CHAINS, upstreamsFor, type Upstream } from "./providers.ts";
 
 const KEY = "sekret-key";
-const FIRST: Upstream = { id: "first", url: () => null, target: `https://first.example/v2/${KEY}`, planLimit: /free tier/i };
-const SECOND: Upstream = { id: "second", url: () => null, target: "https://second.example/" };
+const FIRST: Upstream = { id: "first", url: () => null, target: `https://first.example/v2/${KEY}`, planLimit: /free tier/i, cooldownKey: "https://first.example/" };
+const SECOND: Upstream = { id: "second", url: () => null, target: "https://second.example/", keyless: true, cooldownKey: "rpc-proxy/second.example" };
 const realFetch = globalThis.fetch;
 const realWarn = console.warn;
 let asked: string[] = [];
@@ -21,7 +22,9 @@ function upstream(first: () => Response | Promise<Response>, second: () => Respo
     return host === "first.example" ? first() : second();
   }) as unknown as typeof fetch;
 }
-const run = () => forward("base", "{}", [FIRST, SECOND]);
+const run = (body = "{}") => forward("base", body, [FIRST, SECOND]);
+const error = (code: number, message: string) => ({ jsonrpc: "2.0", id: 1, error: { code, message } });
+const OLD_STATE = error(-32602, "Archive requests require a personal token.");
 
 beforeEach(() => {
   resetBackoff();
@@ -50,6 +53,14 @@ describe("forward", () => {
     upstream(() => json({ jsonrpc: "2.0", id: 1, error: { code: 3, message: "execution reverted" } }));
     expect((await run())?.provider).toBe("first");
     expect(asked).toEqual(["first.example"]);
+  });
+
+  it("returns a revert whose reason names a rate limit, and does not cool the provider down", async () => {
+    upstream(() => json(error(3, "execution reverted: RateLimits/rate-limit-exceeded")));
+    const out = await run();
+    expect(out?.provider).toBe("first");
+    expect(await out?.res.text()).toContain("rate-limit-exceeded");
+    expect(coolingDown(FIRST.cooldownKey)).toBe(false);
   });
 
   for (const [why, first] of [
@@ -88,16 +99,91 @@ describe("forward", () => {
     expect(await out?.res.text()).not.toContain(KEY);
   });
 
+  it("passes on why a keyless provider refused the request, when nobody can answer it", async () => {
+    upstream(() => json({}, 503), () => json(OLD_STATE, 403));
+    const out = await run();
+    expect(out).toMatchObject({ provider: "second" });
+    expect(out?.res.status).toBe(200);
+    expect(await out?.res.json()).toEqual(OLD_STATE);
+  });
+
+  it("does not pass on a refusal that is about our key, or a refusal with no JSON-RPC error", async () => {
+    upstream(() => json(error(-32600, "Must be authenticated!"), 401), () => new Response("<html>blocked</html>", { status: 403 }));
+    expect(await run()).toBeNull();
+    expect(warned.join()).toContain("first answered HTTP 401 on base");
+    expect(warned.join()).not.toContain(KEY);
+  });
+
+  it("sees a refusal inside a batch: cools the provider down and asks the next", async () => {
+    upstream(() => json([{ jsonrpc: "2.0", id: 1, result: "0x1" }, error(429, "slow down")]));
+    expect((await run("[{},{}]"))?.provider).toBe("second");
+    expect(coolingDown(FIRST.cooldownKey)).toBe(true);
+  });
+
+  it("sees our plan's limit inside a batch, without a cooldown", async () => {
+    upstream(() => json([error(-32600, "Under the Free tier plan, up to a 10 block range")]));
+    expect((await run("[{}]"))?.provider).toBe("second");
+    expect(coolingDown(FIRST.cooldownKey)).toBe(false);
+  });
+
+  it("returns a partly refused batch when nobody can do better", async () => {
+    const partly = [{ jsonrpc: "2.0", id: 1, result: "0x1" }, error(429, "slow down")];
+    upstream(() => json(partly), () => json({}, 502));
+    const out = await run("[{},{}]");
+    expect(out?.provider).toBe("first");
+    expect(await out?.res.json()).toEqual(partly);
+  });
+
+  it("leaves a batch alone when its errors are the caller's own", async () => {
+    upstream(() => json([error(3, "execution reverted"), { jsonrpc: "2.0", id: 2, result: "0x1" }]));
+    expect((await run("[{},{}]"))?.provider).toBe("first");
+  });
+
+  it("answers 504, not a cut-off 200, when the time runs out in the middle of the body", async () => {
+    const timedOut = Object.assign(new Error("timed out"), { name: "TimeoutError" });
+    let sent = false;
+    const body = new ReadableStream({
+      pull(c) {
+        if (sent) return c.error(timedOut);
+        sent = true;
+        c.enqueue(new TextEncoder().encode('{"jsonrpc":"2.0","id":1,"result":["0x'));
+      },
+    });
+    upstream(() => new Response(body, { headers: { "content-type": "application/json", "content-length": "90000" } }));
+    const out = await run();
+    expect(out?.res.status).toBe(504);
+    expect(asked).toEqual(["first.example"]);
+  });
+
+  it("keeps the key out of a good answer too", async () => {
+    upstream(() => json({ jsonrpc: "2.0", id: 1, result: KEY }));
+    expect(await (await run())?.res.text()).not.toContain(KEY);
+  });
+
   it("is null when every provider fails", async () => {
     upstream(() => json({}, 500), () => json({}, 502));
     expect(await run()).toBeNull();
   });
 });
 
+it("bodyText gives up on a body over its limit, however it arrives", async () => {
+  expect(await bodyText(new Response("12345"), 5)).toBe("12345");
+  expect(await bodyText(new Response("123456"), 5)).toBeNull();
+  expect(await bodyText(new Response(null), 5)).toBe("");
+});
+
 describe("upstreamsFor", () => {
   it("serves every registry chain without a key, from its public endpoint", () => {
     expect(RPC_CHAINS).toHaveLength(14);
     for (const chain of RPC_CHAINS) expect(upstreamsFor(chain).map((u) => u.id)).toEqual(["public"]);
+  });
+
+  it("cools the public hosts down under its own name, so the app's readers of the same hosts do not wait", async () => {
+    const [pub] = upstreamsFor("base");
+    globalThis.fetch = (async () => json({}, 429)) as unknown as typeof fetch;
+    await forward("base", "{}");
+    expect(coolingDown(pub!.cooldownKey)).toBe(true);
+    expect(coolingDown(pub!.target)).toBe(false);
   });
 
   it("tries Alchemy first once it has a key, where Alchemy serves the chain", () => {

@@ -15,8 +15,10 @@
 
 One entry in `PROVIDERS` (`providers.ts`), its key in `settings.ts` and `src/server/env/integrations.ts`, then `pnpm env:example`. Order in the list is the order tried. Set `cooldownKey` when the provider limits the account rather than the host, and `planLimit` when its plan refuses requests another provider would answer.
 
-`forward.ts` skips a provider that is cooling down instead of waiting for it, and calls `politeFetch` for the rest, so refusals still start the shared back-off.
+Set `keyless` on a provider that holds no key of ours: its 401 or 403 is then about the request, and its text is passed on when no later provider answers. A keyed provider's 401 or 403 is about our key, so it is logged and never passed on.
+
+`forward.ts` skips a provider that is cooling down instead of waiting for it, and calls `politeFetch` for the rest, so refusals still start the back-off. A public host cools down under the proxy's own name (`ownCooldown`), because the live PAU and on-chain readers use the same hosts and would sleep through a cooldown the team caused. It reads the whole answer before replying: a batch hides refusals inside a 200, and a body cut off by the timeout must become a 504.
 
 ## What the public endpoints do not serve
 
-Measured 2026-12-22 <!-- history-ok -->: PublicNode refuses state from old blocks (`Archive requests require a personal token`) and X Layer's endpoint caps `eth_getLogs` at 100 blocks. Both answer with an error, never with wrong data. Alchemy's free plan caps `eth_getLogs` at 10 blocks, so `planLimit` sends that refusal on to the public endpoint.
+Measured 2026-12-22 <!-- history-ok -->: PublicNode refuses state from old blocks (`Archive requests require a personal token`) and X Layer's endpoint caps `eth_getLogs` at 100 blocks. Both answer with an error, never with wrong data, and the caller gets that error. Alchemy's free plan caps `eth_getLogs` at 10 blocks, so `planLimit` sends that refusal on to the public endpoint.

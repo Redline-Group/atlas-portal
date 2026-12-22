@@ -10,6 +10,8 @@ export interface RpcProvider {
   url(chain: string): string | null;
   /** Shared by every chain when the provider limits the account, not the host (upstreamBackoff.ts). */
   cooldownKey?: string;
+  /** It has no key of ours, so its 401 or 403 is about the request and says why. */
+  keyless?: true;
   /** An error that says our plan, not the caller's request, is the limit: the next provider is asked. */
   planLimit?: RegExp;
 }
@@ -36,17 +38,21 @@ const PROVIDERS: RpcProvider[] = [
     cooldownKey: "https://alchemy.com/",
     planLimit: /free tier/i,
   },
-  { id: "public", url: (chain) => (chain === "solana" ? SOLANA_RPC : CHAIN_RPC[chain]) ?? null },
+  { id: "public", keyless: true, url: (chain) => (chain === "solana" ? SOLANA_RPC : CHAIN_RPC[chain]) ?? null },
 ];
 
 export interface Upstream extends RpcProvider {
   target: string;
+  cooldownKey: string;
 }
+
+/** The app's own readers use the same public hosts, so a refusal the team causes must not make them wait. */
+const ownCooldown = (target: string) => `rpc-proxy/${new URL(target).host}`;
 
 export const upstreamsFor = (chain: string, providers = PROVIDERS): Upstream[] =>
   providers.flatMap((p) => {
     const target = p.url(chain);
-    return target ? [{ ...p, target }] : [];
+    return target ? [{ ...p, target, cooldownKey: p.cooldownKey ?? ownCooldown(target) }] : [];
   });
 
 export const RPC_CHAINS: string[] = CHAINS.map((c) => c.chain).filter((c) => (c === "solana" ? SOLANA_RPC : CHAIN_RPC[c]));

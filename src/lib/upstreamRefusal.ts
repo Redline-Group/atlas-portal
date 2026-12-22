@@ -7,9 +7,17 @@
 // an id in the request a client echoes back. Providers also answer a query
 // asking for too much (too many results, too wide a block range) with -32005;
 // that is the request's fault, not the pace's, so it never starts a cooldown.
+// Nor does a contract's revert, whose reason can itself name a rate limit
+// (RateLimits/rate-limit-exceeded): the provider did answer.
 export const RATE_LIMITED = /\b(?:http|status|code)\W{0,2}(?:429|-32005)\b|rate.?limit|max calls per sec|too many requests|cooling down/i;
 const QUERY_TOO_LARGE = /more than [\d,]+ results|block range|range (?:is )?too|response size|too large/i;
-export const limitedText = (m: string) => RATE_LIMITED.test(m) && !QUERY_TOO_LARGE.test(m);
+const REVERTED = /\breverted\b/i;
+export const limitedText = (m: string) => RATE_LIMITED.test(m) && !QUERY_TOO_LARGE.test(m) && !REVERTED.test(m);
+/** Whether a JSON-RPC error says "too fast". Code 3 is a revert. */
+export const tooFast = (e: { code?: number; message?: string }): boolean => {
+  const text = String(e.message ?? "");
+  return e.code !== 3 && (e.code === 429 || (e.code === -32005 && !QUERY_TOO_LARGE.test(text)) || limitedText(text));
+};
 export const isRateLimited = (e: unknown) => limitedText(e instanceof Error ? e.message : String(e));
 
 /** A JSON body longer than this is data, not a refusal: rate-limit answers are a line or two. */
@@ -49,8 +57,7 @@ export async function refused(res: Response): Promise<boolean> {
   if (!(res.headers.get("content-type") ?? "").includes("json")) return false;
   const body = await shortJson(res);
   const err = body?.error as { code?: number; message?: string } | undefined;
-  const errText = String(err?.message ?? "");
-  if (err && (err.code === 429 || (err.code === -32005 && !QUERY_TOO_LARGE.test(errText)) || limitedText(errText))) return true;
+  if (err && tooFast(err)) return true;
   if (res.status === 403 && limitedText(String(body?.message ?? ""))) return true;
   return body?.message === "NOTOK" && limitedText(String(body.result ?? ""));
 }
