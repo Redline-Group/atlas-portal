@@ -1,6 +1,6 @@
 # Team RPC proxy
 
-`POST /api/rpc/<chain>` answers read-only JSON-RPC for people on `INTERNAL_GITHUB_LOGINS`. The server picks the provider and holds the provider keys. Design and later phases: `docs/plans/rpc-proxy.md`.
+`POST /api/rpc/<chain>` answers read-only JSON-RPC for people on `INTERNAL_GITHUB_LOGINS`. The server picks the provider and holds the provider keys.
 
 ## Rules
 
