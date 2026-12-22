@@ -24,7 +24,7 @@ export const methodsFor = (chain: string): string[] => (chain === "solana" ? SOL
 export const maxBatch = (chain: string): number => Math.min(rpcBatchSize(chain, MAX_BATCH), callsPerMinute());
 
 export interface ParsedCalls {
-  /** Re-serialised from the checked calls: a body naming `method` twice would let a provider read the one not checked. */
+  /** Rebuilt from the four JSON-RPC fields: another `method` or a `Method` key would let a provider read one not checked. */
   body: string;
   methods: string[];
 }
@@ -41,6 +41,13 @@ function parseJson(text: string): unknown {
   }
 }
 
+interface Call {
+  id?: unknown;
+  method: string;
+  params?: unknown;
+}
+const rebuilt = ({ id, method, params }: Call) => ({ jsonrpc: "2.0", id, method, params });
+
 const methodOf = (call: unknown): unknown => (call && typeof call === "object" ? (call as { method?: unknown }).method : undefined);
 
 export function parseCalls(text: string, chain: string): ParsedCalls | BadCalls {
@@ -54,5 +61,6 @@ export function parseCalls(text: string, chain: string): ParsedCalls | BadCalls 
   if (calls.length > maxBatch(chain)) return { code: -32600, message: `a batch on ${chain} may hold at most ${maxBatch(chain)} calls` };
   const refused = methods.find((m) => !methodsFor(chain).includes(m));
   if (refused !== undefined) return { code: -32601, message: `method ${refused.slice(0, 64)} is not allowed: this endpoint is read only` };
-  return { body: JSON.stringify(json), methods };
+  const sent = (calls as Call[]).map(rebuilt);
+  return { body: JSON.stringify(Array.isArray(json) ? sent : sent[0]), methods };
 }

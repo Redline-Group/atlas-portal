@@ -25,6 +25,20 @@ describe("parseCalls", () => {
     expect("body" in out && out.body).not.toContain("eth_sendRawTransaction");
   });
 
+  it("sends on only the four JSON-RPC fields, so a `Method` key never reaches a provider", () => {
+    const params = [{ to: "0x1", data: "0x2" }, "latest"];
+    const clean = { jsonrpc: "2.0", id: "a", method: "eth_call", params };
+    const sneaky = { ...clean, Method: "eth_sendRawTransaction", METHOD: "eth_sign", Params: ["0xf8"], extra: 1 };
+    const sent = (body: unknown) => {
+      const out = parse(body);
+      return "body" in out ? JSON.parse(out.body) : out;
+    };
+    expect(sent(sneaky)).toEqual(clean);
+    expect(sent([clean, sneaky])).toEqual([clean, clean]);
+    expect(sent([sneaky])).toEqual([clean]);
+    expect(sent({ id: 0, method: "eth_chainId" })).toEqual({ jsonrpc: "2.0", id: 0, method: "eth_chainId" });
+  });
+
   it("keeps each chain family to its own methods", () => {
     expect(parse(call("getSlot"), "solana")).toMatchObject({ methods: ["getSlot"] });
     expect(parse(call("getSlot"), "base")).toMatchObject({ code: -32601 });
