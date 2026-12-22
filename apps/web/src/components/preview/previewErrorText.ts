@@ -7,7 +7,7 @@ export const ERROR_TEXT: Record<string, string> = {
   "not-derived":
     "This branch shares no history with the atlas, so there's nothing to redline it against. Branch from the atlas's history and push again.",
   "fork-not-trusted": "This fork's owner has no contribution history with the Sky ecosystem — open a draft PR to preview it.",
-  "trust-check-failed": "We couldn't check this fork's owner on GitHub — try again in a few minutes.",
+  "trust-check-failed": "We couldn't check this preview's author on GitHub — try again in a few minutes.",
   "source-gone": "The source is gone (the fork may have been deleted).",
   "cap-exceeded": "This atlas is too large to preview.",
   "build-failed": "This proposal could not be built into a preview.",

@@ -312,7 +312,8 @@ async function runBuild(f: Inflight, resolved: Resolved, deps: BuildDeps = realB
       gate = g;
       // Quota gates only NEW analyses; re-builds of a known sha are free.
       if (!(await deps.isKnownSha(sha)) && (await gate.count()) >= gate.quota) {
-        fail(f, sha, "quota-exceeded");
+        // The author may belong in a larger pool once GitHub answers.
+        fail(f, sha, gate.trustCheckFailed ? "trust-check-failed" : "quota-exceeded");
         return;
       }
     }

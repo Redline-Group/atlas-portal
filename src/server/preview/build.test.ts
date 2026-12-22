@@ -319,6 +319,22 @@ test("public build: a fresh sha over the fork-gate's daily quota fails as quota-
   expect(countCalled).toBe(true);
 });
 
+test("public build: over quota while GitHub is not answering says to retry soon, not tomorrow", async () => {
+  const sha = "pub00007";
+  builtShas.push(sha);
+  const ev = await __runBuildForTest(
+    { repo: "someone/atlas-fork", sha, kind: "branch", ref: "wip", private: false },
+    {
+      isBlockedSha: async () => false,
+      isKnownSha: async () => false,
+      forkGate: async () => ({ tier: "unknown", trustCheckFailed: true, count: async () => 2, quota: 2 }),
+      spawnBuild: fakeSpawn(),
+      upsertPreview: async () => {},
+    },
+  );
+  expect(ev).toMatchObject({ phase: "failed", code: "trust-check-failed" });
+});
+
 test("public build: forkGate refusing an untrusted fork fails as fork-not-trusted", async () => {
   const sha = "pub00002";
   builtShas.push(sha);
