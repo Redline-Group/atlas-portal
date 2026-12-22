@@ -63,6 +63,7 @@ it("asks which tool first and keeps every tool's steps in the page, the first pi
   const visible = () => screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
   expect(screen.getAllByRole("heading", { level: 2, hidden: true })).toHaveLength(6);
   expect(visible()).toEqual(["1. Add Redline to Claude Desktop", "2. Ask about the Atlas", "Tools"]);
+  expect(screen.getByText("Claude can sign in with OAuth, so there is no token to copy.")).toBeInTheDocument();
   expect(screen.getByText("OAuth")).toBeInTheDocument();
   expect(screen.getByText("API key")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "claude.ai/customize/connectors" })).toHaveAttribute(
