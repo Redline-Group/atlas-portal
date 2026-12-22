@@ -19,6 +19,7 @@ export async function handleMcp(req: Request, peer?: string | null): Promise<Res
     protocolVersion: req.headers.get("mcp-protocol-version"),
     sessionId,
     principal: principal.kind === "user" ? { userId: principal.userId, tokenId: principal.tokenId } : undefined,
+    internal: principal.kind === "user" && principal.internal,
   });
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   await mcp.connect(transport);

@@ -6,7 +6,7 @@ import { atlasSync, worker } from "./atlas.ts";
 import { chatModels } from "./chat.ts";
 import { chatFacts } from "./chat-facts.ts";
 import { chatVerify } from "./chat-verify.ts";
-import { analytics, auth, onchain } from "./integrations.ts";
+import { analytics, auth, onchain, rpcProxy } from "./integrations.ts";
 import { chatLimits, dev, feedback } from "./limits.ts";
 import { previews } from "./previews.ts";
 import { openrouter } from "./search.ts";
@@ -19,6 +19,7 @@ export const ENV_GROUPS: EnvGroup[] = [
   worker,
   openrouter,
   onchain,
+  rpcProxy,
   analytics,
   auth,
   previews,

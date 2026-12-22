@@ -191,3 +191,18 @@ describe("collection tools over MCP", () => {
     }
   });
 });
+
+describe("the RPC tools", () => {
+  const names = (internal?: boolean) => {
+    registeredTools.length = 0;
+    createMcpServer({ host: "localhost", userAgent: null, protocolVersion: null, sessionId: "s", internal, principal: { userId: "u1", tokenId: "t1" } });
+    return registeredTools.map((t) => t.name).filter((n) => n.startsWith("rpc_"));
+  };
+
+  it("are listed for a team member only, and never in the shared registry", () => {
+    expect(names(true)).toEqual(["rpc_info", "rpc_token_create"]);
+    expect(names(false)).toEqual([]);
+    expect(names()).toEqual([]);
+    expect(ATLAS_TOOLS.some((t) => t.name.startsWith("rpc_"))).toBe(false);
+  });
+});

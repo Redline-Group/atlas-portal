@@ -1,4 +1,4 @@
-// The one gate for every token-gated route (/mcp now; the RPC and log proxies next).
+// The one gate for every token-gated route: /mcp, and /api/rpc with its own token lookup (rpc-proxy/route.ts).
 // Two kinds of credential pass: a service token from SERVICE_API_TOKENS (CI, smoke
 // checks) and a GitHub user's personal token (api-tokens.ts). A team-only route must
 // also check `principal.internal`. Fails closed: with neither available the route
@@ -15,6 +15,8 @@ export interface AuthSources {
   serviceTokens: readonly string[];
   /** Resolves a personal token; null where personal tokens cannot exist (logins off). */
   lookup: ((token: string) => Promise<TokenOwner | null>) | null;
+  /** What a refused caller is told to do; the /mcp text when absent. */
+  help?: string;
 }
 
 const digest = (v: string) => createHash("sha256").update(v).digest();
@@ -100,7 +102,7 @@ export async function authorize(
   if (principal) return { principal };
   if (throttled) return deny(429, "too many failed attempts", { "retry-after": "600" });
   throttle.fail(client);
-  return deny(401, unauthenticatedMessage(sources.lookup !== null, config.appUrl), {
+  return deny(401, sources.help ?? unauthenticatedMessage(sources.lookup !== null, config.appUrl), {
     "www-authenticate": 'Bearer realm="redline"',
   });
 }
