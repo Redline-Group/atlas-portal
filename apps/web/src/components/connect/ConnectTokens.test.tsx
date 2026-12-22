@@ -17,7 +17,7 @@ vi.mock("../chat/auth", () => ({ useAuth: () => ({ user: auth.user, loading: fal
 import { ConnectTokens } from "./ConnectTokens";
 
 const member: AuthUser = { id: "u1", name: "Team", avatarUrl: "", provider: "github", email: null, internal: true };
-const listed = { id: "t1", label: "work laptop", hint: "rl_…abcd", createdAt: "2026-12-01T00:00:00Z", lastUsedAt: null };
+const listed = { id: "t1", label: "work laptop", hint: "rl_…abcd", createdAt: "2026-12-01T00:00:00Z", lastUsedAt: null, app: false };
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 let fetchMock: ReturnType<typeof vi.fn>;
@@ -43,15 +43,15 @@ describe("ConnectTokens", () => {
     auth.user = { ...member, internal: undefined };
     fetchMock.mockResolvedValueOnce(reply([]));
     render(<ConnectTokens />);
-    expect(await screen.findByText("No tokens yet.")).toBeInTheDocument();
+    expect(await screen.findByText("No connected apps or tokens yet.")).toBeInTheDocument();
   });
 
   it("warns that anyone with a token can save collections to the account", async () => {
     auth.user = { ...member, internal: undefined };
     fetchMock.mockResolvedValueOnce(reply([]));
     render(<ConnectTokens />);
-    expect(await screen.findByText(/Anyone who has one of your tokens can save collections to your account/)).toBeInTheDocument();
-    expect(screen.getByText(/A token cannot read the documents in a private pull request/)).toBeInTheDocument();
+    expect(await screen.findByText(/anyone who has one of your tokens, can save collections to your account/)).toBeInTheDocument();
+    expect(screen.getByText(/Neither can read the documents in a private pull request/)).toBeInTheDocument();
   });
 
   it("offers GitHub sign-in to a Google account, and loads nothing", () => {
@@ -73,7 +73,7 @@ describe("ConnectTokens", () => {
     auth.user = member;
     fetchMock.mockResolvedValueOnce(reply([]));
     render(<ConnectTokens />);
-    expect(await screen.findByText("No tokens yet.")).toBeInTheDocument();
+    expect(await screen.findByText("No connected apps or tokens yet.")).toBeInTheDocument();
 
     fetchMock.mockResolvedValueOnce(reply({ ...listed, token: "rl_secret" }, 201));
     fireEvent.change(screen.getByLabelText("Token name"), { target: { value: "work laptop" } });
@@ -105,7 +105,7 @@ describe("ConnectTokens", () => {
     vi.stubGlobal("confirm", () => true);
     fetchMock.mockResolvedValueOnce(reply([])).mockResolvedValueOnce(reply({ ...listed, token: "rl_secret" }, 201));
     render(<ConnectTokens />);
-    await screen.findByText("No tokens yet.");
+    await screen.findByText("No connected apps or tokens yet.");
     fireEvent.change(screen.getByLabelText("Token name"), { target: { value: "work laptop" } });
     fireEvent.click(screen.getByRole("button", { name: "Create token" }));
     await screen.findByText("export REDLINE_TOKEN=rl_secret");
@@ -122,7 +122,7 @@ describe("ConnectTokens", () => {
     fetchMock.mockResolvedValueOnce(reply([listed])).mockResolvedValueOnce(reply({ ok: true }));
     render(<ConnectTokens />);
     fireEvent.click(await screen.findByRole("button", { name: "revoke" }));
-    await waitFor(() => expect(screen.getByText("No tokens yet.")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("No connected apps or tokens yet.")).toBeInTheDocument());
     expect(fetchMock.mock.calls[1][0]).toBe("/api/tokens/t1");
     expect(fetchMock.mock.calls[1][1].method).toBe("DELETE");
   });

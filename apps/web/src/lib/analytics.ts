@@ -14,6 +14,7 @@
 // sanitizeProps() trims each event to a tight allowlist — our own properties plus
 // a handful of PostHog internals. Widen KEEP_DOLLAR to bring a built-in back.
 import posthog from "posthog-js";
+import { ROUTES } from "@/lib/routes";
 import { readInternalMark, saveInternalMark } from "./internalMark";
 
 const KEY = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
@@ -77,10 +78,11 @@ function sanitizeProps(props: Record<string, unknown>): Record<string, unknown> 
 }
 
 // Full href or relative → relative "pathname + search" (no protocol/domain/hash).
+// A sign-in request's query belongs to the app that made it, so it is left out.
 function toRelativeUrl(url: string): string {
   try {
     const u = new URL(url, window.location.origin);
-    return u.pathname + u.search;
+    return u.pathname === ROUTES.CONNECT_AUTHORIZE ? u.pathname : u.pathname + u.search;
   } catch {
     return url;
   }

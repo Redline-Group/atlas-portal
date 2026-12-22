@@ -12,7 +12,7 @@ export const failed = (v: unknown): v is Failure => typeof v === "object" && v !
 export const NO_PRINCIPAL = () =>
   fail(
     "personal_token_required",
-    `Collections belong to one person. Connect with a personal access token from ${config.appUrl}/connect; a shared service token cannot own collections. Nothing was saved.`,
+    `Collections belong to one person. Sign in from your app, or connect with a personal access token from ${config.appUrl}/connect; a shared service token cannot own collections. Nothing was saved.`,
   );
 export const NOT_FOUND = (id: unknown) => fail("not-found", `No collection ${String(id)} made by an agent for this person.`);
 export const UNAVAILABLE = () => fail("unavailable", "The preview access check did not answer. Nothing was saved. Try again shortly.");

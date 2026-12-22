@@ -24,6 +24,8 @@ export interface TokenSummary {
   hint: string;
   createdAt: string;
   lastUsedAt: string | null;
+  /** An app connected by signing in (oauth/), which has no token to copy. */
+  app: boolean;
 }
 
 interface TokenRow {
@@ -32,6 +34,7 @@ interface TokenRow {
   hint: string;
   created_at: Date;
   last_used_at: Date | null;
+  app: boolean;
 }
 
 export const mintToken = (): string => `rl_${randomBytes(32).toString("base64url")}`;
@@ -45,12 +48,15 @@ const summary = (r: TokenRow): TokenSummary => ({
   hint: r.hint,
   createdAt: r.created_at.toISOString(),
   lastUsedAt: r.last_used_at ? r.last_used_at.toISOString() : null,
+  app: r.app,
 });
 
+/** Personal tokens and connected apps; an app's connection has an end date, a token does not. */
 export async function listTokens(userId: string): Promise<TokenSummary[]> {
   const rows = (await sql`
-    SELECT id, label, hint, created_at, last_used_at FROM api_tokens
-    WHERE user_id = ${userId} AND revoked_at IS NULL ORDER BY created_at DESC
+    SELECT id, label, hint, created_at, last_used_at, oauth_client IS NOT NULL AS app FROM api_tokens
+    WHERE user_id = ${userId} AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now())
+    ORDER BY created_at DESC
   `) as TokenRow[];
   return rows.map(summary);
 }
@@ -64,13 +70,14 @@ export async function createToken(userId: string, label: string): Promise<(Token
   return sql.begin(async (tx) => {
     await tx`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
     const [{ n }] = (await tx`
-      SELECT count(*)::int AS n FROM api_tokens WHERE user_id = ${userId} AND revoked_at IS NULL
+      SELECT count(*)::int AS n FROM api_tokens
+      WHERE user_id = ${userId} AND revoked_at IS NULL AND oauth_client IS NULL
     `) as { n: number }[];
     if (n >= MAX_ACTIVE_TOKENS) return null;
     const rows = (await tx`
       INSERT INTO api_tokens (user_id, label, token_hash, hint)
       VALUES (${userId}, ${label}, ${hashToken(token)}, ${hintOf(token)})
-      RETURNING id, label, hint, created_at, last_used_at
+      RETURNING id, label, hint, created_at, last_used_at, false AS app
     `) as TokenRow[];
     return { ...summary(rows[0]), token };
   });
@@ -84,7 +91,7 @@ export async function revokeToken(userId: string, id: string): Promise<boolean> 
   return rows.length > 0;
 }
 
-interface LookupRow {
+export interface TokenOwnerRow {
   id: string;
   user_id: string;
   last_used_at: Date | null;
@@ -94,17 +101,20 @@ interface LookupRow {
 
 // Any GitHub account's token resolves. `internal` is read from the list on every lookup,
 // so dropping someone from INTERNAL_GITHUB_LOGINS ends their team-only access at once.
+export function ownerOf(row: TokenOwnerRow | undefined): TokenOwner | null {
+  if (!row || row.provider !== "github") return null;
+  if (!row.last_used_at || Date.now() - row.last_used_at.getTime() > TOUCH_EVERY_MS) {
+    sql`UPDATE api_tokens SET last_used_at = now() WHERE id = ${row.id}`.catch(() => {});
+  }
+  return { userId: row.user_id, tokenId: row.id, internal: isInternalUser(row) };
+}
+
 export async function lookupToken(token: string): Promise<TokenOwner | null> {
   if (!isPersonalToken(token)) return null;
   const rows = (await sql`
     SELECT t.id, t.user_id, t.last_used_at, u.provider, u.github_login
     FROM api_tokens t JOIN users u ON u.id = t.user_id
     WHERE t.token_hash = ${hashToken(token)} AND t.revoked_at IS NULL
-  `) as LookupRow[];
-  const row = rows[0];
-  if (!row || row.provider !== "github") return null;
-  if (!row.last_used_at || Date.now() - row.last_used_at.getTime() > TOUCH_EVERY_MS) {
-    sql`UPDATE api_tokens SET last_used_at = now() WHERE id = ${row.id}`.catch(() => {});
-  }
-  return { userId: row.user_id, tokenId: row.id, internal: isInternalUser(row) };
+  `) as TokenOwnerRow[];
+  return ownerOf(rows[0]);
 }

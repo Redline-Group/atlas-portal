@@ -19,7 +19,7 @@ function CreatedToken({ token, onDone }: { token: NewApiToken; onDone: () => voi
   return (
     <div className="mb-4" data-state="created">
       <p className="text-sm mb-2" style={{ color: "var(--tan-2)" }}>
-        Copy your token “{token.label}” now and keep it private: it is only shown once. You use it in step 2.
+        Copy your token “{token.label}” now and keep it private: it is only shown once.
       </p>
       <ConnectCodeBlock code={token.token} />
       <details className="text-xs mb-3" style={{ color: "var(--tan-3)" }}>
@@ -45,20 +45,20 @@ export function ConnectTokenManager() {
   return (
     <>
       <p className="text-sm mb-3" style={{ color: "var(--tan-2)" }}>
-        Type a name for the token, such as “Claude”, and press Create token. Make one token for each app you
-        connect, so you can turn off just that one later with revoke.
+        Apps you signed in to and your tokens are listed here, and revoke turns off just that one. For a tool that
+        cannot sign in by itself, type a name such as “Antigravity” and press Create token. Make one token per tool.
       </p>
       <p className="text-sm mb-3" style={{ color: "var(--tan-2)" }}>
-        Anyone who has one of your tokens can save collections to your account. They can also see, rename, change or
+        A connected app, or anyone who has one of your tokens, can save collections to your account. It can also see, rename, change or
         delete everything under Collections from agents. This includes collections for private pull requests you have
-        access to, with their names and pull request numbers. A token cannot read the documents in a private pull
+        access to, with their names and pull request numbers. Neither can read the documents in a private pull
         request. If you think someone else has a token, revoke it.
       </p>
       {created && <CreatedToken token={created} onDone={dismissCreated} />}
       <form onSubmit={submit} className="flex gap-2 mb-2">
         <label htmlFor="token-label" className="sr-only">Token name</label>
         <input id="token-label" value={label} onChange={(e) => setLabel(e.target.value)} maxLength={64}
-          placeholder="e.g. Claude" className="flex-1 text-sm rounded px-2 py-1" style={control} />
+          placeholder="e.g. Antigravity" className="flex-1 text-sm rounded px-2 py-1" style={control} />
         <button type="submit" disabled={!label.trim()} className="mono text-xs px-3 py-1 rounded" style={control}>
           Create token
         </button>

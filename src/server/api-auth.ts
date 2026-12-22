@@ -1,12 +1,16 @@
 // The one gate for every token-gated route: /mcp, and /api/rpc with its own token lookup (rpc-proxy/route.ts).
-// Two kinds of credential pass: a service token from SERVICE_API_TOKENS (CI, smoke
-// checks) and a GitHub user's personal token (api-tokens.ts). A team-only route must
+// Three kinds of credential pass: a service token from SERVICE_API_TOKENS (CI, smoke
+// checks), a GitHub user's personal token (api-tokens.ts), and the access token of an
+// app they signed in to (oauth/). A team-only route must
 // also check `principal.internal`. Fails closed: with neither available the route
 // answers 503 and never reaches its handler.
 import { createHash, timingSafeEqual } from "node:crypto";
 import { CORS } from "./http.ts";
 import { config } from "./config.ts";
-import { lookupToken, type TokenOwner } from "./api-tokens.ts";
+import { isPersonalToken, lookupToken, type TokenOwner } from "./api-tokens.ts";
+import { isAccessToken } from "./oauth/grants.ts";
+import { lookupAccessToken } from "./oauth/lookup.ts";
+import { oauthEnabled, resourceMetadataUrl } from "./oauth/settings.ts";
 
 export type Principal = { kind: "service" } | ({ kind: "user" } & TokenOwner);
 export type AuthResult = { principal: Principal; denied?: undefined } | { denied: Response; principal?: undefined };
@@ -17,6 +21,10 @@ export interface AuthSources {
   lookup: ((token: string) => Promise<TokenOwner | null>) | null;
   /** What a refused caller is told to do; the /mcp text when absent. */
   help?: string;
+  /** The WWW-Authenticate value of a 401; a bare realm when absent. */
+  challenge?: (token: string | null) => string;
+  /** Whether a refused request may be a guess at a service token; every one is when absent. */
+  isGuess?: (token: string | null) => boolean;
 }
 
 const digest = (v: string) => createHash("sha256").update(v).digest();
@@ -61,9 +69,21 @@ export class Throttle {
 
 const failures = new Throttle();
 
+const REALM = 'Bearer realm="redline"';
+
+// An app that gets a 401 reads resource_metadata to find where the person signs in.
+const mcpChallenge = (token: string | null): string =>
+  oauthEnabled() ? `${REALM}${token ? ', error="invalid_token"' : ""}, resource_metadata="${resourceMetadataUrl()}"` : REALM;
+
+// Claude's hosted apps share addresses and need the 401 to sign in or refresh, so a
+// missing token and our own unguessable formats never count toward the lockout.
+const isServiceTokenGuess = (token: string | null): boolean => token !== null && !isPersonalToken(token) && !isAccessToken(token);
+
 export const defaultAuthSources = (): AuthSources => ({
   serviceTokens: config.serviceApiTokens,
-  lookup: config.usersEnabled ? lookupToken : null,
+  lookup: config.usersEnabled ? (t) => (isAccessToken(t) ? lookupAccessToken(t) : lookupToken(t)) : null,
+  challenge: mcpChallenge,
+  isGuess: isServiceTokenGuess,
 });
 
 // Shown by MCP clients when they connect without a working token. Without logins nobody can make a token, so it says who to ask.
@@ -92,7 +112,8 @@ export async function authorize(
   throttle: Throttle = failures,
 ): Promise<AuthResult> {
   if (sources.serviceTokens.length === 0 && !sources.lookup) return deny(503, "access is not configured on this server");
-  const throttled = throttle.blocked(client);
+  const isGuess = sources.isGuess?.(token) ?? true;
+  const throttled = isGuess && throttle.blocked(client);
   let principal: Principal | null;
   try {
     principal = token ? await resolve(token, sources, throttled) : null;
@@ -101,8 +122,8 @@ export async function authorize(
   }
   if (principal) return { principal };
   if (throttled) return deny(429, "too many failed attempts", { "retry-after": "600" });
-  throttle.fail(client);
+  if (isGuess) throttle.fail(client);
   return deny(401, sources.help ?? unauthenticatedMessage(sources.lookup !== null, config.appUrl), {
-    "www-authenticate": 'Bearer realm="redline"',
+    "www-authenticate": sources.challenge?.(token) ?? REALM,
   });
 }

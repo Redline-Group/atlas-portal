@@ -62,12 +62,17 @@ it("asks which tool first and keeps every tool's steps in the page, the first pi
   expect(panels).toEqual(["claude-desktop", "claude-cli", "antigravity", "other"]);
   const visible = () => screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
   expect(screen.getAllByRole("heading", { level: 2, hidden: true })).toHaveLength(6);
-  expect(visible()).toEqual(["2. Add Redline to Claude Desktop", "3. Ask about the Atlas", "Tools"]);
+  expect(visible()).toEqual(["1. Add Redline to Claude Desktop", "2. Ask about the Atlas", "Tools"]);
+  const methods = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+  expect(methods().slice(0, 2)).toEqual(["OAuth", "Personal access token"]);
   expect(screen.getByText("API key")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "claude.ai/customize/connectors" })).toHaveAttribute(
+  expect(screen.getAllByRole("link", { name: "claude.ai/customize/connectors" })[0]).toHaveAttribute(
     "href",
     "https://claude.ai/customize/connectors",
   );
+  fireEvent.click(radios[1]);
+  expect(methods().slice(0, 2)).toEqual(["OAuth", "Personal access token"]);
   fireEvent.click(radios[2]);
-  expect(visible()).toEqual(["2. Add Redline to Antigravity", "3. Ask about the Atlas", "Tools"]);
+  expect(screen.queryByRole("heading", { level: 3, name: "OAuth" })).not.toBeInTheDocument();
+  expect(visible()).toEqual(["1. Add Redline to Antigravity", "2. Ask about the Atlas", "Tools"]);
 });

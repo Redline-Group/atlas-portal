@@ -16,6 +16,7 @@ export const ROUTES = {
   UPDATES: "/updates",
   FEATURES: "/features",
   CONNECT: "/connect",
+  CONNECT_AUTHORIZE: "/connect/authorize",
   COLLECTIONS: "/collections",
   SHARED_COLLECTION: "/c/:id",
   CONVERSATIONS: "/conversations",

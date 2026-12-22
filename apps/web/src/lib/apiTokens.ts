@@ -1,5 +1,5 @@
 // Client for /api/tokens (src/server/api-tokens-route.ts): a GitHub user's
-// personal tokens for the MCP server and the other token-gated routes.
+// personal tokens and connected apps.
 import { apiUrl } from "../components/chat/api";
 
 export interface ApiToken {
@@ -8,6 +8,8 @@ export interface ApiToken {
   hint: string;
   createdAt: string;
   lastUsedAt: string | null;
+  /** An app connected by signing in, not a token. */
+  app: boolean;
 }
 
 /** A just-created token: the only response that carries the secret. */

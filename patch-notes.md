@@ -35,6 +35,7 @@
 
 ## 2026-12-22
 
+- Added sign-in for Claude to the Connect page: add the Redline address, sign in with GitHub and press Allow, with no token to copy.
 - Fixed previews saying an author has no accepted PRs when GitHub could not be asked, and refusing a contributor's fork for the same reason.
 
 ## 2026-12-21

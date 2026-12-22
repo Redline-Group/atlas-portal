@@ -6,10 +6,10 @@ export const ENDPOINT = "https://atlas.redline.support/mcp";
 // Caveats under the Claude Desktop steps (clients/ClaudeDesktopSetup.tsx), from Claude's custom-connector help page.
 export const CLAUDE_NOTES: string[] = [
   "On the Free plan Claude allows one custom connector.",
-  "Claude cannot edit a connector. To use a new token, remove Redline Atlas in the same settings page and add it again.",
+  "Claude cannot edit a connector. To change how it signs in or use a new token, remove Redline Atlas in the same settings page and add it again.",
 ];
 
-// Example prompts for step 3, "Ask about the Atlas" — natural-language asks paired
+// Example prompts for step 2, "Ask about the Atlas" — natural-language asks paired
 // with the tool(s) an assistant typically reaches for. Illustrative, not exact.
 export const USAGE_EXAMPLES: { ask: string; tools: string[] }[] = [
   { ask: "What are the Operational Facilitator's responsibilities?", tools: ["atlas_entity", "atlas_search"] },

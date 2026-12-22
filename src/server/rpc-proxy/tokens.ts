@@ -20,10 +20,11 @@ export async function createRpcToken(userId: string, apiTokenId: string, now = D
   const expiresAt = new Date(now + RPC_TOKEN_TTL_HOURS * 3_600_000);
   return sql.begin(async (tx) => {
     await tx`SELECT id FROM users WHERE id = ${userId} FOR UPDATE`;
-    // A token whose personal token is revoked is as dead as an expired one, and must not count against the cap.
+    // A token whose parent is revoked or expired is as dead as an expired one, and must not count against the cap.
     await tx`
       DELETE FROM rpc_tokens t USING api_tokens p
-      WHERE p.id = t.api_token_id AND t.user_id = ${userId} AND (t.expires_at <= now() OR p.revoked_at IS NOT NULL)
+      WHERE p.id = t.api_token_id AND t.user_id = ${userId}
+        AND (t.expires_at <= now() OR p.revoked_at IS NOT NULL OR p.expires_at <= now())
     `;
     const [{ n }] = (await tx`SELECT count(*)::int AS n FROM rpc_tokens WHERE user_id = ${userId}`) as { n: number }[];
     if (n >= MAX_ACTIVE_RPC_TOKENS) return null;
@@ -42,13 +43,14 @@ interface Row {
   github_login: string | null;
 }
 
-/** Null once the token expires or the personal token that minted it is revoked. `internal` is read from the team list on every lookup. */
+/** Null once the token expires, or the personal token or connected app that minted it is revoked or expires. `internal` is read from the team list on every lookup. */
 export async function lookupRpcToken(token: string): Promise<TokenOwner | null> {
   if (!TOKEN_RE.test(token)) return null;
   const rows = (await sql`
     SELECT t.id, t.user_id, u.provider, u.github_login
     FROM rpc_tokens t JOIN api_tokens p ON p.id = t.api_token_id JOIN users u ON u.id = t.user_id
-    WHERE t.token_hash = ${hashToken(token)} AND t.expires_at > now() AND p.revoked_at IS NULL
+    WHERE t.token_hash = ${hashToken(token)} AND t.expires_at > now()
+      AND p.revoked_at IS NULL AND (p.expires_at IS NULL OR p.expires_at > now())
   `) as Row[];
   const row = rows[0];
   return row ? { userId: row.user_id, tokenId: row.id, internal: isInternalUser(row) } : null;

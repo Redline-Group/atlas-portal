@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CONNECT_CLIENTS, clientVisibilityCss } from "./connectClients";
-import { CLI_ADD_UNIX, CLI_ADD_WINDOWS } from "./clients/ClaudeCliSetup";
+import { CLI_ADD_UNIX, CLI_ADD_WINDOWS, CLI_SIGN_IN_UNIX, CLI_SIGN_IN_WINDOWS } from "./clients/ClaudeCliSetup";
 import { ANTIGRAVITY_CONFIG } from "./clients/AntigravitySetup";
 import { MCP_REMOTE_CONFIG, OTHER_CONFIG } from "./clients/OtherSetup";
 
@@ -32,6 +32,14 @@ describe("setup snippets", () => {
     }
     expect(CLI_ADD_UNIX).toContain("read -rs T");
     expect(CLI_ADD_WINDOWS).toContain("Read-Host");
+  });
+
+  it("signs in without a token header, which would stop Claude from offering the sign-in", () => {
+    for (const cmd of [CLI_SIGN_IN_UNIX, CLI_SIGN_IN_WINDOWS]) {
+      expect(cmd).toContain("claude mcp remove redline-atlas --scope local");
+      expect(cmd.split("\n").at(-1)).toBe("claude mcp login redline-atlas");
+      expect(cmd).not.toContain("--header");
+    }
   });
 
   it("gives every config snippet valid JSON with the bearer header", () => {

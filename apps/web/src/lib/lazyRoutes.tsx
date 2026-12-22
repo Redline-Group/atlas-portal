@@ -44,6 +44,7 @@ export const ProvenancePage = lazyImport(() => import("../components/ProvenanceP
 export const PrivacyPage = lazyImport(() => import("../components/PrivacyPage"), "PrivacyPage");
 export const UpdatesPage = lazyImport(() => import("../components/UpdatesPage"), "UpdatesPage");
 export const ConnectPage = lazyImport(() => import("../components/ConnectPage"), "ConnectPage");
+export const AuthorizePage = lazyImport(() => import("../components/connect/AuthorizePage"), "AuthorizePage");
 export const FeaturesPage = lazyImport(() => import("../components/FeaturesPage"), "FeaturesPage");
 export const RadarPage = lazyImport(() => import("../components/radar/RadarPage"), "RadarPage");
 export const CrossViewPage = lazyImport(() => import("../components/crossview/CrossViewPage"), "CrossViewPage");
@@ -104,6 +105,7 @@ export const SIMPLE_ROUTES: SimpleRoute[] = [
   { path: ROUTES.PRIVACY, Component: PrivacyPage },
   { path: ROUTES.UPDATES, Component: UpdatesPage },
   { path: ROUTES.CONNECT, Component: ConnectPage },
+  { path: ROUTES.CONNECT_AUTHORIZE, Component: AuthorizePage },
   { path: ROUTES.REPORTS_CROSSVIEW_CONCEPTS, Component: CrossViewPage, props: () => ({ tab: "concepts" }) },
   { path: ROUTES.REPORTS_CROSSVIEW_AUDIT, Component: CrossViewPage, props: () => ({ tab: "audit" }) },
   { path: ROUTES.REPORTS_CROSSVIEW_GLOSSARY, Component: CrossViewPage, props: () => ({ tab: "glossary" }) },
