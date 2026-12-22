@@ -19,11 +19,6 @@ function Intro() {
         entities, on-chain addresses, and the change history. It can then look things up and cite the exact sections
         when it answers. Setup takes about five minutes and needs no coding.
       </p>
-      <p className="text-sm mb-6" style={{ color: "var(--tan-2)" }}>
-        <strong>Claude can sign in with OAuth, so there is no token to copy.</strong> Choose Claude Desktop or Claude CLI
-        below, then follow “1. Add Redline”. At the end you sign in with GitHub and press Allow. For any other tool,
-        choose it below and use an <a href="#connect-tokens" className="link-accent">access token</a>.
-      </p>
     </>
   );
 }
