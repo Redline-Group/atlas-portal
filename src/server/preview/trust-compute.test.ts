@@ -2,16 +2,19 @@
 // are covered as pure functions in preview.test.ts). Drives computeTrust with a
 // fake GhClient — no network, no module mocking needed since the function takes
 // gh as a parameter.
-import { test, expect } from "bun:test";
-import { computeTrust, isUnmeteredRepo, TRUSTED_FORK_OWNERS } from "./trust.ts";
+import { afterEach, setSystemTime, test, expect } from "bun:test";
+import { computeTrust, isUnmeteredRepo, TRUSTED_FORK_OWNERS, unsureOf } from "./trust.ts";
 import type { GhClient } from "./resolve.ts";
 
-function fakeGh(handlers: Record<string, { ok?: boolean; json: any }>, calls?: string[]): GhClient {
+afterEach(() => void setSystemTime());
+
+function fakeGh(handlers: Record<string, { ok?: boolean; status?: number; json: any }>, calls?: string[]): GhClient {
   return {
     async fetchJson(p) {
       calls?.push(p);
       const h = handlers[p];
       if (!h) return { ok: false, status: 404, json: null };
+      if (h.status) return { ok: false, status: h.status, json: h.json };
       return { ok: h.ok ?? true, status: h.ok === false ? 500 : 200, json: h.json };
     },
   };
@@ -78,12 +81,64 @@ test("a failed /users lookup degrades account age to 0 (refused, absent other hi
   expect(t.tier).toBe("refused");
 });
 
-test("failed search count reads as 0 (conservative degrade), not a throw", async () => {
+test("failed searches read as 0 (conservative degrade) and leave the history unsure, not a throw", async () => {
   const owner = "search-fails-owner";
-  const gh = fakeGh(handlersFor(owner, { orgOk: false, atlasOk: false }));
+  const t = await computeTrust(owner, fakeGh(handlersFor(owner, { orgOk: false, atlasOk: false })));
+  expect(t).toMatchObject({ tier: "unknown", orgMerged: 0, atlasMerged: 0, unsure: "history" });
+});
+
+test("a client that throws (no connection) reads as unsure, not as a failed build", async () => {
+  const gh: GhClient = { fetchJson: () => Promise.reject(new Error("ENOTFOUND")) };
+  expect(await computeTrust("no-connection-owner", gh)).toMatchObject({ tier: "refused", unsure: "history" });
+});
+
+test("an unsure result is held for five minutes, then GitHub is asked again", async () => {
+  const owner = "search-recovers-owner";
+  const calls: string[] = [];
+  const failed = await computeTrust(owner, fakeGh(handlersFor(owner, { atlasOk: false }), calls));
+  expect(failed).toMatchObject({ tier: "unknown", unsure: "history" });
+  const working = fakeGh(handlersFor(owner, { atlasMerged: 45 }), calls);
+  expect(await computeTrust(owner, working)).toEqual(failed);
+  expect(calls).toHaveLength(3);
+  setSystemTime(Date.now() + 5 * 60_000);
+  const recovered = await computeTrust(owner, working);
+  expect(recovered.tier).toBe("trusted");
+  expect(recovered.unsure).toBeUndefined();
+});
+
+test("a login GitHub cannot search is a settled answer: no PRs, and no repeat calls", async () => {
+  const owner = "Copilot";
+  const calls: string[] = [];
+  const base = handlersFor(owner, {});
+  const gh = fakeGh(Object.fromEntries(Object.keys(base).map((k) => [k, { status: k.startsWith("/search") ? 422 : 404, json: { message: "no" } }])), calls);
   const t = await computeTrust(owner, gh);
-  expect(t.orgMerged).toBe(0);
-  expect(t.atlasMerged).toBe(0);
+  expect(t.tier).toBe("refused");
+  expect(t.unsure).toBeUndefined();
+  setSystemTime(Date.now() + 60 * 60_000);
+  await computeTrust(owner, gh);
+  expect(calls).toHaveLength(3);
+});
+
+test("a search GitHub cut short settles nothing at 0, but what it did find counts", async () => {
+  const cutShort = (owner: string, total_count: number) => {
+    const h = handlersFor(owner, {});
+    for (const k of Object.keys(h)) if (k.includes("next-gen-atlas")) h[k] = { json: { total_count, incomplete_results: true } };
+    return fakeGh(h);
+  };
+  expect((await computeTrust("cut-short-0", cutShort("cut-short-0", 0))).unsure).toBe("history");
+  const found = await computeTrust("cut-short-3", cutShort("cut-short-3", 3));
+  expect(found.tier).toBe("trusted");
+  expect(found.unsure).toBeUndefined();
+});
+
+test("unsureOf names only a lookup that could have raised the tier", () => {
+  // [org, atlas, age] → which one is in doubt
+  expect(unsureOf(null, 45, null)).toBeUndefined(); // trusted already
+  expect(unsureOf(2, 0, null)).toBeUndefined(); // known already, whatever the age
+  expect(unsureOf(0, 0, 400)).toBeUndefined();
+  expect(unsureOf(2, null, 400)).toBe("history"); // known, could be trusted
+  expect(unsureOf(null, 0, 400)).toBe("history"); // unknown, could be known
+  expect(unsureOf(0, 0, null)).toBe("age"); // no PRs is certain; refused is not
 });
 
 test("caches by owner: a second call within TTL does not re-hit GitHub", async () => {

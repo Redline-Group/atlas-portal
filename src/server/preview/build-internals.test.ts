@@ -11,12 +11,12 @@ import {
   buildErrorTail,
   spawnBuild,
   isForkPreview,
-  forkGate,
   subscribeBuild,
   __getOrStartBuildForTest,
   type BuildDeps,
   type PreviewEvent,
 } from "./build.ts";
+import { forkGate } from "./trust-gate.ts";
 import { previewPaths } from "./cache.ts";
 import { config } from "../config.ts";
 import { CANONICAL_REPO, type Resolved } from "./resolve.ts";
@@ -162,8 +162,7 @@ test("forkGate: a canonical branch (no PR, no fork) skips trust scoring entirely
   }) as typeof fetch;
   try {
     const gate = await forkGate({ repo: CANONICAL_REPO, sha: "x", kind: "branch", ref: "main", private: false });
-    expect(gate).not.toBe("fork-not-trusted");
-    if (gate === "fork-not-trusted") throw new Error("unreachable");
+    if (typeof gate === "string") throw new Error(gate);
     expect(gate.tier).toBeUndefined();
     expect(gate.quota).toBe(config.previewDailyQuota);
     expect(called).toBe(false); // an author-less canonical branch has nothing to score
@@ -231,7 +230,7 @@ test("forkGate: bare fork branch tiers — refused owner is rejected outright; t
     // An unmetered repo is trusted with no cap; its owner is never scored.
     const unmetered = await forkGate({ repo: "SoterLabs/next-gen-atlas-private", sha: "x", kind: "branch", ref: "wip", private: false });
     expect(unmetered).toMatchObject({ tier: "trusted", quota: Infinity });
-    if (unmetered === "fork-not-trusted") throw new Error("unreachable");
+    if (typeof unmetered === "string") throw new Error(unmetered);
     expect(await unmetered.count()).toBe(0);
 
     globalThis.fetch = stubTrustFetch({ orgMerged: 1 });

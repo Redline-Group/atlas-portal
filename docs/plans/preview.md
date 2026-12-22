@@ -221,7 +221,7 @@ Two-layer identity:
     (`src/server/preview/trust.ts`) — `trusted` (whitelist or ≥1 atlas-merged PR: its OWN
     10/day pool per owner), `known` (org-merged: shared 7/day pool), `unknown` (no history,
     established account: shared 2/day pool + loud warnings), `refused` (no history + account
-    <30 days: `fork-not-trusted`). Whitelist: `Endgame-Edge`, `Redline-Group`.
+    <30 days: `fork-not-trusted`, or `trust-check-failed` when GitHub did not answer). Whitelist: `Endgame-Edge`, `Redline-Group`.
     Unmetered repos (`UNMETERED_REPOS`: `Redline-Group/next-gen-atlas-private`,
     `soterlabs/next-gen-atlas-private`) are `trusted` and count against no pool, public or private.
     **PRs are trust-scored too, by their AUTHOR** — opening a PR is cheap, so PR-ness never

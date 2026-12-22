@@ -36,6 +36,7 @@ export function previewHeader(meta: PreviewMeta, id: string) {
     doc_count: meta.docCount,
     base: { auto: meta.bases?.auto ?? null, reason: meta.bases?.reason ?? null, label: diffBaseLabel(meta) ?? "live atlas" },
     ...(meta.trustTier ? { trust_tier: meta.trustTier } : {}),
+    ...(meta.trustCheckFailed ? { trust_check_failed: true } : {}),
     ...(meta.newAddresses ? { new_addresses: meta.newAddresses } : {}),
     ...(meta.addressCheckFailed ? { address_check_failed: true } : {}),
   };

@@ -22,7 +22,7 @@
     { "files": ["apps/web/src/components/Tooltip.tsx"], "rules": { "max-lines-per-function": ["error", { "max": 149, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["apps/web/src/components/atlas/JuniorPane.tsx"], "rules": { "max-lines": ["error", { "max": 165, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 130, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["apps/web/src/components/feedback/FeedbackModal.tsx"], "rules": { "max-lines-per-function": ["error", { "max": 124, "skipBlankLines": true, "skipComments": true }] } },
-    { "files": ["apps/web/src/components/preview/PreviewGate.tsx"], "rules": { "max-lines": ["error", { "max": 190, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 123, "skipBlankLines": true, "skipComments": true }] } },
+    { "files": ["apps/web/src/components/preview/PreviewGate.tsx"], "rules": { "max-lines": ["error", { "max": 173, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 123, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["apps/web/src/components/preview/PreviewHome.tsx"], "rules": { "max-lines-per-function": ["error", { "max": 146, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["apps/web/src/components/preview/PreviewPrTabs.tsx"], "rules": { "max-lines-per-function": ["error", { "max": 112, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["apps/web/src/components/provenance/HistoryProvenance.tsx"], "rules": { "max-lines-per-function": ["error", { "max": 166, "skipBlankLines": true, "skipComments": true }] } },
@@ -74,7 +74,7 @@
     { "files": ["src/server/chat/verify/paragraph-refute.ts"], "rules": { "max-lines": ["error", { "max": 190, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 147, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["src/server/chat/verify/sliced-verifier.ts"], "rules": { "max-lines-per-function": ["error", { "max": 78, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["src/server/og.ts"], "rules": { "max-lines": ["error", { "max": 184, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 80, "skipBlankLines": true, "skipComments": true }] } },
-    { "files": ["src/server/preview/build.ts"], "rules": { "max-lines": ["error", { "max": 333, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 105, "skipBlankLines": true, "skipComments": true }] } },
+    { "files": ["src/server/preview/build.ts"], "rules": { "max-lines": ["error", { "max": 308, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 105, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["src/server/preview/resolve.ts"], "rules": { "max-lines": ["error", { "max": 313, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 60, "skipBlankLines": true, "skipComments": true }] } },
     { "files": ["src/server/retrieval/embed-units.ts"], "rules": { "max-lines": ["error", { "max": 515, "skipBlankLines": true, "skipComments": true }], "max-lines-per-function": ["error", { "max": 52, "skipBlankLines": true, "skipComments": true }] } },
     // Raised by 3: `_clearIndexes` resets this module's own `state`, so it cannot live

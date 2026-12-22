@@ -44,6 +44,7 @@ export interface PreviewMeta {
   forkOwner?: string;
   private?: boolean;
   trustTier?: string;
+  trustCheckFailed?: boolean;
   // Legacy top-level fork drift (old bundles, sky-only).
   aheadBy?: number;
   behindBy?: number;

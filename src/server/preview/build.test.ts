@@ -334,6 +334,35 @@ test("public build: forkGate refusing an untrusted fork fails as fork-not-truste
   expect(ev.code).toBe("fork-not-trusted");
 });
 
+test("public build: a fork GitHub could not vouch for fails as trust-check-failed, not as untrusted", async () => {
+  const sha = "pub00004";
+  builtShas.push(sha);
+  const ev = await __runBuildForTest(
+    { repo: "someone/atlas-fork", sha, kind: "branch", ref: "wip", private: false },
+    { isBlockedSha: async () => false, isKnownSha: async () => false, forkGate: async () => "trust-check-failed", spawnBuild: fakeSpawn(), upsertPreview: async () => {} },
+  );
+  expect(ev).toMatchObject({ phase: "failed", code: "trust-check-failed" });
+});
+
+test("public build: a failed author check reaches meta.json, and a good one leaves no flag", async () => {
+  config.githubToken = ""; // empty → startCandidates short-circuits to the live-main stub (no network)
+  const build = async (sha: string, trustCheckFailed?: true) => {
+    builtShas.push(sha);
+    const resolved: Resolved = { repo: CANONICAL_REPO, sha, kind: "pr", ref: "pull-1", pr: { number: 1, title: "t", author: "bob", state: "open" }, private: false };
+    await __runBuildForTest(resolved, {
+      isBlockedSha: async () => false,
+      isKnownSha: async () => true,
+      forkGate: async () => ({ tier: "unknown", trustCheckFailed, count: async () => 0, quota: 10 }),
+      fetchAndExtract: async () => ({ srcDir: previewPaths(sha).srcDir, docCount: 3 }),
+      spawnBuild: fakeSpawn(),
+      upsertPreview: async () => {},
+    });
+    return readMeta(sha);
+  };
+  expect(await build("pub00005", true)).toMatchObject({ trustTier: "unknown", trustCheckFailed: true });
+  expect(await build("pub00006")).not.toHaveProperty("trustCheckFailed");
+});
+
 test("build: a blocked sha never rebuilds (admin takedown → not-found)", async () => {
   const sha = "priv0004";
   builtShas.push(sha);

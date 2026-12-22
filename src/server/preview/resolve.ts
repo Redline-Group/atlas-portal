@@ -139,10 +139,10 @@ async function repoInfo(gh: GhClient, repo: string, cache?: Map<string, RepoLook
   return r;
 }
 
-export function makeGhClient(token: string): GhClient {
+export function makeGhClient(token: string, get = (url: string, init: RequestInit): Promise<Response> => fetch(url, init)): GhClient {
   return {
     async fetchJson(path) {
-      const res = await fetch(`https://api.github.com${path}`, {
+      const res = await get(`https://api.github.com${path}`, {
         headers: {
           accept: "application/vnd.github+json",
           "x-github-api-version": "2022-11-28",

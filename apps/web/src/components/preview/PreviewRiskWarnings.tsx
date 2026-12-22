@@ -11,6 +11,7 @@ export interface PreviewRiskProps {
 
 export function PreviewTrustWarning({ meta }: PreviewRiskProps) {
   if (meta?.trustTier !== "unknown") return null;
+  if (meta.trustCheckFailed) return <PreviewWarning>couldn't check the author's accepted PRs</PreviewWarning>;
   return <PreviewWarning>author has no PRs accepted into the atlas</PreviewWarning>;
 }
 

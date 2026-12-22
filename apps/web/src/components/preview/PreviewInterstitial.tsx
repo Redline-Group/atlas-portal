@@ -79,7 +79,9 @@ function InterstitialNotice({ meta, isFork }: { meta: PreviewMeta; isFork: boole
       </p>
       {meta.trustTier === "unknown" && (
         <p className="text-sm max-w-xl" style={{ color: "var(--red)" }}>
-          {owner} has never had a PR accepted into the canonical atlas.
+          {meta.trustCheckFailed
+            ? `We couldn't check ${owner}'s history of accepted PRs on GitHub.`
+            : `${owner} has never had a PR accepted into the canonical atlas.`}
         </p>
       )}
       {(meta.newAddresses ?? 0) > 0 && (

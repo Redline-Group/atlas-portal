@@ -91,6 +91,17 @@ describe("PreviewInterstitial", () => {
     expect(screen.getByText(/pull request that has/)).toBeInTheDocument();
   });
 
+  it("says the history check failed instead of claiming no accepted PRs", async () => {
+    mockMeta({ repo: "sky-ecosystem/next-gen-atlas", prAuthor: "bob", trustTier: "unknown", trustCheckFailed: true });
+    render(
+      <PreviewInterstitial sha="abc" base="/api/preview/abc/">
+        <div data-testid="child">content</div>
+      </PreviewInterstitial>,
+    );
+    expect(await screen.findByText(/couldn't check bob's history of accepted PRs/)).toBeInTheDocument();
+    expect(screen.queryByText(/has never had a PR accepted/)).toBeNull();
+  });
+
   it("shows the new-addresses warning with correct pluralization", async () => {
     mockMeta({ repo: "mallory/next-gen-atlas", forkOwner: "mallory", trustTier: "unknown", newAddresses: 3 });
     render(
