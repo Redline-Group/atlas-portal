@@ -31,6 +31,13 @@ const rewardsIndex = buildRewardsIndex(docs, graph);
 const adRows = buildActiveDataRows(docs, graph);
 const index = getRadarSearchIndex(graph);
 
+// Many hits share an owner, and building a page takes most of this file's time.
+const profiles = new Map<string, ReturnType<typeof buildActorProfile>>();
+function profileOf(slug: string) {
+  if (!profiles.has(slug)) profiles.set(slug, buildActorProfile(slug, graph, docs, rewardsIndex, adRows));
+  return profiles.get(slug) ?? null;
+}
+
 const QUERIES = ["spark", "reward", "grove", "rate", "soter", "token address", "0x", "0x1", "multisig"];
 const hitsOf = (kinds: string[]) =>
   QUERIES.flatMap((q) => searchRadar(index, q)).filter((g) => kinds.includes(g.kind)).flatMap((g) => g.hits);
@@ -40,7 +47,7 @@ describe("radar search against the actor page", () => {
     const hits = hitsOf(["instance", "param"]);
     expect(hits.length).toBeGreaterThan(0);
     for (const hit of hits) {
-      const profile = buildActorProfile(hit.slug, graph, docs, rewardsIndex, adRows);
+      const profile = profileOf(hit.slug);
       expect(profile, hit.href).not.toBeNull();
       const drawn = profile!.primitives.flatMap((p) => [...p.instances, ...p.invocations]);
       expect(
@@ -54,7 +61,7 @@ describe("radar search against the actor page", () => {
     const hits = hitsOf(["relationship"]);
     expect(hits.length).toBeGreaterThan(0);
     for (const hit of hits) {
-      const profile = buildActorProfile(hit.slug, graph, docs, rewardsIndex, adRows);
+      const profile = profileOf(hit.slug);
       expect(profile, hit.href).not.toBeNull();
       expect(profile!.relations.map((r) => r.otherLabel), hit.href).toContain(hit.label);
     }
@@ -62,7 +69,7 @@ describe("radar search against the actor page", () => {
 
   it("has a page for every actor and address hit", () => {
     for (const hit of hitsOf(["actor", "address"])) {
-      expect(buildActorProfile(hit.slug, graph, docs, rewardsIndex, adRows), hit.href).not.toBeNull();
+      expect(profileOf(hit.slug), hit.href).not.toBeNull();
     }
   });
 });

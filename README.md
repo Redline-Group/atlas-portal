@@ -138,7 +138,7 @@ The repo ships a `.claude/agents/ask-atlas.md` subagent definition. In any Claud
 @ask-atlas Does the Prime Agent Executor Agent requirement interact with the Allocation System?
 ```
 
-The agent retrieves answers from the [hosted MCP server](#hosted-mcp-server--worker) (requires the `.mcp.json` connection). It also supports a `learn:` command for persisting external context (forum posts, legal opinions, off-chain agreements) that will be cited in future answers:
+The agent retrieves answers from the [hosted MCP server](#hosted-mcp-server--worker) (connect it first, as `/connect` shows). It also supports a `learn:` command for persisting external context (forum posts, legal opinions, off-chain agreements) that will be cited in future answers:
 
 ```
 @ask-atlas learn: [paste content] (source: Sky Forum post by X, 2024-03-15)
@@ -148,9 +148,9 @@ External knowledge is saved to `.claude/agents/ask-atlas/EXTERNAL.md` and surviv
 
 ### Hosted MCP server
 
-The live MCP server runs as part of the Railway app (`src/server/`) — a stateless streamable-HTTP transport mounted at `/mcp`, backed by the in-memory atlas indexes + Postgres, exposing the full atlas tool set (`atlas_search`, `atlas_get`, `atlas_describe`, `atlas_entities`, `atlas_get_address`, `atlas_neighbors`, `atlas_traverse`, `atlas_entity`, `atlas_filter`, `atlas_entity_params`, `atlas_history`, `atlas_recent_changes`, `atlas_pr`, `atlas_changed_between`, `atlas_query`). It's read-only and needs a bearer token: clients send `Authorization: Bearer <token>` with either a personal token, which anyone signed in with GitHub creates and revokes on `/connect`, or a service token from `SERVICE_API_TOKENS` for CI. With logins off and no service token `/mcp` answers 503, and ten bad tokens from one client within ten minutes lock it out with 429. The repo's `.mcp.json` reads the token from `REDLINE_TOKEN`. The same tool registry (`src/server/chat/tools/tool-registry.ts`) backs both MCP clients and the `/api/chat` agentic loop, so they never drift.
+The live MCP server runs as part of the Railway app (`src/server/`) — a stateless streamable-HTTP transport mounted at `/mcp`, backed by the in-memory atlas indexes + Postgres, exposing the full atlas tool set (`atlas_search`, `atlas_get`, `atlas_describe`, `atlas_entities`, `atlas_get_address`, `atlas_neighbors`, `atlas_traverse`, `atlas_entity`, `atlas_filter`, `atlas_entity_params`, `atlas_history`, `atlas_recent_changes`, `atlas_pr`, `atlas_changed_between`, `atlas_query`). It's read-only and needs a bearer token: clients send `Authorization: Bearer <token>` with either a personal token, which anyone signed in with GitHub creates and revokes on `/connect`, or a service token from `SERVICE_API_TOKENS` for CI. With logins off and no service token `/mcp` answers 503, and ten bad tokens from one client within ten minutes lock it out with 429. The repo ships no `.mcp.json`, because a project entry would replace the one that holds your token. The same tool registry (`src/server/chat/tools/tool-registry.ts`) backs both MCP clients and the `/api/chat` agentic loop, so they never drift.
 
-**Endpoint:** `https://atlas.redline.support/mcp` (see `.mcp.json`)
+**Endpoint:** `https://atlas.redline.support/mcp`
 
 Setup instructions for common clients live on the in-app **`/connect`** page. The tool registry is the source of truth for the tool reference.
 

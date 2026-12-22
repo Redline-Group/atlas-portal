@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "redline-atlas": {
-      "type": "http",
-      "url": "https://atlas.redline.support/mcp",
-      "headers": { "Authorization": "Bearer ${REDLINE_TOKEN:-}" }
-    }
-  }
-}

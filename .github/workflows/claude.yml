@@ -33,9 +33,6 @@ jobs:
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@v1
-        env:
-          # .mcp.json sends this as the redline-atlas bearer token; without it /mcp answers 401.
-          REDLINE_TOKEN: ${{ secrets.REDLINE_SERVICE_TOKEN }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
@@ -57,8 +54,10 @@ jobs:
           # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.
           # prompt: 'Update the pull request description to include a summary of changes.'
 
-          # Optional: Add claude_args to customize behavior and configuration
-          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
-          # or https://code.claude.com/docs/en/cli-reference for available options
-          # claude_args: '--allowed-tools Bash(gh pr *)'
+          # The atlas tools, which the healer and triage skills need. The config
+          # must stay inline JSON: the action drops a config file when it merges
+          # in its own servers. A server's tools are denied unless allowed here.
+          claude_args: |
+            --mcp-config '{"mcpServers":{"redline-atlas":{"type":"http","url":"https://atlas.redline.support/mcp","headers":{"Authorization":"Bearer ${{ secrets.REDLINE_SERVICE_TOKEN }}"}}}}'
+            --allowedTools mcp__redline-atlas
 
