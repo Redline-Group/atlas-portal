@@ -14,7 +14,7 @@ export const CORS: Record<string, string> = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
   "access-control-allow-headers": "content-type, mcp-session-id, mcp-protocol-version, authorization",
-  "access-control-expose-headers": "mcp-session-id",
+  "access-control-expose-headers": "mcp-session-id, www-authenticate",
 };
 
 // Preview bundle responses: readable cross-origin (they're plain sha-keyed

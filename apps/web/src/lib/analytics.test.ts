@@ -195,6 +195,13 @@ describe("analytics (enabled — VITE_POSTHOG_KEY set)", () => {
     expect(out.custom).toBe("value");
   });
 
+  it("drops the query of a sign-in request, which holds the app's own values", async () => {
+    const a = await freshModule();
+    a.initAnalytics();
+    const config = mockInit.mock.calls[0][1] as { sanitize_properties: (p: Record<string, unknown>) => Record<string, unknown> };
+    expect(config.sanitize_properties({ $current_url: "/connect/authorize?state=s" }).$current_url).toBe("/connect/authorize");
+  });
+
   it("sanitize_properties leaves a non-string $current_url untouched", async () => {
     const a = await freshModule();
     a.initAnalytics();

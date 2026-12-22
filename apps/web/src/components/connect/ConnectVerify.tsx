@@ -9,7 +9,7 @@ export function ConnectVerify() {
         Check it from a terminal
       </h3>
       <p className="text-xs mb-2" style={{ color: "var(--tan-3)" }}>
-        With <span className="mono">REDLINE_TOKEN</span> set (the export line under step 1), this should list the
+        With <span className="mono">REDLINE_TOKEN</span> set (the export line shown when you create a token), this should list the
         server's tools; an error mentioning authentication means the token is wrong or revoked:
       </p>
       <ConnectCodeBlock

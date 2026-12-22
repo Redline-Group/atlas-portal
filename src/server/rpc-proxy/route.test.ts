@@ -6,6 +6,7 @@ import { toUuidArrayLiteral, fromUuidArray } from "../pg-array.ts";
 interface Tok { id: string; user_id: string; api_token_id: string; hash: string; expires: Date }
 let users: Record<string, { provider: string; github_login: string | null }> = {};
 let revoked = new Set<string>();
+let lapsed = new Set<string>(); // connected apps past their expires_at
 let tokens: Tok[] = [];
 let today = 0;
 let usageDown = false;
@@ -24,7 +25,8 @@ function execTag(strings: TemplateStringsArray, ...v: unknown[]): Promise<unknow
     return Promise.resolve([]);
   }
   if (text.startsWith("SELECT t.id, t.user_id, u.provider")) {
-    const t = tokens.find((x) => x.hash === v[0] && x.expires > new Date() && !revoked.has(x.api_token_id));
+    const checksParent = text.includes("(p.expires_at IS NULL OR p.expires_at > now())");
+    const t = tokens.find((x) => x.hash === v[0] && x.expires > new Date() && !revoked.has(x.api_token_id) && !(checksParent && lapsed.has(x.api_token_id)));
     return Promise.resolve(t ? [{ id: t.id, user_id: t.user_id, ...users[t.user_id] }] : []);
   }
   if (text.startsWith("SELECT COALESCE(sum(calls), 0)")) return usageDown ? Promise.reject(new Error("connection closed")) : Promise.resolve([{ n: today }]);
@@ -65,6 +67,7 @@ beforeEach(() => {
   member = `member-${n++}`; // the per-minute count outlives a test, so each gets its own person
   users = { [member]: { provider: "github", github_login: "Teammate" }, outsider: { provider: "github", github_login: "stranger" } };
   revoked = new Set();
+  lapsed = new Set();
   tokens = [];
   today = 0;
   usageDown = false;
@@ -176,6 +179,12 @@ describe("the MCP tools", () => {
     for (let i = 0; i < MAX_ACTIVE_RPC_TOKENS; i++) await mint();
     expect(await run("rpc_token_create", { userId: member, tokenId: "parent" })).toMatchObject({ error: "rpc_token_limit" });
     for (const name of ["rpc_token_create", "rpc_info"]) expect(await run(name)).toEqual({ error: "team_personal_token_required" });
+  });
+
+  it("refuses a token once the connected app that made it has lapsed", async () => {
+    const live = await mint();
+    lapsed.add("parent");
+    expect((await rpc(live)).status).toBe(401);
   });
 
   it("frees the cap once the personal token behind the RPC tokens is revoked", async () => {

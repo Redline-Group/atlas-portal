@@ -6,7 +6,7 @@ import { getSessionUser } from "./session.ts";
 import { UUID_RE } from "../lib/patterns.ts";
 import { MAX_LABEL_LEN, createToken, listTokens, revokeToken } from "./api-tokens.ts";
 
-async function isGithubUser(userId: string): Promise<boolean> {
+export async function isGithubUser(userId: string): Promise<boolean> {
   const rows = (await sql`SELECT provider FROM users WHERE id = ${userId}`) as { provider: string }[];
   return rows[0]?.provider === "github";
 }

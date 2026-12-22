@@ -1,5 +1,5 @@
 // The AI tools the Connect page has setup steps for, in picker order; the first is selected by default.
-// Adding a tool is one entry here plus its step-2 component under ./clients/.
+// Adding a tool is one entry here plus its step-1 component under ./clients/.
 import type { ComponentType } from "react";
 import { ClaudeDesktopSetup } from "./clients/ClaudeDesktopSetup";
 import { ClaudeCliSetup } from "./clients/ClaudeCliSetup";
@@ -9,7 +9,7 @@ import { OtherSetup } from "./clients/OtherSetup";
 export interface ConnectClient {
   id: string;
   label: string;
-  /** Step 2 for this tool, ending with how to turn the connection on and check it. */
+  /** Step 1 for this tool, ending with how to turn the connection on and check it. */
   Setup: ComponentType;
 }
 

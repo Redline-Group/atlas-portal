@@ -8,6 +8,8 @@ import { handleCollections } from "./collections.ts";
 import { handleSharedCollection } from "./collections-shared.ts";
 import { handleCollectionSummary } from "./collection-summary.ts";
 import { handleApiTokens } from "./api-tokens-route.ts";
+import { handleAuthorize } from "./oauth/authorize-route.ts";
+import { oauthEnabled } from "./oauth/settings.ts";
 import { handleFeedback } from "./feedback.ts";
 import { handleUsage } from "./rate-limit.ts";
 import { handleHistory, handleHistoryBatch } from "./history/history.ts";
@@ -75,6 +77,7 @@ function usersRoutes() {
     "/api/collections/:id": collections,
     "/api/tokens": tokens,
     "/api/tokens/:id": tokens,
+    "/api/oauth/authorize": gated(oauthEnabled, handleAuthorize),
   };
 }
 

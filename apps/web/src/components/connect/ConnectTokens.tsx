@@ -19,7 +19,7 @@ function TokenGate() {
       <button type="button" className="link-accent" onClick={() => openAuth("github")}>
         Sign in with GitHub
       </button>{" "}
-      to create your token. No GitHub account? Making one at{" "}
+      to see your connected apps and create a token. No GitHub account? Making one at{" "}
       <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer" className="link-accent">
         github.com/signup
       </a>{" "}
@@ -28,12 +28,12 @@ function TokenGate() {
   );
 }
 
-/** Step 1, "Get your access token": where a GitHub user creates and revokes their personal tokens. */
+/** Where a GitHub user sees and revokes their connected apps, and creates personal tokens for tools that cannot sign in. */
 export function ConnectTokens() {
   return (
     <section aria-labelledby="connect-tokens" style={{ scrollMarginTop: "64px" }}>
       <h2 id="connect-tokens" style={{ color: "var(--tan)", scrollMarginTop: "64px" }} className="text-base font-semibold mt-8 mb-3">
-        1. Get your access token
+        Connected apps and access tokens
       </h2>
       <TokenGate />
     </section>

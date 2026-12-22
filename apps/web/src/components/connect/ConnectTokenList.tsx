@@ -11,7 +11,7 @@ const day = (iso: string) => iso.slice(0, 10);
 export function ConnectTokenList({ tokens, onRevoke }: ConnectTokenListProps) {
   if (!tokens) return null;
   if (tokens.length === 0) {
-    return <p className="text-xs" style={{ color: "var(--tan-3)" }}>No tokens yet.</p>;
+    return <p className="text-xs" style={{ color: "var(--tan-3)" }}>No connected apps or tokens yet.</p>;
   }
   return (
     <ul className="text-sm" style={{ color: "var(--tan-2)" }}>

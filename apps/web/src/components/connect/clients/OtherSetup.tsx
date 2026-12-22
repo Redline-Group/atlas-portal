@@ -1,7 +1,7 @@
 import { ENDPOINT } from "../../connectData";
 import { ConnectCodeBlock } from "../ConnectCodeBlock";
 import { ConnectVerify } from "../ConnectVerify";
-import { StepHeading, stepList, stepNotes } from "./steps";
+import { StepHeading, TokenLink, stepList, stepNotes } from "./steps";
 
 export const OTHER_CONFIG = `{
   "mcpServers": {
@@ -24,12 +24,13 @@ export const MCP_REMOTE_CONFIG = `{
   }
 }`;
 
-/** Step 2 for any other MCP client: the three settings, a config file shape, a stdio bridge, and a raw check. */
+/** Step 1 for any other MCP client: the three settings, a config file shape, a stdio bridge, and a raw check. */
 export function OtherSetup() {
   return (
     <>
-      <StepHeading>2. Add Redline to your AI tool</StepHeading>
+      <StepHeading>1. Add Redline to your AI tool</StepHeading>
       <ol className={stepList.className} style={stepList.style}>
+        <li><TokenLink>Create an access token</TokenLink> below and copy it.</li>
         <li>
           Find where your tool adds an MCP server (often called a remote, HTTP, or custom server) and enter:
           <ul className="list-disc pl-5 mt-1 space-y-1">
@@ -37,7 +38,7 @@ export function OtherSetup() {
             <li>Transport: <strong>Streamable HTTP</strong> (sometimes just “HTTP”)</li>
             <li>
               Header <span className="mono">Authorization</span> with the value <span className="mono">Bearer</span>, a
-              space, and your token from step 1
+              space, and your token
             </li>
           </ul>
         </li>

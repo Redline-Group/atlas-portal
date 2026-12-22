@@ -1,48 +1,66 @@
 import { ENDPOINT } from "../../connectData";
 import { ConnectCodeBlock } from "../ConnectCodeBlock";
-import { StepHeading, stepList, stepNotes } from "./steps";
+import { StepHeading, TokenAlternative, stepList, stepNotes } from "./steps";
 
 const ADD = `claude mcp add --transport http --scope user redline-atlas ${ENDPOINT}`;
 // `mcp add` refuses a name that already exists, and a local-scope entry shadows the user one, so clear both first.
 const removeScopes = (quiet: string) =>
   ["local", "user"].map((s) => `claude mcp remove redline-atlas --scope ${s} ${quiet}`).join("; ");
+export const CLI_SIGN_IN_UNIX = `${removeScopes("2>/dev/null")}
+${ADD}
+claude mcp login redline-atlas`;
+export const CLI_SIGN_IN_WINDOWS = `${removeScopes("2>$null")}
+${ADD}
+claude mcp login redline-atlas`;
 // Both prompt for the token, so it never lands in shell history; --scope user makes it work in every folder.
 export const CLI_ADD_UNIX = `${removeScopes("2>/dev/null")}
 printf 'Paste your token, then press Enter: '; read -rs T; echo; ${ADD} --header "Authorization: Bearer $T"; unset T`;
 export const CLI_ADD_WINDOWS = `${removeScopes("2>$null")}
 $t = Read-Host "Paste your token"; ${ADD} --header "Authorization: Bearer $t"`;
 
-/** Step 2 for Claude Code in a terminal: one command that asks for the token. */
+function BothSystems({ unix, windows }: { unix: string; windows: string }) {
+  return (
+    <>
+      <p className="mt-2 mb-1 text-xs" style={{ color: "var(--tan-3)" }}>Mac or Linux:</p>
+      <ConnectCodeBlock code={unix} />
+      <p className="mb-1 text-xs" style={{ color: "var(--tan-3)" }}>Windows (PowerShell):</p>
+      <ConnectCodeBlock code={windows} />
+    </>
+  );
+}
+
+/** Step 1 for Claude Code in a terminal: add the server, then sign in from the browser. */
 export function ClaudeCliSetup() {
   return (
     <>
-      <StepHeading>2. Add Redline to the Claude CLI</StepHeading>
+      <StepHeading>1. Add Redline to the Claude CLI</StepHeading>
       <ol className={stepList.className} style={stepList.style}>
         <li>
           Open a terminal: <strong>Terminal</strong> on a Mac or Linux, <strong>PowerShell</strong> on Windows.
         </li>
         <li>
           Copy the commands for your computer, paste them into the terminal, and press Enter. The first line removes
-          any earlier Redline setup, so this works whether or not you have added it before. When it asks, paste your
-          token from step 1 (nothing shows as you paste) and press Enter again.
-          <p className="mt-2 mb-1 text-xs" style={{ color: "var(--tan-3)" }}>Mac or Linux:</p>
-          <ConnectCodeBlock code={CLI_ADD_UNIX} />
-          <p className="mb-1 text-xs" style={{ color: "var(--tan-3)" }}>Windows (PowerShell):</p>
-          <ConnectCodeBlock code={CLI_ADD_WINDOWS} />
+          any earlier Redline setup, so this works whether or not you have added it before.
+          <BothSystems unix={CLI_SIGN_IN_UNIX} windows={CLI_SIGN_IN_WINDOWS} />
         </li>
-        <li>
-          Check it: run <span className="mono">claude mcp list</span>. The line for{" "}
-          <strong>redline-atlas</strong> should say it is connected.
-        </li>
+        <li>Your browser opens a Redline page. Sign in with GitHub and click <strong>Allow</strong>.</li>
         <li>
           Start Claude with <span className="mono">claude</span> and ask your question. Allow it when it asks to use a
           Redline tool.
         </li>
       </ol>
+      <TokenAlternative>
+        Run these commands instead. When they ask, paste an access token (nothing shows as you paste) and press Enter.
+        <BothSystems unix={CLI_ADD_UNIX} windows={CLI_ADD_WINDOWS} />
+      </TokenAlternative>
       <ul className={stepNotes.className} style={stepNotes.style}>
         <li>
-          To use a new token, run the commands above again. If you once added Redline from inside a project folder,
-          run them from that folder too: a setup saved there takes priority over this one.
+          Check it with <span className="mono">claude mcp list</span>: the line for <strong>redline-atlas</strong> should
+          say it is connected.
+        </li>
+        <li>
+          If you once added Redline from inside a project folder, run the commands from that folder too: a setup saved
+          there takes priority over this one.
         </li>
       </ul>
     </>

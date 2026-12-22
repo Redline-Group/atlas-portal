@@ -16,8 +16,8 @@ const live = (userId: string) => tokens.filter((t) => t.user_id === userId && !t
 function execTag(strings: TemplateStringsArray, ...v: unknown[]): Promise<unknown[]> {
   const text = norm(strings);
   if (text.startsWith("SELECT provider FROM users")) return Promise.resolve(users.filter((u) => u.id === v[0]));
-  if (text.startsWith("SELECT id, label, hint, created_at, last_used_at FROM api_tokens")) {
-    return Promise.resolve(live(v[0] as string).sort((a, b) => b.created_at.getTime() - a.created_at.getTime()));
+  if (text.startsWith("SELECT id, label, hint, created_at, last_used_at, oauth_client IS NOT NULL AS app FROM api_tokens")) {
+    return Promise.resolve(live(v[0] as string).sort((a, b) => b.created_at.getTime() - a.created_at.getTime()).map((t) => ({ ...t, app: false })));
   }
   if (text.startsWith("SELECT id FROM users WHERE id")) return Promise.resolve(users.filter((u) => u.id === v[0]).map(({ id }) => ({ id })));
   if (text.startsWith("SELECT count(*)::int AS n")) return Promise.resolve([{ n: live(v[0] as string).length }]);
@@ -25,7 +25,7 @@ function execTag(strings: TemplateStringsArray, ...v: unknown[]): Promise<unknow
     const [user_id, label, token_hash, hint] = v as string[];
     const row: TokRow = { id: crypto.randomUUID(), user_id, label, token_hash, hint, created_at: new Date(), last_used_at: null, revoked_at: null };
     tokens.push(row);
-    return Promise.resolve([row]);
+    return Promise.resolve([{ ...row, app: false }]);
   }
   if (text.startsWith("UPDATE api_tokens SET revoked_at")) {
     const row = tokens.find((t) => t.id === v[0] && t.user_id === v[1] && !t.revoked_at);
@@ -122,7 +122,7 @@ describe("creating, listing and revoking", () => {
     expect(tokens[0].token_hash).toBe(hashToken(made.token));
     expect(JSON.stringify(tokens)).not.toContain(made.token);
     const listed = (await (await call("/api/tokens", TEAM)).json()) as Record<string, unknown>[];
-    expect(listed).toEqual([{ id: made.id, label: "laptop", hint: made.hint, createdAt: expect.any(String), lastUsedAt: null }]);
+    expect(listed).toEqual([{ id: made.id, label: "laptop", hint: made.hint, createdAt: expect.any(String), lastUsedAt: null, app: false }]);
   });
 
   it("rejects an empty or overlong label, and a token past the cap", async () => {

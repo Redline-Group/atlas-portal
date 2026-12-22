@@ -39,7 +39,7 @@ const PREVIEW_ID = z
 const OWNERSHIP =
   "Only collections an agent made for this person can be changed; one the person made in the reader, or anyone else's, answers not-found. ";
 const NEEDS_TOKEN =
-  "Requires a personal access token (MCP) or a signed-in chat; otherwise it answers personal_token_required and saves nothing.";
+  "Requires a signed-in connection or a personal access token (MCP), or a signed-in chat; otherwise it answers personal_token_required and saves nothing.";
 
 export const COLLECTION_TOOLS: AtlasTool[] = [
   {

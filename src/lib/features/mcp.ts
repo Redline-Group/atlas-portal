@@ -12,7 +12,7 @@ export const mcp: FeatureGroup = {
         what: "Give your AI assistant (Claude Desktop, the Claude CLI, Antigravity, or any MCP client) direct access to the Atlas.",
         how: [
           "Open the Connect page and pick your AI tool under “Which AI tool do you use?”; the page then shows only that tool's steps.",
-          "Step 1 is the same for every tool: sign in with GitHub and press Create token. Step 2 is the chosen tool's setup, ending with how to switch the connection on and check it.",
+          "Claude signs in by itself: add the Redline address, sign in with GitHub on the page that opens, and press Allow. Other tools use an access token, which you make with the Create token button under Connected apps and access tokens. Claude can use a token too.",
           "Ask your assistant to search, traverse, look up an address, or pull a report — it cites the Atlas directly.",
           "Monthly settlement dollar questions use `external_msc` (Soter Labs workbooks / Sky Forum) — that tool is labeled not-Atlas.",
           "Ask what open Atlas pull requests propose — `atlas_open_prs` lists them, and the preview tools read the changes of any whose public preview has been built on the Preview page.",
@@ -20,7 +20,7 @@ export const mcp: FeatureGroup = {
           "The Connect page lists the live tool set, so it always matches what the server is actually serving.",
         ],
         note:
-          "Where sign-in with GitHub is available, anyone signed in with GitHub creates their own token with the Create token button under Access tokens on the Connect page; it is shown once, and the same list revokes it. Where it is not, ask the Redline team for access. Saving collections needs your own token: a team access token cannot save them. Each person can keep a limited number of collections made by agents, and deletes old ones on /collections.",
+          "Where sign-in with GitHub is available, anyone signed in with GitHub can connect Claude or create a token. A token is shown once. The list under Connected apps and access tokens on the Connect page shows both, and its revoke button turns off just that one. An app you do not use for 30 days is disconnected. Where it is not, ask the Redline team for access. Saving collections needs your own sign-in or token: a team access token cannot save them. Each person can keep a limited number of collections made by agents, and deletes old ones on /collections.",
       },
     ],
   };

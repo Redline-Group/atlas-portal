@@ -55,6 +55,10 @@ If you sign in, the following is stored against your account.
 - **Usage and costs** — token counts and the AI cost of your chats, used for
   fair-use limits and to understand running costs.
 - **Saved Collections** — any lists of atlas documents you choose to save.
+- **Apps you connect** — when you let an app such as Claude use Redline Portal
+  as you, or create an access token: its name, when you connected it, and when it
+  was last used. We store its access codes only in a form that cannot be turned
+  back into the code. You can revoke any of them on the Connect page.
 - **Previews you open** — for each atlas preview you open while signed in, the
   pull request, branch or repository it names, the exact commit it was built
   from, and when you last opened it. We keep this so the Preview page can show

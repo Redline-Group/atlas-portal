@@ -580,6 +580,14 @@ describe("handleRequest — SPA fallback + OG tag substitution", () => {
     expect(res.headers.get("x-robots-tag")).toBe("noindex");
   });
 
+  it("lets no other site frame the page with the Allow button", async () => {
+    for (const path of ["/connect/authorize", "/connect/authorize/", "/Connect/Authorize", "/connect/%61uthorize", "/preview/184/connect/authorize"]) {
+      const res = await handleRequest(new Request(`http://localhost${path}?client_id=x`), stubServer);
+      expect(res.headers.get("content-security-policy")).toBe("frame-ancestors 'none'");
+    }
+    expect((await handleRequest(new Request("http://localhost/connect"), stubServer)).headers.get("content-security-policy")).toBeNull();
+  });
+
   it("falls back to the site-level default tags when indexes can't resolve the doc id", async () => {
     const req = new Request("http://localhost/atlas?id=00000000-0000-0000-0000-000000000000");
     const res = await handleRequest(req, stubServer);

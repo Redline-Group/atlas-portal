@@ -7,7 +7,7 @@ import { ConnectTokens } from "./connect/ConnectTokens";
 import { ConnectTools } from "./connect/ConnectTools";
 import { ConnectUsage } from "./connect/ConnectUsage";
 
-// Every tool's step 2 is rendered; the picker's CSS hides all but the chosen one (see connectClients.ts).
+// Every tool's step 1 is rendered; the picker's CSS hides all but the chosen one (see connectClients.ts).
 export function ConnectPage() {
   useDocumentTitle("Connect (MCP) — Redline Portal");
   const [tools, setTools] = useState<ToolInfo[] | null>(null);
@@ -28,13 +28,13 @@ export function ConnectPage() {
         </p>
         <div className="connect-clients">
           <ConnectClientPicker />
-          <ConnectTokens />
           {CONNECT_CLIENTS.map(({ id, Setup }) => (
             <section key={id} data-client={id}>
               <Setup />
             </section>
           ))}
           <ConnectUsage />
+          <ConnectTokens />
         </div>
         <ConnectTools tools={tools} />
       </div>
