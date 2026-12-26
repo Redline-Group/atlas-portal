@@ -1,0 +1,10 @@
+{
+  "number": 418,
+  "title": "Atlas Edit Proposal — 2026-12-21 (2 of 3): Foundation Grants And Spark Settlement",
+  "body": "On behalf of Core GovOps, we are submitting the Atlas Edit Weekly Cycle proposal below.\n\nThis week's edits are submitted as three separate proposals so that each can be voted on independently. This is proposal 2 of 3: Foundation Grants And Spark Settlement.\n\nThis proposal includes the following edits:\n\n- **Add Skybase Foundation Grant Authorization: January 2027** - Authorizes a 360,000 USDS grant from Skybase's SubProxy to the Skybase Foundation for January 2027.\n- **Add Grove Foundation Grant Authorization: January 2027** - Authorizes an 800,000 USDS grant from Grove's Prime Treasury to the Grove Foundation for January 2027.\n- **Consent To The Settlement Transfer From The Spark SubProxy To The Spark ALM Proxy** - Consents to a transfer of USDS from Spark's SubProxy to the Spark ALM Proxy in the Spark Spell included in the January 14, 2027 Executive Vote, in an amount of at least 15,000,000 USDS that Spark posts to the Sky Forum and the Core Council Risk Advisor and Core GovOps confirm before the Executive Vote.\n",
+  "author": "adamgfraser",
+  "url": "https://github.com/sky-ecosystem/next-gen-atlas/pull/418",
+  "commentCount": 0,
+  "reviewCount": 1,
+  "approvalCount": 1
+}

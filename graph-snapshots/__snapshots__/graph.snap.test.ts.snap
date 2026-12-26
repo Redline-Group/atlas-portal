@@ -4365,7 +4365,7 @@ exports[`allocation-system sub-doc content > Grove > Ethereum Mainnet - Tokenize
     "title": "Off-chain Operational Parameters",
   },
   {
-    "content": "This Instance is currently defined as an Interim Deployment (see [A.1.10.2.3.2.2.2 - Interim Deployments](9b3edbbf-89d1-42da-a9c3-18f858f8471f)) and as such has CRR of 100%. The testing parameters of this Interim Deployment are specified in the documents herein.",
+    "content": "This Instance is currently defined as an Interim Deployment (see [A.1.9.2.3.2.2.2 - Interim Deployments](9b3edbbf-89d1-42da-a9c3-18f858f8471f)) and as such has CRR of 100%. The testing parameters of this Interim Deployment are specified in the documents herein.",
     "title": "Interim Deployment",
   },
   {
@@ -5137,6 +5137,31 @@ exports[`allocation-system sub-doc content > Grove > Robinhood Chain - Grove x S
   {
     "content": "\`0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168\`",
     "title": "Underlying Asset Address",
+  },
+  {
+    "content": "The Owner role is held by Grove through its Executor at \`0x5ff98717a18833de1A49e11B498866d6Fa1c9296\`.",
+    "title": "Owner Role Address",
+  },
+  {
+    "content": "The Curator role is held jointly by Soter Labs and Steakhouse Financial through the Curator Multisig at \`0x622E19d6903BD4507cfc70b31d5B99535114C0FC\`.
+
+The co-curator addresses are:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xbCc126c3b6E2EbF0C895bb38c96D8afbEC126Ab3\` |
+| Steakhouse Financial | \`0x827e86072B06674a077f592A531dcE4590aDeCdB\` |",
+    "title": "Curator Role Address",
+  },
+  {
+    "content": "The Sentinel role is held by the following entities at the corresponding addresses:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xB597026150552bB3F6092aC685A2241C5FA77Ed0\` |
+| Steakhouse Financial | \`0x827e86072B06674a077f592A531dcE4590aDeCdB\` |
+| Phoenix Labs | \`0x59C85fe4385403e93877e48e5521f2F02B150359\` |",
+    "title": "Sentinel Role Addresses",
   },
   {
     "content": "The Allocator role is held by the following entities at the corresponding addresses:
@@ -6597,7 +6622,7 @@ exports[`allocation-system sub-doc content > Osero > Ethereum Mainnet - Test NFA
     "title": "Asset Supplied By Osero Liquidity Layer",
   },
   {
-    "content": "The NFAT identifiers of the Test NFAT Facility are specified in [A.1.14.6.3.1.3.1.1.1.2.1.2 - NFAT Identifiers](e4570241-cb6b-4224-acc0-5f65ab9c7386).",
+    "content": "The NFAT identifiers of the Test NFAT Facility are specified in [A.1.13.6.3.1.3.1.1.1.2.1.2 - NFAT Identifiers](e4570241-cb6b-4224-acc0-5f65ab9c7386).",
     "title": "NFAT Identifiers",
   },
   {
@@ -6605,7 +6630,7 @@ exports[`allocation-system sub-doc content > Osero > Ethereum Mainnet - Test NFA
     "title": "Contract Addresses",
   },
   {
-    "content": "The address of the Test NFAT Facility is specified in [A.1.14.6.3.1.3.1.1.1.2.1.1 - NFAT Facility Contract Address](f34d512c-f157-487f-b6cc-7ee8a5f49764).",
+    "content": "The address of the Test NFAT Facility is specified in [A.1.13.6.3.1.3.1.1.1.2.1.1 - NFAT Facility Contract Address](f34d512c-f157-487f-b6cc-7ee8a5f49764).",
     "title": "NFAT Facility Address",
   },
   {
@@ -10322,7 +10347,7 @@ exports[`allocation-system sub-doc content > Spark > Ethereum Mainnet - OUSD To 
     "title": "Off-chain Operational Parameters",
   },
   {
-    "content": "This Instance is currently defined as an Interim Deployment (see [A.1.10.2.3.2.2.2 - Interim Deployments](9b3edbbf-89d1-42da-a9c3-18f858f8471f)) and as such has CRR of 100%. The testing parameters of this Interim Deployment are specified in the documents herein. These parameters, including the CRR of 100% and the maximum allocation of 20,000,000 USD, apply once across this Instance, [A.6.1.1.1.2.6.1.3.1.10.1 - Ethereum Mainnet - USDC To OUSD Via Bridge Instance Configuration Document](ad4cd9c1-be82-4009-bbcd-7efd13086dd1) and [A.6.1.1.1.2.6.1.3.1.6.5 - Ethereum Mainnet - Uniswap v4 OUSD/USDS Pool Instance Configuration Document](b80201fd-ef48-4d9e-b5b6-0b1d2a8b3769), and not to each of them separately.",
+    "content": "This Instance is currently defined as an Interim Deployment (see [A.1.9.2.3.2.2.2 - Interim Deployments](9b3edbbf-89d1-42da-a9c3-18f858f8471f)) and as such has CRR of 100%. The testing parameters of this Interim Deployment are specified in the documents herein. These parameters, including the CRR of 100% and the maximum allocation of 20,000,000 USD, apply once across this Instance, [A.6.1.1.1.2.6.1.3.1.10.1 - Ethereum Mainnet - USDC To OUSD Via Bridge Instance Configuration Document](ad4cd9c1-be82-4009-bbcd-7efd13086dd1) and [A.6.1.1.1.2.6.1.3.1.6.5 - Ethereum Mainnet - Uniswap v4 OUSD/USDS Pool Instance Configuration Document](b80201fd-ef48-4d9e-b5b6-0b1d2a8b3769), and not to each of them separately.",
     "title": "Interim Deployment",
   },
   {
@@ -12835,7 +12860,7 @@ exports[`allocation-system sub-doc content > Spark > Ethereum Mainnet - USDC To 
     "title": "Off-chain Operational Parameters",
   },
   {
-    "content": "This Instance is currently defined as an Interim Deployment (see [A.1.10.2.3.2.2.2 - Interim Deployments](9b3edbbf-89d1-42da-a9c3-18f858f8471f)) and as such has CRR of 100%. The testing parameters of this Interim Deployment are specified in the documents herein. These parameters, including the CRR of 100% and the maximum allocation of 20,000,000 USD, apply once across this Instance, [A.6.1.1.1.2.6.1.3.1.10.2 - Ethereum Mainnet - OUSD To USDC Via Bridge Instance Configuration Document](ab1fdc64-4e0a-449a-8f99-30d4672656c4) and [A.6.1.1.1.2.6.1.3.1.6.5 - Ethereum Mainnet - Uniswap v4 OUSD/USDS Pool Instance Configuration Document](b80201fd-ef48-4d9e-b5b6-0b1d2a8b3769), and not to each of them separately.",
+    "content": "This Instance is currently defined as an Interim Deployment (see [A.1.9.2.3.2.2.2 - Interim Deployments](9b3edbbf-89d1-42da-a9c3-18f858f8471f)) and as such has CRR of 100%. The testing parameters of this Interim Deployment are specified in the documents herein. These parameters, including the CRR of 100% and the maximum allocation of 20,000,000 USD, apply once across this Instance, [A.6.1.1.1.2.6.1.3.1.10.2 - Ethereum Mainnet - OUSD To USDC Via Bridge Instance Configuration Document](ab1fdc64-4e0a-449a-8f99-30d4672656c4) and [A.6.1.1.1.2.6.1.3.1.6.5 - Ethereum Mainnet - Uniswap v4 OUSD/USDS Pool Instance Configuration Document](b80201fd-ef48-4d9e-b5b6-0b1d2a8b3769), and not to each of them separately.",
     "title": "Interim Deployment",
   },
   {
@@ -13102,7 +13127,7 @@ exports[`allocation-system sub-doc content > Spark > Ethereum Mainnet - Uniswap 
     "title": "Off-chain Operational Parameters",
   },
   {
-    "content": "This Instance is currently defined as an Interim Deployment (see [A.1.10.2.3.2.2.2 - Interim Deployments](9b3edbbf-89d1-42da-a9c3-18f858f8471f)) and as such has CRR of 100%. The testing parameters of this Interim Deployment are specified in the documents herein. These parameters, including the CRR of 100% and the maximum allocation of 20,000,000 USD, apply once across this Instance, [A.6.1.1.1.2.6.1.3.1.10.1 - Ethereum Mainnet - USDC To OUSD Via Bridge Instance Configuration Document](ad4cd9c1-be82-4009-bbcd-7efd13086dd1) and [A.6.1.1.1.2.6.1.3.1.10.2 - Ethereum Mainnet - OUSD To USDC Via Bridge Instance Configuration Document](ab1fdc64-4e0a-449a-8f99-30d4672656c4), and not to each of them separately.",
+    "content": "This Instance is currently defined as an Interim Deployment (see [A.1.9.2.3.2.2.2 - Interim Deployments](9b3edbbf-89d1-42da-a9c3-18f858f8471f)) and as such has CRR of 100%. The testing parameters of this Interim Deployment are specified in the documents herein. These parameters, including the CRR of 100% and the maximum allocation of 20,000,000 USD, apply once across this Instance, [A.6.1.1.1.2.6.1.3.1.10.1 - Ethereum Mainnet - USDC To OUSD Via Bridge Instance Configuration Document](ad4cd9c1-be82-4009-bbcd-7efd13086dd1) and [A.6.1.1.1.2.6.1.3.1.10.2 - Ethereum Mainnet - OUSD To USDC Via Bridge Instance Configuration Document](ab1fdc64-4e0a-449a-8f99-30d4672656c4), and not to each of them separately.",
     "title": "Interim Deployment",
   },
   {
@@ -14361,31 +14386,31 @@ The following vault functions are intended to be permanently abdicated:
 
 exports[`edge type counts > all edge types and their counts 1`] = `
 {
-  "active_data_for": 96,
+  "active_data_for": 99,
   "aligned_delegate_for": 10,
   "annotates": 101,
   "can_modify_signers_of": 37,
-  "cites": 2935,
+  "cites": 2947,
   "comprises": 22,
   "core_facilitator_for": 1,
   "core_govops_for": 1,
-  "defines_entity": 458,
-  "duty_for": 843,
+  "defines_entity": 460,
+  "duty_for": 840,
   "ecosystem_accord": 20,
   "emergency_response": 16,
   "erg_member_for": 9,
   "governance_channel": 10,
-  "has_address": 418,
+  "has_address": 420,
   "has_status": 136,
-  "holds_role_for": 5,
+  "holds_role_for": 4,
   "implements": 188,
-  "instance_of": 237,
+  "instance_of": 240,
   "integration_partner_of": 10,
   "invocation_of": 5,
-  "invoked_by": 242,
+  "invoked_by": 245,
   "listed_in": 47,
-  "located_at": 236,
-  "mentions": 1167,
+  "located_at": 239,
+  "mentions": 1193,
   "operational_executor_agent_for": 9,
   "operational_facilitator_for": 2,
   "operational_govops_for": 2,
@@ -14393,9 +14418,9 @@ exports[`edge type counts > all edge types and their counts 1`] = `
   "prime_foundation_of": 5,
   "process_step_responsible_party_for": 32,
   "provides_services_to": 6,
-  "proxies_to": 110,
+  "proxies_to": 112,
   "ranked_delegate_for": 3,
-  "responsible_party_for": 81,
+  "responsible_party_for": 84,
   "signer_of": 75,
   "validator_of": 27,
 }
@@ -14577,12 +14602,12 @@ exports[`entities > prime agents 1`] = `
 exports[`governance edges > active_data_for — AD doc → ADC doc 1`] = `
 [
   "A.1.1.3.1.0.6.1 → A.1.1.3.1",
-  "A.1.10.2.3.2.2.1.5.0.6.1 → A.1.10.2.3.2.2.1.5",
-  "A.1.10.2.5.1.3.2.0.6.1 → A.1.10.2.5.1.3.2",
-  "A.1.5.10.2.0.6.1 → A.1.5.10.2",
-  "A.1.6.1.5.0.6.1 → A.1.6.1.5",
-  "A.1.6.6.1.3.0.6.1 → A.1.6.6.1.3",
-  "A.1.9.1.2.2.0.6.1 → A.1.9.1.2.2",
+  "A.1.4.10.2.0.6.1 → A.1.4.10.2",
+  "A.1.5.1.5.0.6.1 → A.1.5.1.5",
+  "A.1.5.6.1.3.0.6.1 → A.1.5.6.1.3",
+  "A.1.8.1.2.2.0.6.1 → A.1.8.1.2.2",
+  "A.1.9.2.3.2.2.1.5.0.6.1 → A.1.9.2.3.2.2.1.5",
+  "A.1.9.2.5.1.3.2.0.6.1 → A.1.9.2.5.1.3.2",
   "A.2.11.1.3.4.2.0.6.1 → A.2.11.1.3.4.2",
   "A.2.13.2.4.0.6.1 → A.2.13.2.4",
   "A.2.2.10.1.1.1.1.2.0.6.1 → A.2.2.10.1.1.1.1.2",
@@ -14632,6 +14657,9 @@ exports[`governance edges > active_data_for — AD doc → ADC doc 1`] = `
   "A.6.1.1.4.2.5.1.2.10.3.1.0.6.1 → A.6.1.1.4.2.5.1.2.10.3.1",
   "A.6.1.1.4.2.5.1.2.10.3.2.0.6.1 → A.6.1.1.4.2.5.1.2.10.3.2",
   "A.6.1.1.4.2.5.1.2.10.3.2.0.6.2 → A.6.1.1.4.2.5.1.2.10.3.2",
+  "A.6.1.1.4.2.5.1.2.11.3.1.0.6.1 → A.6.1.1.4.2.5.1.2.11.3.1",
+  "A.6.1.1.4.2.5.1.2.12.3.1.0.6.1 → A.6.1.1.4.2.5.1.2.12.3.1",
+  "A.6.1.1.4.2.5.1.2.13.3.1.0.6.1 → A.6.1.1.4.2.5.1.2.13.3.1",
   "A.6.1.1.4.2.5.1.2.2.3.1.0.6.1 → A.6.1.1.4.2.5.1.2.2.3.1",
   "A.6.1.1.4.2.5.1.2.3.3.1.0.6.1 → A.6.1.1.4.2.5.1.2.3.3.1",
   "A.6.1.1.4.2.5.1.2.3.3.2.0.6.1 → A.6.1.1.4.2.5.1.2.3.3.2",
@@ -14723,34 +14751,34 @@ exports[`governance edges > responsible_party_for — entity → ADC doc 1`] = `
     "party": "JanSky",
   },
   {
-    "adc": "A.1.10.2.3.2.2.1.5",
+    "adc": "A.1.4.10.2",
     "declared": "Core Facilitator",
     "party": "JanSky",
   },
   {
-    "adc": "A.1.10.2.5.1.3.2",
-    "declared": "Core Spell Teams",
-    "party": "Core Spell Teams",
-  },
-  {
-    "adc": "A.1.5.10.2",
+    "adc": "A.1.5.1.5",
     "declared": "Core Facilitator",
     "party": "JanSky",
   },
   {
-    "adc": "A.1.6.1.5",
+    "adc": "A.1.5.6.1.3",
     "declared": "Core Facilitator",
     "party": "JanSky",
   },
   {
-    "adc": "A.1.6.6.1.3",
-    "declared": "Core Facilitator",
-    "party": "JanSky",
-  },
-  {
-    "adc": "A.1.9.1.2.2",
+    "adc": "A.1.8.1.2.2",
     "declared": "Core GovOps",
     "party": "Soter Labs",
+  },
+  {
+    "adc": "A.1.9.2.3.2.2.1.5",
+    "declared": "Core Facilitator",
+    "party": "JanSky",
+  },
+  {
+    "adc": "A.1.9.2.5.1.3.2",
+    "declared": "Core Spell Teams",
+    "party": "Core Spell Teams",
   },
   {
     "adc": "A.2.11.1.3.4.2",
@@ -14964,6 +14992,21 @@ exports[`governance edges > responsible_party_for — entity → ADC doc 1`] = `
   },
   {
     "adc": "A.6.1.1.4.2.5.1.2.10.3.2",
+    "declared": "Operational GovOps",
+    "party": "Soter Labs",
+  },
+  {
+    "adc": "A.6.1.1.4.2.5.1.2.11.3.1",
+    "declared": "Operational GovOps",
+    "party": "Soter Labs",
+  },
+  {
+    "adc": "A.6.1.1.4.2.5.1.2.12.3.1",
+    "declared": "Operational GovOps",
+    "party": "Soter Labs",
+  },
+  {
+    "adc": "A.6.1.1.4.2.5.1.2.13.3.1",
     "declared": "Operational GovOps",
     "party": "Soter Labs",
   },
@@ -18409,6 +18452,14 @@ The co-curator addresses are:
 The Morpho Blue Public Allocator is a permissionless contract. Public allocation calls are subject to the vault caps and the settings configured by the vault's Allocators.",
       "Asset Supplied By Grove Liquidity Layer": "USDG",
       "CRR": "The CRR for this Instance (see [A.3.2.1.1.1 - Capital Ratio Requirement](3828778e-0197-4ce9-a836-6770d04f2ea9)) applies to the approved spUSDG/USDG market and is specified in [A.3.2.2.1.4 - CRR Phase-In Plan](f8ab70ef-f6b9-4bfd-a23c-4b8200a87870). Any allocation to the syrupUSDG/USDG market, which is not approved, is subject to a 100% CRR.",
+      "Curator Role Address": "The Curator role is held jointly by Soter Labs and Steakhouse Financial through the Curator Multisig at \`0x622E19d6903BD4507cfc70b31d5B99535114C0FC\`.
+
+The co-curator addresses are:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xbCc126c3b6E2EbF0C895bb38c96D8afbEC126Ab3\` |
+| Steakhouse Financial | \`0x827e86072B06674a077f592A531dcE4590aDeCdB\` |",
       "Deposit Rate Limit / maxAmount": "50,000,000 USDG",
       "Deposit Rate Limit / slope": "50,000,000 USDG per day",
       "Inflow RateLimitID": "0x056c8e9e2046ef2d9e785dd5ffd9eeb475b862bf46f551cf91825eab45225e48",
@@ -18418,6 +18469,14 @@ The Morpho Blue Public Allocator is a permissionless contract. Public allocation
       "Maximum Exposure": "Total USDG exposure may not exceed 100 million USDS.",
       "Network": "Robinhood Chain",
       "Outflow RateLimitID": "The outflow \`RateLimitID\` will be specified in a future iteration of the Grove Artifact.",
+      "Owner Role Address": "The Owner role is held by Grove through its Executor at \`0x5ff98717a18833de1A49e11B498866d6Fa1c9296\`.",
+      "Sentinel Role Addresses": "The Sentinel role is held by the following entities at the corresponding addresses:
+
+| Entity | Address |
+| --- | --- |
+| Soter Labs | \`0xB597026150552bB3F6092aC685A2241C5FA77Ed0\` |
+| Steakhouse Financial | \`0x827e86072B06674a077f592A531dcE4590aDeCdB\` |
+| Phoenix Labs | \`0x59C85fe4385403e93877e48e5521f2F02B150359\` |",
       "Target Protocol": "Morpho",
       "Token": "groveUSDG",
       "Token Address": "0xBEEff039907422219Fb367e525954DDC092854d9",
@@ -18834,8 +18893,8 @@ Force-Deallocate Penalty: 0.01%",
       "Capital Ratio Requirement": "The Capital Ratio Requirement for this Instance, as specified in [A.3.2.1.1.1 - Capital Ratio Requirement](3828778e-0197-4ce9-a836-6770d04f2ea9), is 0%.",
       "Collect Rate Limit / maxAmount": "Unlimited",
       "Collect Rate Limit ID": "0x33d797249dda8ed1272964e57b594ab4b6b20d8a66cdfaa248fdbb9d32458c75",
-      "NFAT Facility Address": "The address of the Test NFAT Facility is specified in [A.1.14.6.3.1.3.1.1.1.2.1.1 - NFAT Facility Contract Address](f34d512c-f157-487f-b6cc-7ee8a5f49764).",
-      "NFAT Identifiers": "The NFAT identifiers of the Test NFAT Facility are specified in [A.1.14.6.3.1.3.1.1.1.2.1.2 - NFAT Identifiers](e4570241-cb6b-4224-acc0-5f65ab9c7386).",
+      "NFAT Facility Address": "The address of the Test NFAT Facility is specified in [A.1.13.6.3.1.3.1.1.1.2.1.1 - NFAT Facility Contract Address](f34d512c-f157-487f-b6cc-7ee8a5f49764).",
+      "NFAT Identifiers": "The NFAT identifiers of the Test NFAT Facility are specified in [A.1.13.6.3.1.3.1.1.1.2.1.2 - NFAT Identifiers](e4570241-cb6b-4224-acc0-5f65ab9c7386).",
       "Network": "Ethereum Mainnet",
       "Subscribe Rate Limit": "The subscribe Rate Limit has the following values for each phase of the NFAT Pilot, as specified in [A.2.2.10.1.1.1.4.8.7 - NFAT Pilot Phases](33f421ba-fe7e-4547-9491-f4ec2fb0f879):
 
@@ -18989,6 +19048,25 @@ exports[`instances > distribution-reward instances 1`] = `
   },
   {
     "agent": "A.6.1.1.4",
+    "name": "Pendle SY-sUSDS",
+    "params": {
+      "Reward Code": "1997",
+      "Tracking Methodology": "This Instance uses an Alternative Tracking Methodology, as permitted by [A.2.2.9.1.2.1.1.2.6 - Alternative Tracking Methodologies](5eba1c21-4e93-4a0a-aa10-e99bcfa65f16).
+
+The sUSDS held in the following Pendle SY-sUSDS contracts on Ethereum Mainnet is attributed to this Instance, reconstructed from sUSDS Transfer events into and out of each contract:
+
+- \`0xbe3d4ec488a0a042bb86f9176c24f8cd54018ba7\`
+- \`0x5e4cecc6676ef448f20822d2449bc1bde1432eb4\`
+
+Principal Token, Yield Token and liquidity provider balances are not included. Each contract is counted once, however many markets or expiries share it. Balances are time-weighted over each reward period.
+
+Balances that are attributed to another Reward Code under another Tracking Methodology are excluded from this Instance, so that the same balance is not counted for two Reward Code holders.",
+    },
+    "slug": "skybase-distribution-reward-pendle-sy-susds",
+    "status": "Active",
+  },
+  {
+    "agent": "A.6.1.1.4",
     "name": "Sky.money App",
     "params": {
       "Reward Code": "1",
@@ -19005,6 +19083,42 @@ exports[`instances > distribution-reward instances 1`] = `
       "Tracking Methodology": "This Instance uses the Tracking Methodology specified in [A.2.2.9.1.2.1.1.2.1 - Ethereum Mainnet General Tracking Methodology](87fd6861-ba8a-4bde-945e-ee9ad37ae3e2).",
     },
     "slug": "skybase-distribution-reward-sky-money-open-source-widgets",
+    "status": "Active",
+  },
+  {
+    "agent": "A.6.1.1.4",
+    "name": "Sky.money USDS Flagship Vault",
+    "params": {
+      "Reward Code": "1998",
+      "Tracking Methodology": "This Instance uses an Alternative Tracking Methodology, as permitted by [A.2.2.9.1.2.1.1.2.6 - Alternative Tracking Methodologies](5eba1c21-4e93-4a0a-aa10-e99bcfa65f16).
+
+The balances attributed to this Instance are the USDS held directly by the Sky.money USDS Flagship vault (\`0xe15fcc81118895b67b6647bbd393182df44e11e0\`) on Ethereum Mainnet, together with the vault's share of the unborrowed USDS in each Morpho Blue market it supplies through its adapter (\`0xf94be39e8863183ff41194b5923627c90a34039d\`).
+
+A market's unborrowed USDS is its total supplied assets less its total borrowed assets. The vault's share of that USDS is the number of supply shares its adapter holds in the market, divided by the market's total supply shares. The total includes the supply shares of every lender in the market and any supply shares issued to the protocol as fees. Only markets whose loan token is USDS are included. Borrowed balances and collateral are not included, and balances are time-weighted over each reward period.
+
+The USDS held directly by the vault is reconstructed from USDS Transfer events independently of the vault's market positions, so that transfers between the vault and its adapter are not counted twice. Balances held in the adapter's own account are not included.
+
+Balances that are attributed to another Reward Code under another Tracking Methodology are excluded from this Instance, so that the same balance is not counted for two Reward Code holders.",
+    },
+    "slug": "skybase-distribution-reward-sky-money-usds-flagship-vault",
+    "status": "Active",
+  },
+  {
+    "agent": "A.6.1.1.4",
+    "name": "Sky.money USDS Risk Capital Vault",
+    "params": {
+      "Reward Code": "1999",
+      "Tracking Methodology": "This Instance uses an Alternative Tracking Methodology, as permitted by [A.2.2.9.1.2.1.1.2.6 - Alternative Tracking Methodologies](5eba1c21-4e93-4a0a-aa10-e99bcfa65f16).
+
+The balances attributed to this Instance are the USDS held directly by the Sky.money USDS Risk Capital vault (\`0xf42bca228d9bd3e2f8ee65fec3d21de1063882d4\`) on Ethereum Mainnet, together with the vault's share of the unborrowed USDS in each Morpho Blue market it supplies through its adapter (\`0xaaf8bf4b6e8ccb74b7f5e96d4a27ff967c1eef74\`).
+
+A market's unborrowed USDS is its total supplied assets less its total borrowed assets. The vault's share of that USDS is the number of supply shares its adapter holds in the market, divided by the market's total supply shares. The total includes the supply shares of every lender in the market and any supply shares issued to the protocol as fees. Only markets whose loan token is USDS are included. Borrowed balances and collateral are not included, and balances are time-weighted over each reward period.
+
+The USDS held directly by the vault is reconstructed from USDS Transfer events independently of the vault's market positions, so that transfers between the vault and its adapter are not counted twice. Balances held in the adapter's own account are not included.
+
+Balances that are attributed to another Reward Code under another Tracking Methodology are excluded from this Instance, so that the same balance is not counted for two Reward Code holders.",
+    },
+    "slug": "skybase-distribution-reward-sky-money-usds-risk-capital-vault",
     "status": "Active",
   },
   {
@@ -19203,7 +19317,7 @@ exports[`instances > instance counts by type 1`] = `
   "agent-token": 8,
   "allocation-system": 144,
   "core-governance-reward": 1,
-  "distribution-reward": 24,
+  "distribution-reward": 27,
   "ecosystem-upkeep-fee": 8,
   "executor-accord": 8,
   "integration-boost": 9,

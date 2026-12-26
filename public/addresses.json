@@ -1238,19 +1238,16 @@
   "0xcba0c0a2a0b6bb11233ec4ea85c5bffea33e724d": {
     "chain": "arbitrum",
     "chains": [
-      "arbitrum",
-      "base"
+      "arbitrum"
     ],
     "etherscanName": "AdministeredAgentFactory",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
-      "arbitrum": true,
-      "base": true
+      "arbitrum": true
     },
     "presentOnChains": [
-      "arbitrum",
-      "base"
+      "arbitrum"
     ]
   },
   "0x7ac96180c4d6b2a328d3a19ac059d0e7fc3c6d41": {
@@ -2895,6 +2892,22 @@
       "ethereum"
     ]
   },
+  "0xeabcb8c0346ac072437362f1692706ba5768a911": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "SafeProxy",
+    "isContract": true,
+    "isProxy": true,
+    "implementation": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
   "0x2e1b01adabb8d4981863394bea23a1263cbaedfc": {
     "chain": "avalanche",
     "chains": [
@@ -3103,7 +3116,7 @@
       "ethereum"
     ]
   },
-  "0x9ad87668d49ab69eea0af091de970ef52b0d5178": {
+  "0xe5c6318456a7cb6f74f93b4eee4616db5fcef699": {
     "chain": "ethereum",
     "chains": [
       "ethereum"
@@ -3148,6 +3161,36 @@
       "base"
     ]
   },
+  "0x92d7b06e5844e67174ae9e86bdcb06428482ddf9": {
+    "chain": "base",
+    "chains": [
+      "base"
+    ],
+    "etherscanName": "ALMProxyFreezable",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "base": true
+    },
+    "presentOnChains": [
+      "base"
+    ]
+  },
+  "0xc40611ac4fff8572dc5f02a238176edcf15ea7ba": {
+    "chain": "arbitrum",
+    "chains": [
+      "arbitrum"
+    ],
+    "etherscanName": "ForeignController",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "arbitrum": true
+    },
+    "presentOnChains": [
+      "arbitrum"
+    ]
+  },
   "0x92afd6f2385a90e44da3a8b60fe36f6cbe1d8709": {
     "chain": "arbitrum",
     "chains": [
@@ -3176,6 +3219,39 @@
     },
     "presentOnChains": [
       "arbitrum"
+    ]
+  },
+  "0x4ee67c8db1baa6dde99d936c7d313b5d31e8fa38": {
+    "chain": "arbitrum",
+    "chains": [
+      "arbitrum",
+      "avalanche"
+    ],
+    "etherscanName": "ALMProxyFreezable",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "arbitrum": true,
+      "avalanche": true
+    },
+    "presentOnChains": [
+      "arbitrum",
+      "avalanche"
+    ]
+  },
+  "0xf16de710899c7bdd6d46873265392cca68e5d5ba": {
+    "chain": "unichain",
+    "chains": [
+      "unichain"
+    ],
+    "etherscanName": "ForeignController",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "unichain": true
+    },
+    "presentOnChains": [
+      "unichain"
     ]
   },
   "0x345e368fccd62266b3f5f37c9a131fd1c39f5869": {
@@ -3208,6 +3284,21 @@
       "unichain"
     ]
   },
+  "0x689502bc817e6374286af8f171ed4715721406f7": {
+    "chain": "optimism",
+    "chains": [
+      "optimism"
+    ],
+    "etherscanName": "ForeignController",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "optimism": true
+    },
+    "presentOnChains": [
+      "optimism"
+    ]
+  },
   "0x876664f0c9ff24d1aa355ce9f1680ae1a5bf36fb": {
     "chain": "optimism",
     "chains": [
@@ -3236,24 +3327,6 @@
     },
     "presentOnChains": [
       "optimism"
-    ]
-  },
-  "0x4ee67c8db1baa6dde99d936c7d313b5d31e8fa38": {
-    "chain": "avalanche",
-    "chains": [
-      "avalanche",
-      "arbitrum"
-    ],
-    "etherscanName": "ForeignController",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "arbitrum": true,
-      "avalanche": true
-    },
-    "presentOnChains": [
-      "avalanche",
-      "arbitrum"
     ]
   },
   "0x8a25a24ede9482c4fc0738f99611be58f1c839ab": {
@@ -3301,22 +3374,49 @@
       "ethereum"
     ]
   },
-  "0x45d91340b3b7b96985a72b5c678f7d9e8d664b62": {
+  "0xece6b0e8a54c2f44e066fbb9234e7157b15b7fec": {
     "chain": "avalanche",
     "chains": [
-      "avalanche",
-      "arbitrum"
+      "avalanche"
+    ],
+    "etherscanName": "ALMProxy",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "avalanche": true
+    },
+    "presentOnChains": [
+      "avalanche"
+    ]
+  },
+  "0xb79972e8b21f0de911e65ac342ac85ad38c9a77a": {
+    "chain": "avalanche",
+    "chains": [
+      "avalanche"
+    ],
+    "etherscanName": "RateLimits",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "avalanche": true
+    },
+    "presentOnChains": [
+      "avalanche"
+    ]
+  },
+  "0x93c81adc7f98fdbc8c7a15ecbed312c8f6adbcb3": {
+    "chain": "avalanche",
+    "chains": [
+      "avalanche"
     ],
     "etherscanName": "ALMProxyFreezable",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
-      "arbitrum": true,
       "avalanche": true
     },
     "presentOnChains": [
-      "avalanche",
-      "arbitrum"
+      "avalanche"
     ]
   },
   "0xcf8d58a6eef2a1cae2ce69bc463b1178fb76ba1e": {
@@ -3364,6 +3464,21 @@
       "robinhood"
     ]
   },
+  "0x52cc27896e641cbe88f0ad36480839961a47cdf8": {
+    "chain": "robinhood",
+    "chains": [
+      "robinhood"
+    ],
+    "etherscanName": "SafeProxy",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "robinhood": true
+    },
+    "presentOnChains": [
+      "robinhood"
+    ]
+  },
   "0xfd2fd4b046136b540a56c11c75ac679ae7d1db24": {
     "chain": "robinhood",
     "chains": [
@@ -3394,12 +3509,41 @@
       "robinhood"
     ]
   },
+  "0xaea9f5de56e6c20383a1fcc2c3629dca0a92ce41": {
+    "chain": "robinhood",
+    "chains": [
+      "robinhood"
+    ],
+    "etherscanName": "ALMProxyFreezable",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "robinhood": true
+    },
+    "presentOnChains": [
+      "robinhood"
+    ]
+  },
   "0xf9187c99ee842beabe8e2e346d958315bfc9331f": {
     "chain": "xlayer",
     "chains": [
       "xlayer"
     ],
     "etherscanName": "ForeignController",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x9330ede0fc6e3e0d47ebf3c145efd569796ac7f5": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -3432,6 +3576,21 @@
       "xlayer"
     ],
     "etherscanName": "RateLimits",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "xlayer": true
+    },
+    "presentOnChains": [
+      "xlayer"
+    ]
+  },
+  "0x9449ed367c60ea757544fd990b57e1c2d0ec3a94": {
+    "chain": "xlayer",
+    "chains": [
+      "xlayer"
+    ],
+    "etherscanName": "ALMProxyFreezable",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -3958,21 +4117,6 @@
       "ethereum"
     ]
   },
-  "0xe5c6318456a7cb6f74f93b4eee4616db5fcef699": {
-    "chain": "ethereum",
-    "chains": [
-      "ethereum"
-    ],
-    "etherscanName": "ALMProxyFreezable",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "ethereum": true
-    },
-    "presentOnChains": [
-      "ethereum"
-    ]
-  },
   "0x0f963a8a8c01042b69054e787e5763abbb0646a3": {
     "chain": "ethereum",
     "chains": [
@@ -4236,6 +4380,21 @@
       "ethereum"
     ]
   },
+  "0x9ad87668d49ab69eea0af091de970ef52b0d5178": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "ALMProxyFreezable",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
   "0xe2e7a17dff93280dec073c995595155283e3c372": {
     "chain": "ethereum",
     "chains": [
@@ -4422,19 +4581,20 @@
       "base"
     ]
   },
-  "0x92d7b06e5844e67174ae9e86bdcb06428482ddf9": {
-    "chain": "base",
+  "0x45d91340b3b7b96985a72b5c678f7d9e8d664b62": {
+    "chain": "arbitrum",
     "chains": [
-      "base"
+      "arbitrum"
     ],
-    "etherscanName": "ALMProxyFreezable",
+    "etherscanName": "ERC1967Proxy",
     "isContract": true,
-    "isProxy": false,
+    "isProxy": true,
+    "implementation": "0x282dafe8b97e2db5053761a4601ab2e1cb976318",
     "codeByChain": {
-      "base": true
+      "arbitrum": true
     },
     "presentOnChains": [
-      "base"
+      "arbitrum"
     ]
   },
   "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9": {
@@ -4545,21 +4705,6 @@
       "robinhood"
     ]
   },
-  "0xaea9f5de56e6c20383a1fcc2c3629dca0a92ce41": {
-    "chain": "robinhood",
-    "chains": [
-      "robinhood"
-    ],
-    "etherscanName": "ALMProxyFreezable",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "robinhood": true
-    },
-    "presentOnChains": [
-      "robinhood"
-    ]
-  },
   "0x779ded0c9e1022225f8e0630b35a9b54be713736": {
     "chain": "xlayer",
     "chains": [
@@ -4596,21 +4741,6 @@
       "xlayer"
     ],
     "etherscanName": "Executor",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "xlayer": true
-    },
-    "presentOnChains": [
-      "xlayer"
-    ]
-  },
-  "0x9449ed367c60ea757544fd990b57e1c2d0ec3a94": {
-    "chain": "xlayer",
-    "chains": [
-      "xlayer"
-    ],
-    "etherscanName": "ALMProxyFreezable",
     "isContract": true,
     "isProxy": false,
     "codeByChain": {
@@ -5221,21 +5351,6 @@
       "avalanche"
     ]
   },
-  "0xece6b0e8a54c2f44e066fbb9234e7157b15b7fec": {
-    "chain": "avalanche",
-    "chains": [
-      "avalanche"
-    ],
-    "etherscanName": "ALMProxy",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "avalanche": true
-    },
-    "presentOnChains": [
-      "avalanche"
-    ]
-  },
   "0xdc5d4228a42880f5bbd577a184035503bd55799a": {
     "chain": "ethereum",
     "chains": [
@@ -5331,21 +5446,6 @@
     },
     "presentOnChains": [
       "ethereum"
-    ]
-  },
-  "0x93c81adc7f98fdbc8c7a15ecbed312c8f6adbcb3": {
-    "chain": "avalanche",
-    "chains": [
-      "avalanche"
-    ],
-    "etherscanName": "ALMProxyFreezable",
-    "isContract": true,
-    "isProxy": false,
-    "codeByChain": {
-      "avalanche": true
-    },
-    "presentOnChains": [
-      "avalanche"
     ]
   },
   "0x59c85fe4385403e93877e48e5521f2f02b150359": {
@@ -6631,7 +6731,8 @@
     "chain": "ethereum",
     "chains": [
       "ethereum",
-      "base"
+      "base",
+      "robinhood"
     ],
     "etherscanName": "SafeProxy",
     "isContract": true,
@@ -6639,24 +6740,28 @@
     "implementation": "0x41675c099f32341bf84bfc5382af534df5c7461a",
     "codeByChain": {
       "ethereum": true,
-      "base": true
+      "base": true,
+      "robinhood": true
     },
     "presentOnChains": [
       "ethereum",
-      "base"
+      "base",
+      "robinhood"
     ]
   },
   "0xbcc126c3b6e2ebf0c895bb38c96d8afbec126ab3": {
     "chain": "ethereum",
     "chains": [
       "ethereum",
-      "base"
+      "base",
+      "robinhood"
     ],
     "isContract": false,
     "isProxy": false,
     "codeByChain": {
       "ethereum": false,
-      "base": false
+      "base": false,
+      "robinhood": false
     },
     "presentOnChains": [
       "ethereum"
@@ -6666,7 +6771,8 @@
     "chain": "ethereum",
     "chains": [
       "ethereum",
-      "base"
+      "base",
+      "robinhood"
     ],
     "etherscanName": "SafeProxy",
     "isContract": true,
@@ -6674,18 +6780,21 @@
     "implementation": "0x41675c099f32341bf84bfc5382af534df5c7461a",
     "codeByChain": {
       "ethereum": true,
-      "base": true
+      "base": true,
+      "robinhood": true
     },
     "presentOnChains": [
       "ethereum",
-      "base"
+      "base",
+      "robinhood"
     ]
   },
   "0xb597026150552bb3f6092ac685a2241c5fa77ed0": {
     "chain": "ethereum",
     "chains": [
       "ethereum",
-      "base"
+      "base",
+      "robinhood"
     ],
     "etherscanName": "SafeProxy",
     "isContract": true,
@@ -6693,11 +6802,13 @@
     "implementation": "0x41675c099f32341bf84bfc5382af534df5c7461a",
     "codeByChain": {
       "ethereum": true,
-      "base": true
+      "base": true,
+      "robinhood": true
     },
     "presentOnChains": [
       "ethereum",
-      "base"
+      "base",
+      "robinhood"
     ]
   },
   "0x0000aeb716a0df7a9a1aad119b772644bc089da8": {
@@ -8001,6 +8112,96 @@
     "isContract": true,
     "isProxy": true,
     "implementation": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xbe3d4ec488a0a042bb86f9176c24f8cd54018ba7": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "PendleSUSDSSY",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0x5e4cecc6676ef448f20822d2449bc1bde1432eb4": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "PendleSUSDSSY",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xe15fcc81118895b67b6647bbd393182df44e11e0": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xf94be39e8863183ff41194b5923627c90a34039d": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "MorphoMarketV1AdapterV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xf42bca228d9bd3e2f8ee65fec3d21de1063882d4": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "VaultV2",
+    "isContract": true,
+    "isProxy": false,
+    "codeByChain": {
+      "ethereum": true
+    },
+    "presentOnChains": [
+      "ethereum"
+    ]
+  },
+  "0xaaf8bf4b6e8ccb74b7f5e96d4a27ff967c1eef74": {
+    "chain": "ethereum",
+    "chains": [
+      "ethereum"
+    ],
+    "etherscanName": "MorphoMarketV1AdapterV2",
+    "isContract": true,
+    "isProxy": false,
     "codeByChain": {
       "ethereum": true
     },
