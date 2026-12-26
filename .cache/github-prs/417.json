@@ -1,0 +1,10 @@
+{
+  "number": 417,
+  "title": "Atlas Edit Proposal — 2026-12-21 (1 of 3): Grove AVAX Transfer",
+  "body": "On behalf of Core GovOps, we are submitting the Atlas Edit Weekly Cycle proposal below.\n\nThis week's edits are submitted as three separate proposals so that each can be voted on independently. This is proposal 1 of 3: Grove AVAX Transfer.\n\nThis proposal includes the following edit:\n\n- **Consent To Moving The AVAX In Grove's Avalanche ALM Proxy To The Grove SubProxy** - Consents to the transfer of the entire AVAX balance of the Grove ALM Proxy on Avalanche, or the proceeds of its sale, to Grove's SubProxy, starting in the Grove Spell included in the January 14, 2027 Executive Vote.\n",
+  "author": "adamgfraser",
+  "url": "https://github.com/sky-ecosystem/next-gen-atlas/pull/417",
+  "commentCount": 0,
+  "reviewCount": 1,
+  "approvalCount": 1
+}

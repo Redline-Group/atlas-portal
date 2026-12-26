@@ -33,17 +33,17 @@
       "examples": [
         {
           "uuid": "510651ca-5a9a-4ac1-ba69-f3c160e185d2",
-          "doc_no": "A.1.10.2.4.7.1",
+          "doc_no": "A.1.9.2.4.7.1",
           "title": "Spell Crafting Workflow"
         },
         {
           "uuid": "59638793-d1ed-4d6c-9d34-d9359ecfd100",
-          "doc_no": "A.1.10.2.4.10.1",
+          "doc_no": "A.1.9.2.4.10.1",
           "title": "Spell Crafter Performs Pre-Deployment Steps"
         },
         {
           "uuid": "a7e04b56-d754-423d-8ad9-6f1013023a91",
-          "doc_no": "A.1.10.2.4.10.3",
+          "doc_no": "A.1.9.2.4.10.3",
           "title": "Spell Crafter Conducts Pre-Deployment Setup And Checks"
         }
       ]
@@ -171,17 +171,17 @@
       "examples": [
         {
           "uuid": "4319b89d-a0e3-4e3c-bf99-0390053bd347",
-          "doc_no": "A.1.10.2.4.9.1",
+          "doc_no": "A.1.9.2.4.9.1",
           "title": "Spell Reviewing Workflow"
         },
         {
           "uuid": "e31813f6-77ce-438e-a791-4d127e783bc7",
-          "doc_no": "A.1.10.2.4.10.2",
+          "doc_no": "A.1.9.2.4.10.2",
           "title": "Spell Reviewers Review Pre-Deployment Steps"
         },
         {
           "uuid": "56106653-7764-466a-a5a5-ff6843b100d7",
-          "doc_no": "A.1.10.2.4.10.8",
+          "doc_no": "A.1.9.2.4.10.8",
           "title": "Spell Reviewers Review Pull Request"
         }
       ]
@@ -242,7 +242,7 @@
       "examples": [
         {
           "uuid": "f57aab8a-efc2-42aa-83e1-367c91907777",
-          "doc_no": "A.1.10.2.4.8.2.1",
+          "doc_no": "A.1.9.2.4.8.2.1",
           "title": "Content And Metadata Fields"
         }
       ]

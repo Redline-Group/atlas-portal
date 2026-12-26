@@ -2,72 +2,72 @@
   "residue": [
     {
       "uuid": "3a9d0848-e034-4d6b-8c4f-3d18e92edb71",
-      "doc_no": "A.1.6.6.0.3.1",
+      "doc_no": "A.1.5.6.0.3.1",
       "title": "Act Swiftly - Element Annotation"
     },
     {
       "uuid": "e9807449-fdc3-4860-8d53-c56181311618",
-      "doc_no": "A.1.9.1.2.2.0.6.1",
+      "doc_no": "A.1.8.1.2.2.0.6.1",
       "title": "Emergency Response Group Current Membership"
     },
     {
       "uuid": "a6acd80e-289a-4159-ba51-3399c5d90f3d",
-      "doc_no": "A.1.10.2.5.2.1.1",
+      "doc_no": "A.1.9.2.5.2.1.1",
       "title": "Technical Scope Template Submission Requirements"
     },
     {
       "uuid": "4bead31b-adee-4121-a966-d0e1c31f91e2",
-      "doc_no": "A.1.10.2.7.3.1",
+      "doc_no": "A.1.9.2.7.3.1",
       "title": "Code Review Requirement"
     },
     {
       "uuid": "555cfce5-ffb6-4466-8a9e-ff0ef1c78802",
-      "doc_no": "A.1.10.2.7.3.1.1",
+      "doc_no": "A.1.9.2.7.3.1.1",
       "title": "Review Of Changes To Codebases Maintained By Other Teams"
     },
     {
       "uuid": "4cf98145-079f-44e0-9a2b-1d7b16037f4a",
-      "doc_no": "A.1.10.5.2.3.2.1.1",
+      "doc_no": "A.1.9.5.2.3.2.1.1",
       "title": "Current Entities Authorized To Validate Authenticity of Standby Spell"
     },
     {
       "uuid": "53cea69b-45cc-4f9c-b863-9bf259e37deb",
-      "doc_no": "A.1.10.5.2.3.3",
+      "doc_no": "A.1.9.5.2.3.3",
       "title": "ADs' Role In Standby Spells"
     },
     {
       "uuid": "a15e7cd9-ea93-48ac-b53a-afc476ca2d05",
-      "doc_no": "A.1.10.5.3.2.2.1.1",
+      "doc_no": "A.1.9.5.3.2.2.1.1",
       "title": "Current Entities Authorized To Validate Authenticity of Emergency Drop Spell"
     },
     {
       "uuid": "0cec9b17-ef83-4d25-9b6e-dbba11587d52",
-      "doc_no": "A.1.10.5.3.2.3",
+      "doc_no": "A.1.9.5.3.2.3",
       "title": "ADs' Role In Protego Usage"
     },
     {
       "uuid": "4fe3409f-468b-42d5-8ba1-cc03e4e1563d",
-      "doc_no": "A.1.14.2.10.2.6",
+      "doc_no": "A.1.13.2.10.2.6",
       "title": "Appeals Process"
     },
     {
       "uuid": "1b199df8-2bc3-4884-a60f-e45c3269fad4",
-      "doc_no": "A.1.14.4.6.1.2",
+      "doc_no": "A.1.13.4.6.1.2",
       "title": "Executor Agent Facilitators"
     },
     {
       "uuid": "fed006c3-75fb-47d9-a03a-a01ac0e57ccb",
-      "doc_no": "A.1.14.4.7.3",
+      "doc_no": "A.1.13.4.7.3",
       "title": "Full Launch Of Executor Agents"
     },
     {
       "uuid": "6a042449-1bb2-49a9-b6e0-246192f529f7",
-      "doc_no": "A.1.14.6.3.1.3.1.1.1.2.2.5.3",
+      "doc_no": "A.1.13.6.3.1.3.1.1.1.2.2.5.3",
       "title": "Signers"
     },
     {
       "uuid": "9c27b915-f194-4922-b1f7-9ddb40f623a5",
-      "doc_no": "A.1.14.6.3.1.3.1.1.1.2.2.6.3",
+      "doc_no": "A.1.13.6.3.1.3.1.1.1.2.2.6.3",
       "title": "Signers"
     },
     {
@@ -404,6 +404,11 @@
       "uuid": "0a18da19-36e2-4948-93cc-ee86d20617b3",
       "doc_no": "A.6.1.1.2.2.6.1.2.1.2.2.4.3",
       "title": "Signers"
+    },
+    {
+      "uuid": "d15f3653-5a4f-426f-8ff0-5a1204aa1d06",
+      "doc_no": "A.6.1.1.2.2.6.1.3.7.1.1.2.2.5",
+      "title": "Sentinel Role Addresses"
     },
     {
       "uuid": "ceb1e104-908d-451c-bc18-b1df694b1caf",
