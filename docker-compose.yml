@@ -1,6 +1,10 @@
 # Local Postgres + pgvector for the Railway MCP service. Railway provisions its
 # own Postgres; this is dev/test parity. Use pgvector/pgvector (NOT stock
 # postgres) so `CREATE EXTENSION vector` works.
+
+# Fixed, so every git worktree uses the same container and database.
+name: lens
+
 services:
   db:
     image: pgvector/pgvector:pg16

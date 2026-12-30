@@ -131,7 +131,7 @@ docker compose up -d               # brings up redlens-pg
 DATABASE_URL="postgres://redlens:redlens@localhost:5432/redlens" bun src/server/migrate.ts
 # then: a throwaway bun script importing src/server/db.ts, or the real route
 # handler with a signSession cookie (CHAT_JWT_SECRET must be set)
-docker compose down -v             # tidy up — disk is a fixed allowance
+docker compose down -v             # cloud container only: every worktree on a dev box shares this database
 ```
 
 Exercising the **real route handler** against real Postgres — not just the
