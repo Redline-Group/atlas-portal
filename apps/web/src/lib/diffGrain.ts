@@ -6,6 +6,7 @@ import type { DiffLine, WordSegment } from "@/lib/history";
 import { isHeadingLine } from "@/lib/previewHeading";
 import { fencedFlags } from "./diffFences";
 import { alignTexts, repairPairs, sideOf } from "./diffPairing";
+import { widenToPhrases } from "./diffPhrases";
 import { isWellFormedTilde, refineProseDiff } from "./diffProse";
 import { isStructuredLine, segmentSentences } from "./diffSentences";
 
@@ -92,7 +93,10 @@ function groupLine(segments: WordSegment[], unit: DiffUnit, inFence: boolean): D
   if (unit === "word") return [["~", groupChanges(segments, joinsWord)]];
   // A table row, a `key: value` line and code have no sentences.
   const hasSentences = !inFence && !isStructuredLine(old) && !isStructuredLine(next);
-  if (unit === "phrase" || !hasSentences) return [["~", groupChanges(segments, joinsPhrase)]];
+  if (unit === "phrase" || !hasSentences) {
+    const phrases = inFence ? segments : widenToPhrases(segments, old, next);
+    return [["~", groupChanges(phrases, joinsPhrase)]];
+  }
   const grouped = groupSentences(old, next);
   // Only spacing changed: keep the word diff, which shows it.
   return grouped.every(([op]) => op === "=") ? [["~", segments]] : toLines(grouped);

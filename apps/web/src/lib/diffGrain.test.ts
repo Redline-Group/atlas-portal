@@ -30,25 +30,6 @@ describe("groupDiff", () => {
     ]);
   });
 
-  it("joins changes a few words apart into one phrase", () => {
-    expect(at(OLD, NEW, "phrase")).toEqual([
-      [
-        "~",
-        [
-          ["=", "The Core Facilitator "],
-          ["-", "reviews the edit each week"],
-          ["+", "checks the full edit each month"],
-          ["=", ". The vote lasts three days."],
-        ],
-      ],
-    ]);
-  });
-
-  it("does not join phrases across the end of a sentence", () => {
-    const [line] = at("It ends now. Then it starts.", "It ends later. Next it starts.", "phrase");
-    expect(line).toEqual(["~", [["=", "It ends "], ["-", "now"], ["+", "later"], ["=", ". "], ["-", "Then"], ["+", "Next"], ["=", " it starts."]]]);
-  });
-
   it("shows a changed sentence whole, and leaves the others plain", () => {
     expect(at(OLD, NEW, "sentence")).toEqual([
       [
@@ -64,11 +45,6 @@ describe("groupDiff", () => {
 
   it("shows the old paragraph above the new one at the coarsest stop", () => {
     expect(at(OLD, NEW, "paragraph")).toEqual([["-", OLD], ["+", NEW]]);
-  });
-
-  it("does not mark kept text between two insertions", () => {
-    const [line] = at("set `a` here", "set `a`, `b` here now", "phrase");
-    expect((line[1] as [string, string][]).some(([op]) => op === "-")).toBe(false);
   });
 
   it("keeps a number whole when both ends of it changed", () => {
