@@ -72,6 +72,8 @@ playwright/.cache/
 # Lighthouse reports
 .lighthouse-report*
 
+# Folders opened as local previews, by id (src/server/preview/local-folder.ts).
+.cache/local-previews.json
 .cache/pr-check/*
 .cache/pr-check/pr227-ffe21c9.md
 .cache/atlas-rag/chunks.json

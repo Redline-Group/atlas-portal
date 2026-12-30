@@ -5,6 +5,7 @@
 //   GET /:sha/diff.json        added/changed doc ids vs current main
 //   GET /:sha/commits          one doc's commit-by-commit history (SSE, commit-route.ts)
 //   GET /:sha/<artifact>.json  allowlisted bundle artifact
+//   POST /local, GET /local:<id>/events   a folder on this machine (local-route.ts)
 //   GET /mine?shas=…&at=…      the caller's own previews: their account history
 //                              plus the shas their browser remembers (with that
 //                              browser's open time), private rows released only
@@ -24,6 +25,7 @@ import { mineRateLimited } from "./rate-limit.ts";
 import { openAtlasPrs } from "./open-prs.ts";
 import { SHA_RE } from "../../lib/patterns.ts";
 import { json } from "./handler-http.ts";
+import { localPreviewRoute } from "./local-route.ts";
 import { eventsResponse } from "./handler-events.ts";
 import { artifactResponse, diffResponse } from "./handler-artifacts.ts";
 
@@ -70,6 +72,8 @@ function eventsRoute(req: Request, server: Server<unknown>, id: string): Respons
 export function handlePreview(req: Request, server: Server<unknown>, pathname: string): Response | Promise<Response> {
   const rest = pathname.slice("/api/preview/".length);
   const segs = rest.split("/").filter(Boolean);
+  const local = localPreviewRoute(req, segs, server.requestIP(req)?.address);
+  if (local) return local;
   // GET /api/preview/mine — the caller's OWN previews (private ones included,
   // each behind its repo's access check). There is deliberately no public
   // listing route: the one that existed ranked every preview anyone had opened,

@@ -23,6 +23,9 @@ export async function gateSha(req: Request, sha: string): Promise<ShaGate> {
   // fail closed: serving it with public CORS would leak a private bundle, since
   // sha-keyed URLs are not secret. Treat an unreadable meta as not-serveable.
   if (!meta) return { deny: json({ error: "not-found" }, 404, { headers: PREVIEW_CORS }) };
+  // Unpublished text from this machine: readable by whoever holds the content
+  // hash, but never by another site's page (no allow-origin) and never cached.
+  if (meta.local) return { ok: true, headers: PRIVATE_HEADERS, meta };
   if (!meta.private) return { ok: true, headers: PREVIEW_CORS, meta };
   const d = await authorizePreviewAccess(req, meta.repo);
   if (d === "ok") return { ok: true, headers: PRIVATE_HEADERS, meta };

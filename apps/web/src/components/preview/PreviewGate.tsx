@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Router } from "wouter";
 import App from "../../App";
 import { AuthProvider } from "../chat/auth";
@@ -7,8 +7,13 @@ import { DataSourceContext } from "../../lib/dataSource";
 import { PreviewDiffProvider } from "../../lib/previewDiff";
 import { PreviewViewProvider } from "../../lib/previewView";
 import { PreviewInterstitial } from "./PreviewInterstitial";
-import { recordLocalPreview, previewLabel, previewRepo } from "../../lib/previewLocal";
+import { usePreviewBuild } from "../../hooks/usePreviewBuild";
+import { isLocalFolderId } from "../../lib/localFolder";
+import { recordLocalPreview, previewRepo } from "../../lib/previewLocal";
 import { BuildErrorDetail } from "./BuildErrorDetail";
+import { LocalBuildProblem } from "./LocalBuildProblem";
+import { PreviewCentered } from "./PreviewCentered";
+import { PreviewPreparing } from "./PreviewPreparing";
 import { ERROR_TEXT } from "./previewErrorText";
 import { stashAuthReturn } from "../../lib/authReturn";
 import { apiUrl } from "../chat/api";
@@ -18,51 +23,20 @@ import { apiUrl } from "../chat/api";
 // source in context. Every route (reader, radar, …) renders unchanged, just
 // reading the preview bundle. The banner is rendered inside the shell (App).
 
-type Phase = "resolving" | "fetching" | "building" | "ready" | "failed";
-
-const PHASE_TEXT: Record<Exclude<Phase, "ready" | "failed">, string> = {
-  resolving: "Resolving…",
-  fetching: "Fetching the proposed atlas…",
-  building: "Building preview…",
-};
-
-export function usePreviewBuild(id: string) {
-  const [state, setState] = useState<{ phase: Phase; sha: string | null; code: string | null; message: string | null }>({
-    phase: "resolving",
-    sha: null,
-    code: null,
-    message: null,
-  });
-  useEffect(() => {
-    setState({ phase: "resolving", sha: null, code: null, message: null });
-    const es = new EventSource(`${import.meta.env.BASE_URL}api/preview/${encodeURIComponent(id)}/events`);
-    es.addEventListener("preview", (e) => {
-      const ev = JSON.parse((e as MessageEvent).data) as { phase: Phase; sha?: string; code?: string; message?: string };
-      setState((s) => ({ phase: ev.phase, sha: ev.sha ?? s.sha, code: ev.code ?? s.code, message: ev.message ?? s.message }));
-      if (ev.phase === "ready" || ev.phase === "failed") es.close();
-    });
-    es.onerror = () => {
-      es.close();
-      setState((s) => (s.phase === "ready" ? s : { ...s, phase: "failed" }));
-    };
-    return () => es.close();
-  }, [id]);
-  return state;
-}
-
 export function PreviewGate({ id, routerBase }: { id: string; routerBase: string }) {
   const { phase, sha, code, message } = usePreviewBuild(id);
 
   // Remember successful opens so the /preview index can list "your" previews
-  // (survives DB wipes; no account needed).
+  // (survives DB wipes; no account needed). The server keeps no row for a local
+  // folder, so that list could never show one.
   useEffect(() => {
-    if (phase === "ready" && sha) recordLocalPreview(id, sha);
+    if (phase === "ready" && sha && !isLocalFolderId(id)) recordLocalPreview(id, sha);
   }, [phase, sha, id]);
 
   if (phase === "failed") {
     if (code === "auth-required") {
       return (
-        <Centered>
+        <PreviewCentered>
           <p className="text-red">This is a private preview — sign in with GitHub to view it.</p>
           <button
             type="button"
@@ -78,18 +52,18 @@ export function PreviewGate({ id, routerBase }: { id: string; routerBase: string
           <a href={`${import.meta.env.BASE_URL}preview`} className="text-sm" style={{ color: "var(--accent)" }}>
             ← back to previews
           </a>
-        </Centered>
+        </PreviewCentered>
       );
     }
 
     if (code === "forbidden") {
       return (
-        <Centered>
+        <PreviewCentered>
           <p className="text-red">You don't have access to this repository.</p>
           <a href={`${import.meta.env.BASE_URL}preview`} className="text-sm" style={{ color: "var(--accent)" }}>
             ← back to previews
           </a>
-        </Centered>
+        </PreviewCentered>
       );
     }
 
@@ -99,7 +73,7 @@ export function PreviewGate({ id, routerBase }: { id: string; routerBase: string
       const repo = previewRepo(id);
       const repoName = repo ? <span className="mono">{repo}</span> : "this repository";
       return (
-        <Centered>
+        <PreviewCentered>
           <p className="text-red">The Sky Atlas by Redline GitHub App isn't installed on {repoName} yet.</p>
           {installUrl ? (
             <>
@@ -137,38 +111,30 @@ export function PreviewGate({ id, routerBase }: { id: string; routerBase: string
           <a href={`${import.meta.env.BASE_URL}preview`} className="text-sm" style={{ color: "var(--accent)" }}>
             ← back to previews
           </a>
-        </Centered>
+        </PreviewCentered>
       );
     }
 
     return (
-      <Centered>
+      <PreviewCentered>
         <p className="text-red">{(code && ERROR_TEXT[code]) ?? "Preview failed."}</p>
         {message && <BuildErrorDetail message={message} />}
         <a href={`${import.meta.env.BASE_URL}preview`} className="text-sm" style={{ color: "var(--accent)" }}>
           ← back to previews
         </a>
-      </Centered>
+      </PreviewCentered>
     );
   }
 
   if (phase !== "ready" || !sha) {
-    return (
-      <Centered>
-        <div className="text-lg" style={{ color: "var(--tan)" }}>
-          Preparing preview Sky Atlas for {previewLabel(id)}…
-        </div>
-        <div className="text-sm" style={{ color: "var(--tan-3)" }}>
-          {PHASE_TEXT[phase as keyof typeof PHASE_TEXT]}
-        </div>
-      </Centered>
-    );
+    return <PreviewPreparing id={id} phase={phase} />;
   }
 
   // SelectionProvider keeps the live storage key: live and every preview share one selection.
   const base = `${import.meta.env.BASE_URL}api/preview/${sha}/`;
   return (
     <PreviewInterstitial sha={sha} base={base}>
+      <LocalBuildProblem message={message} />
       <Router base={routerBase}>
         <DataSourceContext.Provider value={{ base, preview: { id, sha } }}>
           {/* PreviewViewProvider must be outermost: PreviewDiffProvider reads
@@ -184,13 +150,5 @@ export function PreviewGate({ id, routerBase }: { id: string; routerBase: string
         </DataSourceContext.Provider>
       </Router>
     </PreviewInterstitial>
-  );
-}
-
-function Centered({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-3" style={{ height: "100vh", textAlign: "center", background: "var(--bg)" }}>
-      {children}
-    </div>
   );
 }

@@ -82,6 +82,8 @@ pnpm preview # serve the production build locally
 
 `pnpm dev` is self-contained: it installs deps if `pnpm-lock.yaml` changed, ensures the Docker daemon + local Postgres are up, syncs the DB to the checked-out atlas commit, builds the data files if missing, then runs the Bun API server + Vite together. It needs Docker for the local Postgres (launched automatically on macOS). Reader-only, no database: `DEV_NO_DB=1 pnpm dev` (other hatches: `DEV_NO_INSTALL`, `DEV_NO_WORKER`, `DEV_NO_BUILD`).
 
+Under `pnpm dev`, the `/preview` page also takes the path of a local Atlas checkout, such as `~/code/next-gen-atlas`. It shows your edits as a redline before you stage or commit them, and refreshes when you save.
+
 ## Build pipeline
 
 `pnpm build` runs five data-extraction stages in order before the TypeScript and Vite steps:

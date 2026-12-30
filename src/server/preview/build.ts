@@ -10,7 +10,6 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { spawn } from "node:child_process";
 import { config } from "../config.ts";
 import { sleep } from "../retry.ts";
 import { createSemaphore } from "../pool.ts";
@@ -18,6 +17,7 @@ import { getIndexes } from "../retrieval/indexes.ts";
 import { fetchAndExtract, CapExceededError, SourceGoneError } from "./tarball.ts";
 import { startCandidates, writeDiffBases } from "./diff-base.ts";
 import { readDiffCounts, diffBaseLogLine } from "./diff-base-record.ts";
+import { buildArtifacts, buildErrorTail, spawnBuild } from "./build-artifacts.ts";
 import { previewPaths, writeMeta, evictLru, type PreviewMeta } from "./cache.ts";
 import { refineIdentity, startRefine, stopRefine, type RefineJob } from "./identity-refine.ts";
 import {
@@ -47,6 +47,8 @@ export type PreviewErrorCode =
   // are emitted by the request handler (login-gate / collaborator-check) but
   // share this type so the PreviewEvent.code union compiles for both.
   | "app-not-installed"
+  // Local folder previews (local-events.ts): an id this server never registered.
+  | "folder-unknown"
   | "auth-required"
   | "forbidden"
   | "unavailable";
@@ -106,41 +108,8 @@ export function subscribeBuild(sha: string, send: Send): () => void {
 // ---------------------------------------------------------------------------
 const buildSlots = createSemaphore(() => config.previewMaxConcurrentBuilds);
 
-// stderr is captured (and still forwarded to the server log) so a failed build
-// can tell the user WHAT was malformed — e.g. parseTree invariant violations
-// pinpointing the bad document — instead of a generic "could not be built".
-// Exported so its real subprocess behavior (exit code + stderr capture) is
-// unit-testable directly against a trivial `bun -e` script, without needing the
-// actual build pipeline scripts — the DI seam on BuildDeps only lets tests swap
-// this out, never exercise the real implementation itself.
-export function spawnBuild(args: string[], env: Record<string, string>): Promise<{ code: number; stderr: string }> {
-  return new Promise((resolve) => {
-    let stderr = "";
-    const child = spawn("bun", args, {
-      cwd: config.root,
-      env: { ...process.env, ...env },
-      stdio: ["ignore", "inherit", "pipe"],
-      timeout: config.previewBuildTimeoutMs,
-    });
-    child.stderr?.on("data", (d: Buffer) => {
-      stderr += d.toString();
-      process.stderr.write(d);
-    });
-    child.on("close", (code) => resolve({ code: code ?? 1, stderr }));
-    child.on("error", () => resolve({ code: 1, stderr }));
-  });
-}
-
-// Trim subprocess stderr to a user-displayable reason: the last few meaningful
-// lines (the invariant/exception summary), minus stack-trace noise. Exported
-// for direct unit testing of the trimming rules.
-export function buildErrorTail(stderr: string): string | undefined {
-  const lines = stderr
-    .split("\n")
-    .filter((l) => l.trim() && !/^\s*at /.test(l) && !/^\s*\d+ \|/.test(l) && !/^\s*\^\s*$/.test(l) && !/^Bun v/.test(l));
-  const tail = lines.slice(-6).join("\n").slice(-600);
-  return tail || undefined;
-}
+// Re-exported so existing importers keep one entry point.
+export { spawnBuild, buildErrorTail };
 
 function fail(f: Inflight, sha: string, code: PreviewErrorCode, message?: string): void {
   fs.rmSync(previewPaths(sha).dir, { recursive: true, force: true });
@@ -351,20 +320,10 @@ async function runBuild(f: Inflight, resolved: Resolved, deps: BuildDeps = realB
       });
 
       emit(f, { phase: "building", sha });
-      const base = { ATLAS_SRC_DIR: srcDir, ATLAS_OUT_DIR: paths.outDir, ATLAS_COMMIT: sha };
       // build-index strictness (parseTree invariants) makes a malformed PR exit
       // non-zero → build-failed (with the violation surfaced), never a 500.
-      const index = await deps.spawnBuild(["scripts/required/build-index.mjs"], base);
-      if (index.code !== 0) return fail(f, sha, "build-failed", buildErrorTail(index.stderr));
-      // graph + glossary both consume only build-index's docs.json and write
-      // disjoint files (graph: graph/relations/addresses.atlas; glossary:
-      // glossary) — run them concurrently.
-      const [graph, glossary] = await Promise.all([
-        deps.spawnBuild(["scripts/required/build-graph.mjs"], { ...base, ATLAS_ONCHAIN_DIR: config.publicDir }),
-        deps.spawnBuild(["scripts/required/build-glossary.mjs"], { ATLAS_OUT_DIR: paths.outDir }),
-      ]);
-      if (graph.code !== 0 || glossary.code !== 0)
-        return fail(f, sha, "build-failed", buildErrorTail(graph.code !== 0 ? graph.stderr : glossary.stderr));
+      const broken = await buildArtifacts({ srcDir, outDir: paths.outDir }, sha, deps.spawnBuild);
+      if (broken) return fail(f, sha, "build-failed", broken.message);
 
       // Resolve the candidates NOW (before spending any work on them): a
       // public fork whose compare failed outright gets rejected below without

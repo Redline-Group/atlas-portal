@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { parsePreviewInput, parsePrivateInput, isPrivatePrId, localPreviews, type LocalPreview } from "../../lib/previewLocal";
+import { parsePrivateInput, isPrivatePrId, localPreviews, type LocalPreview } from "../../lib/previewLocal";
 import { mergeRecentPreviews, mineQuery, type MineRow } from "../../lib/previewRecent";
 import { initAnalytics, register, track, pageview } from "../../lib/analytics";
 import { ProfileButton } from "../chat/ProfileButton";
 import { useAuth } from "../chat/auth";
 import { usersEnabled } from "../../lib/usersEnabled";
 import { previewBackHref } from "../../lib/previewBack";
+import { PreviewOpenForm } from "./PreviewOpenForm";
 import { PreviewPrTabs } from "./PreviewPrTabs";
 
 // /preview index: paste a PR / branch / fork URL (or id) → generate a preview;
@@ -30,7 +31,6 @@ function retryAfterMs(res: Response): number {
 }
 
 export function PreviewHome() {
-  const [input, setInput] = useState("");
   const [privateInput, setPrivateInput] = useState("");
   // The recent list travels as one value: the server rows, the exact localStorage
   // snapshot whose shas were sent for them, and WHOSE they are. Keeping the three
@@ -43,7 +43,6 @@ export function PreviewHome() {
   });
   const { user, loading: authLoading } = useAuth();
   const userId = user?.id ?? null; // the effect below depends on WHO, not on the user object's identity
-  const id = useMemo(() => parsePreviewInput(input), [input]);
   const privateId = useMemo(() => parsePrivateInput(privateInput), [privateInput]);
 
   // PreviewHome renders outside App/Router, so usePageAnalytics never runs here —
@@ -121,38 +120,7 @@ export function PreviewHome() {
         Review trusted forks of Atlas. Trust based on previous merge history into
         sky-ecosystem/next-gen-atlas repo.
       </p>
-      <form
-        className="flex gap-2 w-full max-w-[972px]"
-        onSubmit={(e) => {
-          e.preventDefault();
-          // Capture what was entered — including inputs that fail to parse, which
-          // reveal what people expect the box to accept. product is set above.
-          track("preview_submit", { product: "preview", input, parsed_id: id, parsed: !!id });
-          if (id) window.location.href = `${import.meta.env.BASE_URL}preview/${encodeURIComponent(id)}`;
-        }}
-      >
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Paste a next-gen-atlas PR, branch, or fork URL — or pull-256, owner:branch, a commit sha…"
-          className="flex-1 px-3 py-2 rounded mono text-sm"
-          style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--tan)" }}
-          autoFocus
-        />
-        <button
-          type="submit"
-          disabled={!id}
-          className="px-4 py-2 rounded mono text-sm disabled:opacity-40"
-          style={{ background: "var(--hover)", border: "1px solid var(--accent)", color: "var(--tan)" }}
-        >
-          Preview
-        </button>
-      </form>
-      {input && !id && (
-        <p className="mono text-xs mt-2" style={{ color: "var(--red)" }}>
-          Can't parse that — try a github.com/…/next-gen-atlas URL, pull-N, owner:branch, or a 40-hex sha.
-        </p>
-      )}
+      <PreviewOpenForm />
 
       {usersEnabled() && (
         <section className="w-full max-w-[972px] mt-8 pt-6 border-t" style={{ borderColor: "var(--border)" }}>

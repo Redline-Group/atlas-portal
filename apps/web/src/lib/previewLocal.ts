@@ -2,6 +2,8 @@
 // localStorage record of previews this browser has opened (survives DB wipes
 // and lets the index list "your" previews without any account).
 
+import { isLocalFolderId } from "./localFolder";
+
 const CANONICAL_OWNER = "sky-ecosystem";
 const ATLAS_REPO_NAME = "next-gen-atlas";
 const SHA_RE = /^[0-9a-f]{40}$/i;
@@ -110,6 +112,7 @@ export function isPrivatePrId(id: string): boolean {
  *  a PR, otherwise the owner/repo it points at (short sha as a last resort). */
 export function previewLabel(id: string): string {
   const s = id.trim();
+  if (isLocalFolderId(s)) return "your local folder";
   const pull = s.match(/^pull-(\d+)$/);
   if (pull) return `PR #${pull[1]}`;
   const privatePull = s.match(/^[\w.-]+:[\w.-]+:pull-(\d+)$/);
