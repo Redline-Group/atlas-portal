@@ -11,12 +11,12 @@
       "samples": []
     },
     "Active Data Controller|s:resp-party": {
-      "total": 19,
+      "total": 21,
       "uncovered": 0,
       "samples": []
     },
     "Active Data Controller|s:resp-party,s:role-for-is": {
-      "total": 33,
+      "total": 34,
       "uncovered": 0,
       "samples": []
     },
@@ -46,7 +46,7 @@
       "samples": []
     },
     "Active Data|plain": {
-      "total": 75,
+      "total": 78,
       "uncovered": 0,
       "samples": []
     },
@@ -76,13 +76,13 @@
       "samples": []
     },
     "Article|plain": {
-      "total": 47,
-      "uncovered": 41,
+      "total": 46,
+      "uncovered": 40,
       "samples": [
         "A.0.1",
         "A.1.10",
         "A.1.11",
-        "A.1.12",
+        "A.1.13",
         "A.1.14"
       ]
     },
@@ -92,7 +92,7 @@
       "samples": []
     },
     "Core|addr,bullet-kv": {
-      "total": 2,
+      "total": 4,
       "uncovered": 0,
       "samples": []
     },
@@ -102,7 +102,7 @@
       "samples": []
     },
     "Core|addr,s:addr-of-is": {
-      "total": 217,
+      "total": 226,
       "uncovered": 0,
       "samples": []
     },
@@ -126,13 +126,18 @@
       "uncovered": 0,
       "samples": []
     },
+    "Core|addr,s:role-for-is,uuid-link": {
+      "total": 1,
+      "uncovered": 0,
+      "samples": []
+    },
     "Core|addr,s:role-held-by": {
-      "total": 30,
+      "total": 31,
       "uncovered": 0,
       "samples": []
     },
     "Core|addr,s:role-held-by,table": {
-      "total": 15,
+      "total": 16,
       "uncovered": 0,
       "samples": []
     },
@@ -147,24 +152,24 @@
       "samples": []
     },
     "Core|addr,table": {
-      "total": 18,
+      "total": 19,
       "uncovered": 0,
       "samples": []
     },
     "Core|addr,uuid-link": {
-      "total": 45,
+      "total": 47,
       "uncovered": 0,
       "samples": []
     },
     "Core|bullet-kv": {
-      "total": 443,
-      "uncovered": 146,
+      "total": 450,
+      "uncovered": 153,
       "samples": [
         "A.2.2.10.1.1.1.2.3.1.2.1.1",
+        "A.2.2.10.1.1.1.2.3.1.2.11.1",
         "A.2.2.10.1.1.1.2.3.1.2.16.1",
-        "A.2.2.10.1.1.1.2.3.1.2.2.1",
-        "A.2.2.10.1.1.1.2.3.1.2.20.1",
-        "A.2.2.10.1.1.1.2.3.1.2.22.1"
+        "A.2.2.10.1.1.1.2.3.1.2.17.1",
+        "A.2.2.10.1.1.1.2.3.1.2.19.1"
       ]
     },
     "Core|bullet-kv,uuid-link": {
@@ -173,8 +178,8 @@
       "samples": []
     },
     "Core|plain": {
-      "total": 8553,
-      "uncovered": 6439,
+      "total": 8570,
+      "uncovered": 6451,
       "samples": [
         "A.0.1.1.1",
         "A.0.1.1.10",
@@ -184,14 +189,11 @@
       ]
     },
     "Core|s:addr-of-is": {
-      "total": 7,
-      "uncovered": 7,
+      "total": 2,
+      "uncovered": 2,
       "samples": [
-        "A.1.10.2.4.12.3.1.3",
-        "A.4.4.1.2.2.3.1",
-        "A.6.1.1.1.2.6.1.2.1.1.1.2.3.1",
-        "A.6.1.1.1.2.6.1.2.1.1.1.2.4.1",
-        "A.6.1.1.1.2.6.1.2.1.1.1.2.5.1"
+        "A.1.9.2.4.12.3.1.3",
+        "A.4.4.1.2.2.3.1"
       ]
     },
     "Core|s:addr-of-is,s:role-for-is,uuid-link": {
@@ -234,9 +236,9 @@
       "total": 41,
       "uncovered": 17,
       "samples": [
-        "A.1.10.2.1.9",
-        "A.1.10.2.4.2.3.3",
-        "A.1.10.2.4.6.1",
+        "A.1.9.2.1.9",
+        "A.1.9.2.4.2.3.3",
+        "A.1.9.2.4.6.1",
         "A.2.11.1.3.2.1.1.6.1",
         "A.2.11.1.3.2.1.1.6.4"
       ]
@@ -247,7 +249,7 @@
       "samples": []
     },
     "Core|s:role-held-by": {
-      "total": 8,
+      "total": 7,
       "uncovered": 5,
       "samples": [
         "A.2.2.10.1.1.1.3.1.1",
@@ -266,11 +268,11 @@
       "total": 13,
       "uncovered": 10,
       "samples": [
-        "A.1.10.2.1.5",
-        "A.1.10.2.2.2",
-        "A.1.10.2.4.12.3.3.2",
-        "A.1.10.2.4.3.1",
-        "A.1.10.2.4.8.2"
+        "A.1.9.2.1.5",
+        "A.1.9.2.2.2",
+        "A.1.9.2.4.12.3.3.2",
+        "A.1.9.2.4.3.1",
+        "A.1.9.2.4.8.2"
       ]
     },
     "Core|s:serves-as,uuid-link": {
@@ -294,7 +296,7 @@
       "total": 31,
       "uncovered": 29,
       "samples": [
-        "A.1.6.4.4",
+        "A.1.5.4.4",
         "A.2.8.2.1.2.10",
         "A.2.8.2.2.2.1.4",
         "A.2.8.2.2.2.4.3",
@@ -323,7 +325,7 @@
       "samples": []
     },
     "Core|uuid-link": {
-      "total": 1921,
+      "total": 1929,
       "uncovered": 0,
       "samples": []
     },
@@ -352,9 +354,9 @@
       "total": 4,
       "uncovered": 3,
       "samples": [
-        "A.1.11.2.1.3.0.4.1.1.1",
-        "A.1.11.2.1.3.0.4.2.1.1",
-        "A.1.5.5.0.4.1.1.4"
+        "A.1.10.2.1.3.0.4.1.1.1",
+        "A.1.10.2.1.3.0.4.2.1.1",
+        "A.1.4.5.0.4.1.1.4"
       ]
     },
     "Scenario|uuid-link": {
@@ -374,18 +376,18 @@
       ]
     },
     "Section|plain": {
-      "total": 110,
-      "uncovered": 84,
+      "total": 109,
+      "uncovered": 83,
       "samples": [
         "A.0.1.1",
         "A.0.1.2",
         "A.1.1.1",
         "A.1.1.3",
-        "A.1.10.1"
+        "A.1.10.2"
       ]
     },
     "Section|uuid-link": {
-      "total": 15,
+      "total": 14,
       "uncovered": 0,
       "samples": []
     },
