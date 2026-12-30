@@ -2,6 +2,8 @@
 // `pnpm dev` has it: a built app never offers it, and a deployed server never
 // answers it (src/server/preview/local-route.ts).
 
+import { UNREACHABLE } from "./localDoc";
+
 const RECENT_KEY = "preview-local-folders";
 const MAX_RECENT = 5;
 
@@ -29,8 +31,6 @@ function rememberFolder(path: string): void {
     /* storage unavailable: the folder just is not offered again */
   }
 }
-
-const UNREACHABLE = "The server did not answer. Check that `pnpm dev` is running.";
 
 /** Ask the server to open `path`: its preview id, or why it cannot be previewed. */
 export async function openLocalFolder(path: string): Promise<{ id: string } | { error: string }> {

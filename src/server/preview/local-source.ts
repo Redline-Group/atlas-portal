@@ -8,7 +8,7 @@ import type { LocalGit } from "./local-git.ts";
 export type SourceFile = [rel: string, text: Buffer];
 
 /** Every Markdown file under content/, sorted. An editor's swap and backup files are not among them. */
-function contentFiles(root: string): string[] {
+export function contentFiles(root: string): string[] {
   const dir = path.join(root, "content");
   return fs
     .readdirSync(dir, { recursive: true, withFileTypes: true })

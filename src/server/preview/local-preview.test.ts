@@ -190,6 +190,15 @@ test("an id this server never gave out ends the stream with folder-unknown", asy
   expect(await res!.text()).toContain('"code":"folder-unknown"');
 });
 
+test("a document is read and saved by this machine only", async () => {
+  const id = "local:0123456789abcdef";
+  const ask = (origin?: string, method = "POST") => localPreviewRoute(req(origin, method), [id, "doc", UUID(2)], "127.0.0.1", true);
+  expect((await ask("https://evil.example"))?.status).toBe(404);
+  // Allowed, but this server never gave out the id.
+  expect((await ask("http://localhost:5173"))?.status).toBe(404);
+  expect(localPreviewRoute(req(), [id, "doc", UUID(2)], "127.0.0.1", false)).toBeNull();
+});
+
 test("local previews are off unless pnpm dev turned them on", () => {
   const before = process.env.LOCAL_PREVIEW;
   delete process.env.LOCAL_PREVIEW;

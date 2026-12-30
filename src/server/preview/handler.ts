@@ -5,7 +5,7 @@
 //   GET /:sha/diff.json        added/changed doc ids vs current main
 //   GET /:sha/commits          one doc's commit-by-commit history (SSE, commit-route.ts)
 //   GET /:sha/<artifact>.json  allowlisted bundle artifact
-//   POST /local, GET /local:<id>/events   a folder on this machine (local-route.ts)
+//   POST /local, /local:<id>/events, /local:<id>/doc/<uuid>   a folder on this machine (local-route.ts)
 //   GET /mine?shas=…&at=…      the caller's own previews: their account history
 //                              plus the shas their browser remembers (with that
 //                              browser's open time), private rows released only

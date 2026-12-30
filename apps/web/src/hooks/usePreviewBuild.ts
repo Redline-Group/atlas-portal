@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { isLocalFolderId } from "../lib/localFolder";
-import { reloadPage } from "../lib/reloadPage";
+import { reloadAfterEdits } from "../lib/localEdits";
 
 export type PreviewPhase = "resolving" | "fetching" | "building" | "ready" | "failed";
 
@@ -43,7 +43,7 @@ export function usePreviewBuild(id: string): PreviewBuild {
     const es = new EventSource(`${import.meta.env.BASE_URL}api/preview/${encodeURIComponent(id)}/events`);
     es.addEventListener("preview", (e) => {
       const ev = JSON.parse((e as MessageEvent).data) as BuildEvent;
-      if (local && ev.phase === "ready" && shown && ev.sha !== shown) return reloadPage();
+      if (local && ev.phase === "ready" && shown && ev.sha !== shown) return reloadAfterEdits();
       if (ev.phase === "ready") shown = ev.sha ?? null;
       setState((s) => nextBuild(s, ev, local));
       const over = local ? ev.code === "folder-unknown" : ev.phase === "ready" || ev.phase === "failed";

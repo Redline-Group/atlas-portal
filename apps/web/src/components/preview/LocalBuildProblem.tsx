@@ -13,7 +13,7 @@ export function LocalBuildProblem({ message, ...props }: LocalBuildProblemProps)
   return (
     <aside
       role="alert"
-      className="fixed bottom-10 right-4 z-50 flex flex-col gap-2 max-w-xl p-3 rounded text-sm"
+      className="flex flex-col gap-2 p-3 rounded text-sm"
       style={{ background: "var(--bg)", border: "1px solid var(--red)", color: "var(--tan)" }}
       {...props}
     >

@@ -11,7 +11,7 @@ import { usePreviewBuild } from "../../hooks/usePreviewBuild";
 import { isLocalFolderId } from "../../lib/localFolder";
 import { recordLocalPreview, previewRepo } from "../../lib/previewLocal";
 import { BuildErrorDetail } from "./BuildErrorDetail";
-import { LocalBuildProblem } from "./LocalBuildProblem";
+import { LocalNotices } from "./LocalNotices";
 import { PreviewCentered } from "./PreviewCentered";
 import { PreviewPreparing } from "./PreviewPreparing";
 import { ERROR_TEXT } from "./previewErrorText";
@@ -134,7 +134,7 @@ export function PreviewGate({ id, routerBase }: { id: string; routerBase: string
   const base = `${import.meta.env.BASE_URL}api/preview/${sha}/`;
   return (
     <PreviewInterstitial sha={sha} base={base}>
-      <LocalBuildProblem message={message} />
+      <LocalNotices message={message} />
       <Router base={routerBase}>
         <DataSourceContext.Provider value={{ base, preview: { id, sha } }}>
           {/* PreviewViewProvider must be outermost: PreviewDiffProvider reads
