@@ -63,7 +63,8 @@ function buildSegments(ops: SentenceOp[]): WordSegment[] {
   return assembleRegions(ops, refineSentencePair);
 }
 
-function isWellFormedTilde(line: unknown): line is ["~", WordSegment[]] {
+/** A stored diff can arrive damaged, so its segments are checked before use. */
+export function isWellFormedTilde(line: unknown): line is ["~", WordSegment[]] {
   if (!Array.isArray(line) || line[0] !== "~") return false;
   const segs: unknown = line[1];
   if (!Array.isArray(segs)) return false;

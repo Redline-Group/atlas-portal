@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { DiffLine, WordSegment } from "@/lib/history";
-import { refineProseDiff } from "../../lib/diffProse";
+import { groupDiff } from "../../lib/diffGrain";
+import { useDiffGrain } from "../../lib/diffGrainSetting";
 import { isStructuredLine } from "../../lib/diffSentences";
 import { fencedFlags } from "../../lib/diffFences";
 import { IntralineDiff } from "./IntralineDiff";
@@ -51,9 +52,10 @@ function segmentsClass(segments: WordSegment[], inFence: boolean): string {
 }
 
 export function DiffView({ lines }: { lines: DiffLine[] }) {
-  // Hooks must run unconditionally — refineProseDiff itself tolerates
-  // non-array input (returns []), so this stays safe ahead of the guard below.
-  const refined = useMemo(() => refineProseDiff(lines), [lines]);
+  const grain = useDiffGrain();
+  // Hooks must run unconditionally — groupDiff itself tolerates non-array
+  // input (returns []), so this stays safe ahead of the guard below.
+  const refined = useMemo(() => groupDiff(lines, grain), [lines, grain]);
   // Which rows sit inside a ``` block — a per-line classifier can't see that.
   const fenced = useMemo(() => fencedFlags(refined), [refined]);
   // Defensive: a malformed payload (e.g. a legacy double-encoded jsonb diff
@@ -61,6 +63,7 @@ export function DiffView({ lines }: { lines: DiffLine[] }) {
   if (!Array.isArray(lines)) return null;
   return (
     <div
+      data-adjustable={lines.some(([op]) => op === "~") || undefined}
       className="mt-2 py-2 rounded overflow-x-auto text-[13px] leading-[1.6]"
       style={{ background: DIFF_BOX_BG, border: "1px solid var(--border)" }}
     >

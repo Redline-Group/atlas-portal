@@ -2938,6 +2938,38 @@ a.atlas-annotates:focus-visible {
   background: color-mix(in srgb, var(--accent) 55%, var(--border));
 }
 
+/* ─── Diff grouping slider ─── */
+/* Hidden until a diff below it has an edited line; an added or removed line
+   looks the same at every stop. It stays in view while the history scrolls. */
+.diff-grain {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+  padding-block: 6px;
+  background: var(--bg);
+  color: var(--tan-3);
+}
+.diff-grain-scope:has([data-adjustable]) .diff-grain {
+  display: flex;
+}
+.diff-grain input {
+  width: 96px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.diff-grain input[data-state="inactive"] {
+  opacity: 0.5;
+}
+.diff-grain-unit {
+  min-width: 10ch;
+  color: var(--tan-2);
+}
+
 /* KaTeX dark mode */
 .katex {
   color: var(--tan);

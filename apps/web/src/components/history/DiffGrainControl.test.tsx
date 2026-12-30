@@ -1,0 +1,72 @@
+// @vitest-environment jsdom
+// One control sets the grouping of every diff on the page, and the browser
+// remembers it.
+
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
+import { wordDiff } from "@/lib/diffCore";
+import type { DiffLine } from "@/lib/history";
+import { setDiffGrain } from "../../lib/diffGrainSetting";
+import { DiffGrainControl } from "./DiffGrainControl";
+import { DiffView } from "./DiffView";
+
+const OLD = "The vote lasts three days. It then closes.";
+const NEW = "The vote lasts four days. It then closes.";
+const lines: DiffLine[] = [["~", wordDiff(OLD, NEW)]];
+
+const setup = () =>
+  render(
+    <>
+      <DiffGrainControl />
+      <DiffView lines={lines} />
+      <DiffView lines={lines} />
+    </>,
+  );
+const removed = (c: HTMLElement) => [...c.querySelectorAll("del")].map((el) => el.textContent);
+const slide = (value: number) => fireEvent.change(screen.getByRole("slider"), { target: { value: String(value) } });
+
+beforeEach(() => setDiffGrain({ auto: true, unit: "word" }));
+afterEach(cleanup);
+
+describe("DiffGrainControl", () => {
+  it("starts on auto", () => {
+    setup();
+    expect(screen.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuetext", "Auto");
+  });
+
+  it("regroups every diff as it slides", () => {
+    const { container } = setup();
+    slide(2);
+    expect(removed(container)).toEqual(["The vote lasts three days. ", "The vote lasts three days. "]);
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuetext", "Sentences");
+    slide(3);
+    expect(removed(container)).toEqual([OLD, OLD]);
+    slide(0);
+    expect(removed(container)).toEqual(["three", "three"]);
+  });
+
+  it("goes back to the slider's stop when auto is turned off", () => {
+    setup();
+    slide(3);
+    const auto = screen.getByRole("button", { name: "Auto" });
+    fireEvent.click(auto);
+    expect(auto).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(auto);
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuetext", "Paragraphs");
+  });
+
+  it("is kept in the browser", () => {
+    setup();
+    slide(1);
+    expect(JSON.parse(localStorage.getItem("redline-sky-atlas:diff-grain")!)).toEqual({ auto: false, unit: "phrase" });
+  });
+
+  it("only offers itself over a diff with an edited line", () => {
+    const { container } = render(<DiffView lines={[["+", "Added."]]} />);
+    expect(container.querySelector("[data-adjustable]")).toBeNull();
+    cleanup();
+    expect(setup().container.querySelectorAll("[data-adjustable]")).toHaveLength(2);
+  });
+});
