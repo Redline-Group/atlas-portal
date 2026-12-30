@@ -232,13 +232,11 @@ describe("syntax: type:Scenario_Variation — multi-word type via underscore", (
   });
 });
 
-describe("syntax: in:A.1.6 delegate — restrict results to a section subtree", () => {
+describe("syntax: in:<doc number> delegate — restrict results to a section subtree", () => {
   it("scope filter keeps only docs whose doc_no is within the prefix, and keeps some", () => {
-    // A.1.6 is Aligned Delegates. The non-empty assertion is load-bearing: this
-    // test read in:A.1.2 until 2026-09-28, where no document matches "delegate",
-    // so the containment loop below iterated an EMPTY set and passed while the
-    // hint it mirrored returned nothing for readers who clicked it.
-    const prefix = "A.1.6";
+    // The non-empty assertion is load-bearing: a scope where nothing matches
+    // "delegate" leaves the containment loop below iterating an empty set.
+    const prefix = docs["75f0063c-ad70-49e4-b356-9b76097ced7b"].doc_no; // Aligned Delegates
     const allDelegates = ms.search("delegate", SEARCH_OPTS);
     const scoped = allDelegates.filter((r) => {
       const no = docs[r.id as string]?.doc_no ?? "";

@@ -70,7 +70,7 @@ export function statsSection(ix: Indexes): Record<string, unknown> {
   // it drops missing roots (or a whole complement group whose anchor vanished)
   // so atlas_describe keeps working while the UI surfaces the drift.
   const groups: GroupSpec[] = GROUPS.map((g): GroupSpec =>
-    "roots" in g ? { name: g.name, roots: g.roots.filter((r) => r in nodes) } : g,
+    "roots" in g ? { ...g, roots: g.roots.filter((r) => r in nodes) } : g,
   ).filter((g) => ("roots" in g ? g.roots.length > 0 : g.complementOf in nodes));
   const lib = computeCrossView({ atlasCommit: ix.meta.atlasCommit ?? "unknown", nodes, glossaryTerms }, groups);
   const total = lib.totals.docs;

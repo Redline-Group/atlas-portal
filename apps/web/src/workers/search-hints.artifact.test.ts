@@ -2,7 +2,7 @@
 // document. The rows are clickable — an example that finds nothing is a dead
 // link that teaches the reader the operator is broken.
 //
-// The examples embed doc numbers (in:A.1.6, A.1.2), a UUID prefix, an address
+// The examples embed doc numbers (in:A.1, A.1.2), a UUID prefix, an address
 // prefix and a chainlog id. All of those are EDITORIAL and drift when upstream
 // renumbers or restructures — see CLAUDE.md, "Never hardcode doc_nos". The page
 // has to show a concrete example, so the doc numbers cannot be avoided; this

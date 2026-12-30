@@ -20,11 +20,10 @@ export const HINT_GROUPS: SearchHintGroup[] = [
     note: "Filters combine with plain terms in any order. On the meaning pill only in: applies — the rest are dropped, and the line above the results names which.",
     hints: [
       {
-        // A.1.6 is Aligned Delegates: 62 of its 76 documents match "delegate",
-        // so the example survives ordinary edits. search-hints.artifact.test.ts
-        // fails if a renumbering ever empties it.
+        // A whole scope, not an article: article numbers shift whenever upstream
+        // adds or removes one. search-hints.artifact.test.ts fails if it empties.
         label: "in:DOC_NUMBER",
-        query: "in:A.1.6 delegate",
+        query: "in:A.1 delegate",
         description: "Restrict results to a section subtree",
       },
       {
