@@ -1,7 +1,5 @@
-// Which removed text an added text replaces. The stored diff pairs changed lines
-// by position, so a paragraph inserted above an edited one makes the edited one
-// read as rewritten. This pairs by shared words instead. Display-only, like
-// ./diffProse: the stored diff keeps its positional pairs. Pure, no React.
+// The stored diff pairs changed lines by position, so a paragraph added above an edited one makes the edited one read as
+// rewritten. This pairs them by shared words, for display only.
 
 import type { DiffLine } from "@/lib/history";
 import { wordDiff } from "@/lib/diffCore";

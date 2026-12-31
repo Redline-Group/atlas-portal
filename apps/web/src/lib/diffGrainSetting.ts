@@ -1,5 +1,3 @@
-// How large a unit every diff on the page is drawn in, kept per browser.
-
 import { useSyncExternalStore } from "react";
 import { DIFF_UNITS, type DiffGrain, type DiffUnit } from "./diffGrain";
 import { readJson, writeJson } from "./safeStorage";
@@ -28,17 +26,14 @@ function publish(next: DiffGrainSetting): void {
   for (const tell of listeners) tell();
 }
 
-const onStorage = (e: StorageEvent) => {
+// Attached for good: a panel that opens later must show a choice made in another tab before then.
+window.addEventListener("storage", (e) => {
   if (e.key === KEY) publish(read());
-};
+});
 
 function subscribe(tell: () => void): () => void {
-  if (listeners.size === 0) window.addEventListener("storage", onStorage);
   listeners.add(tell);
-  return () => {
-    listeners.delete(tell);
-    if (listeners.size === 0) window.removeEventListener("storage", onStorage);
-  };
+  return () => void listeners.delete(tell);
 }
 
 export function setDiffGrain(next: DiffGrainSetting): void {

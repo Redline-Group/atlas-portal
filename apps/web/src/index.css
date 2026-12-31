@@ -2939,8 +2939,7 @@ a.atlas-annotates:focus-visible {
 }
 
 /* ─── Diff grouping slider ─── */
-/* Hidden until a diff below it has a line it can regroup; an added or removed
-   line looks the same at every stop. It stays in view while the history scrolls. */
+/* Hidden until a diff below it has a line it can regroup. */
 .diff-grain {
   display: none;
   position: sticky;
@@ -2957,9 +2956,8 @@ a.atlas-annotates:focus-visible {
 .diff-grain-scope:has([data-adjustable]) .diff-grain {
   display: flex;
 }
-/* The line is drawn here, not by the browser, so that Auto can hide the handle
-   and keep the line. A handle's centre stops 8px from each end; the notches,
-   2px wide, are spread over that same run, one per stop. */
+/* Drawn here because hiding the browser's handle on Auto would change its line too.
+   Notches sit where a handle's centre can stop: 8px in from each end. */
 .diff-grain input {
   appearance: none;
   width: 112px;

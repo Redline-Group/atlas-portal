@@ -1,6 +1,4 @@
-// How much text a changed word takes with it when a diff is drawn. `auto` is the
-// rule in ./diffProse, which picks per sentence; the others apply one unit
-// throughout. Display-only: the stored diff is untouched. Pure, no React.
+// Display-only, like ./diffProse: nothing here may reach a stored diff.
 
 import type { DiffLine, WordSegment } from "@/lib/history";
 import { mergeOps } from "@/lib/diffCore";
@@ -12,7 +10,7 @@ import { refineProseDiff } from "./diffProse";
 import { dropEmpty, isRegroupable, sideOf } from "./diffSegments";
 import { isStructuredLine, MID_SENTENCE_PUNCT_RE, segmentSentences } from "./diffSentences";
 
-/** From the smallest unit to the largest: the slider's stops. */
+/** The slider's stops, in order. */
 export const DIFF_UNITS = ["letter", "word", "phrase", "sentence", "paragraph"] as const;
 export type DiffUnit = (typeof DIFF_UNITS)[number];
 export type DiffGrain = "auto" | DiffUnit;
@@ -20,11 +18,13 @@ export type DiffGrain = "auto" | DiffUnit;
 /** Changes with at most this many unchanged words between them are one phrase. */
 const PHRASE_GAP_WORDS = 3;
 
-const joinsWord = (gap: string) => gap.trim() === "";
-const joinsPhrase = (gap: string) => !MID_SENTENCE_PUNCT_RE.test(gap) && (gap.match(/\S+/g)?.length ?? 0) <= PHRASE_GAP_WORDS;
-
 /** One change, and the unchanged text before it. */
 type Change = { gap: string; old: string; new: string };
+
+const joinsWord = (gap: string) => gap.trim() === "";
+/** A sentence can end inside the change before the gap, so the check reads that change's last two characters too. */
+const joinsPhrase = (gap: string, before: Change) =>
+  (gap.match(/\S+/g)?.length ?? 0) <= PHRASE_GAP_WORDS && ![before.old, before.new].some((text) => MID_SENTENCE_PUNCT_RE.test(text.slice(-2) + gap));
 
 /** Each run of changed segments as one change, and the unchanged text after the last. */
 function changesOf(segments: WordSegment[]): { changes: Change[]; rest: string } {
@@ -48,12 +48,12 @@ function changesOf(segments: WordSegment[]): { changes: Change[]; rest: string }
 }
 
 /** Join changes whose gap `joins`. Two pure insertions, or two pure deletions, stay apart: joining them would mark kept text as changed. */
-function groupChanges(segments: WordSegment[], joins: (gap: string) => boolean): WordSegment[] {
+function groupChanges(segments: WordSegment[], joins: (gap: string, before: Change) => boolean): WordSegment[] {
   const { changes, rest } = changesOf(segments);
   const grouped: Change[] = [];
   for (const next of changes) {
     const last = grouped.at(-1);
-    if (last && joins(next.gap) && (last.old || next.old) && (last.new || next.new)) {
+    if (last && joins(next.gap, last) && (last.old || next.old) && (last.new || next.new)) {
       last.old += next.gap + next.old;
       last.new += next.gap + next.new;
     } else grouped.push(next);
@@ -103,7 +103,7 @@ function groupLine(segments: WordSegment[], unit: DiffUnit, inFence: boolean): D
   return grouped.map(([op]) => op).join("") === "-+" ? grouped : [["~", grouped]];
 }
 
-/** The lines to draw for a diff at one grain. Takes the lines repairPairs returns. */
+/** `paired` is what repairPairs returns: a wrongly paired line cannot be grouped well. */
 export function groupDiff(paired: DiffLine[], grain: DiffGrain): DiffLine[] {
   if (grain === "auto") return refineProseDiff(paired);
   const fenced = fencedFlags(paired);

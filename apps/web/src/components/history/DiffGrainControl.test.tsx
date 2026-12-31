@@ -1,6 +1,4 @@
 // @vitest-environment jsdom
-// One control sets the grouping of every diff on the page, and the browser
-// remembers it.
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -81,6 +79,14 @@ describe("DiffGrainControl", () => {
       return slider.style.getPropertyValue("--hover-stop");
     };
     expect([100, 130, 150, 212].map(stopAt)).toEqual(["0%", "25%", "50%", "100%"]);
+  });
+
+  it("shows a choice another tab made while no diff was open", () => {
+    const value = JSON.stringify({ auto: false, unit: "sentence" });
+    localStorage.setItem("redline-sky-atlas:diff-grain", value);
+    window.dispatchEvent(new StorageEvent("storage", { key: "redline-sky-atlas:diff-grain", newValue: value }));
+    setup();
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuetext", "Sentences");
   });
 
   it("is kept in the browser", () => {

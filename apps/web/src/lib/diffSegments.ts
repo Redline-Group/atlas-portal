@@ -1,5 +1,4 @@
-// Reading the segments of one edited ("~") line. Imports no other diff module,
-// so every one of them can use it. Pure, no React.
+// Imports no other diff module, so that every one of them can import this.
 
 import type { DiffLine, WordSegment } from "@/lib/history";
 import { isHeadingLine } from "@/lib/previewHeading";

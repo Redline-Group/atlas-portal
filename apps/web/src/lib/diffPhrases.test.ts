@@ -35,6 +35,21 @@ describe("the phrase stop", () => {
     );
   });
 
+  it("leaves unchanged punctuation and spaces beside an addition unmarked", () => {
+    expect(phrases("The vote ends. The budget is paid.", "The vote ends (see below). The budget is paid.")).toBe(
+      "The vote ends{+ (see below)+}. The budget is paid.",
+    );
+    expect(phrases("5% for Spark", "5% (fixed) for Spark")).toBe("5%{+ (fixed)+} for Spark");
+  });
+
+  it("keeps a changed space after a sentence out of that sentence", () => {
+    expect(phrases("First sentence.  Second is old.", "First sentence. Second is new.")).toMatch(/^First sentence\.\[-/);
+  });
+
+  it("does not join across a sentence whose end is itself part of a change", () => {
+    expect(phrases("It ends now! Then it starts.", "It ends now. Then he starts.")).toBe("It ends now[-!-]{+.+} [-Then it starts-]{+Then he starts+}.");
+  });
+
   it("does not widen a phrase that was added whole", () => {
     expect(phrases("The signers act in turn.", "The signers act on each network in turn.")).toBe("The signers act{+ on each network+} in turn.");
   });

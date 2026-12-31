@@ -1,6 +1,3 @@
-// Where the words and phrases of a line begin and end, and a change widened to
-// the ones it falls in. Pure, no React.
-
 import type { WordSegment } from "@/lib/history";
 import { dropEmpty } from "./diffSegments";
 
@@ -14,6 +11,7 @@ const OPENERS = new Set(
   ).split(" "),
 );
 
+const PUNCTUATION_START_RE = /^[(|—–]+/;
 const PUNCTUATION_END_RE = /[,;:.!?)|—–]+$/;
 const LIST_MARK_RE = /^\s*(?:[-*]|\d+\.)\s+/;
 
@@ -27,16 +25,21 @@ export function wordEdges(text: string): Set<number> {
   return edges;
 }
 
-/** Every offset in `text` where a phrase starts or ends. A phrase opens at a small word such as "of" or "must", and closes at punctuation. */
+/** Every offset in `text` where a phrase starts or ends: at a small word such as "of", and on both sides of each punctuation mark, so that
+ *  an unchanged mark beside a change stays unmarked. */
 export function phraseEdges(text: string): Set<number> {
   const edges = new Set([0, text.length, LIST_MARK_RE.exec(text)?.[0].length ?? 0]);
   let previous: { end: number; closes: boolean; opener: boolean } | null = null;
   for (const { 0: word, index: start } of text.matchAll(/\S+/g)) {
+    const end = start + word.length;
+    const opening = PUNCTUATION_START_RE.exec(word)?.[0].length ?? 0;
     const closing = PUNCTUATION_END_RE.exec(word)?.[0].length ?? 0;
     const opener = OPENERS.has(word);
     // "of the vote" is one phrase: only the first of several small words opens it.
-    if (previous && (previous.closes || (opener && !previous.opener) || /^[(|—–]/.test(word))) edges.add(previous.end).add(start);
-    previous = { end: start + word.length - closing, closes: closing > 0, opener };
+    if (previous && (previous.closes || (opener && !previous.opener) || opening)) edges.add(previous.end).add(start);
+    for (let i = 0; i <= opening; i++) if (opening) edges.add(start + i);
+    for (let i = 0; i <= closing; i++) if (closing) edges.add(end - i);
+    previous = { end: end - closing, closes: closing > 0, opener };
   }
   if (previous) edges.add(previous.end);
   for (const link of text.matchAll(/\[[^\]]*\](?=\()/g)) edges.add(link.index + 1).add(link.index + link[0].length - 1);
