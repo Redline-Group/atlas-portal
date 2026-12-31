@@ -3004,6 +3004,12 @@ a.atlas-annotates:focus-visible {
 .diff-grain input[data-state="inactive"]::-moz-range-thumb {
   opacity: 0;
 }
+.diff-grain input[data-state="inactive"]:hover::-webkit-slider-thumb {
+  opacity: 0.4;
+}
+.diff-grain input[data-state="inactive"]:hover::-moz-range-thumb {
+  opacity: 0.4;
+}
 .diff-grain-unit {
   min-width: 10ch;
   color: var(--tan-2);
