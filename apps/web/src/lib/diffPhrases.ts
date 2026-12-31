@@ -1,5 +1,5 @@
-// Where one phrase of a line ends and the next begins, and a change widened to
-// the phrases it falls in. Pure, no React.
+// Where the words and phrases of a line begin and end, and a change widened to
+// the ones it falls in. Pure, no React.
 
 import type { WordSegment } from "@/lib/history";
 
@@ -16,8 +16,18 @@ const OPENERS = new Set(
 const PUNCTUATION_END_RE = /[,;:.!?)|—–]+$/;
 const LIST_MARK_RE = /^\s*(?:[-*]|\d+\.)\s+/;
 
+/** A number, a doc number, an identifier or a hyphenated word is one word. */
+const WORD_RE = /\w+(?:[.,:'’/-]\w+)*/g;
+
+/** Every offset in `text` that is not inside a word. */
+export function wordEdges(text: string): Set<number> {
+  const edges = new Set(Array.from({ length: text.length + 1 }, (_, i) => i));
+  for (const { 0: word, index } of text.matchAll(WORD_RE)) for (let i = 1; i < word.length; i++) edges.delete(index + i);
+  return edges;
+}
+
 /** Every offset in `text` where a phrase starts or ends. A phrase opens at a small word such as "of" or "must", and closes at punctuation. */
-function phraseEdges(text: string): Set<number> {
+export function phraseEdges(text: string): Set<number> {
   const edges = new Set([0, text.length, LIST_MARK_RE.exec(text)?.[0].length ?? 0]);
   let previous: { word: string; end: number } | null = null;
   for (const match of text.matchAll(/\S+/g)) {
@@ -33,9 +43,9 @@ function phraseEdges(text: string): Set<number> {
   return edges;
 }
 
-/** Grow every change to the phrase edges around it that both sides share. A change that already fills its phrases stays as it is. */
-export function widenToPhrases(segments: WordSegment[], old: string, next: string): WordSegment[] {
-  const [oldEdges, newEdges] = [phraseEdges(old), phraseEdges(next)];
+/** Grow every change to the edges around it that both sides share. A change that already ends on them stays as it is. */
+export function widenChanges(segments: WordSegment[], old: string, next: string, edgesOf: (text: string) => Set<number>): WordSegment[] {
+  const [oldEdges, newEdges] = [edgesOf(old), edgesOf(next)];
   let [o, n] = [0, 0];
   return segments.flatMap(([op, text], i): WordSegment[] => {
     const [oldAt, newAt] = [o, n];

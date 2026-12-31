@@ -62,7 +62,7 @@ export const reader: FeatureGroup = {
         how: [
           "The history section opens first in the right-hand panel, with the document's change timeline.",
           "Each entry shows the diff; heavily rewritten sentences appear as before/after blocks instead of word-by-word.",
-          "Drag the `Group changes` slider above the diffs to mark each change as words, phrases, whole sentences or whole paragraphs. `Auto` picks a size for each sentence.",
+          "Drag the `Group changes` slider above the diffs to mark each change as letters, words, phrases, whole sentences or whole paragraphs. `Auto` picks a size for each sentence.",
           "A title change is its own entry (`retitled`), with removed words struck through and added words highlighted. A renumbering is its own entry, with the parts of the doc number that changed highlighted on both numbers (`renumbered A.1.9.4.1 → A.1.10.4.1`); a change to the document's type (the `[Core]`, `[Section]` … label in its heading) is its own entry too (`type changed [Core] → [Section]`).",
           "Pre-history covers the HTML-era reconstruction and the pre-git MIP/genesis origins, marked with provenance disclaimers.",
         ],

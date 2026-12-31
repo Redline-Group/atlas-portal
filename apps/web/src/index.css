@@ -2958,7 +2958,7 @@ a.atlas-annotates:focus-visible {
   display: flex;
 }
 .diff-grain input {
-  width: 96px;
+  width: 112px;
   accent-color: var(--accent);
   cursor: pointer;
 }

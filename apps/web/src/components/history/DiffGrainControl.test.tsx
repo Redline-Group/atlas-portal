@@ -38,18 +38,18 @@ describe("DiffGrainControl", () => {
 
   it("regroups every diff as it slides", () => {
     const { container } = setup();
-    slide(2);
+    slide(3);
     expect(removed(container)).toEqual(["The vote lasts three days. ", "The vote lasts three days. "]);
     expect(screen.getByRole("slider")).toHaveAttribute("aria-valuetext", "Sentences");
-    slide(3);
+    slide(4);
     expect(removed(container)).toEqual([OLD, OLD]);
-    slide(0);
+    slide(1);
     expect(removed(container)).toEqual(["three", "three"]);
   });
 
   it("goes back to the slider's stop when auto is turned off", () => {
     setup();
-    slide(3);
+    slide(4);
     const auto = screen.getByRole("button", { name: "Auto" });
     fireEvent.click(auto);
     expect(auto).toHaveAttribute("aria-pressed", "true");
@@ -59,7 +59,7 @@ describe("DiffGrainControl", () => {
 
   it("is kept in the browser", () => {
     setup();
-    slide(1);
+    slide(2);
     expect(JSON.parse(localStorage.getItem("redline-sky-atlas:diff-grain")!)).toEqual({ auto: false, unit: "phrase" });
   });
 

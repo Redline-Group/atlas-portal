@@ -35,7 +35,7 @@
 
 ## 2026-12-30
 
-- Added a slider above document diffs that groups changes by words, phrases, sentences or paragraphs.
+- Added a slider above document diffs that groups changes by letters, words, phrases, sentences or paragraphs.
 - Fixed diffs comparing an edited paragraph with the wrong one when another was added near it.
 
 ## 2026-12-22

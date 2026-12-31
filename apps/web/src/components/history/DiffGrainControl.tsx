@@ -3,7 +3,7 @@ import { DIFF_UNITS, type DiffUnit } from "../../lib/diffGrain";
 import { setDiffGrain, useDiffGrainSetting } from "../../lib/diffGrainSetting";
 import { CONTENT_INDENT } from "./Timeline";
 
-const UNIT_LABEL: Record<DiffUnit, string> = { word: "Words", phrase: "Phrases", sentence: "Sentences", paragraph: "Paragraphs" };
+const UNIT_LABEL: Record<DiffUnit, string> = { letter: "Letters", word: "Words", phrase: "Phrases", sentence: "Sentences", paragraph: "Paragraphs" };
 
 export type DiffGrainControlProps = Omit<ComponentProps<"div">, "children">;
 

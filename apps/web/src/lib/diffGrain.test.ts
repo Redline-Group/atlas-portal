@@ -11,7 +11,23 @@ const OLD = "The Core Facilitator reviews the edit each week. The vote lasts thr
 const NEW = "The Core Facilitator checks the full edit each month. The vote lasts three days.";
 
 describe("groupDiff", () => {
-  it("marks only the words that changed at the finest stop", () => {
+  it("marks only the letters that differ in a mostly unchanged word", () => {
+    expect(at("The rate limit is 50,000.", "The rate limits is 60,000.", "letter")).toEqual([
+      ["~", [["=", "The rate limit"], ["+", "s"], ["=", " is "], ["-", "5"], ["+", "6"], ["=", "0,000."]]],
+    ]);
+  });
+
+  it("keeps unrelated words whole at the letter stop", () => {
+    expect(at("It submits now.", "It works now.", "letter")).toEqual([["~", [["=", "It "], ["-", "submits"], ["+", "works"], ["=", " now."]]]]);
+  });
+
+  it("marks a whole word, a doc number included, at the word stop", () => {
+    expect(at("See [A.1.5.9 - Process](x).", "See [A.1.4.9 - Process](x).", "word")).toEqual([
+      ["~", [["=", "See ["], ["-", "A.1.5.9"], ["+", "A.1.4.9"], ["=", " - Process](x)."]]],
+    ]);
+  });
+
+  it("marks only the words that changed at the word stop", () => {
     expect(at(OLD, NEW, "word")).toEqual([
       [
         "~",

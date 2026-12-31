@@ -3,27 +3,26 @@
 // throughout. Display-only: the stored diff is untouched. Pure, no React.
 
 import type { DiffLine, WordSegment } from "@/lib/history";
+import { mergeOps } from "@/lib/diffCore";
 import { isHeadingLine } from "@/lib/previewHeading";
 import { fencedFlags } from "./diffFences";
 import { alignTexts, repairPairs, sideOf } from "./diffPairing";
-import { widenToPhrases } from "./diffPhrases";
+import { phraseEdges, widenChanges, wordEdges } from "./diffPhrases";
 import { isWellFormedTilde, refineProseDiff } from "./diffProse";
 import { isStructuredLine, segmentSentences } from "./diffSentences";
 
 /** From the smallest unit to the largest: the slider's stops. */
-export const DIFF_UNITS = ["word", "phrase", "sentence", "paragraph"] as const;
+export const DIFF_UNITS = ["letter", "word", "phrase", "sentence", "paragraph"] as const;
 export type DiffUnit = (typeof DIFF_UNITS)[number];
 export type DiffGrain = "auto" | DiffUnit;
 
 /** Changes with at most this many unchanged words between them are one phrase. */
 const PHRASE_GAP_WORDS = 3;
-/** Unchanged text this short inside one word, as in 50,000 → 60,500, does not split it. */
-const INSIDE_WORD_CHARS = 8;
 
 const SENTENCE_END_RE = /[.!?]\s/;
 
-const joinsWord = (gap: string) => gap.trim() === "" || (!/\s/.test(gap) && gap.length <= INSIDE_WORD_CHARS);
-const joinsPhrase = (gap: string) => joinsWord(gap) || (!SENTENCE_END_RE.test(gap) && (gap.match(/\S+/g)?.length ?? 0) <= PHRASE_GAP_WORDS);
+const joinsWord = (gap: string) => gap.trim() === "";
+const joinsPhrase = (gap: string) => !SENTENCE_END_RE.test(gap) && (gap.match(/\S+/g)?.length ?? 0) <= PHRASE_GAP_WORDS;
 
 /** One change, and the unchanged text before it. */
 type Change = { gap: string; old: string; new: string };
@@ -69,6 +68,28 @@ function groupChanges(segments: WordSegment[], joins: (gap: string) => boolean):
   return [...all, ["=", rest] as WordSegment].filter(([, text]) => text !== "");
 }
 
+/** How many characters two texts share at their start. */
+function sharedStart(a: string[], b: string[]): number {
+  let n = 0;
+  while (n < a.length && n < b.length && a[n] === b[n]) n++;
+  return n;
+}
+
+/** Only the letters that differ, when the two texts are mostly the same. Unrelated words stay whole: their few shared letters are chance. */
+function narrowToLetters({ gap, old, new: next }: Change): WordSegment[] {
+  const [a, b] = [[...old], [...next]];
+  const start = sharedStart(a, b);
+  const end = sharedStart(a.slice(start).reverse(), b.slice(start).reverse());
+  if ((start + end) * 2 < Math.max(a.length, b.length)) return [["=", gap], ...segmentsOf({ old, new: next })];
+  const middle = (text: string[]) => text.slice(start, text.length - end).join("");
+  return [["=", gap + a.slice(0, start).join("")], ...segmentsOf({ old: middle(a), new: middle(b) }), ["=", a.slice(a.length - end).join("")]];
+}
+
+function letterChanges(segments: WordSegment[]): WordSegment[] {
+  const { changes, rest } = changesOf(segments);
+  return mergeOps([...changes.flatMap(narrowToLetters), ["=", rest]]).filter(([, text]) => text !== "");
+}
+
 const spaceless = (text: string) => text.replace(/\s+/g, " ").trim();
 
 /** Every sentence with a change in it, whole: the old one, then the new one. */
@@ -90,11 +111,12 @@ function groupLine(segments: WordSegment[], unit: DiffUnit, inFence: boolean): D
   const [old, next] = [sideOf(segments, "-"), sideOf(segments, "+")];
   if (isHeadingLine(old) || isHeadingLine(next)) return [["~", segments]];
   if (unit === "paragraph") return [["-", old], ["+", next]];
-  if (unit === "word") return [["~", groupChanges(segments, joinsWord)]];
+  if (unit === "letter") return [["~", letterChanges(segments)]];
+  if (unit === "word") return [["~", groupChanges(widenChanges(segments, old, next, wordEdges), joinsWord)]];
   // A table row, a `key: value` line and code have no sentences.
   const hasSentences = !inFence && !isStructuredLine(old) && !isStructuredLine(next);
   if (unit === "phrase" || !hasSentences) {
-    const phrases = inFence ? segments : widenToPhrases(segments, old, next);
+    const phrases = inFence ? segments : widenChanges(segments, old, next, phraseEdges);
     return [["~", groupChanges(phrases, joinsPhrase)]];
   }
   const grouped = groupSentences(old, next);
