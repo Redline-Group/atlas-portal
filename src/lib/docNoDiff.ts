@@ -12,24 +12,24 @@ export interface DocNoSegment {
   changed: boolean;
 }
 
-/** A renumbering as segment runs: the shared head and tail, and the one
- *  contiguous run between them on each side (either may be empty). */
-export interface DocNoChange {
+/** Two lists as runs: the shared head and tail, and the one contiguous run
+ *  between them on each side (either may be empty). */
+export interface TrimmedChange {
   head: string[];
   prev: string[];
   next: string[];
   tail: string[];
 }
 
-export function docNoChange(prev: string, next: string): DocNoChange {
-  const a = prev.split(".");
-  const b = next.split(".");
+export function trimShared(a: string[], b: string[]): TrimmedChange {
   let head = 0;
   while (head < a.length && head < b.length && a[head] === b[head]) head++;
   let tail = 0;
   while (tail < a.length - head && tail < b.length - head && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail++;
   return { head: a.slice(0, head), prev: a.slice(head, a.length - tail), next: b.slice(head, b.length - tail), tail: a.slice(a.length - tail) };
 }
+
+export const docNoChange = (prev: string, next: string): TrimmedChange => trimShared(prev.split("."), next.split("."));
 
 /** Both sides of a renumbering. The segments the two share at the start and at
  *  the end are unchanged; everything between is changed on each side. */

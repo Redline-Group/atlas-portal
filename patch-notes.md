@@ -33,6 +33,11 @@
   validator (pnpm check:patch-notes) rejects a block with more than 10.
 -->
 
+## 2026-12-31
+
+- Added a slider above document diffs that groups changes by letters, words, phrases, sentences or paragraphs.
+- Fixed diffs comparing an edited paragraph with the wrong one when another was added near it.
+
 ## 2026-12-22
 
 - Added sign-in for Claude to the Connect page: add the Redline address, sign in with GitHub and press Allow, with no token to copy.
