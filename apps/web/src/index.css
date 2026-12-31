@@ -2939,8 +2939,8 @@ a.atlas-annotates:focus-visible {
 }
 
 /* ─── Diff grouping slider ─── */
-/* Hidden until a diff below it has an edited line; an added or removed line
-   looks the same at every stop. It stays in view while the history scrolls. */
+/* Hidden until a diff below it has a line it can regroup; an added or removed
+   line looks the same at every stop. It stays in view while the history scrolls. */
 .diff-grain {
   display: none;
   position: sticky;

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { wordDiff } from "@/lib/diffCore";
 import type { DiffLine } from "@/lib/history";
 import { DIFF_UNITS, groupDiff, type DiffGrain } from "./diffGrain";
-import { sideOf } from "./diffPairing";
 import { refineProseDiff } from "./diffProse";
+import { sideOf } from "./diffSegments";
 
 const at = (old: string, next: string, grain: DiffGrain) => groupDiff([["~", wordDiff(old, next)]], grain);
 

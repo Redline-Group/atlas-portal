@@ -63,8 +63,10 @@ describe("DiffGrainControl", () => {
     expect(JSON.parse(localStorage.getItem("redline-sky-atlas:diff-grain")!)).toEqual({ auto: false, unit: "phrase" });
   });
 
-  it("only offers itself over a diff with an edited line", () => {
-    const { container } = render(<DiffView lines={[["+", "Added."]]} />);
+  it("only offers itself over a diff with a line it can regroup", () => {
+    const heading = (title: string) => `A.1 - ${title} [Core] <!-- UUID: 0a1b2c3d-0000-4000-8000-000000000000 -->`;
+    const fixed: DiffLine[] = [["+", "Added."], ["~", wordDiff(heading("Old Title"), heading("New Title"))]];
+    const { container } = render(<DiffView lines={fixed} />);
     expect(container.querySelector("[data-adjustable]")).toBeNull();
     cleanup();
     expect(setup().container.querySelectorAll("[data-adjustable]")).toHaveLength(2);

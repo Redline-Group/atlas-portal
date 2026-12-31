@@ -20,6 +20,7 @@ import type { DiffLine, WordSegment } from "@/lib/history";
 import { mergeOps } from "@/lib/diffCore";
 import { isStructuredLine, segmentSentences, changeStats, shouldPromote, MIN_REFINE_RATIO } from "./diffSentences";
 import { fencedFlags } from "./diffFences";
+import { isWellFormedTilde, sideOf } from "./diffSegments";
 import { refineSentencePair } from "./diffSubclause";
 import { assembleRegions, unitOps, type UnitOp } from "./diffRegions";
 
@@ -63,30 +64,9 @@ function buildSegments(ops: SentenceOp[]): WordSegment[] {
   return assembleRegions(ops, refineSentencePair);
 }
 
-/** A stored diff can arrive damaged, so its segments are checked before use. */
-export function isWellFormedTilde(line: unknown): line is ["~", WordSegment[]] {
-  if (!Array.isArray(line) || line[0] !== "~") return false;
-  const segs: unknown = line[1];
-  if (!Array.isArray(segs)) return false;
-  return segs.every(
-    (seg) =>
-      Array.isArray(seg) &&
-      seg.length === 2 &&
-      (seg[0] === "=" || seg[0] === "+" || seg[0] === "-") &&
-      typeof seg[1] === "string",
-  );
-}
-
 function refineTilde(segments: WordSegment[]): DiffLine[] {
   const original: DiffLine[] = [["~", segments]];
-  const oldLine = segments
-    .filter(([op]) => op === "=" || op === "-")
-    .map(([, t]) => t)
-    .join("");
-  const newLine = segments
-    .filter(([op]) => op === "=" || op === "+")
-    .map(([, t]) => t)
-    .join("");
+  const [oldLine, newLine] = [sideOf(segments, "-"), sideOf(segments, "+")];
 
   if (isStructuredLine(oldLine) || isStructuredLine(newLine)) return original;
 

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import type { DiffLine, WordSegment } from "@/lib/history";
 import { groupDiff } from "../../lib/diffGrain";
 import { useDiffGrain } from "../../lib/diffGrainSetting";
+import { isRegroupable, sideOf } from "../../lib/diffSegments";
 import { isStructuredLine } from "../../lib/diffSentences";
 import { fencedFlags } from "../../lib/diffFences";
 import { IntralineDiff } from "./IntralineDiff";
@@ -44,11 +45,7 @@ function lineClass(text: string, inFence: boolean): string {
 /** Same test for an intraline row: reconstruct both sides of the line (the
  *  segments interleave them) and treat it as structured if either side is. */
 function segmentsClass(segments: WordSegment[], inFence: boolean): string {
-  const side = (keep: string) =>
-    segments.filter(([op]) => op === "=" || op === keep).map(([, t]) => t).join("");
-  return inFence || isStructuredLine(side("-")) || isStructuredLine(side("+"))
-    ? STRUCTURED_CLASS
-    : PROSE_CLASS;
+  return inFence || isStructuredLine(sideOf(segments, "-")) || isStructuredLine(sideOf(segments, "+")) ? STRUCTURED_CLASS : PROSE_CLASS;
 }
 
 export function DiffView({ lines }: { lines: DiffLine[] }) {
@@ -63,7 +60,7 @@ export function DiffView({ lines }: { lines: DiffLine[] }) {
   if (!Array.isArray(lines)) return null;
   return (
     <div
-      data-adjustable={lines.some(([op]) => op === "~") || undefined}
+      data-adjustable={lines.some(isRegroupable) || undefined}
       className="mt-2 py-2 rounded overflow-x-auto text-[13px] leading-[1.6]"
       style={{ background: DIFF_BOX_BG, border: "1px solid var(--border)" }}
     >
