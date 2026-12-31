@@ -2957,28 +2957,52 @@ a.atlas-annotates:focus-visible {
 .diff-grain-scope:has([data-adjustable]) .diff-grain {
   display: flex;
 }
+/* The line is drawn here, not by the browser, so that Auto can hide the handle
+   and keep the line. A handle's centre stops 8px from each end; the notches,
+   2px wide, are spread over that same run, one per stop. */
 .diff-grain input {
+  appearance: none;
   width: 112px;
-  accent-color: var(--accent);
+  height: 16px;
+  background: repeating-linear-gradient(
+      to right,
+      var(--tan-3) 0 2px,
+      transparent 2px calc((100% - 2px) / var(--steps))
+    )
+    center / calc(100% - 14px) 12px no-repeat;
   cursor: pointer;
 }
-/* On Auto no stop is chosen: a plain track, with no handle and no filled part. */
-.diff-grain input[data-state="inactive"] {
-  appearance: none;
-  height: 16px;
-  background: linear-gradient(var(--tan-3), var(--tan-3)) center / 100% 2px no-repeat;
+.diff-grain input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--tan-3);
 }
-.diff-grain input[data-state="inactive"]::-webkit-slider-thumb {
+.diff-grain input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--tan-3);
+}
+.diff-grain input::-webkit-slider-thumb {
   appearance: none;
   width: 16px;
   height: 16px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.diff-grain input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.diff-grain input[data-state="inactive"]::-webkit-slider-thumb {
   opacity: 0;
 }
 .diff-grain input[data-state="inactive"]::-moz-range-thumb {
   opacity: 0;
-}
-.diff-grain input[data-state="inactive"]::-moz-range-track {
-  background: transparent;
 }
 .diff-grain-unit {
   min-width: 10ch;

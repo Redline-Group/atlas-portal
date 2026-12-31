@@ -1,4 +1,4 @@
-import type { ComponentProps, SyntheticEvent } from "react";
+import type { ComponentProps, CSSProperties, SyntheticEvent } from "react";
 import { DIFF_UNITS, type DiffUnit } from "../../lib/diffGrain";
 import { setDiffGrain, useDiffGrainSetting } from "../../lib/diffGrainSetting";
 import { CONTENT_INDENT } from "./Timeline";
@@ -30,6 +30,7 @@ export function DiffGrainControl(props: DiffGrainControlProps) {
         max={DIFF_UNITS.length - 1}
         step={1}
         value={DIFF_UNITS.indexOf(unit)}
+        style={{ "--steps": DIFF_UNITS.length - 1 } as CSSProperties}
         aria-label="Diff granularity"
         aria-valuetext={auto ? "Auto" : UNIT_LABEL[unit]}
         data-state={auto ? "inactive" : "active"}
