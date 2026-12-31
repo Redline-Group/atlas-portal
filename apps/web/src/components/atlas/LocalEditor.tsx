@@ -2,6 +2,7 @@ import type { ComponentProps, KeyboardEvent } from "react";
 import { useDataSource } from "../../lib/dataSource";
 import { closeEdit, isUnsaved, saveEdit, typeEdit, type LocalEdit } from "../../lib/localEdits";
 import { IS_MAC } from "../../lib/platform";
+import { LocalRedline } from "./LocalRedline";
 import { bodyGutter, type RowColumns } from "./nodeRowLayout";
 
 const BUTTON = "px-3 py-1 rounded mono text-sm disabled:opacity-40";
@@ -32,6 +33,8 @@ export function LocalEditor({ nodeId, edit, columns, ...props }: LocalEditorProp
       {edit.phase !== "failed" && <EditorText nodeId={nodeId} edit={edit} onSave={save} />}
       {edit.problem && <p role="alert" className="text-sm" style={{ color: "var(--red)" }}>{edit.problem}</p>}
       <EditorActions nodeId={nodeId} edit={edit} />
+      {/* Below the buttons, so they stay put as it grows. */}
+      {edit.phase !== "failed" && <LocalRedline saved={edit.saved} text={edit.text} />}
     </form>
   );
 }

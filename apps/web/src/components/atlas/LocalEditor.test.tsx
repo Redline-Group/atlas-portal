@@ -112,6 +112,18 @@ describe("the editor", () => {
     expect(editor()).toBeNull();
   });
 
+  it("shows what a save would change while the reader types", async () => {
+    setup();
+    await doubleClick("one");
+    const redline = () => screen.queryByRole("region", { name: "Unsaved changes" });
+    expect(redline()).toBeNull();
+    await act(async () => void type("raw `txt`"));
+    expect(redline()!.querySelector("del")!.textContent).toBe("md");
+    expect(redline()!.querySelector("ins")!.textContent).toBe("txt");
+    await act(async () => void type("raw `md`"));
+    expect(redline()).toBeNull();
+  });
+
   it("shows why a save was refused and keeps the text", async () => {
     save.mockResolvedValue({ error: "It changed on disk." });
     setup();
