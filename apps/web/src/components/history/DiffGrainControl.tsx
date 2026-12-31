@@ -11,8 +11,8 @@ export type DiffGrainControlProps = Omit<ComponentProps<"div">, "children">;
 export function DiffGrainControl(props: DiffGrainControlProps) {
   const { auto, unit } = useDiffGrainSetting();
   return (
-    <div role="group" aria-label="Group changes" className="diff-grain mono text-[11px]" style={{ paddingLeft: CONTENT_INDENT }} {...props}>
-      <span>Group changes</span>
+    <div role="group" aria-label="Diff granularity" className="diff-grain mono text-[11px]" style={{ paddingLeft: CONTENT_INDENT }} {...props}>
+      <span>Diff granularity</span>
       <button
         type="button"
         aria-pressed={auto}
@@ -29,7 +29,7 @@ export function DiffGrainControl(props: DiffGrainControlProps) {
         max={DIFF_UNITS.length - 1}
         step={1}
         value={DIFF_UNITS.indexOf(unit)}
-        aria-label="Group changes by"
+        aria-label="Diff granularity"
         aria-valuetext={auto ? "Auto" : UNIT_LABEL[unit]}
         data-state={auto ? "inactive" : "active"}
         onChange={(e) => setDiffGrain({ auto: false, unit: DIFF_UNITS[Number(e.target.value)] })}
