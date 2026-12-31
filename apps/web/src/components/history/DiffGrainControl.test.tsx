@@ -72,6 +72,17 @@ describe("DiffGrainControl", () => {
     expect(container.querySelector("[data-adjustable]")).not.toBeNull();
   });
 
+  it("marks the stop nearest the pointer", () => {
+    setup();
+    const slider = screen.getByRole("slider");
+    slider.getBoundingClientRect = () => new DOMRect(100, 0, 112, 16);
+    const stopAt = (clientX: number) => {
+      fireEvent.pointerMove(slider, { clientX });
+      return slider.style.getPropertyValue("--hover-stop");
+    };
+    expect([100, 130, 150, 212].map(stopAt)).toEqual(["0%", "25%", "50%", "100%"]);
+  });
+
   it("is kept in the browser", () => {
     setup();
     slide(2);

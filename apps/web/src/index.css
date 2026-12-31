@@ -2964,13 +2964,21 @@ a.atlas-annotates:focus-visible {
   appearance: none;
   width: 112px;
   height: 16px;
-  background: repeating-linear-gradient(
+  --notches: repeating-linear-gradient(
       to right,
       var(--tan-3) 0 2px,
       transparent 2px calc((100% - 2px) / var(--steps))
     )
     center / calc(100% - 14px) 12px no-repeat;
+  background: var(--notches);
   cursor: pointer;
+}
+/* On Auto, a see-through handle at the stop a click would pick. DiffGrainControl sets --hover-stop. */
+.diff-grain input[data-state="inactive"]:hover {
+  background:
+    radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 40%, transparent) 95%, transparent)
+      var(--hover-stop, 0%) center / 16px 16px no-repeat,
+    var(--notches);
 }
 .diff-grain input::-webkit-slider-runnable-track {
   height: 6px;
@@ -3003,12 +3011,6 @@ a.atlas-annotates:focus-visible {
 }
 .diff-grain input[data-state="inactive"]::-moz-range-thumb {
   opacity: 0;
-}
-.diff-grain input[data-state="inactive"]:hover::-webkit-slider-thumb {
-  opacity: 0.4;
-}
-.diff-grain input[data-state="inactive"]:hover::-moz-range-thumb {
-  opacity: 0.4;
 }
 .diff-grain-unit {
   min-width: 10ch;
