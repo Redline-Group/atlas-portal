@@ -199,6 +199,19 @@ describe("GROUPS seed hardening", () => {
     warn.mockRestore();
   });
 
+  it("claims a transitional root where it exists and ignores it silently where it doesn't", () => {
+    const groups: GroupSpec[] = [{ name: "Machinery", roots: ["id-A.3"], transitionalRoots: ["id-A.4"] }];
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const docsWith = (...docNos: string[]) => {
+      const n = Object.fromEntries(docNos.map((d) => mk(d, "Scope")).map((x) => [x.id, x]));
+      return computeCrossView({ atlasCommit: "x", nodes: n, glossaryTerms: 0 }, groups).chunkTree[0].docs;
+    };
+    expect(docsWith("A.3", "A.4")).toBe(2);
+    expect(docsWith("A.3")).toBe(1);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
   it("degrades a group whose every curated root is gone to an empty, childless group (no crash)", () => {
     const n = Object.fromEntries([mk("A.3", "Scope")].map((x) => [x.id, x]));
     const groups: GroupSpec[] = [{ name: "All gone", roots: ["dead-1", "dead-2"] }];

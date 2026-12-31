@@ -1,6 +1,9 @@
 import { useMemo } from "react";
 import type { DiffLine, WordSegment } from "@/lib/history";
-import { refineProseDiff } from "../../lib/diffProse";
+import { groupDiff } from "../../lib/diffGrain";
+import { useDiffGrain } from "../../lib/diffGrainSetting";
+import { repairPairs } from "../../lib/diffPairing";
+import { isRegroupable, sideOf } from "../../lib/diffSegments";
 import { isStructuredLine } from "../../lib/diffSentences";
 import { fencedFlags } from "../../lib/diffFences";
 import { IntralineDiff } from "./IntralineDiff";
@@ -43,17 +46,15 @@ function lineClass(text: string, inFence: boolean): string {
 /** Same test for an intraline row: reconstruct both sides of the line (the
  *  segments interleave them) and treat it as structured if either side is. */
 function segmentsClass(segments: WordSegment[], inFence: boolean): string {
-  const side = (keep: string) =>
-    segments.filter(([op]) => op === "=" || op === keep).map(([, t]) => t).join("");
-  return inFence || isStructuredLine(side("-")) || isStructuredLine(side("+"))
-    ? STRUCTURED_CLASS
-    : PROSE_CLASS;
+  return inFence || isStructuredLine(sideOf(segments, "-")) || isStructuredLine(sideOf(segments, "+")) ? STRUCTURED_CLASS : PROSE_CLASS;
 }
 
 export function DiffView({ lines }: { lines: DiffLine[] }) {
-  // Hooks must run unconditionally — refineProseDiff itself tolerates
-  // non-array input (returns []), so this stays safe ahead of the guard below.
-  const refined = useMemo(() => refineProseDiff(lines), [lines]);
+  const grain = useDiffGrain();
+  // Hooks must run unconditionally — repairPairs itself tolerates non-array
+  // input (returns []), so this stays safe ahead of the guard below.
+  const paired = useMemo(() => repairPairs(lines), [lines]);
+  const refined = useMemo(() => groupDiff(paired, grain), [paired, grain]);
   // Which rows sit inside a ``` block — a per-line classifier can't see that.
   const fenced = useMemo(() => fencedFlags(refined), [refined]);
   // Defensive: a malformed payload (e.g. a legacy double-encoded jsonb diff
@@ -61,6 +62,7 @@ export function DiffView({ lines }: { lines: DiffLine[] }) {
   if (!Array.isArray(lines)) return null;
   return (
     <div
+      data-adjustable={paired.some(isRegroupable) || undefined}
       className="mt-2 py-2 rounded overflow-x-auto text-[13px] leading-[1.6]"
       style={{ background: DIFF_BOX_BG, border: "1px solid var(--border)" }}
     >

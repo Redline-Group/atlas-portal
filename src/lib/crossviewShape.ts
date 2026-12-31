@@ -32,12 +32,15 @@ export const AGENT_SCOPE_UUID = "4a08ca6c-e652-49e4-9b79-4831b20e600a";
 // computeCrossView. "Support processes" uses the complement form (children(A.2)
 // − A.2.2) so a newly-added A.2.x article self-heals into the group instead of
 // silently vanishing from the chunkTree.
-export type GroupSpec = { name: string; roots: string[] } | { name: string; complementOf: string; except: string[] };
+//
+// `transitionalRoots` holds articles present on only one side of a submodule bump:
+// claimed where they exist, ignored where they don't. Empty it once the bump lands.
+export type GroupSpec = { name: string; roots: string[]; transitionalRoots?: string[] } | { name: string; complementOf: string; except: string[] };
 
 export const GROUPS: GroupSpec[] = [
-  { name: "Constitutional core", roots: ["8650a584-01f8-45d6-882b-c14eab9879c4" /* A.0 */, "86a93dab-2f12-4c3f-9285-bcc4520c851b" /* A.1.1 */, "fbd55373-32cc-49a9-a74d-60cfacf6a379" /* A.1.2 */, "f51e410a-f51d-463f-82f2-2bcf289dbbb7" /* A.1.3 */, "08176561-7acf-47e0-bb54-41771d54b15f" /* A.1.4 */, "d607a8e3-17e1-4aab-9e74-11af39767cc7" /* A.1.14 */, "ba97b4dd-c4e0-4d12-8769-423f6ecdc6bf" /* A.1.15 */] },
-  { name: "Actor rulebooks", roots: ["df4f9bfd-e743-44b5-9c62-9c5f10b15340" /* A.1.5 */, "75f0063c-ad70-49e4-b356-9b76097ced7b" /* A.1.6 */, "1ce24b08-84ff-4524-9710-49bba429c6ef" /* A.1.7 */, "d6b43720-243e-4610-8c03-cd515ace6247" /* A.1.8 */] },
-  { name: "Governance processes", roots: ["1d940c6d-02ce-4c17-8057-cef13c1cc7ad" /* A.1.9 */, "de0cc370-de9c-48a4-b10e-91782df7abcd" /* A.1.10 */, "83edd4e1-692e-4566-a415-b8f272c33c5e" /* A.1.11 */, "7f2ba62c-9b3b-4df6-aa16-189a749cffa3" /* A.1.12 */, "75e8fd51-a540-4c3a-aaa9-1a38502f89b2" /* A.1.13 */] },
+  { name: "Constitutional core", roots: ["8650a584-01f8-45d6-882b-c14eab9879c4" /* A.0 */, "86a93dab-2f12-4c3f-9285-bcc4520c851b" /* A.1.1 */, "fbd55373-32cc-49a9-a74d-60cfacf6a379" /* A.1.2 */, "08176561-7acf-47e0-bb54-41771d54b15f" /* A.1.3 */, "d607a8e3-17e1-4aab-9e74-11af39767cc7" /* A.1.13 */, "ba97b4dd-c4e0-4d12-8769-423f6ecdc6bf" /* A.1.14 */], transitionalRoots: ["f51e410a-f51d-463f-82f2-2bcf289dbbb7" /* Synome Documents, deleted upstream */] },
+  { name: "Actor rulebooks", roots: ["df4f9bfd-e743-44b5-9c62-9c5f10b15340" /* A.1.4 */, "75f0063c-ad70-49e4-b356-9b76097ced7b" /* A.1.5 */, "1ce24b08-84ff-4524-9710-49bba429c6ef" /* A.1.6 */, "d6b43720-243e-4610-8c03-cd515ace6247" /* A.1.7 */] },
+  { name: "Governance processes", roots: ["1d940c6d-02ce-4c17-8057-cef13c1cc7ad" /* A.1.8 */, "de0cc370-de9c-48a4-b10e-91782df7abcd" /* A.1.9 */, "83edd4e1-692e-4566-a415-b8f272c33c5e" /* A.1.10 */, "7f2ba62c-9b3b-4df6-aa16-189a749cffa3" /* A.1.11 */, "75e8fd51-a540-4c3a-aaa9-1a38502f89b2" /* A.1.12 */] },
   { name: "Primitive spec crossview", roots: ["fcde2604-a138-4c1b-9d9a-14895835c907" /* A.2.2 */] },
   // children(A.2) − A.2.2 — see the GroupSpec doc comment above.
   { name: "Support processes", complementOf: "1ce14bd8-c7b3-4f74-a152-292a8d8ebed0" /* A.2 */, except: ["fcde2604-a138-4c1b-9d9a-14895835c907" /* A.2.2 */] },
@@ -177,7 +180,7 @@ export function computeCrossView(
     if ("roots" in g) {
       const present = g.roots.filter((r) => nodes[r]);
       for (const r of g.roots) if (!nodes[r]) missingRoots.push(r);
-      return present;
+      return [...present, ...(g.transitionalRoots ?? []).filter((r) => nodes[r])];
     }
     const parent = nodes[g.complementOf];
     if (!parent) return [];

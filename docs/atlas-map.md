@@ -45,9 +45,8 @@ directory scaffolding that only the chunk context distinguishes.
 | General Provisions | `b5c97151-07b9-4679-8896-478ccafa86b9` | A.0.1.2 |
 | Spirit of the Atlas + Interpretations | `86a93dab-2f12-4c3f-9285-bcc4520c851b` | A.1.1 |
 | Atlas Documents (doc-type system, conflict resolution) | `fbd55373-32cc-49a9-a74d-60cfacf6a379` | A.1.2 |
-| Synome Documents (delegated authority) | `f51e410a-f51d-463f-82f2-2bcf289dbbb7` | A.1.3 |
-| Relationship Between Sky Core And Agents | `d607a8e3-17e1-4aab-9e74-11af39767cc7` | A.1.14 |
-| Scope Bootstrapping | `ba97b4dd-c4e0-4d12-8769-423f6ecdc6bf` | A.1.15 |
+| Relationship Between Sky Core And Agents | `d607a8e3-17e1-4aab-9e74-11af39767cc7` | A.1.13 |
+| Scope Bootstrapping | `ba97b4dd-c4e0-4d12-8769-423f6ecdc6bf` | A.1.14 |
 
 ### 2.2 Actor rulebooks (one chunk per role class)
 
@@ -55,20 +54,20 @@ Each is a self-contained "who may do what, and what disqualifies them" package:
 
 | Chunk | Pointer | doc_no |
 |---|---|---|
-| Alignment Conservers (10 sections incl. adjudication, derecognition) | `df4f9bfd-e743-44b5-9c62-9c5f10b15340` | A.1.5 |
-| Aligned Delegates (incl. Ranked Delegates, kickback prohibition) | `75f0063c-ad70-49e4-b356-9b76097ced7b` | A.1.6 |
-| Facilitators (Operational + Core Executor Facilitator roles) | `1ce24b08-84ff-4524-9710-49bba429c6ef` | A.1.7 |
-| Professional Ecosystem Actors | `d6b43720-243e-4610-8c03-cd515ace6247` | A.1.8 |
+| Alignment Conservers (10 sections incl. adjudication, derecognition) | `df4f9bfd-e743-44b5-9c62-9c5f10b15340` | A.1.4 |
+| Aligned Delegates (incl. Ranked Delegates, kickback prohibition) | `75f0063c-ad70-49e4-b356-9b76097ced7b` | A.1.5 |
+| Facilitators (Operational + Core Executor Facilitator roles) | `1ce24b08-84ff-4524-9710-49bba429c6ef` | A.1.6 |
+| Professional Ecosystem Actors | `d6b43720-243e-4610-8c03-cd515ace6247` | A.1.7 |
 
 ### 2.3 Process chunks (recurring cadences & pipelines)
 
 | Chunk | Pointer | doc_no |
 |---|---|---|
-| Weekly Governance Cycle (operational + atlas-edit tracks) | `83edd4e1-692e-4566-a415-b8f272c33c5e` | A.1.11 |
-| Monthly Governance Cycle | `7f2ba62c-9b3b-4df6-aa16-189a749cffa3` | A.1.12 |
-| Updating Active Data | `75e8fd51-a540-4c3a-aaa9-1a38502f89b2` | A.1.13 |
-| Sky Core Governance Security (executive process, delays, emergency spells) | `de0cc370-de9c-48a4-b10e-91782df7abcd` | A.1.10 |
-| Emergency Response System | `1d940c6d-02ce-4c17-8057-cef13c1cc7ad` | A.1.9 |
+| Weekly Governance Cycle (operational + atlas-edit tracks) | `83edd4e1-692e-4566-a415-b8f272c33c5e` | A.1.10 |
+| Monthly Governance Cycle | `7f2ba62c-9b3b-4df6-aa16-189a749cffa3` | A.1.11 |
+| Updating Active Data | `75e8fd51-a540-4c3a-aaa9-1a38502f89b2` | A.1.12 |
+| Sky Core Governance Security (executive process, delays, emergency spells) | `de0cc370-de9c-48a4-b10e-91782df7abcd` | A.1.9 |
+| Emergency Response System | `1d940c6d-02ce-4c17-8057-cef13c1cc7ad` | A.1.8 |
 | Sky Core Monthly Settlement Cycle | `6f8d5065-d6ff-4add-9a28-eadeffa7ed1a` | A.2.4 |
 | Agent / Ecosystem Actor Incubation | `bb0c23c6-5123-4c35-ac84-fcb018a72cda`, `b09e86b1-0e95-4111-b141-7a980eeaef08` | A.2.5, A.2.6 |
 | Ecosystem Accords (+ dispute resolution + active accord registry) | `104c3543-ce94-4a2f-9968-57f1ee858085` | A.2.8 |

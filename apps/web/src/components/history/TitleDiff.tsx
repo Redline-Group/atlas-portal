@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 import type { WordSegment } from "@/lib/history";
 import { wordDiff } from "@/lib/diffCore";
-import { refineProseDiff } from "../../lib/diffProse";
+import { groupDiff, type DiffGrain } from "../../lib/diffGrain";
+import { useDiffGrain } from "../../lib/diffGrainSetting";
 import { IntralineDiff } from "./IntralineDiff";
 
-/** The title pair as one modified line, refined the way DiffView refines a
- *  body line. When the refinement swaps the whole title, the old one is shown
- *  struck through and the new one after it, on the same line. */
-function titleSegments(prev: string, next: string): WordSegment[] {
-  const [line, ...rest] = refineProseDiff([["~", wordDiff(prev, next)]]);
+/** Grouped as DiffView groups a body line, except that a title swapped whole
+ *  stays on one line: the old one struck through, then the new one. */
+function titleSegments(prev: string, next: string, grain: DiffGrain): WordSegment[] {
+  const [line, ...rest] = groupDiff([["~", wordDiff(prev, next)]], grain);
   const segments = line?.[0] === "~" && rest.length === 0 ? (line[1] as WordSegment[]) : [];
   return segments.some(([op]) => op === "=") ? segments : [["-", prev], ["=", " "], ["+", next]];
 }
@@ -16,9 +16,10 @@ function titleSegments(prev: string, next: string): WordSegment[] {
 /** A document's title change: removed words struck through, added words
  *  highlighted, with the same word and sentence diff a body line gets. */
 export function TitleDiff({ prev, next }: { prev: string; next: string }) {
-  const segments = useMemo(() => titleSegments(prev, next), [prev, next]);
+  const grain = useDiffGrain();
+  const segments = useMemo(() => titleSegments(prev, next, grain), [prev, next, grain]);
   return (
-    <p className="mt-2 text-[13px] leading-snug">
+    <p data-adjustable className="mt-2 text-[13px] leading-snug">
       <span className="sr-only">Title changed: </span>
       <IntralineDiff segments={segments} className="whitespace-pre-wrap break-words" />
     </p>

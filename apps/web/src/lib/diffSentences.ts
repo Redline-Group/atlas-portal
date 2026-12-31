@@ -100,7 +100,7 @@ export function segmentSubclauses(sentence: string): string[] {
 }
 
 const KEY_VALUE_RE = /^(?:[-*]\s+)?[A-Za-z][\w ()/-]{0,40}:\s/;
-const MID_SENTENCE_PUNCT_RE = /[.!?]\s/;
+export const MID_SENTENCE_PUNCT_RE = /[.!?]\s/;
 
 /** True when a line is structured content (table row, heading, code fence,
  *  indented code, symbol-dense, or a `key: value` line) rather than prose —
