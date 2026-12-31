@@ -6,7 +6,7 @@ import type { DiffLine, WordSegment } from "@/lib/history";
 import { mergeOps } from "@/lib/diffCore";
 import { trimShared } from "@/lib/docNoDiff";
 import { fencedFlags } from "./diffFences";
-import { alignTexts, repairPairs } from "./diffPairing";
+import { alignTexts } from "./diffPairing";
 import { phraseEdges, widenChanges, wordEdges } from "./diffPhrases";
 import { refineProseDiff } from "./diffProse";
 import { dropEmpty, isRegroupable, sideOf } from "./diffSegments";
@@ -103,10 +103,8 @@ function groupLine(segments: WordSegment[], unit: DiffUnit, inFence: boolean): D
   return grouped.map(([op]) => op).join("") === "-+" ? grouped : [["~", grouped]];
 }
 
-/** The lines to draw for `lines` at one grain. */
-export function groupDiff(lines: DiffLine[], grain: DiffGrain): DiffLine[] {
-  if (!Array.isArray(lines)) return [];
-  const paired = repairPairs(lines);
+/** The lines to draw for a diff at one grain. Takes the lines repairPairs returns. */
+export function groupDiff(paired: DiffLine[], grain: DiffGrain): DiffLine[] {
   if (grain === "auto") return refineProseDiff(paired);
   const fenced = fencedFlags(paired);
   return paired.flatMap((line, i) => (isRegroupable(line) ? groupLine(line[1], grain, fenced[i]) : [line]));

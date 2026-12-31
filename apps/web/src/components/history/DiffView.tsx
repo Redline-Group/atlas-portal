@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import type { DiffLine, WordSegment } from "@/lib/history";
 import { groupDiff } from "../../lib/diffGrain";
 import { useDiffGrain } from "../../lib/diffGrainSetting";
+import { repairPairs } from "../../lib/diffPairing";
 import { isRegroupable, sideOf } from "../../lib/diffSegments";
 import { isStructuredLine } from "../../lib/diffSentences";
 import { fencedFlags } from "../../lib/diffFences";
@@ -50,9 +51,10 @@ function segmentsClass(segments: WordSegment[], inFence: boolean): string {
 
 export function DiffView({ lines }: { lines: DiffLine[] }) {
   const grain = useDiffGrain();
-  // Hooks must run unconditionally — groupDiff itself tolerates non-array
+  // Hooks must run unconditionally — repairPairs itself tolerates non-array
   // input (returns []), so this stays safe ahead of the guard below.
-  const refined = useMemo(() => groupDiff(lines, grain), [lines, grain]);
+  const paired = useMemo(() => repairPairs(lines), [lines]);
+  const refined = useMemo(() => groupDiff(paired, grain), [paired, grain]);
   // Which rows sit inside a ``` block — a per-line classifier can't see that.
   const fenced = useMemo(() => fencedFlags(refined), [refined]);
   // Defensive: a malformed payload (e.g. a legacy double-encoded jsonb diff
@@ -60,7 +62,7 @@ export function DiffView({ lines }: { lines: DiffLine[] }) {
   if (!Array.isArray(lines)) return null;
   return (
     <div
-      data-adjustable={lines.some(isRegroupable) || undefined}
+      data-adjustable={paired.some(isRegroupable) || undefined}
       className="mt-2 py-2 rounded overflow-x-auto text-[13px] leading-[1.6]"
       style={{ background: DIFF_BOX_BG, border: "1px solid var(--border)" }}
     >

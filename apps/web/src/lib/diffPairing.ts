@@ -103,6 +103,7 @@ function endsRegion(line: DiffLine): boolean {
 
 /** The diff with each changed line set against the line it came from, where that shows fewer changes. */
 export function repairPairs(lines: DiffLine[]): DiffLine[] {
+  if (!Array.isArray(lines)) return [];
   const out: DiffLine[] = [];
   let region: DiffLine[] = [];
   const flush = () => {

@@ -88,8 +88,7 @@ describe("groupDiff", () => {
     }
   });
 
-  it("returns nothing for a malformed payload", () => {
-    expect(groupDiff("bad" as unknown as DiffLine[], "word")).toEqual([]);
+  it("leaves malformed lines alone", () => {
     const lines = [["~", "bad"], ["~", [null]], ["-", "Old."]] as unknown as DiffLine[];
     for (const grain of ["auto", ...DIFF_UNITS] as const) expect(groupDiff(lines, grain)).toEqual(lines);
   });

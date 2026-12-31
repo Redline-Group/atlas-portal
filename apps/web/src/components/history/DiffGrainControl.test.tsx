@@ -57,6 +57,21 @@ describe("DiffGrainControl", () => {
     expect(screen.getByRole("slider")).toHaveAttribute("aria-valuetext", "Paragraphs");
   });
 
+  it("leaves auto when the stop it last stood on is clicked", () => {
+    setup();
+    const slider = screen.getByRole("slider");
+    expect(slider).toHaveAttribute("data-state", "inactive");
+    fireEvent.click(slider);
+    expect(slider).toHaveAttribute("aria-valuetext", "Words");
+    expect(slider).toHaveAttribute("data-state", "active");
+  });
+
+  it("offers itself where a removed and an added line pair up as one edited line", () => {
+    const split: DiffLine[] = [["-", OLD], ["+", ""], ["+", NEW]];
+    const { container } = render(<DiffView lines={split} />);
+    expect(container.querySelector("[data-adjustable]")).not.toBeNull();
+  });
+
   it("is kept in the browser", () => {
     setup();
     slide(2);

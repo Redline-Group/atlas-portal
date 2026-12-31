@@ -8,6 +8,10 @@ const EDITED_NOW = "The Facilitator must publish the report within ten days of t
 const NEW = "Every Prime Agent keeps a public registry of its Rate Limits.";
 
 describe("repairPairs", () => {
+  it("returns nothing for a malformed payload", () => {
+    expect(repairPairs("bad" as unknown as DiffLine[])).toEqual([]);
+  });
+
   it("sets an edited line against its own old text when a paragraph went in above it", () => {
     const stored = lineDiff(["Intro.", "", EDITED].join("\n"), ["Intro.", "", NEW, "", EDITED_NOW].join("\n"));
     const repaired = repairPairs(stored);

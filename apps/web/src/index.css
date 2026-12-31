@@ -2962,8 +2962,23 @@ a.atlas-annotates:focus-visible {
   accent-color: var(--accent);
   cursor: pointer;
 }
+/* On Auto no stop is chosen: a plain track, with no handle and no filled part. */
 .diff-grain input[data-state="inactive"] {
-  opacity: 0.5;
+  appearance: none;
+  height: 16px;
+  background: linear-gradient(var(--tan-3), var(--tan-3)) center / 100% 2px no-repeat;
+}
+.diff-grain input[data-state="inactive"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+}
+.diff-grain input[data-state="inactive"]::-moz-range-thumb {
+  opacity: 0;
+}
+.diff-grain input[data-state="inactive"]::-moz-range-track {
+  background: transparent;
 }
 .diff-grain-unit {
   min-width: 10ch;

@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, SyntheticEvent } from "react";
 import { DIFF_UNITS, type DiffUnit } from "../../lib/diffGrain";
 import { setDiffGrain, useDiffGrainSetting } from "../../lib/diffGrainSetting";
 import { CONTENT_INDENT } from "./Timeline";
@@ -10,6 +10,7 @@ export type DiffGrainControlProps = Omit<ComponentProps<"div">, "children">;
 /** Sets how much text is marked around each change, for every diff below it. CSS shows it only over a diff it can change. */
 export function DiffGrainControl(props: DiffGrainControlProps) {
   const { auto, unit } = useDiffGrainSetting();
+  const pick = (e: SyntheticEvent<HTMLInputElement>) => setDiffGrain({ auto: false, unit: DIFF_UNITS[Number(e.currentTarget.value)] });
   return (
     <div role="group" aria-label="Diff granularity" className="diff-grain mono text-[11px]" style={{ paddingLeft: CONTENT_INDENT }} {...props}>
       <span>Diff granularity</span>
@@ -32,7 +33,9 @@ export function DiffGrainControl(props: DiffGrainControlProps) {
         aria-label="Diff granularity"
         aria-valuetext={auto ? "Auto" : UNIT_LABEL[unit]}
         data-state={auto ? "inactive" : "active"}
-        onChange={(e) => setDiffGrain({ auto: false, unit: DIFF_UNITS[Number(e.target.value)] })}
+        onChange={pick}
+        // On Auto, a click on the last stop used changes no value, so it fires no change event.
+        onClick={pick}
       />
       <span aria-hidden="true" className="diff-grain-unit">{auto ? "" : UNIT_LABEL[unit]}</span>
     </div>
