@@ -8,7 +8,7 @@ import { LINE1_H } from "./Timeline";
  *  timeline dot centers on it. */
 export function DiffTitle({ meta }: { meta: PreviewMeta | null }) {
   const belowLine1 = hasLine1(meta);
-  const title = meta?.prNumber ? meta.prTitle : meta?.ref && <>Branch: {meta.repo?.split("/")[0]}/{meta.ref}</>;
+  const title = meta?.prNumber ? meta.prTitle : meta?.ref && <>Branch: {meta.local ? "" : `${meta.repo?.split("/")[0]}/`}{meta.ref}</>;
   if (!title) return null;
   return (
     <p

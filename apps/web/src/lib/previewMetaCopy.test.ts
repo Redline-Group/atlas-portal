@@ -240,3 +240,22 @@ describe("entrySourceUrl", () => {
     expect(entrySourceUrl({ kind: "branch", repo: "acme/fork", ref: "feat/x", sha: "abc123" })).toBe("https://github.com/acme/fork/commit/abc123");
   });
 });
+
+describe("a local folder preview", () => {
+  const at = (ref: string, label: string) => ({ repo: "atlas", ref, mergeBase: "a".repeat(40), label });
+  const meta: PreviewMeta = {
+    repo: "atlas",
+    ref: "my-edit",
+    kind: "branch",
+    local: { path: "~/code/atlas" },
+    bases: { auto: "repo", repo: at("HEAD", "your last commit"), sky: at("origin/main", "origin/main") },
+  };
+
+  it("names its bases by their labels", () => {
+    expect(previewKind(meta)).toBe("local");
+    expect(compareLine(meta, { key: "repo", repo: "atlas", ref: "HEAD", auto: true })).toBe("Comparing my-edit to your last commit");
+    expect(baseSwitch(meta, null, "")).toEqual({ href: "?base=sky", label: "compare against origin/main instead" });
+    expect(baseSwitch(meta, { key: "sky", auto: false }, "base=sky")).toEqual({ href: "?", label: "back to your last commit" });
+    expect(diffBaseLabel(meta, { key: "repo", auto: true })).toBe("your last commit");
+  });
+});

@@ -23,12 +23,17 @@ function pullRefDigits(ref: string | undefined): string | null {
   return ref?.match(/^pull-(\d+)$/)?.[1] ?? null;
 }
 
+/** A diff base by name: the one it was given, else its repo and branch. */
+const baseName = (b: { repo: string; ref: string; label?: string }): string => b.label ?? `${b.repo}:${b.ref}`;
+
 function compareBase(meta: PreviewMeta, active: ActiveBase | null): string {
   // Fall back to meta.bases.auto before the diff provider's activeBase lands,
   // so the named base doesn't flicker in a beat later.
   const key = active?.key ?? meta.bases?.auto ?? null;
   if (key === "live-main") return "live main";
   if (key !== "repo" && key !== "sky") return "";
+  const label = meta.bases?.[key]?.label;
+  if (label) return label;
   const cand =
     active?.key === key && active.repo && active.ref
       ? { repo: active.repo, ref: active.ref }
@@ -48,9 +53,10 @@ export function compareParts(meta: PreviewMeta, active: ActiveBase | null): Comp
  *  true fork previews — a PR whose head lives on a fork is still a PR preview,
  *  not a fork preview. Private previews never set `forkOwner` (the server
  *  doesn't compute fork lineage for them), so "private" simply wins here. */
-export type PreviewKind = "preview" | "fork" | "private";
+export type PreviewKind = "preview" | "fork" | "private" | "local";
 
 export function previewKind(meta: PreviewMeta | null): PreviewKind {
+  if (meta?.local) return "local";
   if (meta?.private) return "private";
   if (meta?.forkOwner) return "fork";
   return "preview";
@@ -133,14 +139,14 @@ export function baseSwitch(
     const otherMeta = other === "sky" ? sky : repo;
     params.set("base", other);
     const qs = params.toString();
-    return { href: qs ? `?${qs}` : "?", label: `compare against ${otherMeta.repo}:${otherMeta.ref} instead` };
+    return { href: qs ? `?${qs}` : "?", label: `compare against ${baseName(otherMeta)} instead` };
   }
 
   // Forced override: link back to the automatic pick.
   params.delete("base");
   const autoMeta = autoKey === "sky" ? sky : autoKey === "repo" ? repo : null;
   const qs = params.toString();
-  const label = autoMeta ? `back to ${autoMeta.repo}:${autoMeta.ref}` : "back to auto";
+  const label = autoMeta ? `back to ${baseName(autoMeta)}` : "back to auto";
   return { href: qs ? `?${qs}` : "?", label };
 }
 
@@ -150,5 +156,5 @@ export function baseSwitch(
 export function diffBaseLabel(meta: PreviewMeta, active: ActiveBase | null): string {
   const key = candidateKey(active?.key);
   const base = key ? meta.bases?.[key] : undefined;
-  return base ? `${base.repo}:${base.ref}` : "the live atlas";
+  return base ? baseName(base) : "the live atlas";
 }

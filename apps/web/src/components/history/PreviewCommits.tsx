@@ -32,7 +32,8 @@ const severalCommits = (meta: PreviewMeta | null | undefined, key: PreviewBaseKe
 function useCommitSwitch() {
   const meta = usePreviewMeta(useDataSource().base);
   const base = walkBase(meta, usePreviewDiff().activeBase);
-  return { shown: !!base && severalCommits(meta, base), base, meta };
+  // A local folder's commits may not be on GitHub, where the walk reads them.
+  return { shown: !meta?.local && !!base && severalCommits(meta, base), base, meta };
 }
 
 interface Props {

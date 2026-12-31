@@ -2,6 +2,7 @@ import { useRouter } from "wouter";
 import { track } from "../../lib/analytics";
 import { type AtlasNode } from "@/types";
 import { CopyButton } from "./CopyButton";
+import { LocalEditButton } from "./LocalEditButton";
 import { ChainLinkIcon, CopyIcon, LinkOutIcon, SkyLogo } from "./NodeMetaIcons";
 
 export function NodeMeta({ node }: { node: AtlasNode }) {
@@ -11,6 +12,7 @@ export function NodeMeta({ node }: { node: AtlasNode }) {
 
   return (
     <div className="flex items-center gap-3 shrink-0">
+      <LocalEditButton node={node} />
       <span className="atlas-type-pill">{node.type}</span>
       <CopyButton
         icon={<CopyIcon />}

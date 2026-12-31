@@ -5,6 +5,8 @@ import { usePreviewFade, usePreviewKeptForShape } from "../../lib/previewFilter"
 import { useDataSource } from "../../lib/dataSource";
 import { NodeSelectBox } from "./NodeSelectBox";
 import { NodeRowBar } from "./NodeRowBar";
+import { useLocalEdit } from "../../lib/localEdits";
+import { LocalEditor } from "./LocalEditor";
 import { NodeBody } from "./NodeBody";
 import { NodeFoot } from "./NodeFoot";
 import { HiddenChildrenTab } from "./HiddenChildrenTab";
@@ -42,8 +44,9 @@ export const CollapsibleNode = memo(function CollapsibleNode(props: CollapsibleN
   const fade = usePreviewFade(node.id, 0.92, isSelected);
   // A document the filter hides but keeps for the ones under it shows only its number.
   const keptForShape = usePreviewKeptForShape(node.id);
-  const showBody = isExpanded && !keptForShape;
-  const activation = useRowActivation({ nodeId: node.id, isSelected, isExpanded, hasContent });
+  const edit = useLocalEdit(node.id);
+  const showBody = !!edit || (isExpanded && !keptForShape);
+  const activation = useRowActivation({ node, isSelected, isExpanded, hasContent });
   return (
     <article
       {...nodeRowAttrs(props, fade)}
@@ -65,7 +68,8 @@ export const CollapsibleNode = memo(function CollapsibleNode(props: CollapsibleN
       {gatedCount > 0 && onExpandChildren && !inSelectedOnly && (
         <HiddenChildrenTab nodeId={node.id} docNo={node.doc_no} count={gatedCount} onReveal={onExpandChildren} />
       )}
-      {showBody && <NodeBody entry={entry} agentName={agentName} columns={columns} onNavigate={navigate} />}
+      {edit && <LocalEditor nodeId={node.id} edit={edit} columns={columns} />}
+      {showBody && !edit && <NodeBody entry={entry} agentName={agentName} columns={columns} onNavigate={navigate} />}
       {showBody && <NodeFoot node={node} columns={columns} showMeta={isSelected} showCitedBy={hasContent} />}
     </article>
   );

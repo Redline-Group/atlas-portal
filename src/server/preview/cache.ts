@@ -96,6 +96,8 @@ export interface PreviewMeta {
    *  diff-base-record.ts. Absent when the diff artifacts were skipped;
    *  `removed` is absent on bundles built before it was counted. */
   diffCounts?: { added: number; changed: number; removed?: number };
+  /** Built from a folder on this machine (local-build.ts); `path` is that folder. */
+  local?: { path: string };
 }
 
 export type BaseKey = "sky" | "repo";
@@ -104,6 +106,8 @@ export interface BaseCandidateMeta {
   repo: string;
   ref: string;
   mergeBase: string;
+  /** What the banner calls this base, when `repo:ref` is not its name (a local folder's own commit). */
+  label?: string;
   /** The merge-base commit's committer date (ISO 8601), from the same compare.
    *  Absent when the compare gave none. */
   mergeBaseDate?: string;

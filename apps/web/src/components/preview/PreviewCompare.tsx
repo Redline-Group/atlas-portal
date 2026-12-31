@@ -30,6 +30,8 @@ export function PreviewCompareStatement({ meta, ...props }: PreviewCompareStatem
   const state = meta?.prState && meta.prState !== "open" ? meta.prState : "";
   // Redlines compare to the base as the branch left it, not as it is now: say which commit, and when.
   const fork = base ? forkPointOf(meta?.bases, activeBase?.key) : null;
+  // A local folder's own commit is where it stands, not a point it left.
+  const lead = meta?.local && (activeBase?.key ?? meta.bases?.auto) === "repo" ? " (" : " where this branch left it (";
   const when = fork?.date ? `, ${timeAgo(Date.parse(fork.date))}` : "";
   return (
     <span {...props}>
@@ -46,7 +48,7 @@ export function PreviewCompareStatement({ meta, ...props }: PreviewCompareStatem
       ) : null}
       {fork ? (
         <span title={fork.date ? `Merge base ${fork.sha}, committed ${new Date(fork.date).toUTCString()}` : `Merge base ${fork.sha}`}>
-          {" where this branch left it ("}
+          {lead}
           <span className="mono">{fork.sha}</span>
           {`${when})`}
         </span>

@@ -16,6 +16,12 @@ export const previews: EnvGroup = {
       default: "",
       example: "",
     },
+    {
+      name: "LOCAL_PREVIEW",
+      doc: "Set to 1 to preview an atlas folder on this machine, uncommitted edits included. `pnpm dev` sets it. Ignored on Railway.",
+      default: "",
+      example: "",
+    },
     { name: "PREVIEW_DAILY_QUOTA", doc: "Shared pool for canonical branches and PRs against canonical.", default: "10" },
     { name: "PREVIEW_TRUSTED_FORK_DAILY_QUOTA", doc: "Each trusted-tier fork owner's own pool.", default: "10" },
     { name: "PREVIEW_FORK_DAILY_QUOTA", doc: "Shared pool for known-tier forks.", default: "7" },

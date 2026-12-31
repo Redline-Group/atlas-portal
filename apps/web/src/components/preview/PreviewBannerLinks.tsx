@@ -26,6 +26,8 @@ export type PreviewSourceLinkProps = Omit<ComponentProps<"a">, "href"> & {
 
 export function PreviewSourceLink({ meta, ...props }: PreviewSourceLinkProps) {
   if (!meta) return null;
+  // A local folder has no page on GitHub: name the folder instead.
+  if (meta.local) return <span className="ml-auto mono text-xs" style={{ color: "var(--tan-3)" }}>{meta.local.path}</span>;
   return (
     <a
       href={sourceUrl(meta)}

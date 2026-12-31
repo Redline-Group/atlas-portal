@@ -9,6 +9,8 @@ export interface BaseCandidateMeta {
   repo: string;
   ref: string;
   mergeBase: string;
+  /** What to call this base when `repo:ref` is not its name (a local folder's own commit). */
+  label?: string;
   /** The merge-base commit's date (ISO 8601). Absent on older bundles. */
   mergeBaseDate?: string;
   aheadBy?: number;
@@ -55,6 +57,8 @@ export interface PreviewMeta {
   permissionsUrl?: string;
   grantTooBroad?: boolean;
   installSettingsUrl?: string;
+  /** Built from a folder on this machine, at `path`. */
+  local?: { path: string };
 }
 
 /** The diff-base actually resolved for this render — see previewDiff.tsx's

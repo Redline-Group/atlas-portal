@@ -10,6 +10,7 @@ export const ERROR_TEXT: Record<string, string> = {
   "trust-check-failed": "We couldn't check this preview's author on GitHub — try again in a few minutes.",
   "source-gone": "The source is gone (the fork may have been deleted).",
   "cap-exceeded": "This atlas is too large to preview.",
+  "folder-unknown": "This server has not opened that folder. Enter its path again on the Preview page.",
   "build-failed": "This proposal could not be built into a preview.",
   "rate-limited": "Too many preview requests — try again shortly.",
   "quota-exceeded": "The daily preview limit is reached — try again tomorrow.",

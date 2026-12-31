@@ -20,6 +20,13 @@ function previewStatus(diff: ReturnType<typeof usePreviewDiff>, nodeId: string) 
   return kind ? STATUS[kind] : null;
 }
 
+/** What made the change. Neutral until meta.json lands and says which. */
+function sourceWord(meta: PreviewMeta | null): string {
+  if (!meta) return "preview";
+  if (meta.local) return "local folder";
+  return meta.prNumber ? "pull request" : "branch";
+}
+
 /** What the entry says for a document the preview does not mark as changed. */
 function unchangedNote(diff: ReturnType<typeof usePreviewDiff>, nodeId: string, source: string): string {
   if (!diff.alreadyOnMain?.has(nodeId)) return `Unchanged by this ${source}.`;
@@ -42,10 +49,7 @@ export function PreviewHistory({ nodeId }: { nodeId: string }) {
   // moved). The label gets an asterisk; the disclaimer below the live-history
   // heading explains it.
   const reused = status === "Added" ? diff.reusedSlot[nodeId] : undefined;
-  // What actually made the change — a PR (anything with a PR number, the same
-  // rule as PreviewBanner) or a bare branch. Until meta.json lands we don't
-  // know which, so fall back to the neutral "preview".
-  const source = meta ? (meta.prNumber ? "pull request" : "branch") : "preview";
+  const source = sourceWord(meta);
 
   return (
     <div className="mono text-[11px]" style={{ color: "var(--tan-3)" }}>
@@ -63,7 +67,7 @@ export function PreviewHistory({ nodeId }: { nodeId: string }) {
           <PreviewEntryLine1 meta={meta} />
           <DiffTitle meta={meta} />
           <PreviewChangeNotes nodeId={nodeId} meta={meta} source={source} hasPatch={!!patch && patch.length > 0} status={status} />
-          {meta && (
+          {meta && !meta.local && (
             <a href={entrySourceUrl(meta)} target="_blank" rel="noreferrer" className="hover:underline" style={{ color: "var(--accent)" }}>
               view on GitHub
             </a>

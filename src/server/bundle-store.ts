@@ -303,8 +303,8 @@ function materialisable(store: BundleStore, name: string): boolean {
  * Materialise <root>/<sha> atomically. `writeInto` fills a fresh staging
  * artifact dir and returns how many artifacts it wrote; only then is the stage
  * renamed into place, in a single step, so <root>/<sha> is never observable
- * half-written. Shared by publishBundle and hydrateBundleFromStore — both must
- * be equally atomic, so neither owns its own copy of this dance.
+ * half-written. Shared by publishBundle, hydrateBundleFromStore and local folder
+ * previews (preview/local-build.ts), which must all be equally atomic.
  *
  * Returns the count `writeInto` reported. A count of 0 renames nothing and
  * leaves no stage: with the dir itself as the readiness proof (readyCore null),
@@ -314,7 +314,7 @@ function materialisable(store: BundleStore, name: string): boolean {
  * On any throw the stage is removed, so a retry can never rename a half-filled
  * dir into place as though it were complete.
  */
-async function stageIntoBundle(
+export async function stageIntoBundle(
   store: BundleStore,
   sha: string,
   writeInto: (dir: string) => Promise<number>,

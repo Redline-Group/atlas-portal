@@ -71,7 +71,8 @@ export function Footer() {
   // /api/health call the hook would be comparing it to (see useAtlasVersion.ts).
   const atlasNeedsUpdate = useAtlasVersion(preview ? null : liveAtlasSha());
 
-  const atlasRepo = usePreviewMeta(preview ? base : null)?.repo ?? "sky-ecosystem/next-gen-atlas";
+  const previewMeta = usePreviewMeta(preview ? base : null);
+  const atlasRepo = previewMeta?.repo ?? "sky-ecosystem/next-gen-atlas";
 
   const buildDate = __BUILD_TIME__.slice(0, 19).replace("T", " ");
   // buildBehind (this JS build is older than the server's) surfaces through the
@@ -124,7 +125,7 @@ export function Footer() {
       )}
       <FooterInfo
         block={block}
-        atlasCommit={atlasCommit}
+        atlasCommit={previewMeta?.local ? null : atlasCommit}
         atlasRepo={atlasRepo}
         nodeCount={nodeCount}
         buildDate={buildDate}
