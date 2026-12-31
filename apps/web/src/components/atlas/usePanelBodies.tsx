@@ -1,4 +1,5 @@
 import { useMemo, type ReactNode } from "react";
+import { DiffGrainControl } from "../history/DiffGrainControl";
 import { NodeHistory } from "../history/NodeHistory";
 import { PreviewHistory } from "../history/PreviewHistory";
 import { ErrorBoundary, InlineError } from "../ErrorBoundary";
@@ -36,7 +37,10 @@ function PanelHistory({ id }: { id: string }) {
   const { preview } = useDataSource();
   return (
     <ErrorBoundary resetKey={id} fallback={(error) => <InlineError error={error} />}>
-      {preview ? <PreviewHistory nodeId={id} /> : <NodeHistory nodeId={id} />}
+      <div className="diff-grain-scope">
+        <DiffGrainControl />
+        {preview ? <PreviewHistory nodeId={id} /> : <NodeHistory nodeId={id} />}
+      </div>
     </ErrorBoundary>
   );
 }
